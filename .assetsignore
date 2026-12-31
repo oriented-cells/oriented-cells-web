@@ -6,6 +6,10 @@ wrangler.jsonc
 .github/
 scripts/
 ci/
+node_modules/
+package.json
+package-lock.json
+.wrangler/
 __pycache__/
 *.pyc
 .DS_Store
