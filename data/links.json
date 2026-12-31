@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "launch_mode": "staging",
+  "site_url": "https://<project-domain-or-workers-dev>",
+  "github_org_url": "https://github.com/<org-handle>",
+  "contact_email": "contact@<project-domain>",
+  "channels": {
+    "micro_donation": {
+      "enabled": true,
+      "provider": "Ko-fi",
+      "min_hint_en": "from €2 (~50 CZK / $2)",
+      "min_hint_cz": "od ~50 Kč (€2)",
+      "url": "https://ko-fi.com/<kofi-handle>"
+    },
+    "github_sponsors": {
+      "enabled": true,
+      "provider": "GitHub Sponsors",
+      "min_hint_en": "from $2/mo or custom (0% individual fee)",
+      "min_hint_cz": "od ~50 Kč/měs. nebo vlastní částka (0 % u jednotlivců)",
+      "url": "https://github.com/sponsors/<sponsor-handle>"
+    },
+    "polar_sponsorship": {
+      "enabled": true,
+      "provider": "Polar.sh (Merchant of Record)",
+      "min_hint_en": "Pay-what-you-want, subscriptions & MoR corporate invoices",
+      "min_hint_cz": "Libovolná částka, předplatné & MoR faktury pro firmy",
+      "url": "https://polar.sh/<polar-handle>"
+    },
+    "major_sponsor_contact": {
+      "enabled": true,
+      "provider": "Direct Inquiry (No SLA)",
+      "url": "https://github.com/<org-handle>/.github/issues/new?template=license.yml",
+      "email": "contact@<project-domain>"
+    }
+  }
+}

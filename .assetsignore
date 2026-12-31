@@ -1,0 +1,11 @@
+# Exclude non-public repository, verification, and deployment files from Cloudflare Static Assets upload.
+README.md
+wrangler.jsonc
+.assetsignore
+.git/
+.github/
+scripts/
+ci/
+__pycache__/
+*.pyc
+.DS_Store

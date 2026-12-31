@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en" data-launch-mode="staging">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research &amp; Formal Verification — OrientedCells</title>
+  <meta name="description" content="Machine-verified Lean 4 core, theorem breakdown, completed manuscripts, and honest falsified boundaries.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-title-en="Research &amp; Formal Verification — OrientedCells" data-title-cz="Výzkum a formální verifikace — OrientedCells">
+  <a class="skip-link" href="#main">
+    <span data-lang="en">Skip to content</span>
+    <span data-lang="cz">Přeskočit na obsah</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">
+            <span data-lang="en">Overview</span>
+            <span data-lang="cz">Úvod</span>
+          </a>
+          <a href="principles.html">
+            <span data-lang="en">Principles</span>
+            <span data-lang="cz">Principy</span>
+          </a>
+          <a href="tools.html">
+            <span data-lang="en">Tools</span>
+            <span data-lang="cz">Nástroje</span>
+          </a>
+          <a href="research.html" aria-current="page">
+            <span data-lang="en">Research</span>
+            <span data-lang="cz">Výzkum</span>
+          </a>
+          <a href="support.html">
+            <span data-lang="en">Support</span>
+            <span data-lang="cz">Podpora</span>
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">
+          <span data-lang="en">Lean 4 · Zero Sorry · Zero Custom Axioms</span>
+          <span data-lang="cz">Lean 4 · 0 sorry · 0 nestandardních axiomů</span>
+        </span>
+        <h1>
+          <span data-lang="en">Formal Research Core, Manuscripts &amp; Falsified Boundaries</span>
+          <span data-lang="cz">Formální výzkumné jádro, rukopisy a vyvrácené hranice</span>
+        </h1>
+        <p class="lead" data-lang="en">
+          Every mathematical claim in the OrientedCells theory is machine-checked in Lean 4 with standard axioms only (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) and zero random number generators.
+        </p>
+        <p class="lead" data-lang="cz">
+          Každý matematický zákon teorie OrientedCells ověřuje jádro Lean 4 výhradně se standardními axiomy (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) a nulovým počtem náhodných generátorů.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="public-framework">
+      <div class="container">
+        <div class="section-head">
+          <div class="badge-row">
+            <span class="badge badge-proven" data-lang="en">4-ZONE DISCLOSURE POLICY · PUBLIC FRAMEWORK</span>
+            <span class="badge badge-proven" data-lang="cz">4-ZÓNOVÁ POLITIKA · VEŘEJNÝ RÁMEC</span>
+          </div>
+          <h2>
+            <span data-lang="en">Public Model Framework &amp; Gradual Release</span>
+            <span data-lang="cz">Veřejný rámec modelu a postupné uvolňování</span>
+          </h2>
+          <p data-lang="en">
+            How we build our formal model — and why we transparently separate what anyone can download and verify today from the early-stage internal research core we protect for independent, human-centered science.
+          </p>
+          <p data-lang="cz">
+            Jak náš formální model stavíme — a proč otevřeně oddělujeme část, kterou si kdokoli stáhne a ověří už dnes, od rozpracovaného interního jádra, které v rané fázi chráníme pro nezávislý výzkum ve prospěch lidí.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              <span data-lang="en">Five Parameter-Free Axioms (A1–A5)</span>
+              <span data-lang="cz">Pět bezparametrových axiomů (A1–A5)</span>
+            </h3>
+            <ul>
+              <li data-lang="en"><strong>A1 · Exact Reversibility:</strong> Local 1:1 bijective evolution — information is never erased without explicit export across an open boundary.</li>
+              <li data-lang="cz"><strong>A1 · Přesná vratnost:</strong> Lokální 1:1 bijekce — informace se nikdy nemaže bez explicitního odvodu přes otevřenou hranici.</li>
+              <li data-lang="en"><strong>A2 · Exact Conservation:</strong> Total discrete quantum count is conserved strictly (<code>ΔN = 0</code>) with zero rounding drift.</li>
+              <li data-lang="cz"><strong>A2 · Přesné zachování kvant:</strong> Celkový diskrétní počet kvant se zachovává beze zbytku (<code>ΔN = 0</code>) bez zaokrouhlovacích chyb.</li>
+              <li data-lang="en"><strong>A3 · Single Uniform Local Rule:</strong> One parameter-free transition law across all space — no hardcoded wires, clocks, or tuned constants.</li>
+              <li data-lang="cz"><strong>A3 · Jediné uniformní lokální pravidlo:</strong> Jediný lokální zákon bez ladicích parametrů, předkreslených drah či umělých stěn.</li>
+              <li data-lang="en"><strong>A4 · Finite Causal Speed:</strong> Bounded local light cone on the infinite integer lattice <code>ℤ^D</code> (zero wraparound shortcuts).</li>
+              <li data-lang="cz"><strong>A4 · Konečná rychlost šíření vlivu:</strong> Ohraničený lokální světelný kužel na nekonečné celočíselné mřížce <code>ℤ^D</code> (bez zabalení okrajů).</li>
+              <li data-lang="en"><strong>A5 · Non-Trivial Activity:</strong> Excludes trivial static freezing so genuine propagation and interaction emerge.</li>
+              <li data-lang="cz"><strong>A5 · Netriviální aktivita:</strong> Vylučuje triviální zamrznutí, aby mohlo vznikat skutečné šíření a interakce.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span data-lang="en">Three-Step Public Architecture (Without Construction Recipes)</span>
+              <span data-lang="cz">Tříkrokový veřejný rámec (bez konstrukčních receptů)</span>
+            </h3>
+            <ul>
+              <li data-lang="en"><strong>1. Ruling out dead ends first:</strong> We formally exclude naive architectures (for example, symmetric <code>2×2×2</code> 3D cubic block rules cannot sustain symmetric motion).</li>
+              <li data-lang="cz"><strong>1. Vyloučení slepých architektur:</strong> Nejprve formálně vylučujeme nefunkční návrhy (např. prostá symetrická <code>2×2×2</code> krychlová pravidla neumožňují symetrický pohyb).</li>
+              <li data-lang="en"><strong>2. Parameter-free <code>ℤ^D</code> lattice &amp; <code>D = 3</code> structure:</strong> Building from the public starting point of locally reversible alternating-plane binary lattice gases (<em>Busy Boxes / SALT</em>, 2005) with <code>0</code> RNG and <code>0</code> floats, we establish why <strong>D = 3</strong> uniquely combines full symmetry, switching, hidden zero-flux exchanges (<code>flux = 0</code>), and exact integer 3D knot chirality.</li>
+              <li data-lang="cz"><strong>2. Bezparametrová mřížka <code>ℤ^D</code> a výjimečnost <code>D = 3</code>:</strong> Z veřejného výchozího bodu lokálně vratných střídavých binárních mřížkových plynů (<em>Busy Boxes / SALT</em>, 2005) s <code>0</code> RNG a <code>0</code> floaty dokazujeme, proč právě <strong>D = 3</strong> spojuje plnou symetrii, přepínání, skryté výměny při <code>flux = 0</code> a celočíselnou 3D chiralitu uzlů.</li>
+              <li data-lang="en"><strong>3. Four-zone gradual release:</strong> Public framework (Zone 1) and downloadable standalone tools &amp; Lean 4 libraries (Zone 2) are open today; early-stage core constructions (Zone 3) and embedded/hardware IP (Zone 4) stay internal until mature.</li>
+              <li data-lang="cz"><strong>3. Čtyřzónové postupné uvolňování:</strong> Veřejný rámec (Zóna 1) a samostatné nástroje i Lean 4 knihovny (Zóna 2) jsou otevřené už dnes; rozpracované konstrukce jádra (Zóna 3) a embedded/HW IP (Zóna 4) zůstávají interní do dozrání.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-ip">
+          <p data-lang="en">
+            <strong>Transparent Split — Publicly Verifiable Today (<strong data-metric="theorems_m3_libs">369</strong> Theorems) vs. Internal Research Core (<strong data-metric="theorems_research_en">2,739</strong> Theorems):</strong> Anyone can immediately inspect our verification standard through <strong><span data-metric="theorems_m3_libs">369</span> public <code>PURE</code> theorems</strong> in our <strong data-metric="lean_m3_packages">4</strong> standalone zero-Mathlib Lean 4 libraries (<code>M3</code>, <code>&lt; 2 s</code> build, <code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> forged proofs rejected) and <strong>5 open MIT Python tools</strong>. Our early-stage internal research core (<strong><span data-metric="theorems_research_en">2,739</span></strong> theorems covering advanced 3D constructions, formal retrosynthesis recipes, and adaptive internals) is intentionally kept private for now — not to hide behind claims, but to protect one independent researcher's work from premature corporate appropriation and closed commercialization. Mature, self-contained parts will be released gradually as public prior art (with permanent DOIs) for the benefit of ordinary people.
+          </p>
+          <p data-lang="cz">
+            <strong>Otevřené rozlišení — veřejně ověřitelné už dnes (<strong data-metric="theorems_m3_libs">369</strong> vět) vs. interní výzkumné jádro (<strong data-metric="theorems_research_cz">2 739</strong> vět):</strong> Kdokoli si může během sekund nezávisle ověřit náš formální standard na <strong><span data-metric="theorems_m3_libs">369</span> veřejných <code>PURE</code> větách</strong> ve <strong data-metric="lean_m3_packages">4</strong> samostatných <code>0</code>-Mathlib Lean 4 knihovnách (<code>M3</code>, build <code>&lt; 2 s</code>, <code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> zamítnutých padělků) a na <strong>5 otevřených MIT Python nástrojích</strong>. Rozpracované interní výzkumné jádro (<strong><span data-metric="theorems_research_cz">2 739</span></strong> vět pokrývajících pokročilé 3D konstrukce, retrosyntézní recepty a vnitřní adaptivní architektury) vědomě držíme v rané fázi neveřejné — ne ze snahy tajnůstkařit, ale jako ochranu nezávislého výzkumu jednoho člověka před předčasným korporátním přivlastněním a uzavřením. Dozrálé, ucelené části uvolňujeme postupně jako veřejný <em>prior-art</em> (s trvalým DOI) ve prospěch lidí.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="theorems">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span data-lang="en">Transparent Lean 4 Theorem Accounting</span>
+            <span data-lang="cz">Transparentní rozpad všech Lean 4 vět</span>
+          </h2>
+          <p data-lang="en">
+            Total verified <code>PURE</code> theorems: <strong data-metric="theorems_total_en">3,108</strong> across <strong data-metric="modules_total">93</strong> modules = <strong data-metric="theorems_m3_libs">369</strong> theorems <strong>publicly downloadable &amp; verifiable today</strong> in <strong data-metric="lean_m3_packages">4</strong> standalone zero-Mathlib packages (Zone 2) + <strong data-metric="theorems_research_en">2,739</strong> unique research theorems in our internal early-stage core (Zone 3, gradual release; exact arithmetic verified automatically by <code>check_site.py</code>).
+          </p>
+          <p data-lang="cz">
+            Celkem strojově ověřených <code>PURE</code> vět: <strong data-metric="theorems_total_cz">3 108</strong> napříč <strong data-metric="modules_total">93</strong> moduly = <strong data-metric="theorems_m3_libs">369</strong> vět <strong>veřejně stažitelných a ověřitelných už dnes</strong> ve <strong data-metric="lean_m3_packages">4</strong> samostatných <code>0</code>-Mathlib knihovnách (Zóna 2) + <strong data-metric="theorems_research_cz">2 739</strong> unikátních výzkumných vět v rozpracovaném interním jádru (Zóna 3, postupné uvolňování; součty strojově ověřuje <code>check_site.py</code>).
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span data-lang="en">Branch / Layer</span><span data-lang="cz">Větev / vrstva</span></th>
+                <th><span data-lang="en">Lean 4 Modules</span><span data-lang="cz">Lean 4 moduly</span></th>
+                <th><span data-lang="en">Public <code>PURE</code> Theorems</span><span data-lang="cz">Veřejné <code>PURE</code> věty</span></th>
+                <th><span data-lang="en">Scope &amp; Verification Standard</span><span data-lang="cz">Rozsah a standard ověření</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>OrientedCells Core</strong></td>
+                <td data-metric="modules_core">42</td>
+                <td>
+                  <span data-lang="en" data-metric="theorems_core_en">1,332</span>
+                  <span data-lang="cz" data-metric="theorems_core_cz">1 332</span>
+                </td>
+                <td>
+                  <span data-lang="en">5 axioms (A1–A5), D=3 uniqueness, worldlines, hidden zero-flux exchanges, 3D knot topology, reversible optical memory &amp; formal zero-waste retrosynthesis (Zone 3 internal core; + <strong data-metric="core_scripts">71</strong> deterministic Python scripts).</span>
+                  <span data-lang="cz">5 axiomů (A1–A5), jedinečnost D=3, světočáry, skryté výměny při nulovém toku, 3D topologie uzlů, vratná optická paměť &amp; formální bezodpadová retrosyntéza (interní jádro Zóny 3; + <strong data-metric="core_scripts">71</strong> deterministických Python skriptů).</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span data-lang="en">Mathematics Probes</span><span data-lang="cz">Matematické sondy</span></strong></td>
+                <td data-metric="modules_math_probes">23</td>
+                <td>
+                  <span data-lang="en" data-metric="theorems_math_probes_en">1,151</span>
+                  <span data-lang="cz" data-metric="theorems_math_probes_cz">1 151</span>
+                </td>
+                <td>
+                  <span data-lang="en">Exact rational rank, discrete exterior calculus, knot invariants, periodic identifiability, algebraic &amp; graph-theoretic bounds (lock-free isolated proofs).</span>
+                  <span data-lang="cz">Exaktní racionální hodnost, kubický DEC, uzlové invarianty, periodická identifikovatelnost, algebraické a grafové meze (izolované bez-zámkové důkazy).</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span data-lang="en">Physics &amp; Scaling Probes</span><span data-lang="cz">Fyzikálně-měřítkové sondy</span></strong></td>
+                <td data-metric="modules_physics">13</td>
+                <td data-metric="theorems_physics">256</td>
+                <td>
+                  <span data-lang="en">Isolated zero-Mathlib Lean 4 theorems on conservation, open-sink bounds, dispersion regimes, and deterministic continuum limits.</span>
+                  <span data-lang="cz">Izolované zero-Mathlib Lean 4 věty pro zákony zachování, meze otevřeného odvodu, disperzní režimy a deterministické limity.</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span data-lang="en">Standalone Zero-Mathlib Libraries (M3)</span><span data-lang="cz">Samostatné 0-Mathlib knihovny (M3)</span></strong></td>
+                <td data-metric="modules_m3_libs">15</td>
+                <td data-metric="theorems_m3_libs">369</td>
+                <td>
+                  <span data-lang="en">Self-contained packages export-ready for Reservoir (<code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> forged proofs rejected <code>rc=1</code>, direct core imports, <code>CITATION.cff</code> + <code>lake-manifest.json</code>): <code>ExactRankCert</code> (<span data-metric="m3_exact_rank_cert">83</span>), <code>ExactKnotZ</code> (<span data-metric="m3_exact_knot_z">112</span>), <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> (<span data-metric="m3_cubical_dec">135</span>, incl. <code>Hodge4D.lean</code>), <code>PeriodSchurZ</code> (<span data-metric="m3_period_schur_z">39</span>).</span>
+                  <span data-lang="cz">Samostatné balíky export-ready pro Reservoir (<code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> padělků zamítnuto <code>rc=1</code>, přímé importy jader, <code>CITATION.cff</code> + <code>lake-manifest.json</code>): <code>ExactRankCert</code> (<span data-metric="m3_exact_rank_cert">83</span>), <code>ExactKnotZ</code> (<span data-metric="m3_exact_knot_z">112</span>), <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> (<span data-metric="m3_cubical_dec">135</span>, vč. <code>Hodge4D.lean</code>), <code>PeriodSchurZ</code> (<span data-metric="m3_period_schur_z">39</span>).</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2 cards-after-table">
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-proven">Zone 3 Core · Formal Retrosynthesis</span>
+            </div>
+            <h3>
+              <span data-lang="en">Constructive Zero-Waste Retrosynthesis &amp; Exhaust Bounds</span>
+              <span data-lang="cz">Formální bezodpadová retrosyntéza a konzervační meze</span>
+            </h3>
+            <p data-lang="en">
+              Inside our internal research core (<strong data-metric="modules_core">42</strong> Lean 4 modules), we formally verify constructive zero-waste retrosynthesis of reversible 3D structures alongside universal conservation bounds on excess exhaust across lattice dimensions. Under our 4-zone gradual release policy, full formal constructions and internal core modules stay private until mature, peer-reviewable publication.
+            </p>
+            <p data-lang="cz">
+              V interním výzkumném jádru (<strong data-metric="modules_core">42</strong> Lean 4 modulů) formálně ověřujeme konstruktivní bezodpadovou retrosyntézu vratných 3D struktur i obecné konzervační meze odvodu přebytků napříč dimenzemi mřížky. V souladu s naší 4-zónovou politikou postupného uvolňování zůstávají plné formální konstrukce a interní moduly jádra neveřejné do dokončení ucelené recenzovatelné publikace.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-proven">B-38 GO · 4/4 M3 · CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></span>
+            </div>
+            <h3>
+              <span data-lang="en">Hardened Zero-Mathlib Libraries (<code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> Tamper Rejections)</span>
+              <span data-lang="cz">Zpevněné 0-Mathlib knihovny (<code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> zamítnutých padělků)</span>
+            </h3>
+            <p data-lang="en">
+              All 4 standalone <code>M3</code> packages (now including <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> with 4D Hodge star <code>Hodge4D.lean</code>: <code>★_2² = +I</code> + BPS bound, <code>36/36</code> Examples &amp; <code>33/33</code> honest <code>PURE []</code>) import their verified cores directly, reject <code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> adversarially forged certificates with <code>rc=1</code>, and ship complete <code>CITATION.cff</code> + <code>lake-manifest.json</code> ready for 1-command Reservoir export.
+            </p>
+            <p data-lang="cz">
+              Všechny 4 samostatné <code>M3</code> balíky (nově včetně <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> se 4D Hodgeovou hvězdou <code>Hodge4D.lean</code>: <code>★_2² = +I</code> + BPS mez, <code>36/36</code> Examples a <code>33/33</code> honest <code>PURE []</code>) přímo importují svá ověřená jádra, zamítají <code><span data-metric="m3_tamper_rejected">41</span>/<span data-metric="m3_tamper_rejected">41</span></code> padělaných certifikátů (<code>rc=1</code>) a obsahují kompletní <code>CITATION.cff</code> + <code>lake-manifest.json</code> pro 1-příkazový export na Reservoir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="manuscripts">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span data-lang="en">Manuscripts Prepared for Preprint Release</span>
+            <span data-lang="cz">Rukopisy připravené k publikaci jako preprinty</span>
+          </h2>
+          <p data-lang="en">
+            <strong data-metric="manuscripts_completed">2</strong> complete foundational manuscripts plus a standalone LaTeX mathematical note (<code>MT-22/23</code>), targeted for arXiv and Zenodo DOI under <code>CC-BY-4.0</code>.
+          </p>
+          <p data-lang="cz">
+            <strong data-metric="manuscripts_completed">2</strong> dokončené vědecké rukopisy a samostatná matematická LaTeX studie (<code>MT-22/23</code>), určené pro arXiv a Zenodo DOI pod licencí <code>CC-BY-4.0</code>.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-proven">Manuscript #1 · P0</span>
+              <span class="badge">CC-BY-4.0</span>
+            </div>
+            <h3>Why Three Spatial Dimensions?</h3>
+            <p data-lang="en">Proves that among all integer lattice dimensions under our 5 parameter-free axioms, <strong>D = 3</strong> is the unique intersection preserving full cubic symmetry while supporting non-trivial switching, reversible optical memory, and 3D linking.</p>
+            <p data-lang="cz">Dokazuje, že napříč všemi celočíselnými dimenzemi mřížky pod našimi 5 bezparametrovými axiomy tvoří <strong>D = 3</strong> unikátní průnik plné kubické symetrie, netriviálního přepínání, vratné paměti a 3D svázání.</p>
+          </div>
+
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-proven">Manuscript #2 · P0</span>
+              <span class="badge">CC-BY-4.0</span>
+            </div>
+            <h3>Hidden Zero-Flux Exchanges &amp; 3D Topology</h3>
+            <p data-lang="en">Establishes how macrosystems with identically zero net boundary flux can hide continuous internal dynamics and topological braiding (Hopf links, Borromean rings, trefoils) — bridging theory directly to <code>ExactLink-Z</code>, <code>IonicLoop-XRay</code>, and <code>CycleLedger-Cert</code>.</p>
+            <p data-lang="cz">Ukazuje, jak struktury s identicky nulovým čistým tokem přes hranici mohou skrývat vnitřní cykly a 3D topologické svázání (Hopf, Borromeo, trojlístek) — přímý most k <code>ExactLink-Z</code>, <code>IonicLoop-XRay</code> a <code>CycleLedger-Cert</code>.</p>
+          </div>
+
+          <div class="card" id="mt22">
+            <div class="badge-row">
+              <span class="badge badge-proven">Math Note · LaTeX Draft</span>
+              <span class="badge">Zero-Mathlib Lean 4</span>
+            </div>
+            <h3>MT-22/23: Asymptotic Separation of 4-Point ETG Tensors</h3>
+            <p data-lang="en"><em>Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial ℤ[ε] Degenerations, and Zero-Mathlib Lean 4 Verification</em> — separates Eto's transpose-symmetric tensor <code>W'₂</code> (trapped under Yu's UDCP bound <code>&lt; 1.4800634</code>) from unimodular <code>U_*</code> achieving the full ternary EMCP capacity <code>log₂ 3 ≈ 1.5849625</code>.</p>
+            <p data-lang="cz"><em>Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial ℤ[ε] Degenerations, and Zero-Mathlib Lean 4 Verification</em> — ostře odděluje transpozičně symetrický ETG tenzor <code>W'₂</code> (uzamčený pod Yuovou mezí UDCP <code>&lt; 1,4800634</code>) od unimodulárního <code>U_*</code> dosahujícího plné ternární kapacity EMCP <code>log₂ 3 ≈ 1,5849625</code> se strojovou Zero-Mathlib verifikací v Lean 4.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boundaries">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span data-lang="en">Honest Open Questions &amp; Falsified Boundaries</span>
+            <span data-lang="cz">Poctivé otevřené otázky a vyvrácené hranice</span>
+          </h2>
+          <p data-lang="en">
+            Under our Rulebook (#3, #4, #7), negative findings are first-class scientific output — preventing wasted effort and marking exact physical and algorithmic boundaries.
+          </p>
+          <p data-lang="cz">
+            Podle našeho Rulebooku (#3, #4, #7) jsou negativní nálezy plnohodnotným vědeckým výsledkem — šetří energii a přesně mapují fyzikální i algoritmické hranice.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-limit" data-lang="en">DOCUMENTED BOUNDARIES</span>
+              <span class="badge badge-limit" data-lang="cz">ZDOKUMENTOVANÉ HRANICE</span>
+            </div>
+            <h3>
+              <span data-lang="en">Where Our Models Deliberately Stop or Fail</span>
+              <span data-lang="cz">Kde naše modely prokazatelně narážejí na mez</span>
+            </h3>
+            <ul>
+              <li data-lang="en"><strong>Closed-sink collapse:</strong> Learning and adaptation freeze immediately whenever excess export is blocked (proven jamming limit).</li>
+              <li data-lang="cz"><strong>Kolaps při uzavřeném výfuku:</strong> Adaptace a učení okamžitě zamrznou v zácpě, jakmile se zablokuje odvod přebytků.</li>
+              <li data-lang="en"><strong>Comparator requirement:</strong> Blind adaptation without a self-vs.-world comparator wastes strictly more energy than doing nothing (<code>NO-COMPARATOR &lt; NO-WILL</code>).</li>
+              <li data-lang="cz"><strong>Nutnost komparátoru:</strong> Slepá adaptace bez rozlišení sebe od světa spotřebuje více energie než nečinnost (<code>NO-COMPARATOR &lt; NO-WILL</code>).</li>
+              <li data-lang="en"><strong>Sensor &amp; domain limits:</strong> Discrete bio-signal filtering fails under hard analog clipping and passive open-loop EEG; stoichiometric audits do not substitute for reaction kinetics or wet-lab confirmation.</li>
+              <li data-lang="cz"><strong>Senzorové a doménové meze:</strong> Diskrétní neuro-filtrace selhává při tvrdém analogovém ořezu a pasivním otevřeném EEG; stechiometrický audit nenahrazuje kinetiku ani wet-lab ověření.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-hyp" data-lang="en">ACTIVE OPEN QUESTIONS</span>
+              <span class="badge badge-hyp" data-lang="cz">AKTIVNÍ OTEVŘENÉ OTÁZKY</span>
+            </div>
+            <h3>
+              <span data-lang="en">What We Are Investigating Next</span>
+              <span data-lang="cz">Na čem dál poctivě pracujeme</span>
+            </h3>
+            <ul>
+              <li data-lang="en"><strong>Spontaneous precursor retrosynthesis:</strong> Stepping backward from verified reversible memory and adaptive envelopes toward simpler self-assembling precursors.</li>
+              <li data-lang="cz"><strong>Zpětná retrosyntéza prekurzorů:</strong> Postupný krok zpět od ověřených vratných pamětí a adaptivních obálek k jednodušším samovolně vznikajícím prekurzorům.</li>
+              <li data-lang="en"><strong>Empirical ground-truth benchmarks:</strong> Validating structural metabolic 2-gene synthetic lethality predictions (<strong data-metric="bigg_sl_candidates">129</strong> candidates) directly against published experimental gene-essentiality datasets.</li>
+              <li data-lang="cz"><strong>Empirické ground-truth benchmarky:</strong> Přímé ověření predikcí 2-genové syntetické letality (<strong data-metric="bigg_sl_candidates">129</strong> kandidátů) proti lidmi potvrzeným experimentálním databázím.</li>
+              <li data-lang="en"><strong>Scale bridges without artificial patches:</strong> Testing whether higher nested envelopes can reproduce effective continuum interactions strictly from local conserved dynamics.</li>
+              <li data-lang="cz"><strong>Měřítkové mosty bez umělých záplat:</strong> Zkoumání, zda vyšší vnořené obálky dokážou přirozeně generovat efektivní dalekodosahové interakce čistě z lokální dynamiky.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        <p data-lang="en">Machine-verified foundations — zero sorry, zero RNG, zero hidden failures.</p>
+        <p data-lang="cz">Strojově ověřené základy — 0 sorry, 0 RNG, 0 zametených selhání.</p>
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">2ce9fc3</span> · <span data-metric="sync_date">2026-12-31</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
+        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
+        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
+        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
+        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

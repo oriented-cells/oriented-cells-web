@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers with Static Assets — declarative GitOps configuration.
+  // No account_id or secrets are committed; supply CLOUDFLARE_ACCOUNT_ID and
+  // scoped CLOUDFLARE_API_TOKEN via GitHub Secrets or local environment variables.
+  "name": "oriented-cells-site",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
