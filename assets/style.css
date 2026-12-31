@@ -608,6 +608,22 @@ h3 {
   background: var(--surface-muted);
 }
 
+.card-tool {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
 .card p:last-child,
 .card ul:last-child {
   margin-bottom: 0;

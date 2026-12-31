@@ -116,14 +116,37 @@
             <span data-lang="cz">Tři úrovně okamžité podpory (0 SLA, plná vědecká nezávislost)</span>
           </h2>
           <p data-lang="en">
-            Choose the channel that fits you best. All links are centrally controlled by <code>data/links.json</code> — zero trackers, zero embedded widgets.
+            All support links open directly on the chosen external platform — zero embedded widgets, zero trackers, zero cookies.
           </p>
           <p data-lang="cz">
-            Vyberte kanál, který vám nejlépe vyhovuje. Všechny odkazy řídí jediný soubor <code>data/links.json</code> — bez trackerů a bez vložených cizích widgetů.
+            Všechny odkazy podpory vedou přímo na zvolenou platformu — žádné vložené cizí widgety, žádné trackery, žádné cookies.
           </p>
         </div>
 
-        <div class="grid-3">
+        <div class="card card-muted is-hidden" data-donations-pending>
+          <h3>
+            <span data-lang="en">Voluntary Donation Channels Opening Soon</span>
+            <span data-lang="cz">Kanály dobrovolné podpory připravujeme jako další krok</span>
+          </h3>
+          <p data-lang="en">
+            We are finalizing our open-source repositories first before activating voluntary donation links (Ko-fi / Polar.sh / GitHub Sponsors). Meanwhile, you can explore all published tools on GitHub or reach out directly via our project contact channel below.
+          </p>
+          <p data-lang="cz">
+            Nejprve dotahujeme veřejné open-source repozitáře a teprve jako další krok zapneme tlačítka dobrovolných darů (Ko-fi / Polar.sh / GitHub Sponsors). Mezitím si můžete vyzkoušet publikované nástroje na GitHubu nebo napsat přímo na projektový kontakt níže.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tools.html">
+              <span data-lang="en">Browse Published Tools →</span>
+              <span data-lang="cz">Prohlédnout publikované nástroje →</span>
+            </a>
+            <a class="btn btn-secondary" href="#contact">
+              <span data-lang="en">Project Contact ↓</span>
+              <span data-lang="cz">Projektový kontakt ↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid-3" data-donations-grid>
           <article class="card tier-card">
             <div>
               <div class="badge-row">
@@ -332,7 +355,30 @@
           </p>
         </div>
 
-        <div class="grid-3">
+        <div class="card card-muted is-hidden" data-donations-pending>
+          <h3>
+            <span data-lang="en">Voluntary Donation Channels Opening Soon</span>
+            <span data-lang="cz">Kanály dobrovolné podpory připravujeme jako další krok</span>
+          </h3>
+          <p data-lang="en">
+            We are finalizing our open-source repositories first before activating voluntary donation links (Ko-fi / Polar.sh / GitHub Sponsors). Meanwhile, you can explore all published tools on GitHub or reach out directly via our project contact channel below.
+          </p>
+          <p data-lang="cz">
+            Nejprve dotahujeme veřejné open-source repozitáře a teprve jako další krok zapneme tlačítka dobrovolných darů (Ko-fi / Polar.sh / GitHub Sponsors). Mezitím si můžete vyzkoušet publikované nástroje na GitHubu nebo napsat přímo na projektový kontakt níže.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tools.html">
+              <span data-lang="en">Browse Published Tools →</span>
+              <span data-lang="cz">Prohlédnout publikované nástroje →</span>
+            </a>
+            <a class="btn btn-secondary" href="#contact">
+              <span data-lang="en">Project Contact ↓</span>
+              <span data-lang="cz">Projektový kontakt ↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid-3" data-donations-grid>
           <div class="card">
             <h3>
               <span data-lang="en">Layer 0 · Structured Templates</span>
@@ -370,16 +416,16 @@
           </p>
         </div>
 
-        <div class="card card-muted">
+        <div class="card card-muted" id="contact">
           <h3>
-            <span data-lang="en">Project Contact Channel</span>
-            <span data-lang="cz">Projektový kontakt</span>
+            <span data-lang="en">Project Contact &amp; Official Channels</span>
+            <span data-lang="cz">Projektový kontakt a oficiální kanály</span>
           </h3>
           <p data-lang="en">
-            <span data-contact-email-wrap>Dedicated domain email routing (<a href="#support-channels" data-link-slot="contact_email"><code data-link-text="contact_email">contact@&lt;project-domain&gt;</code></a>) · </span>GitHub Organization (<a href="#support-channels" data-link-slot="github_org">GitHub</a>) and structured issue forms (<a href="#support-channels" data-link-slot="major_sponsor_contact">Direct Inquiry</a>) activate automatically from <code>data/links.json</code> in live mode. Zero personal addresses or private details are exposed in public files.
+            <span data-contact-email-wrap><strong>Email:</strong> <a href="#contact" data-link-slot="contact_email"><code data-link-text="contact_email">contact@&lt;project-domain&gt;</code></a> · </span><strong>GitHub Organization:</strong> <a href="#contact" data-link-slot="github_org">github.com/oriented-cells ↗</a> · <strong>Structured Inquiries:</strong> <a href="#contact" data-link-slot="major_sponsor_contact">GitHub Forms ↗</a>
           </p>
           <p data-lang="cz">
-            <span data-contact-email-wrap>Dedikovaný projektový e-mail přes vlastní doménu (<a href="#support-channels" data-link-slot="contact_email"><code data-link-text="contact_email">contact@&lt;project-domain&gt;</code></a>) · </span>GitHub Organizace (<a href="#support-channels" data-link-slot="github_org">GitHub</a>) i strukturované formuláře (<a href="#support-channels" data-link-slot="major_sponsor_contact">Přímý dotaz</a>) se aktivují automaticky ze souboru <code>data/links.json</code>. Osobní kontakty ani soukromé údaje nikdy neukládáme do veřejných souborů.
+            <span data-contact-email-wrap><strong>E-mail:</strong> <a href="#contact" data-link-slot="contact_email"><code data-link-text="contact_email">contact@&lt;project-domain&gt;</code></a> · </span><strong>GitHub organizace:</strong> <a href="#contact" data-link-slot="github_org">github.com/oriented-cells ↗</a> · <strong>Strukturované formuláře:</strong> <a href="#contact" data-link-slot="major_sponsor_contact">GitHub formuláře ↗</a>
           </p>
         </div>
       </div>

@@ -65,6 +65,11 @@ PERSONAL_WEBMAIL_DOMAINS = {
     "protonmail.com",
 }
 
+# Explicit project-dedicated contact address approved by founder (all other webmail remains blocked).
+DEDICATED_PROJECT_EMAILS = {
+    "oriented.cells@" + "gmail.com",
+}
+
 TEXT_SUFFIXES = {
     ".md",
     ".html",
@@ -373,13 +378,16 @@ def _validate_project_email(addr: str, field_name: str, errors: List[str]) -> st
     if not email_re.match(cleaned):
         errors.append(f"data/links.json invalid email format in '{field_name}': '{cleaned}'")
         return ""
-    domain = cleaned.rsplit("@", 1)[1].lower()
+    lowered = cleaned.lower()
+    if lowered in DEDICATED_PROJECT_EMAILS:
+        return lowered
+    domain = lowered.rsplit("@", 1)[1]
     if domain in PERSONAL_WEBMAIL_DOMAINS:
         errors.append(
-            f"data/links.json '{field_name}' must use a dedicated project domain, not personal webmail '{domain}'"
+            f"data/links.json '{field_name}' must use a dedicated project address, not personal webmail '{domain}'"
         )
         return ""
-    return cleaned.lower()
+    return lowered
 
 
 def _validate_links_url(
@@ -538,11 +546,32 @@ def check_links_json(web_root: Path, errors: List[str]) -> Tuple[str, str]:
                     elif validated and not allowed_live_email:
                         allowed_live_email = validated
 
-        if active_donation_channels < 1:
-            errors.append(
-                "data/links.json in 'live' mode requires at least one enabled support channel "
-                "(micro_donation, polar_sponsorship, or github_sponsors)"
-            )
+        if active_donation_channels < 1 and not allowed_live_email:
+            major_ch = channels.get("major_sponsor_contact")
+            has_contact = isinstance(major_ch, dict) and bool(major_ch.get("enabled")) and bool(str(major_ch.get("url", "")).strip())
+            if not has_contact:
+                errors.append(
+                    "data/links.json in 'live' mode requires at least one enabled contact or support channel"
+                )
+
+    repos = data.get("repos")
+    if repos is not None:
+        if not isinstance(repos, dict):
+            errors.append("data/links.json 'repos' must be an object when provided")
+        else:
+            for repo_key, repo_url in repos.items():
+                if not isinstance(repo_url, str):
+                    errors.append(f"data/links.json repos.{repo_key} must be a string")
+                    continue
+                if repo_url.strip():
+                    _validate_links_url(
+                        repo_url,
+                        f"repos.{repo_key}",
+                        allow_mailto=False,
+                        require_path_handle=True,
+                        live_mode=live_mode,
+                        errors=errors,
+                    )
 
     return launch_mode, allowed_live_email
 
@@ -786,6 +815,8 @@ def check_ip_firewall(
         for email_match in real_email_re.finditer(text):
             addr = email_match.group(0).lower()
             if addr.endswith(("@example.com", "@example.org")):
+                continue
+            if addr in DEDICATED_PROJECT_EMAILS and (not is_monorepo):
                 continue
             if is_live_links_file and allowed_live_email and addr == allowed_live_email:
                 continue

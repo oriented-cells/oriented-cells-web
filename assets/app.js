@@ -213,11 +213,19 @@
 
   function resolveLinkSlot(payload, slot) {
     var channels = payload.channels || {};
+    var repos = payload.repos || {};
     if (slot === "github_org") {
       return payload.github_org_url || "";
     }
     if (slot === "contact_email") {
       return payload.contact_email ? "mailto:" + payload.contact_email : "";
+    }
+    if (slot && slot.indexOf("repo:") === 0) {
+      var repoKey = slot.slice(5);
+      if (Object.prototype.hasOwnProperty.call(repos, repoKey) && repos[repoKey]) {
+        return repos[repoKey];
+      }
+      return "";
     }
     if (Object.prototype.hasOwnProperty.call(channels, slot)) {
       var ch = channels[slot];
@@ -282,15 +290,42 @@
       }
     }
 
+    var channels = (payload && payload.channels) || {};
+    var donationKeys = ["micro_donation", "github_sponsors", "polar_sponsorship"];
+    var hasActiveDonationChannel = false;
+    for (var d = 0; d < donationKeys.length; d += 1) {
+      var dCh = channels[donationKeys[d]];
+      if (dCh && dCh.enabled === true && isSafeExternalHref(dCh.url || "")) {
+        hasActiveDonationChannel = true;
+        break;
+      }
+    }
+
     var tierCards = document.querySelectorAll(".tier-card");
+    var visibleTierCount = 0;
     for (var c = 0; c < tierCards.length; c += 1) {
       var card = tierCards[c];
       if (!isLive) {
         card.classList.remove("is-hidden");
+        visibleTierCount += 1;
         continue;
       }
       var visibleCtas = card.querySelectorAll(".tier-actions a:not(.is-hidden)");
-      card.classList.toggle("is-hidden", visibleCtas.length === 0);
+      var hideCard = !hasActiveDonationChannel || visibleCtas.length === 0;
+      card.classList.toggle("is-hidden", hideCard);
+      if (!hideCard) {
+        visibleTierCount += 1;
+      }
+    }
+
+    var tierGrids = document.querySelectorAll("[data-donations-grid]");
+    for (var g = 0; g < tierGrids.length; g += 1) {
+      tierGrids[g].classList.toggle("is-hidden", isLive && visibleTierCount === 0);
+    }
+
+    var pendingNotes = document.querySelectorAll("[data-donations-pending]");
+    for (var p = 0; p < pendingNotes.length; p += 1) {
+      pendingNotes[p].classList.toggle("is-hidden", !isLive || visibleTierCount > 0);
     }
   }
 

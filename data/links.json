@@ -1,36 +1,47 @@
 {
   "schema_version": "1.0",
-  "launch_mode": "staging",
-  "site_url": "https://<project-domain-or-workers-dev>",
-  "github_org_url": "https://github.com/<org-handle>",
-  "contact_email": "contact@<project-domain>",
+  "launch_mode": "live",
+  "site_url": "https://oriented-cells-site.oriented-cells.workers.dev",
+  "github_org_url": "https://github.com/oriented-cells",
+  "contact_email": "oriented.cells@gmail.com",
+  "repos": {
+    "exact-rank-cert": "https://github.com/oriented-cells/exact-rank-cert",
+    "exact-knot-z": "https://github.com/oriented-cells/exact-knot-z",
+    "cubical-dec": "https://github.com/oriented-cells/cubical-dec",
+    "period-schur-z": "https://github.com/oriented-cells/period-schur-z",
+    "toric-loop-cert": "https://github.com/oriented-cells/toric-loop-cert",
+    "lean-kernel-fasttrack": "https://github.com/oriented-cells/lean-kernel-fasttrack",
+    "exactlink-z": "https://github.com/oriented-cells/exactlink-z",
+    "slm-bitslice3d": "https://github.com/oriented-cells/slm-bitslice3d",
+    "raf-crnt-audit": "https://github.com/oriented-cells/raf-crnt-audit"
+  },
   "channels": {
     "micro_donation": {
-      "enabled": true,
+      "enabled": false,
       "provider": "Ko-fi",
-      "min_hint_en": "from €2 (~50 CZK / $2)",
+      "min_hint_en": "from €2 (~50 CZK / )",
       "min_hint_cz": "od ~50 Kč (€2)",
-      "url": "https://ko-fi.com/<kofi-handle>"
+      "url": ""
     },
     "github_sponsors": {
-      "enabled": true,
+      "enabled": false,
       "provider": "GitHub Sponsors",
-      "min_hint_en": "from $2/mo or custom (0% individual fee)",
+      "min_hint_en": "from /mo or custom (0% individual fee)",
       "min_hint_cz": "od ~50 Kč/měs. nebo vlastní částka (0 % u jednotlivců)",
-      "url": "https://github.com/sponsors/<sponsor-handle>"
+      "url": ""
     },
     "polar_sponsorship": {
-      "enabled": true,
+      "enabled": false,
       "provider": "Polar.sh (Merchant of Record)",
       "min_hint_en": "Pay-what-you-want, subscriptions & MoR corporate invoices",
       "min_hint_cz": "Libovolná částka, předplatné & MoR faktury pro firmy",
-      "url": "https://polar.sh/<polar-handle>"
+      "url": ""
     },
     "major_sponsor_contact": {
       "enabled": true,
       "provider": "Direct Inquiry (No SLA)",
-      "url": "https://github.com/<org-handle>/.github/issues/new?template=license.yml",
-      "email": "contact@<project-domain>"
+      "url": "https://github.com/oriented-cells/.github/issues/new?template=license.yml",
+      "email": "oriented.cells@gmail.com"
     }
   }
 }

@@ -92,7 +92,11 @@
 
     <section class="section">
       <div class="container">
-        <div class="status-banner">
+        <div class="status-banner" data-live-only>
+          <span data-lang="en"><strong>Live on GitHub:</strong> 9 pure-MIT repositories (4 zero-dependency Python tools + 5 zero-Mathlib Lean 4 libraries) are publicly available to clone, verify, and run today — browse all repositories at <a href="support.html" data-link-slot="github_org">GitHub (<code>oriented-cells</code>) ↗</a>. One remaining MIT tool (<code>ETG-PortAudit</code>) and 4 Dual-License / On-Premises packages are in final preparation.</span>
+          <span data-lang="cz"><strong>Živě na GitHubu:</strong> 9 čistě MIT repozitářů (4 bez-závislostní Python nástroje + 5 zero-Mathlib Lean 4 knihoven) je veřejně dostupných ke stažení a spuštění už dnes — všechny repozitáře najdeš na <a href="support.html" data-link-slot="github_org">GitHubu (<code>oriented-cells</code>) ↗</a>. Zbývající 1 MIT nástroj (<code>ETG-PortAudit</code>) a 4 Dual-License / On-Prem balíky jsou ve finální přípravě.</span>
+        </div>
+        <div class="status-banner" data-staging-only>
           <span data-lang="en"><strong>Current status (Export-ready P1 / Pre-release):</strong> All 5 MIT Python packages (including <code>action.yml</code> for <code>K-04</code>/<code>K-13</code>) and all <strong data-metric="lean_m3_packages">4</strong> MIT Lean 4 <code>M3</code> libraries (<code>41/41</code> forged checks rejected, <code>CITATION.cff</code> + <code>lake-manifest.json</code>) pass 1-command standalone export ahead of Wave-1 public release; the remaining 4 Dual-License / On-Premises packages await final commercial license selection.</span>
           <span data-lang="cz"><strong>Aktuální stav (Export-ready P1 / před vydáním):</strong> Všech 5 čistě MIT Python balíků (vč. <code>action.yml</code> pro <code>K-04</code>/<code>K-13</code>) a všechny <strong data-metric="lean_m3_packages">4</strong> MIT Lean 4 <code>M3</code> knihovny (<code>41/41</code> zamítnutých padělků, <code>CITATION.cff</code> + <code>lake-manifest.json</code>) procházejí 1-příkazovým samostatným exportem; zbývající 4 Dual-License / On-Prem balíky čekají na finální volbu licencí.</span>
         </div>
@@ -111,94 +115,178 @@
         </div>
 
         <div class="grid-3" id="m3-libs">
-          <div class="card">
-            <div class="badge-row">
-              <span class="badge badge-proven">Lean 4 · M3</span>
-              <span class="badge">MIT · P1 Ready</span>
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ExactRankCert <code>v0.1.0</code></h3>
+              <p data-lang="en">Zero-Mathlib rational matrix rank (<code>rk_ℚ</code>) and single-knockout (<code>KO-1</code>) formal certificates (<strong data-metric="m3_exact_rank_cert">83</strong> <code>PURE</code> theorems; direct core import, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+              <p data-lang="cz">Zero-Mathlib certifikace racionální hodnosti (<code>rk_ℚ</code>) a <code>KO-1</code> v Lean 4 (<strong data-metric="m3_exact_rank_cert">83</strong> <code>PURE</code> vět; přímý import jádra, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
             </div>
-            <h3>ExactRankCert <code>v0.1.0</code></h3>
-            <p data-lang="en">Zero-Mathlib rational matrix rank (<code>rk_ℚ</code>) and single-knockout (<code>KO-1</code>) formal certificates (<strong data-metric="m3_exact_rank_cert">83</strong> <code>PURE</code> theorems; direct core import, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
-            <p data-lang="cz">Zero-Mathlib certifikace racionální hodnosti (<code>rk_ℚ</code>) a <code>KO-1</code> v Lean 4 (<strong data-metric="m3_exact_rank_cert">83</strong> <code>PURE</code> vět; přímý import jádra, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:exact-rank-cert">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="badge-row">
-              <span class="badge badge-proven">Lean 4 · M3</span>
-              <span class="badge">MIT · P1 Ready</span>
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ExactKnotZ <code>v0.1.0</code></h3>
+              <p data-lang="en">Zero-Mathlib integer Kauffman/Jones invariants and <code>Q_56</code> mutant certificates (<strong data-metric="m3_exact_knot_z">112</strong> <code>PURE</code> theorems; direct core import, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+              <p data-lang="cz">Zero-Mathlib celočíselný Jonesův invariant a certifikáty <code>Q_56</code> mutantů (<strong data-metric="m3_exact_knot_z">112</strong> <code>PURE</code> vět; přímý import jádra, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
             </div>
-            <h3>ExactKnotZ <code>v0.1.0</code></h3>
-            <p data-lang="en">Zero-Mathlib integer Kauffman/Jones invariants and <code>Q_56</code> mutant certificates (<strong data-metric="m3_exact_knot_z">112</strong> <code>PURE</code> theorems; direct core import, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
-            <p data-lang="cz">Zero-Mathlib celočíselný Jonesův invariant a certifikáty <code>Q_56</code> mutantů (<strong data-metric="m3_exact_knot_z">112</strong> <code>PURE</code> vět; přímý import jádra, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:exact-knot-z">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="badge-row">
-              <span class="badge badge-proven">Lean 4 · M3</span>
-              <span class="badge">MIT · P1 Ready</span>
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>CubicalDEC <code>v<span data-metric="cubical_dec_version">0.2.0</span></code></h3>
+              <p data-lang="en">Zero-Mathlib discrete exterior calculus: Poincaré lemma, 3D magnetic Hodge star, square-root-free Huang theorem, and 4D Hodge star <code>Hodge4D.lean</code> (<code>★_2² = +I</code> + BPS bound; <strong data-metric="m3_cubical_dec">135</strong> <code>PURE</code> theorems, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+              <p data-lang="cz">Zero-Mathlib kubický DEC: Poincaréovo lemma, 3D magnetická hvězda, Huangova věta bez odmocnin a 4D Hodgeova hvězda <code>Hodge4D.lean</code> (<code>★_2² = +I</code> + BPS mez; <strong data-metric="m3_cubical_dec">135</strong> <code>PURE</code> vět, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
             </div>
-            <h3>CubicalDEC <code>v<span data-metric="cubical_dec_version">0.2.0</span></code></h3>
-            <p data-lang="en">Zero-Mathlib discrete exterior calculus: Poincaré lemma, 3D magnetic Hodge star, square-root-free Huang theorem, and 4D Hodge star <code>Hodge4D.lean</code> (<code>★_2² = +I</code> + BPS bound; <strong data-metric="m3_cubical_dec">135</strong> <code>PURE</code> theorems, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
-            <p data-lang="cz">Zero-Mathlib kubický DEC: Poincaréovo lemma, 3D magnetická hvězda, Huangova věta bez odmocnin a 4D Hodgeova hvězda <code>Hodge4D.lean</code> (<code>★_2² = +I</code> + BPS mez; <strong data-metric="m3_cubical_dec">135</strong> <code>PURE</code> vět, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:cubical-dec">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="badge-row">
-              <span class="badge badge-proven">Lean 4 · M3</span>
-              <span class="badge">MIT · P1 Ready</span>
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>PeriodSchurZ <code>v0.1.0</code></h3>
+              <p data-lang="en">Zero-Mathlib periodic identifiability, Pisano-period <code>π(N)</code>, and Block Schur certificates (<strong data-metric="m3_period_schur_z">39</strong> <code>PURE</code> theorems; <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+              <p data-lang="cz">Zero-Mathlib periodická identifikovatelnost, <code>π(N)</code> a Block Schur certifikáty (<strong data-metric="m3_period_schur_z">39</strong> <code>PURE</code> vět; <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
             </div>
-            <h3>PeriodSchurZ <code>v0.1.0</code></h3>
-            <p data-lang="en">Zero-Mathlib periodic identifiability, Pisano-period <code>π(N)</code>, and Block Schur certificates (<strong data-metric="m3_period_schur_z">39</strong> <code>PURE</code> theorems; <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
-            <p data-lang="cz">Zero-Mathlib periodická identifikovatelnost, <code>π(N)</code> a Block Schur certifikáty (<strong data-metric="m3_period_schur_z">39</strong> <code>PURE</code> vět; <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:period-schur-z">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card" id="k04">
-            <div class="badge-row">
-              <span class="badge badge-proven">Python · A3 · K-04</span>
-              <span class="badge">MIT · P1 Ready · action.yml</span>
+          <div class="card card-tool" id="toric-loop-cert">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3 · NEW</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ToricLoopCert <code>v0.1.0</code></h3>
+              <p data-lang="en">Zero-Mathlib discrete toric loop homology on <code>T³</code>, division-free Haven ratio bounds, and Nyquist unwrapping certificates (36 <code>PURE</code> theorems, 11/11 forged certificates rejected, <code>&lt; 0.25 s</code>).</p>
+              <p data-lang="cz">Zero-Mathlib diskrétní homologie smyček na toru <code>T³</code>, bezdělení Havenův poměr a certifikáty Nyquistova rozbalení (36 <code>PURE</code> vět, 11/11 zamítnutých padělků, <code>&lt; 0,25 s</code>).</p>
             </div>
-            <h3>LeanKernel-FastTrack <code>v1.2.1</code></h3>
-            <p data-lang="en">Static Lean 4 linter &amp; lock-free verifier catching exponential kernel blow-ups, OOM traps, and hidden axioms. Export-ready for PyPI &amp; GitHub Marketplace (root <code>action.yml</code> included).</p>
-            <p data-lang="cz">Statický Lean 4 linter a bez-zámkový ověřovač odhalující pasti exponenciálního zpomalení, OOM a skryté axiomy. Export-ready pro PyPI i GitHub Marketplace (včetně kořenového <code>action.yml</code>).</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:toric-loop-cert">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card" id="k01">
-            <div class="badge-row">
-              <span class="badge badge-proven">Python · A3 · K-01</span>
-              <span class="badge">OSS AS-IS</span>
+          <div class="card card-tool" id="k04">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-04</span>
+                <span class="badge">MIT · GitHub · action.yml</span>
+              </div>
+              <h3>LeanKernel-FastTrack <code>v1.2.1</code></h3>
+              <p data-lang="en">Static Lean 4 linter &amp; lock-free verifier catching exponential kernel blow-ups, OOM traps, and hidden axioms (root <code>action.yml</code> included for CI).</p>
+              <p data-lang="cz">Statický Lean 4 linter a bez-zámkový ověřovač odhalující pasti exponenciálního zpomalení, OOM a skryté axiomy (včetně kořenového <code>action.yml</code> pro CI).</p>
             </div>
-            <h3>ExactLink-Z <code>v1.2.2</code></h3>
-            <p data-lang="en">Zero-float integer 3D linking, writhe, and Jones chirality auditor for DNA and knotted proteins (PDB/mmCIF) with &lt;1 s Lean 4 proof export.</p>
-            <p data-lang="cz">Bez-floatový celočíselný auditor 3D svázání a chirality DNA a uzlových proteinů (PDB/mmCIF) s &lt;1 s exportem Lean 4 důkazu.</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:lean-kernel-fasttrack">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card" id="k07">
-            <div class="badge-row">
-              <span class="badge badge-proven">Python · A3 · K-07</span>
-              <span class="badge">OSS · C99/OpenCL</span>
+          <div class="card card-tool" id="k01">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-01</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ExactLink-Z <code>v1.2.2</code></h3>
+              <p data-lang="en">Zero-float integer 3D linking, writhe, and Jones chirality auditor for DNA and knotted proteins (PDB/mmCIF) with &lt;1 s Lean 4 proof export.</p>
+              <p data-lang="cz">Bez-floatový celočíselný auditor 3D svázání a chirality DNA a uzlových proteinů (PDB/mmCIF) s &lt;1 s exportem Lean 4 důkazu.</p>
             </div>
-            <h3>SLM-BitSlice3D <code>v1.3.1</code></h3>
-            <p data-lang="en">3D micro-CT pore and percolation sweeps across 3 axes and 64 thresholds on ordinary laptops and integrated GPUs — zero NVIDIA CUDA required.</p>
-            <p data-lang="cz">3D micro-CT analýza pórů a perkolace napříč 3 osami a 64 prahy na běžných noteboocích s integrovanou grafikou — bez NVIDIA CUDA.</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:exactlink-z">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card" id="k12">
-            <div class="badge-row">
-              <span class="badge badge-proven">Python · A3 · K-12</span>
-              <span class="badge">OSS</span>
+          <div class="card card-tool" id="k07">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-07</span>
+                <span class="badge">MIT · GitHub · C99/OpenCL</span>
+              </div>
+              <h3>SLM-BitSlice3D <code>v1.3.1</code></h3>
+              <p data-lang="en">3D micro-CT pore and percolation sweeps across 3 axes and 64 thresholds on ordinary laptops and integrated GPUs — zero NVIDIA CUDA required.</p>
+              <p data-lang="cz">3D micro-CT analýza pórů a perkolace napříč 3 osami a 64 prahy na běžných noteboocích s integrovanou grafikou — bez NVIDIA CUDA.</p>
             </div>
-            <h3>ETG-PortAudit <code>v1.0.0</code></h3>
-            <p data-lang="en">Exact rational rank and port-conservation auditor for reversible gates and network topologies, paired directly with <code>ExactRankCert</code>.</p>
-            <p data-lang="cz">Exaktní racionální auditor hodnosti a zachování portů pro vratné brány a síťové topologie, propojený s <code>ExactRankCert</code>.</p>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:slm-bitslice3d">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="card" id="k13">
-            <div class="badge-row">
-              <span class="badge badge-proven">Python · A3 · K-13</span>
-              <span class="badge">MIT · P1 Ready · action.yml</span>
+          <div class="card card-tool" id="k12">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-12</span>
+                <span class="badge">MIT · Pre-Release</span>
+              </div>
+              <h3>ETG-PortAudit <code>v1.0.0</code></h3>
+              <p data-lang="en">Exact rational rank and port-conservation auditor for reversible gates and network topologies, paired directly with <code>ExactRankCert</code> (final pre-release packaging).</p>
+              <p data-lang="cz">Exaktní racionální auditor hodnosti a zachování portů pro vratné brány a síťové topologie, propojený s <code>ExactRankCert</code> (finální před-publikační balení).</p>
             </div>
-            <h3>RAF-CRNT-Audit <code>v<span data-metric="k13_version">1.4.0</span></code></h3>
-            <p data-lang="en">Zero-float SBML metabolic auditor (<code>FastExactRAFIndex</code>, 6-class GPR, RAF∩2-KO, root <code>action.yml</code> included) across <strong data-metric="bigg_models">108</strong> BiGG models (<strong data-metric="bigg_fba_blind_pools_en">45,081</strong> FBA-blind 2-KO pools; 5-organism <code>CK-18</code> ground-truth validation: 100 unique gene pairs across 5 GEMs / 103 pairs vs. 200 controls, 24/24 live NCBI PMIDs verified, 5 purely untested human FBA-blind candidates).</p>
-            <p data-lang="cz">Bez-floatový SBML auditor metabolických sítí (<code>FastExactRAFIndex</code>, 6-třídní GPR, RAF∩2-KO, včetně kořenového <code>action.yml</code>) nad <strong data-metric="bigg_models">108</strong> BiGG modely (<strong data-metric="bigg_fba_blind_pools_cz">45 081</strong> FBA-slepých 2-KO bazénů; 5-organismová <code>CK-18</code> ground-truth validace: 100 unik. GP přes 5 GEMů / 103 párů vs. 200 kontrol, 24/24 ověřených živých NCBI PMID, 5 čistě netestovaných lidských FBA-slepých kandidátů).</p>
+          </div>
+
+          <div class="card card-tool" id="k13">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-13</span>
+                <span class="badge">MIT · GitHub · action.yml</span>
+              </div>
+              <h3>RAF-CRNT-Audit <code>v<span data-metric="k13_version">1.4.0</span></code></h3>
+              <p data-lang="en">Zero-float SBML metabolic auditor (<code>FastExactRAFIndex</code>, 6-class GPR, RAF∩2-KO, root <code>action.yml</code> included) across <strong data-metric="bigg_models">108</strong> BiGG models (<strong data-metric="bigg_fba_blind_pools_en">45,081</strong> FBA-blind 2-KO pools; 5-organism <code>CK-18</code> ground-truth validation: 100 unique gene pairs across 5 GEMs / 103 pairs vs. 200 controls, 24/24 live NCBI PMIDs verified, 5 purely untested human FBA-blind candidates).</p>
+              <p data-lang="cz">Bez-floatový SBML auditor metabolických sítí (<code>FastExactRAFIndex</code>, 6-třídní GPR, RAF∩2-KO, včetně kořenového <code>action.yml</code>) nad <strong data-metric="bigg_models">108</strong> BiGG modely (<strong data-metric="bigg_fba_blind_pools_cz">45 081</strong> FBA-slepých 2-KO bazénů; 5-organismová <code>CK-18</code> ground-truth validace: 100 unik. GP přes 5 GEMů / 103 párů vs. 200 kontrol, 24/24 ověřených živých NCBI PMID, 5 čistě netestovaných lidských FBA-slepých kandidátů).</p>
+            </div>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="support.html" data-link-slot="repo:raf-crnt-audit">
+                <span data-lang="en">GitHub Repository ↗</span>
+                <span data-lang="cz">GitHub repozitář ↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -300,8 +388,8 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">Pre-release catalog — all counts coupled to <code>data/metrics.json</code>.</p>
-        <p data-lang="cz">Před-publikační katalog — všechna čísla strojově svázána s <code>data/metrics.json</code>.</p>
+        <p data-lang="en">Verified open-source &amp; research tool catalog — all counts coupled to <code>data/metrics.json</code>.</p>
+        <p data-lang="cz">Ověřený katalog otevřených a výzkumných nástrojů — všechna čísla strojově svázána s <code>data/metrics.json</code>.</p>
         <div class="footer-meta">
           sync <span data-metric="sync_commit">2ce9fc3</span> · <span data-metric="sync_date">2026-12-31</span>
         </div>
