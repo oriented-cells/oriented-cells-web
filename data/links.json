@@ -19,14 +19,14 @@
     "micro_donation": {
       "enabled": false,
       "provider": "Ko-fi",
-      "min_hint_en": "from €2 (~50 CZK / )",
+      "min_hint_en": "from €2 (~50 CZK / $2)",
       "min_hint_cz": "od ~50 Kč (€2)",
       "url": ""
     },
     "github_sponsors": {
       "enabled": false,
       "provider": "GitHub Sponsors",
-      "min_hint_en": "from /mo or custom (0% individual fee)",
+      "min_hint_en": "from $2/mo or custom (0% individual fee)",
       "min_hint_cz": "od ~50 Kč/měs. nebo vlastní částka (0 % u jednotlivců)",
       "url": ""
     },

@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "zone_classification": "ZONE_1_2_PUBLIC_ONLY",
+  "deterministic_cross_os": true,
+  "demo_count": 5,
+  "artifact_count": 6,
+  "demos": [
+    {
+      "id": "k02",
+      "tool": "ionicloop-xray",
+      "version": "1.1.1",
+      "title": "Solid-State Battery Electrolyte Transport & Hidden-Swap X-Ray (K-02)",
+      "domain": "Solid-state battery electrolytes (AIMD / MLIP MD)",
+      "license_tier": "Dual-License (public HTML5/SVG report & proof output only; no Zone-4 source)",
+      "public_dataset": "Morgan 2021 Argyrodite Li6PS5X AIMD (70 ps, 500 K) + Kuhn 2013 Tetragonal LGPS benchmark",
+      "primary_doi": "10.1021/acs.chemmater.0c03738",
+      "secondary_doi": "10.1039/c3ee41728j",
+      "what_standard_tools_see": "Short-lag tracer MSD / D* blends intracage rattling, closed 48h cage loops, and true DC charge transport — on ordered Li6PS5Cl (0 % disorder), 2 ps D* even looks HIGHER than superionic 50 % disordered Li6PS5Cl despite 23.6x lower DC conductivity.",
+      "what_we_detect_extra": "Exact per-edge continuity (flux == wl_out - wl_in, 0 err), hidden (1,1) flux==0 swaps, O(T) loop-erasure peeling 55-62 % Voronoi rattling + 91-96 % caged loops, 3-axis anisotropic Haven ratio H_R(x,y,z), and exact 0-float Z Gauss linking Lk + Fox R_3 with H2 UNLINKED_HIDDEN_SWAP guard.",
+      "honest_limit_h8": "Single-run collective D_sigma carries 10-15 % statistical SE on 70 ps AIMD windows and does not replace > 1 ns PFG-NMR/EIS; Voronoi hysteresis does not suppress thermal oscillations exceeding the chosen margin; hidden (1,1) swaps do NOT imply Lk != 0.",
+      "files": [
+        {
+          "filename": "k02_argyrodite_demo.html",
+          "href": "demos/k02_argyrodite_demo.html",
+          "bytes": 6812,
+          "sha256": "235bc82bd2cc0775b92cecbd8f1e8e4fa49c9487caf07c16b86c668d0ec7fb43",
+          "media_type": "text/html"
+        }
+      ],
+      "highlights": {
+        "n_ions": 12,
+        "n_steps": 239,
+        "hidden_pair_swaps": 39,
+        "max_flux_identity_err": 0,
+        "haven_ratio_z": 0.6082,
+        "d_sigma_z": 1.4792,
+        "swap_topology_verdict": "UNLINKED_HIDDEN_SWAP"
+      }
+    },
+    {
+      "id": "k13",
+      "tool": "raf-crnt-audit",
+      "version": "1.6.1",
+      "title": "Exact 0-Float Metabolic CRNT, RAF & 2-KO Synthetic-Lethality Pre-Flight Audit (K-13)",
+      "domain": "Genome-scale metabolic models (SBML3-FBC, BiGG, Human-GEM, yeast-GEM)",
+      "license_tier": "MIT (Pillar 1 OSS)",
+      "public_dataset": "SysBioChalmers Human-GEM v2.2.0 & BiGG e_coli_core / iJO1366 + Ito et al. 2021 CRISPR dKO",
+      "primary_doi": "10.1126/scisignal.aaz1482",
+      "secondary_doi": "10.1038/s41588-021-00967-z",
+      "what_standard_tools_see": "float64 LP FBA solvers (COBRApy / MEMOTE) optimize biomass flux with numerical tolerances that hide floating-point stoichiometry drift (10^7-10^21), miss biomass-blind parasitic conservation traps, and take curated monomeric-paralog AND rules at face value.",
+      "what_we_detect_extra": "Exact 0-float Q/Z RREF cofactor pools, Feinberg CRNT deficiency, Hordijk-Steel maxRAF vs. maxCAF, exact E^T 2-KO cascade collapse (FASN+OXSM [ACP], ECI2+EHHADH [F5]), [F11] monomeric paralog-AND curation alerts (PIK3C2A/B, CYP4F2/3 with 0 FP on HADHA/B), and separated transport pairs.",
+      "honest_limit_h8": "Static T0/V0 stoichiometric/Boolean graph certifier — does NOT solve dynamic kinetic ODEs, thermodynamics (Delta G), or tissue expression; every predicted 2-gene SL candidate requires empirical DepMap / CRISPR dKO ground-truth validation.",
+      "files": [
+        {
+          "filename": "k13_metabolic_sl_demo.html",
+          "href": "demos/k13_metabolic_sl_demo.html",
+          "bytes": 13375,
+          "sha256": "3d4eecabd553212e44e45c1d235584d5cbc5d90944c0210ab76a97b067454a0b",
+          "media_type": "text/html"
+        }
+      ],
+      "highlights": {
+        "stoich_rank": 26,
+        "deficiency": 2,
+        "conserved_pools": 5,
+        "enzymatic_unique_pairs": 4,
+        "tier_p_pairs": 3,
+        "tier_s_pairs": 1,
+        "transport_separated_pairs": 1,
+        "f11_paralog_and_flagged": 1,
+        "timing_normalized_for_cross_os_determinism": true
+      }
+    },
+    {
+      "id": "k16",
+      "tool": "cycleledger-cert",
+      "version": "1.1.0",
+      "title": "Exact uint256 On-Chain Wash-Trading Audit & Standalone Lean 4 Proof Certificate (K-16)",
+      "domain": "Blockchain / DEX forensic accounting & machine-checkable Lean 4 audit proofs",
+      "license_tier": "Dual-License (public HTML5/SVG report + downloadable Lean 4 PURE cert; no Zone-4 source)",
+      "public_dataset": "Victor & Weintraud WWW '21 Ethereum DEX (EtherDelta/IDEX) + AMLNet v2.0 H1 boundary",
+      "primary_doi": "10.5281/zenodo.4540223",
+      "secondary_doi": "10.5281/zenodo.16736515",
+      "what_standard_tools_see": "float64 pipelines (pandas/networkx) silently round 26.9 % of ERC-20 uint256 wei trades (up to 8.68e9 wei drift), GreedyDFS cycle peeling varies by up to 25 % with edge order, and raw cycle membership flags honest two-way market makers (42.7 % precision).",
+      "what_we_detect_extra": "Exact 0-float Z uint256 conservation + order-invariant min-cost flow circulation, account circularity filtering (lifting EtherDelta/IDEX precision 42.7 % -> 93.6 %, IDEX 100 % / 0 FP), plus a standalone downloadable prelude+Init Lean 4 PURE proof certificate verifiable in < 1.5 s.",
+      "honest_limit_h8": "Strictly detects cyclic / circular wash volume (self-trades & closed rings) — does NOT catch acyclic money-laundering structuring/layering chains (verified 0/6 on AMLNet v2.0 H1 boundary) or off-chain Sybil wallet attribution.",
+      "files": [
+        {
+          "filename": "k16_wash_trading_demo.html",
+          "href": "demos/k16_wash_trading_demo.html",
+          "bytes": 6518,
+          "sha256": "f38d2288d30c28510da71dba14d10a470a44cd8c01d9b0af00c506888f7e2d84",
+          "media_type": "text/html"
+        },
+        {
+          "filename": "k16_public_demo_cert.lean",
+          "href": "demos/k16_public_demo_cert.lean",
+          "bytes": 12192,
+          "sha256": "469c9ed77531aa48844226a2d524bbe92a4a707a2484dc926ab540298c9fd0d6",
+          "media_type": "text/plain"
+        }
+      ],
+      "highlights": {
+        "gross_volume_wei": "53000000000000001233",
+        "wash_circulation_wei": "26000000000000001220",
+        "causal_wash_wei": "26000000000000001220",
+        "wash_ratio_bps": 4905,
+        "f64_lossy_tx_count": 9,
+        "causal_wash_cycles": 4,
+        "flagged_wash_accounts": [
+          "0xself01",
+          "0xwashA",
+          "0xwashB",
+          "0xwashC"
+        ],
+        "lean_cert_status": "CERTIFIED",
+        "lean_cert_lines": 264
+      }
+    },
+    {
+      "id": "k04",
+      "tool": "lean-kernel-fasttrack",
+      "version": "1.2.1",
+      "title": "Lean 4 Pure-Kernel Performance & Axiom-Purity Linter (K-04)",
+      "domain": "Formal verification / Lean 4 CI & proof engineering",
+      "license_tier": "MIT (Pillar 1 OSS)",
+      "public_dataset": "Standalone 4-register ARX state-machine benchmark (bench_naive.lean vs bench_fasttrack.lean)",
+      "primary_doi": "10.1007/978-3-030-79876-5_37",
+      "what_standard_tools_see": "Standard `lake build` compiles naive `deriving DecidableEq`, multi-use `let` zeta-duplication, operand-reversed `Nat.add _ 65537`, and bare `:= rfl` silently until CI hits `maxHeartbeats`, `maxRecDepth`, or multi-GB kernel RAM OOM.",
+      "what_we_detect_extra": "13 deterministic static rules (`LK01..LK13`, 0 false positives across 93 production Lean 4 modules) pinpointing exact kernel traps before compilation, plus lock-free `--init-only` axiom-purity verification (`0 sorry`, `0 native_decide`, `PURE []`) in < 0.2 s and GitHub Marketplace SARIF output.",
+      "honest_limit_h8": "Static lexical/structural linter for known pure-kernel reduction traps (`LK01..LK13`) — does not replace Lean's kernel typechecker or profile arbitrary custom tactic metaprograms.",
+      "files": [
+        {
+          "filename": "k04_lean_fasttrack_demo.html",
+          "href": "demos/k04_lean_fasttrack_demo.html",
+          "bytes": 7811,
+          "sha256": "e1e428ca5584aab13c461b1bd6249cc2c7e4b6a208bb52bc3c17d38f04ada846",
+          "media_type": "text/html"
+        }
+      ],
+      "highlights": {
+        "naive_findings": 11,
+        "fasttrack_findings": 0,
+        "rules_caught_on_naive": [
+          "LK03",
+          "LK04",
+          "LK05",
+          "LK06",
+          "LK09"
+        ]
+      }
+    },
+    {
+      "id": "k07",
+      "tool": "slm-bitslice3d",
+      "version": "1.3.1",
+      "title": "64-Threshold 3-Axis Micro-CT Porosity, Percolation & Geodesic Tortuosity Sweep (K-07)",
+      "domain": "3D X-ray micro-CT porous media, battery electrodes & core-sample rock physics",
+      "license_tier": "MIT (Pillar 1 OSS)",
+      "public_dataset": "Berea Sandstone Micro-CT & PoreSpy 3D benchmark (deterministic anisotropic 24^3 demo)",
+      "primary_doi": "10.17612/P72089",
+      "secondary_doi": "10.21105/joss.01296",
+      "what_standard_tools_see": "Single-threshold Otsu segmentation (PoreSpy / ImageJ) evaluates 1 threshold at a time on a single axis, hiding threshold-sensitivity cliffs (T_c), dead-end vs. effective pore splits, and directional anisotropy unless rerun 192x sequentially.",
+      "what_we_detect_extra": "Bit-sliced 64-threshold x 3-axis (192-volume) simultaneous sweep with 0 CUDA / 0 runtime dependencies (and 100 % bit-exact C99 / Intel Arc OpenCL acceleration up to 256^3), separating phi_tot = phi_eff + phi_dead + phi_iso and computing exact 3-axis geodesic tortuosity tau(X,Y,Z).",
+      "honest_limit_h8": "Computes shortest-path geodesic tortuosity (l1 / Euclidean sws_579_11 with zero diagonal wall tunneling) and connected pore fractions — does NOT solve diffusive Laplace tortuosity (TauFactor) or viscous Navier-Stokes permeability.",
+      "files": [
+        {
+          "filename": "k07_microct_anisotropy_demo.html",
+          "href": "demos/k07_microct_anisotropy_demo.html",
+          "bytes": 13414,
+          "sha256": "29260deaaeaffe27544a45413a10be470d11277c1b6aced8e139a401cf51ffb9",
+          "media_type": "text/html"
+        }
+      ],
+      "highlights": {
+        "L": 24,
+        "volumes_analyzed": 192,
+        "Tc_by_axis": {
+          "x": 102.38,
+          "y": 126.51,
+          "z": 36.03
+        },
+        "dominant_fast_axis": "z",
+        "mean_anisotropy_tau": 1.6943,
+        "timing_normalized_for_cross_os_determinism": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Public Demo K-16 — Exact uint256 Ethereum DEX Wash-Trading Audit &amp; Lean 4 PURE Certificate</title><style>body{font-family:ui-sans-serif,system-ui,sans-serif;max-width:920px;margin:24px auto;padding:0 16px;color:#0f172a;background:#fff}h1,h2{color:#0f172a}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#f1f5f9}code{background:#f1f5f9;padding:1px 4px;border-radius:3px;font-size:12px}.badge{display:inline-block;padding:4px 10px;border-radius:999px;color:#fff;font-weight:700;background:#b91c1c}.lim{background:#fffbeb;border:1px solid #f59e0b;padding:10px 14px;border-radius:6px;margin-top:16px}</style></head><body><h1>Public Demo K-16 — Exact uint256 Ethereum DEX Wash-Trading Audit &amp; Lean 4 PURE Certificate</h1><p><span class="badge">CAUSAL_WASH_CERTIFIED</span> Asset: <code>ETH</code> | Txs: <code>11</code> | Accounts: <code>9</code> | Exact Conservation: <code>True</code> | float64-Lossy Txs: <code>9</code></p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" role="img" aria-label="CycleLedger Volume Breakdown">
+<rect x="0" y="0" width="680" height="210" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+<text x="16" y="24" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Exact Integer Volume Decomposition (0 Floats)</text>
+<text x="16" y="55" font-family="ui-monospace,monospace" font-size="11" fill="#1e293b">Gross Ledger Volume</text>
+<rect x="235" y="44" width="320" height="14" fill="#e2e8f0" rx="3"/>
+<rect x="235" y="44" width="320" height="14" fill="#334155" rx="3"/>
+<text x="564" y="55" font-family="ui-monospace,monospace" font-size="11" fill="#0f172a">100.00%</text>
+<text x="16" y="77" font-family="ui-monospace,monospace" font-size="11" fill="#1e293b">Min Economic Flow (Acyclic)</text>
+<rect x="235" y="66" width="320" height="14" fill="#e2e8f0" rx="3"/>
+<rect x="235" y="66" width="163" height="14" fill="#0f766e" rx="3"/>
+<text x="564" y="77" font-family="ui-monospace,monospace" font-size="11" fill="#0f172a">50.94%</text>
+<text x="16" y="99" font-family="ui-monospace,monospace" font-size="11" fill="#1e293b">Max Zero-Net Wash (Total)</text>
+<rect x="235" y="88" width="320" height="14" fill="#e2e8f0" rx="3"/>
+<rect x="235" y="88" width="156" height="14" fill="#b91c1c" rx="3"/>
+<text x="564" y="99" font-family="ui-monospace,monospace" font-size="11" fill="#0f172a">49.05%</text>
+<text x="16" y="121" font-family="ui-monospace,monospace" font-size="11" fill="#1e293b">  k=1 Self-Trades</text>
+<rect x="235" y="110" width="320" height="14" fill="#e2e8f0" rx="3"/>
+<rect x="235" y="110" width="12" height="14" fill="#dc2626" rx="3"/>
+<text x="564" y="121" font-family="ui-monospace,monospace" font-size="11" fill="#0f172a">3.77%</text>
+<text x="16" y="143" font-family="ui-monospace,monospace" font-size="11" fill="#1e293b">  k=2 Bilateral (1,1) Swaps</text>
+<rect x="235" y="132" width="320" height="14" fill="#e2e8f0" rx="3"/>
+<rect x="235" y="132" width="36" height="14" fill="#ea580c" rx="3"/>
+<text x="564" y="143" font-family="ui-monospace,monospace" font-size="11" fill="#0f172a">11.32%</text>
+<text x="16" y="165" font-family="ui-monospace,monospace" font-size="11" fill="#1e293b">  k&gt;=3 Multi-Hop Carousels</text>
+<rect x="235" y="154" width="320" height="14" fill="#e2e8f0" rx="3"/>
+<rect x="235" y="154" width="108" height="14" fill="#9333ea" rx="3"/>
+<text x="564" y="165" font-family="ui-monospace,monospace" font-size="11" fill="#0f172a">33.96%</text>
+<text x="16" y="187" font-family="ui-monospace,monospace" font-size="11" fill="#1e293b">Causal Time-Windowed Wash</text>
+<rect x="235" y="176" width="320" height="14" fill="#e2e8f0" rx="3"/>
+<rect x="235" y="176" width="156" height="14" fill="#1d4ed8" rx="3"/>
+<text x="564" y="187" font-family="ui-monospace,monospace" font-size="11" fill="#0f172a">49.05%</text>
+</svg><section><h2>Summary Metrics (Exact Integer Base Units)</h2><table><thead><tr><th>Metric</th><th>Exact Amount</th><th>Share</th></tr></thead><tbody><tr><td>Gross Ledger Volume</td><td><code>53,000,000,000,000,001,233</code></td><td>100.00%</td></tr><tr><td>Minimum Acyclic Economic Flow</td><td><code>27,000,000,000,000,000,013</code></td><td>50.94%</td></tr><tr><td><strong>Max Zero-Net Wash Circulation</strong></td><td><code>26,000,000,000,000,001,220</code></td><td><strong>49.05%</strong></td></tr><tr><td><strong>Strictly Causal Wash (&le; 600s)</strong></td><td><code>26,000,000,000,000,001,220</code></td><td><strong>49.05%</strong></td></tr></tbody></table></section><section><h2>Top Certified Zero-Net-Flow Wash Cycles</h2><table><thead><tr><th>#</th><th>Kind</th><th>k</th><th>Amount</th><th>Cycle Volume</th><th>Accounts</th></tr></thead><tbody><tr><td>1</td><td><code>CAROUSEL_K3PLUS</code></td><td>3</td><td><code>5,000,000,000,000,000,111</code></td><td><code>15,000,000,000,000,000,333</code></td><td><code>0xwashA -&gt; 0xwashB -&gt; 0xwashC -&gt; 0xwashA</code></td></tr>
+<tr><td>2</td><td><code>BILATERAL_11_SWAP</code></td><td>2</td><td><code>3,000,000,000,000,000,055</code></td><td><code>6,000,000,000,000,000,110</code></td><td><code>0xwashA -&gt; 0xwashB -&gt; 0xwashA</code></td></tr>
+<tr><td>3</td><td><code>CAROUSEL_K3PLUS</code></td><td>3</td><td><code>1,000,000,000,000,000,000</code></td><td><code>3,000,000,000,000,000,000</code></td><td><code>0xmktr -&gt; 0xuser2 -&gt; 0xuser3 -&gt; 0xmktr</code></td></tr>
+<tr><td>4</td><td><code>SELF_TRADE_K1</code></td><td>1</td><td><code>2,000,000,000,000,000,777</code></td><td><code>2,000,000,000,000,000,777</code></td><td><code>0xself01 -&gt; 0xself01</code></td></tr></tbody></table></section><section><h2>Lean 4 <code>prelude + Init</code> Certificate</h2><p>Status: <code>CERTIFIED</code> | Nodes/Edges/Cycles/Causal/Timed: <code>9/10/4/3/11</code> | Certified wash: <code>26,000,000,000,000,001,220</code> | Certified causal k&ge;2: <code>24,000,000,000,000,000,443</code> (subgraph: <code>False</code>)</p></section><div class="lim"><strong>Honest Limitations (H1/H2):</strong> Topology proves exact zero-net-flow redundancy and chronological round-trips, NOT off-chain beneficial ownership (Sybil identity) or fiat side-payments. SCCs &gt; 400 nodes fall back to an exact certified lower bound; Lean 4 certificates cap at 24 nodes / 32 edges / 16 cycles / 8 causal cycles / 24 timed txs.</div></body></html>

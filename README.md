@@ -29,13 +29,13 @@ python -B -W error scripts/check_site.py
 ```
 
 The gate checks in a single deterministic run (both standalone and monorepo modes):
-1. schema and exact arithmetic invariants in [data/metrics.json](data/metrics.json),
-2. schema and strict placeholder-free live-mode checks in [data/links.json](data/links.json),
-3. **anti-drift parity** of all `data-metric="..."` slots across all 6 HTML pages (`index.html`, `principles.html`, `tools.html`, `research.html`, `support.html`, `404.html`) plus **content anti-drift (`CONTENT_DRIFT = 0`)** for `MT-22/23`, `K-13 v1.4.0`, `K-16 v1.0.1`, `CubicalDEC v0.2.0` (`Hodge4D`), `I_eff`, the 4-zone public framework (`#public-framework`), 8 principles, 3 entry paths, and 3 support tiers,
-4. bilingual parity (`EN` + `CZ`), inline SVG diagrams for Principle 1 and Principle 8 on `principles.html`, strict CSP cleanliness (`0` inline handlers / inline styles), and `0` third-party CDNs,
+1. schema and exact arithmetic invariants in [data/metrics.json](data/metrics.json) (`405 + 2904 == 3309`, `17 + 44 + 25 + 17 == 103`),
+2. schema and strict placeholder-free live-mode checks in [data/links.json](data/links.json), plus `SHA-256` verification of all `6` mirrored demo artifacts in [data/demos.json](data/demos.json) / `demos/*`,
+3. **anti-drift parity** of all `data-metric="..."` slots across all 7 HTML pages (`index.html`, `principles.html`, `tools.html`, `demos.html`, `research.html`, `support.html`, `404.html`) plus **content anti-drift (`CONTENT_DRIFT = 0`)** for `MT-22/23`, `K-13 v1.6.1`, `K-02 v1.1.1`, `K-16 v1.1.0`, `CubicalDEC v0.2.0` (`Hodge4D`), `ToricLoopCert v0.1.0`, `I_eff`, `#human-learning-sleep` (`NOT MEDICAL ADVICE` / `NENÍ LÉKAŘSKÁ RADA`), `#physical-transfer`, the 4-zone public framework (`#public-framework`), 8 principles, 3 entry paths, and 3 support tiers,
+4. bilingual parity (`EN` + `CZ`), 3-state theme switcher (`Auto / Light / Dark`) on all 7 pages, inline SVG diagrams on `principles.html`, strict CSP cleanliness (`0` inline handlers / inline styles on main pages), and `0` third-party CDNs,
 5. all internal HTML/CSS/JS/anchor links and relative Markdown links (`FILE_HREFS = 0`, `BROKEN_LINKS = 0`),
-6. strict **IP Firewall (`IP_LEAKS = 0`)** and **Privacy Firewall (`PRIVACY_LEAKS = 0`)**,
-7. **`HTTP 200`** across all pages, JSON configs, and assets (`12/12`) against a temporary `127.0.0.1` server.
+6. strict **IP Firewall (`IP_LEAKS = 0`)**, **Privacy Firewall (`PRIVACY_LEAKS = 0`)**, and **Zone-3 Firewall (`ZONE3_LEAKS = 0`)**,
+7. **`HTTP 200`** across all pages, JSON configs, assets, `favicon.ico`, and all `6` mirrored demo files (`22/22`) against a temporary `127.0.0.1` server.
 
 ---
 
@@ -54,13 +54,14 @@ The gate checks in a single deterministic run (both standalone and monorepo mode
 | File | Role |
 | :--- | :--- |
 | [index.html](index.html) | Overview (`/`) — Hero, verified metrics, **3 adaptive entry paths**, mission, hypothesis, **11-point Rulebook**, and 4 utility pillars. |
-| [principles.html](principles.html) | Public guide (`/principles`) — **8 thermodynamic principles** (including `I_eff` with 3 safeguards, 3-layer selective membrane, and Principle 8: Thermodynamics of Communication), 2 `EN/CZ` inline SVG diagrams, and 5-sector map. |
-| [tools.html](tools.html) | Tools catalog (`/tools`) — `9x A3` Python (`K-13 v1.4.0` + `CK-18`, `K-16 v1.0.1`, `action.yml` for `K-04`/`K-13`) + `4x M3` zero-Mathlib Lean 4 (`CubicalDEC v0.2.0` `Hodge4D`, `41/41` forged rejections) strictly `AS-IS` under the IP Firewall. |
-| [research.html](research.html) | Research core (`/research`) — **4-zone public framework** (`A1–A5`, gradual release separating `369` publicly verifiable `M3` theorems from `2,739` internal core theorems), **`3,108` theorems across `93` modules**, `CubicalDEC v0.2.0` (`41/41` `rc=1`), Manuscripts `#1/#2` + `MT-22/23`, open questions, and honest boundaries. |
-| [support.html](support.html) | Support, licensing & feedback (`/support`) — **3 instant support tiers** (`~50 CZK / €2+` micro-donations -> monthly no-SLA -> corporate patronage with MoR invoices), 4 low-pressure `AS-IS` pillars, and 3-layer feedback membrane. |
+| [principles.html](principles.html) | Public guide (`/principles`) — **8 thermodynamic principles** (including `I_eff` with 3 safeguards, 3-layer selective membrane, Principle 8: Thermodynamics of Communication, and `#human-learning-sleep` grounded in `CK-22` with `NOT MEDICAL ADVICE` boundary), 2 `EN/CZ` inline SVG diagrams, and 5-sector map. |
+| [tools.html](tools.html) | Tools catalog (`/tools`) — `9x A3` Python (`K-13 v1.6.1`, `K-02 v1.1.1`, `K-16 v1.1.0`, `action.yml` for `K-04`/`K-13`) + `5x M3` zero-Mathlib Lean 4 (`405` `PURE` theorems, `CubicalDEC v0.2.0` `Hodge4D`, `ToricLoopCert v0.1.0`, `52/52` forged rejections) strictly `AS-IS` under the IP Firewall. |
+| [demos.html](demos.html) | Live demo gallery (`/demos`) — `5` real, cross-OS reproducible HTML5/SVG demos (`K-02`, `K-13`, `K-16`, `K-04`, `K-07`) comparing standard tools vs. OrientedCells + downloadable `< 0.72 s` `PURE []` Lean 4 proof certificate (`demos/k16_public_demo_cert.lean`, zero Zone-4 source exposure). |
+| [research.html](research.html) | Research core (`/research`) — **4-zone public framework** (`A1–A5`, 4-pillar Zone 1–2 theory guide, gradual release separating `405` publicly verifiable `M3` theorems from `2,904` internal core theorems), **`3,309` theorems across `103` modules**, `5/5 M3` (`52/52` `rc=1`), Manuscripts `#1/#2` + `MT-22/23`, open questions, and honest boundaries. |
+| [support.html](support.html) | Support, licensing & feedback (`/support`) — low-cognitive-load passive support model, **3 instant support tiers** + clean pre-donation state, 4 low-pressure `AS-IS` pillars, physical-world transfer & independent partnerships (`#physical-transfer`), and 3-layer feedback membrane. |
 | [404.html](404.html) | Bilingual error page for `"not_found_handling": "404-page"`. |
-| [data/metrics.json](data/metrics.json) | Single source of truth for all displayed counts, theorem totals, and tool versions. |
-| [data/links.json](data/links.json) | Single Live Switch (`"staging"` vs. `"live"`) controlling all support CTAs, GitHub org links, and optional domain contact email. |
-| [assets/style.css](assets/style.css) / [assets/app.js](assets/app.js) / [assets/favicon.svg](assets/favicon.svg) | Clean zero-CDN laboratory design, `EN/CZ` switch, metrics + Live Switch hydration, and vector favicon. |
+| [data/metrics.json](data/metrics.json) / [data/demos.json](data/demos.json) | Single sources of truth for all displayed counts, tool versions, and `SHA-256`-verified demo manifests. |
+| [data/links.json](data/links.json) | Single Live Switch (`"staging"` vs. `"live"`) controlling all support CTAs, live `repo:*` links, GitHub org links, and dedicated project contact email. |
+| [assets/style.css](assets/style.css) / [assets/app.js](assets/app.js) / [assets/theme-init.js](assets/theme-init.js) / [assets/favicon.svg](assets/favicon.svg) | Clean zero-CDN laboratory design, `Auto/Light/Dark` FOUC-free theme controller, `EN/CZ` switch, metrics + Live Switch hydration, and vector favicon. |
 | [scripts/check_site.py](scripts/check_site.py) | Standalone & monorepo anti-drift, links, IP & Privacy Firewall, and `HTTP 200` verification gate. |
 | [wrangler.jsonc](wrangler.jsonc), [_headers](_headers), [.assetsignore](.assetsignore) | Declarative Cloudflare Workers Static Assets configuration (workflow lives at `ci/deploy-cloudflare.yml` in source and `.github/workflows/deploy-cloudflare.yml` in standalone export). |

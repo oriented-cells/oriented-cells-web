@@ -10,6 +10,7 @@ Run with:
 from __future__ import annotations
 
 import functools
+import hashlib
 import http.server
 import json
 import re
@@ -25,9 +26,19 @@ REQUIRED_HTML_PAGES = [
     "index.html",
     "principles.html",
     "tools.html",
+    "demos.html",
     "research.html",
     "support.html",
     "404.html",
+]
+
+REQUIRED_DEMO_FILES = [
+    "k02_argyrodite_demo.html",
+    "k13_metabolic_sl_demo.html",
+    "k16_wash_trading_demo.html",
+    "k16_public_demo_cert.lean",
+    "k04_lean_fasttrack_demo.html",
+    "k07_microct_anisotropy_demo.html",
 ]
 
 REQUIRED_HTTP_PATHS = [
@@ -35,16 +46,19 @@ REQUIRED_HTTP_PATHS = [
     "/index.html",
     "/principles.html",
     "/tools.html",
+    "/demos.html",
     "/research.html",
     "/support.html",
     "/404.html",
     "/data/metrics.json",
     "/data/links.json",
+    "/data/demos.json",
     "/assets/style.css",
     "/assets/app.js",
     "/assets/theme-init.js",
     "/assets/favicon.svg",
-]
+    "/favicon.ico",
+] + [f"/demos/{name}" for name in REQUIRED_DEMO_FILES]
 
 PERSONAL_WEBMAIL_DOMAINS = {
     "gmail.com",
@@ -81,6 +95,7 @@ TEXT_SUFFIXES = {
     ".yaml",
     ".txt",
     ".py",
+    ".lean",
 }
 TEXT_NAMES = {"_headers", ".assetsignore"}
 
@@ -105,7 +120,6 @@ def _build_forbidden_literals() -> List[Tuple[str, str]]:
         ("old_latency_en_dash", "52\u2013" + "68"),
         ("old_latency_hyphen", "52-" + "68"),
         ("struct_byte_size_sp", "48 " + "B"),
-        ("struct_byte_size_compact", "48" + "B"),
         ("github_token_classic", "ghp" + "_"),
         ("github_token_fg", "github_" + "pat_"),
         ("pypi_token", "pypi-" + "AgE"),
@@ -135,6 +149,7 @@ def _build_forbidden_privacy_literals() -> List[Tuple[str, str]]:
         ("priv_kp_ascii", "komunikacni" + "-profily"),
         ("priv_kp_diac", "komunika\u010dn\u00ed" + "-profily"),
         ("priv_kp_id", "KP-" + "0"),
+        ("priv_kp17", "KP-" + "17"),
         ("priv_runbook", "launch-day-" + "runbook"),
         ("priv_ai_credits", "ai-kredity-" + "a-tokeny"),
     ]
@@ -276,9 +291,11 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "project_name",
         "sync_commit",
         "sync_date",
+        "k02_version",
         "k13_version",
         "k16_version",
         "cubical_dec_version",
+        "toric_loop_cert_version",
         "counts",
         "values",
     ):
@@ -300,6 +317,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         + c["m3_exact_knot_z"]
         + c["m3_cubical_dec"]
         + c["m3_period_schur_z"]
+        + c["m3_toric_loop_cert"]
     )
     if m3_sum != c["theorems_m3_libs"]:
         errors.append(f"metrics.json arithmetic mismatch: sum(m3 libs)={m3_sum} != {c['theorems_m3_libs']}")
@@ -314,9 +332,11 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
     expected_values = {
         "sync_commit": data["sync_commit"],
         "sync_date": data["sync_date"],
+        "k02_version": data["k02_version"],
         "k13_version": data["k13_version"],
         "k16_version": data["k16_version"],
         "cubical_dec_version": data["cubical_dec_version"],
+        "toric_loop_cert_version": data["toric_loop_cert_version"],
         "principles_count": str(c["principles_count"]),
         "theorems_total_en": _format_en(c["theorems_total"]),
         "theorems_total_cz": _format_cz(c["theorems_total"]),
@@ -337,11 +357,16 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "m3_exact_knot_z": str(c["m3_exact_knot_z"]),
         "m3_cubical_dec": str(c["m3_cubical_dec"]),
         "m3_period_schur_z": str(c["m3_period_schur_z"]),
+        "m3_toric_loop_cert": str(c["m3_toric_loop_cert"]),
         "m3_tamper_rejected": str(c["m3_tamper_rejected"]),
         "python_a3_packages": str(c["python_a3_packages"]),
         "lean_m3_packages": str(c["lean_m3_packages"]),
+        "mit_export_ready_packages": str(c["mit_export_ready_packages"]),
+        "demos_count": str(c["demos_count"]),
         "manuscripts_completed": str(c["manuscripts_completed"]),
         "core_scripts": str(c["core_scripts"]),
+        "physics_probes": str(c["physics_probes"]),
+        "complexity_probes": str(c["complexity_probes"]),
         "rng_count": str(c["rng_count"]),
         "sorry_count": str(c["sorry_count"]),
         "bigg_models": str(c["bigg_models"]),
@@ -704,6 +729,9 @@ def check_deploy_configs(web_root: Path, errors: List[str]) -> None:
             "X-Content-Type-Options: nosniff",
             "Referrer-Policy:",
             "/data/links.json",
+            "/data/demos.json",
+            "/demos/*",
+            "! Content-Security-Policy",
         ):
             if token not in h_text:
                 errors.append(f"_headers missing '{token}'")
@@ -780,6 +808,87 @@ def check_markdown_links(audit_root: Path, errors: List[str]) -> Dict[str, int]:
     return {"md_files": len(md_files), "md_links": total_links, "file_hrefs": file_hrefs}
 
 
+def check_demos_gallery(
+    web_root: Path,
+    audit_root: Path,
+    is_monorepo: bool,
+    errors: List[str],
+) -> Dict[str, int]:
+    """Verify data/demos.json manifest and exact SHA-256 mirror of all 6 demo artifacts."""
+    demos_json = web_root / "data" / "demos.json"
+    if not demos_json.is_file():
+        errors.append("Missing data/demos.json")
+        return {"demos_verified": 0, "demo_files_verified": 0}
+
+    try:
+        manifest = json.loads(demos_json.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"Invalid JSON in data/demos.json: {exc}")
+        return {"demos_verified": 0, "demo_files_verified": 0}
+
+    demos = manifest.get("demos")
+    if not isinstance(demos, list) or len(demos) != 5 or manifest.get("demo_count") != 5:
+        errors.append(f"data/demos.json expected 5 demos, got {manifest.get('demo_count')}")
+        return {"demos_verified": 0, "demo_files_verified": 0}
+
+    seen_files: Dict[str, Tuple[int, str]] = {}
+    ext_url_re = re.compile(r"https?://[^\s\"'<>]+", re.IGNORECASE)
+    script_re = re.compile(r"<script\b|\bon[a-z]+\s*=", re.IGNORECASE)
+
+    for entry in demos:
+        files = entry.get("files", [])
+        for fi in files:
+            fname = str(fi.get("filename", ""))
+            href = str(fi.get("href", ""))
+            expected_bytes = int(fi.get("bytes", -1))
+            expected_sha = str(fi.get("sha256", ""))
+            if href != f"demos/{fname}":
+                errors.append(f"data/demos.json invalid href '{href}' for '{fname}'")
+            target = web_root / "demos" / fname
+            if not target.is_file():
+                errors.append(f"Missing mirrored demo artifact: demos/{fname}")
+                continue
+            raw = target.read_bytes()
+            actual_sha = hashlib.sha256(raw).hexdigest()
+            if len(raw) != expected_bytes:
+                errors.append(f"demos/{fname}: byte size mismatch ({len(raw)} != {expected_bytes})")
+            if actual_sha != expected_sha:
+                errors.append(f"demos/{fname}: SHA-256 mismatch against data/demos.json")
+            seen_files[fname] = (len(raw), actual_sha)
+
+            if fname.endswith(".html"):
+                html_txt = raw.decode("utf-8")
+                if script_re.search(html_txt):
+                    errors.append(f"demos/{fname}: contains forbidden <script> or inline event handler")
+                for url in ext_url_re.findall(html_txt):
+                    if not url.startswith("http://www.w3.org/2000/svg"):
+                        errors.append(f"demos/{fname}: contains forbidden external URL '{url}'")
+
+    for req_file in REQUIRED_DEMO_FILES:
+        if req_file not in seen_files:
+            errors.append(f"data/demos.json missing required demo artifact '{req_file}'")
+
+    if is_monorepo:
+        src_manifest_path = audit_root.parent / "aplikace" / "demo-galerie" / "demos_manifest.json"
+        if not src_manifest_path.is_file():
+            errors.append("Monorepo source aplikace/demo-galerie/demos_manifest.json missing")
+        else:
+            src_mf = json.loads(src_manifest_path.read_text(encoding="utf-8"))
+            for src_entry in src_mf.get("demos", []):
+                for src_fi in src_entry.get("files", []):
+                    fname = str(src_fi.get("filename", ""))
+                    src_sha = str(src_fi.get("sha256", ""))
+                    src_bytes = int(src_fi.get("bytes", -1))
+                    if fname not in seen_files:
+                        errors.append(f"Mirrored demos/ missing source file '{fname}' from aplikace/demo-galerie")
+                    elif seen_files[fname] != (src_bytes, src_sha):
+                        errors.append(
+                            f"demos/{fname}: SHA-256/size drift against aplikace/demo-galerie/demos_manifest.json"
+                        )
+
+    return {"demos_verified": len(demos), "demo_files_verified": len(seen_files)}
+
+
 def check_ip_firewall(
     audit_root: Path,
     web_root: Path,
@@ -788,6 +897,8 @@ def check_ip_firewall(
     errors: List[str],
 ) -> Dict[str, int]:
     forbidden = _build_forbidden_literals()
+    # Boundary-aware struct-size regex constructed from fragments (avoids #64748b / SHA-256 hex false positives)
+    struct_size_compact_re = re.compile(r"(?<![0-9a-fA-F#])" + "4" + "8" + r"\s*[bB](?![0-9a-fA-F])")
     # Real email detector (excludes placeholder angle-bracket templates like contact@<domain>)
     real_email_re = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
     links_json_resolved = (web_root / "data" / "links.json").resolve()
@@ -810,6 +921,9 @@ def check_ip_firewall(
             if needle.lower() in text_low:
                 leaks += 1
                 errors.append(f"IP_LEAK [{label}] in {rel}")
+        if struct_size_compact_re.search(text):
+            leaks += 1
+            errors.append(f"IP_LEAK [struct_byte_size_compact] in {rel}")
 
         is_live_links_file = (not is_monorepo) and path.resolve() == links_json_resolved
         for email_match in real_email_re.finditer(text):
@@ -951,40 +1065,64 @@ def check_content_anti_drift(
                 if term not in tex_title:
                     fail(f"MT-22/23 TeX \\title unexpectedly lacks '{term}'")
 
-    # (b) k13_version, k16_version & cubical_dec_version parity across metrics.json, tools.html, and monorepo README.md
+    # (b) Tool & library version parity across metrics.json, tools.html, demos.html, and monorepo README.md
     checks += 1
+    k02_ver = str(metrics_data.get("k02_version", ""))
     k13_ver = str(metrics_data.get("k13_version", ""))
     k16_ver = str(metrics_data.get("k16_version", ""))
     cubical_ver = str(metrics_data.get("cubical_dec_version", ""))
+    toric_ver = str(metrics_data.get("toric_loop_cert_version", ""))
     tools_html = (web_root / "tools.html").read_text(encoding="utf-8")
+    demos_html = (web_root / "demos.html").read_text(encoding="utf-8")
+    expected_k02_snippet = f'IonicLoop-XRay <code>v<span data-metric="k02_version">{k02_ver}</span></code>'
     expected_tools_snippet = f'RAF-CRNT-Audit <code>v<span data-metric="k13_version">{k13_ver}</span></code>'
     expected_k16_snippet = f'CycleLedger-Cert <code>v<span data-metric="k16_version">{k16_ver}</span></code>'
     expected_cubical_snippet = f'CubicalDEC <code>v<span data-metric="cubical_dec_version">{cubical_ver}</span></code>'
-    if k13_ver != "1.4.0" or expected_tools_snippet not in tools_html:
-        fail(f"tools.html K-13 version slot out of sync with metrics.json k13_version='{k13_ver}' (expected 1.4.0)")
-    if not k16_ver or expected_k16_snippet not in tools_html:
-        fail(f"tools.html K-16 version slot out of sync with metrics.json k16_version='{k16_ver}'")
+    expected_toric_snippet = f'ToricLoopCert <code>v<span data-metric="toric_loop_cert_version">{toric_ver}</span></code>'
+    if k02_ver != "1.1.1" or expected_k02_snippet not in tools_html:
+        fail(f"tools.html K-02 version slot out of sync with metrics.json k02_version='{k02_ver}' (expected 1.1.1)")
+    if k13_ver != "1.6.1" or expected_tools_snippet not in tools_html:
+        fail(f"tools.html K-13 version slot out of sync with metrics.json k13_version='{k13_ver}' (expected 1.6.1)")
+    if k16_ver != "1.1.0" or expected_k16_snippet not in tools_html:
+        fail(f"tools.html K-16 version slot out of sync with metrics.json k16_version='{k16_ver}' (expected 1.1.0)")
     if cubical_ver != "0.2.0" or expected_cubical_snippet not in tools_html:
         fail(
             f"tools.html CubicalDEC version slot out of sync with metrics.json "
             f"cubical_dec_version='{cubical_ver}' (expected 0.2.0)"
         )
+    if toric_ver != "0.1.0" or expected_toric_snippet not in tools_html:
+        fail(
+            f"tools.html ToricLoopCert version slot out of sync with metrics.json "
+            f"toric_loop_cert_version='{toric_ver}' (expected 0.1.0)"
+        )
     if "Hodge4D" not in tools_html:
         fail("tools.html missing CubicalDEC v0.2.0 Hodge4D.lean highlight")
-    if "RAF-CRNT-Audit <code>v1.2.0</code>" in tools_html or "RAF-CRNT-Audit <code>v1.3.0</code>" in tools_html:
-        fail("tools.html still contains stale K-13 version string")
-    if "CubicalDEC <code>v0.1.0</code>" in tools_html:
-        fail("tools.html still contains stale CubicalDEC v0.1.0 string")
+    for stale in (
+        "RAF-CRNT-Audit <code>v1.2.0</code>",
+        "RAF-CRNT-Audit <code>v1.3.0</code>",
+        "RAF-CRNT-Audit <code>v1.4.0</code>",
+        "CubicalDEC <code>v0.1.0</code>",
+        "IonicLoop-XRay <code>v1.0.0</code>",
+    ):
+        if stale in tools_html:
+            fail(f"tools.html still contains stale version string '{stale}'")
+    for req_demo in REQUIRED_DEMO_FILES:
+        if f'href="demos/{req_demo}"' not in demos_html:
+            fail(f"demos.html missing direct link to demos/{req_demo}")
 
     if is_monorepo:
         checks += 1
         pub_readme = (audit_root / "README.md").read_text(encoding="utf-8")
         if f"K-13 v{k13_ver}" not in pub_readme:
             fail(f"monorepo README.md missing 'K-13 v{k13_ver}' matching metrics.json")
+        if f"K-02 v{k02_ver}" not in pub_readme:
+            fail(f"monorepo README.md missing 'K-02 v{k02_ver}' matching metrics.json")
         if f"K-16 v{k16_ver}" not in pub_readme:
             fail(f"monorepo README.md missing 'K-16 v{k16_ver}' matching metrics.json")
         if f"CubicalDEC v{cubical_ver}" not in pub_readme:
             fail(f"monorepo README.md missing 'CubicalDEC v{cubical_ver}' matching metrics.json")
+        if f"ToricLoopCert v{toric_ver}" not in pub_readme:
+            fail(f"monorepo README.md missing 'ToricLoopCert v{toric_ver}' matching metrics.json")
         counts_map = metrics_data.get("counts", {})
         if isinstance(counts_map, dict):
             tot_cz = _format_cz(int(counts_map.get("theorems_total", 0)))
@@ -992,34 +1130,56 @@ def check_content_anti_drift(
             if tot_cz not in pub_readme or mod_tot not in pub_readme:
                 fail(f"monorepo README.md missing theorem/module total '{tot_cz}' / '{mod_tot}' matching metrics.json")
 
-    # (c) Principles count (8), I_eff universal metric, Principle 8, 4-zone public framework, CubicalDEC v0.2.0, 3 entry paths
+    # (c) Principles (8), B-43 sleep/learning + disclaimer, 4-pillar Zone 1-2 theory, #physical-transfer, 3309/103
     checks += 1
     counts = metrics_data.get("counts", {})
     p_count = counts.get("principles_count") if isinstance(counts, dict) else None
     tot_thms = counts.get("theorems_total") if isinstance(counts, dict) else None
     tot_mods = counts.get("modules_total") if isinstance(counts, dict) else None
+    m3_thms = counts.get("theorems_m3_libs") if isinstance(counts, dict) else None
+    res_thms = counts.get("theorems_research") if isinstance(counts, dict) else None
     principles_html = (web_root / "principles.html").read_text(encoding="utf-8")
     index_html = (web_root / "index.html").read_text(encoding="utf-8")
     support_html = (web_root / "support.html").read_text(encoding="utf-8")
     if p_count != 8:
         fail(f"metrics.json counts.principles_count expected 8, got {p_count}")
-    if tot_thms != 3108 or tot_mods != 93:
-        fail(f"metrics.json expected 3108 theorems / 93 modules (2ce9fc3), got {tot_thms} / {tot_mods}")
+    if tot_thms != 3309 or tot_mods != 103 or m3_thms != 405 or res_thms != 2904:
+        fail(
+            f"metrics.json expected 3309 (405+2904) theorems / 103 modules (62d92c2), "
+            f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
+        )
     if 'id="principle-8"' not in principles_html or "Principle 8" not in principles_html or "Princip 8" not in principles_html:
         fail("principles.html missing Principle 8 / Princip 8 section (id='principle-8')")
     if "I_eff" not in principles_html or "H_eff" not in principles_html or "Q_waste" not in principles_html:
         fail("principles.html missing universal intelligence metric I_eff (H_eff / Q_waste)")
     if (
+        'id="human-learning-sleep"' not in principles_html
+        or "NOT MEDICAL ADVICE" not in principles_html
+        or "NEN\u00cd L\u00c9KA\u0158SK\u00c1 RADA" not in principles_html
+        or "30.45\u00d7" not in principles_html
+        or "+10.08 pp" not in principles_html
+    ):
+        fail("principles.html missing #human-learning-sleep CK-22 block or mandatory NOT MEDICAL ADVICE / NENÍ LÉKAŘSKÁ RADA disclaimer")
+    if (
         'id="public-framework"' not in research_html
+        or 'id="theory-pillars"' not in research_html
         or not all(f"<strong>{ax} " in research_html for ax in ("A1", "A2", "A3", "A4", "A5"))
+        or "[PROVEN IN MODEL]" not in research_html
+        or "[VERIFIED ON PUBLIC DATA]" not in research_html
+        or "[WORKING HYPOTHESIS]" not in research_html
+        or "[FALSIFIED BOUNDARY]" not in research_html
         or "gradual release" not in research_html.lower()
         or "postupné uvolňování" not in research_html.lower()
         or "publicly verifiable today" not in research_html.lower()
         or "veřejně ověřitelné už dnes" not in research_html.lower()
     ):
-        fail("research.html missing 4-zone public framework (id='public-framework', A1-A5, EN/CZ gradual release split)")
-    if "Hodge4D" not in research_html or f'CubicalDEC v<span data-metric="cubical_dec_version">{cubical_ver}</span>' not in research_html:
-        fail("research.html missing CubicalDEC v0.2.0 / Hodge4D.lean highlight")
+        fail("research.html missing 4-zone public framework, 4-pillar Zone 1-2 theory map, or epistemic labels")
+    if (
+        "Hodge4D" not in research_html
+        or f'CubicalDEC v<span data-metric="cubical_dec_version">{cubical_ver}</span>' not in research_html
+        or f'ToricLoopCert v<span data-metric="toric_loop_cert_version">{toric_ver}</span>' not in research_html
+    ):
+        fail("research.html missing CubicalDEC v0.2.0 / Hodge4D or ToricLoopCert v0.1.0 highlight")
     if 'id="entry-paths"' not in index_html or 'class="card path-card' not in index_html:
         fail("index.html missing 3 adaptive entry paths section (id='entry-paths')")
     if index_html.count("path-card") < 3:
@@ -1031,12 +1191,15 @@ def check_content_anti_drift(
             fail(f"support.html missing required Live Switch slot data-link-slot='{req_slot}'")
     if support_html.count("tier-card") < 3:
         fail("support.html expected 3 instant support tier cards")
+    if support_html.count("data-donations-pending") != 1:
+        fail(f"support.html expected exactly 1 data-donations-pending block, found {support_html.count('data-donations-pending')}")
     if (
         'id="cognitive-load"' not in support_html
+        or 'id="physical-transfer"' not in support_html
         or "passive voluntary donations" not in support_html
         or "pasivních dobrovolných darů" not in support_html
     ):
-        fail("support.html missing cognitive-load & passive voluntary donations statement (Z136)")
+        fail("support.html missing #cognitive-load, #physical-transfer, or passive voluntary donations statement")
 
     if is_monorepo:
         checks += 1
@@ -1055,25 +1218,31 @@ def check_content_anti_drift(
             "8 principy" not in v_md
             or "11. **Komunikace na m\u00edru" not in v_md
             or tot_cz not in v_md
+            or str(tot_mods) not in v_md
             or "pasivních dobrovolných darů" not in v_md
-            or "369` veřejně" not in v_md
+            or "Přenos do fyzického světa" not in v_md
+            or "405` veřejně" not in v_md
             or "interním jádru" not in v_md
         ):
             fail(
-                "vize-teze-uvod.md out of sync with 8 principles / Rulebook #11 / 4-zone 369 vs. internal split / passive support"
+                "vize-teze-uvod.md out of sync with 3 309 / 103 / 405 vs. internal split / physical-transfer / passive support"
             )
         if (
             tot_en not in org_md
             or tot_cz not in org_md
             or str(tot_mods) not in org_md
+            or "405" not in org_md
+            or "52/52" not in org_md
+            or "demos.html" not in org_md
             or f"CubicalDEC `v{cubical_ver}`" not in org_md
+            or f"ToricLoopCert `v{toric_ver}`" not in org_md
             or "Hodge4D.lean" not in org_md
             or "24/24 live NCBI PubMed citations verified" not in org_md
             or "passive voluntary donations" not in org_md
             or "4-Zone Gradual Release" not in org_md
         ):
             fail(
-                "org-dot-github/profile/README.md out of sync with 3,108 / 93 / CubicalDEC v0.2.0 / AF-49 / passive support / 4-zone policy"
+                "org-dot-github/profile/README.md out of sync with 3,309 / 103 / 405 / 52/52 / demos.html / ToricLoopCert / CubicalDEC v0.2.0"
             )
 
     return {"content_checks": checks, "content_drift": drift}
@@ -1124,6 +1293,7 @@ def main() -> int:
 
     metrics_data, metric_values = check_metrics_json(web_root, errors)
     links_mode, allowed_live_email = check_links_json(web_root, errors)
+    demo_stats = check_demos_gallery(web_root, audit_root, is_monorepo, errors)
     html_stats = check_html_and_assets(web_root, metric_values, errors)
     content_stats = check_content_anti_drift(web_root, audit_root, is_monorepo, metrics_data, errors)
     check_deploy_configs(web_root, errors)
@@ -1138,6 +1308,7 @@ def main() -> int:
         f"MODE={'monorepo' if is_monorepo else 'standalone'} | "
         f"LINKS_MODE={links_mode} | "
         f"PAGES={len(REQUIRED_HTML_PAGES)} | "
+        f"DEMOS={demo_stats['demos_verified']} ({demo_stats['demo_files_verified']} files SHA256) | "
         f"HTTP_200={http_ok}/{len(REQUIRED_HTTP_PATHS)} | "
         f"METRIC_SLOTS={html_stats['metric_slots']} (DRIFT={html_stats['metric_drift']}) | "
         f"CONTENT_CHECKS={content_stats['content_checks']} (CONTENT_DRIFT={content_stats['content_drift']}) | "

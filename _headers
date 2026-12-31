@@ -13,3 +13,11 @@
 
 /data/links.json
   Cache-Control: public, max-age=300, must-revalidate
+
+/data/demos.json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/demos/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: public, max-age=86400, must-revalidate
