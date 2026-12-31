@@ -14,6 +14,7 @@ import hashlib
 import http.server
 import json
 import re
+import subprocess
 import sys
 import threading
 import urllib.parse
@@ -21,6 +22,14 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
+
+REQUIRED_DEMO_PAGES = [
+    "demo-k02.html",
+    "demo-k13.html",
+    "demo-k16.html",
+    "demo-k04.html",
+    "demo-k07.html",
+]
 
 REQUIRED_HTML_PAGES = [
     "index.html",
@@ -30,7 +39,7 @@ REQUIRED_HTML_PAGES = [
     "research.html",
     "support.html",
     "404.html",
-]
+] + REQUIRED_DEMO_PAGES
 
 REQUIRED_DEMO_FILES = [
     "k02_argyrodite_demo.html",
@@ -41,24 +50,28 @@ REQUIRED_DEMO_FILES = [
     "k07_microct_anisotropy_demo.html",
 ]
 
-REQUIRED_HTTP_PATHS = [
-    "/",
-    "/index.html",
-    "/principles.html",
-    "/tools.html",
-    "/demos.html",
-    "/research.html",
-    "/support.html",
-    "/404.html",
-    "/data/metrics.json",
-    "/data/links.json",
-    "/data/demos.json",
-    "/assets/style.css",
-    "/assets/app.js",
-    "/assets/theme-init.js",
-    "/assets/favicon.svg",
-    "/favicon.ico",
-] + [f"/demos/{name}" for name in REQUIRED_DEMO_FILES]
+REQUIRED_HTTP_PATHS = (
+    [
+        "/",
+        "/index.html",
+        "/principles.html",
+        "/tools.html",
+        "/demos.html",
+        "/research.html",
+        "/support.html",
+        "/404.html",
+        "/data/metrics.json",
+        "/data/links.json",
+        "/data/demos.json",
+        "/assets/style.css",
+        "/assets/app.js",
+        "/assets/theme-init.js",
+        "/assets/favicon.svg",
+        "/favicon.ico",
+    ]
+    + [f"/{page}" for page in REQUIRED_DEMO_PAGES]
+    + [f"/demos/{name}" for name in REQUIRED_DEMO_FILES]
+)
 
 PERSONAL_WEBMAIL_DOMAINS = {
     "gmail.com",
@@ -199,6 +212,8 @@ class SiteHTMLInspector(HTMLParser):
         self.svg_lang_counts: Dict[str, int] = {"en": 0, "cz": 0}
         self.theme_buttons: Set[str] = set()
         self.script_srcs: Set[str] = set()
+        self.stylesheets: Set[str] = set()
+        self.has_viewport = False
 
         self._metric_stack: List[Tuple[int, str, List[str]]] = []
         self._depth = 0
@@ -222,6 +237,18 @@ class SiteHTMLInspector(HTMLParser):
                 self.csp_violations.append(f"inline event handler <{tag} {key}=...>")
             if key == "style":
                 self.csp_violations.append(f"inline style attribute on <{tag}>")
+
+        if tag == "style":
+            self.csp_violations.append("inline <style> tag")
+
+        if tag == "meta" and attr_map.get("name", "").lower() == "viewport":
+            if "width=device-width" in attr_map.get("content", "").lower():
+                self.has_viewport = True
+
+        if tag == "link" and attr_map.get("rel", "").lower() == "stylesheet":
+            href_val = attr_map.get("href", "").strip()
+            if href_val:
+                self.stylesheets.add(href_val)
 
         if tag == "script":
             src_val = attr_map.get("src", "").strip()
@@ -257,6 +284,18 @@ class SiteHTMLInspector(HTMLParser):
                 buf.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "style":
+            self.csp_violations.append("inline <style> tag")
+
+        if tag == "meta" and attr_map.get("name", "").lower() == "viewport":
+            if "width=device-width" in attr_map.get("content", "").lower():
+                self.has_viewport = True
+
+        if tag == "link" and attr_map.get("rel", "").lower() == "stylesheet":
+            href_val = attr_map.get("href", "").strip()
+            if href_val:
+                self.stylesheets.add(href_val)
+
         if tag == "script":
             self._in_script_no_src = False
         while self._metric_stack and self._metric_stack[-1][0] == self._depth:
@@ -638,6 +677,10 @@ def check_html_and_assets(web_root: Path, metric_values: Dict[str, str], errors:
             errors.append(f"{page}: forbidden external resource URL {ext}")
         for csp in inspector.csp_violations:
             errors.append(f"{page}: CSP violation: {csp}")
+        if not inspector.has_viewport:
+            errors.append(f"{page}: missing responsive <meta name='viewport' content='width=device-width, ...'>")
+        if "assets/style.css" not in inspector.stylesheets:
+            errors.append(f"{page}: missing <link rel='stylesheet' href='assets/style.css'>")
         if inspector.theme_buttons != {"system", "light", "dark"}:
             errors.append(
                 f"{page}: expected 3-state theme switcher (system/light/dark), found {sorted(inspector.theme_buttons)}"
@@ -1109,6 +1152,47 @@ def check_content_anti_drift(
     for req_demo in REQUIRED_DEMO_FILES:
         if f'href="demos/{req_demo}"' not in demos_html:
             fail(f"demos.html missing direct link to demos/{req_demo}")
+    for req_demo_page in REQUIRED_DEMO_PAGES:
+        if f'href="{req_demo_page}"' not in demos_html:
+            fail(f"demos.html missing primary link to native demo page '{req_demo_page}'")
+
+    # Verify all 5 native demo-k*.html pages match demos.json manifest (breadcrumb + raw SHA-256 link + body)
+    demos_manifest_path = web_root / "data" / "demos.json"
+    if demos_manifest_path.is_file():
+        checks += 1
+        demos_mf = json.loads(demos_manifest_path.read_text(encoding="utf-8"))
+        for d_entry in demos_mf.get("demos", []):
+            d_id = str(d_entry.get("id", ""))
+            page_name = f"demo-{d_id}.html"
+            page_path = web_root / page_name
+            if not page_path.is_file():
+                fail(f"Missing native demo page '{page_name}'")
+                continue
+            page_txt = page_path.read_text(encoding="utf-8")
+            html_art = next((f for f in d_entry.get("files", []) if str(f.get("filename", "")).endswith(".html")), None)
+            if 'href="demos.html"' not in page_txt or "demo-report-body" not in page_txt:
+                fail(f"{page_name}: missing demos.html breadcrumb or demo-report-body container")
+            if html_art is not None:
+                raw_href = str(html_art.get("href", ""))
+                short_sha = str(html_art.get("sha256", ""))[:12]
+                if f'href="{raw_href}"' not in page_txt or short_sha not in page_txt:
+                    fail(f"{page_name}: missing raw SHA-256 artifact link '{raw_href}' or digest '{short_sha}'")
+
+    if is_monorepo:
+        checks += 1
+        builder_script = audit_root / "scripts" / "build_demo_pages.py"
+        if not builder_script.is_file():
+            fail("Monorepo missing scripts/build_demo_pages.py")
+        else:
+            b_proc = subprocess.run(
+                [sys.executable, "-B", "-W", "error", str(builder_script), "--check"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if b_proc.returncode != 0:
+                detail = (b_proc.stderr or b_proc.stdout).strip()
+                fail(f"build_demo_pages.py --check failed (rc={b_proc.returncode}): {detail}")
 
     if is_monorepo:
         checks += 1

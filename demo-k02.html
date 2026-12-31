@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en" data-launch-mode="staging">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K-02 Live Demo: Solid-State Battery Electrolyte X-Ray — OrientedCells</title>
+  <meta name="description" content="Native OrientedCells web view of the K-02 IonicLoop-XRay solid-state battery electrolyte report (0-float continuity, hidden swaps, 3-axis Haven ratio, exact Z linking).">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-title-en="K-02 Live Demo: Solid-State Battery Electrolyte X-Ray — OrientedCells" data-title-cz="Ukázka K-02: Transport iontů v pevných bateriových elektrolytech — OrientedCells">
+  <a class="skip-link" href="#main">
+    <span data-lang="en">Skip to content</span>
+    <span data-lang="cz">Přeskočit na obsah</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">
+            <span data-lang="en">Overview</span>
+            <span data-lang="cz">Úvod</span>
+          </a>
+          <a href="principles.html">
+            <span data-lang="en">Principles</span>
+            <span data-lang="cz">Principy</span>
+          </a>
+          <a href="tools.html">
+            <span data-lang="en">Tools</span>
+            <span data-lang="cz">Nástroje</span>
+          </a>
+          <a href="demos.html" aria-current="page">
+            <span data-lang="en">Demos</span>
+            <span data-lang="cz">Ukázky</span>
+          </a>
+          <a href="research.html">
+            <span data-lang="en">Research</span>
+            <span data-lang="cz">Výzkum</span>
+          </a>
+          <a href="support.html">
+            <span data-lang="en">Support</span>
+            <span data-lang="cz">Podpora</span>
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="demos.html">
+            <span data-lang="en">&larr; Back to Demo Gallery</span>
+            <span data-lang="cz">&larr; Zpět na galerii ukázek</span>
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="eyebrow demo-hero-eyebrow">
+            <span data-lang="en">K-02 · IonicLoop-XRay v<span data-metric="k02_version">1.1.1</span></span>
+            <span data-lang="cz">K-02 · IonicLoop-XRay v<span data-metric="k02_version">1.1.1</span></span>
+          </span>
+          <span class="badge">
+            <span data-lang="en">Solid-State Batteries · AIMD</span>
+            <span data-lang="cz">Pevné bateriové elektrolyty · AIMD</span>
+          </span>
+          <span class="badge badge-ip">
+            <span data-lang="en">Public Report Only (No Zone-4 Source)</span>
+            <span data-lang="cz">Veřejný report (bez zdrojáku Zóny 4)</span>
+          </span>
+        </div>
+
+        <h1>
+          <span data-lang="en">Solid-State Battery Electrolyte Transport &amp; Hidden-Swap X-Ray</span>
+          <span data-lang="cz">Transport iontů v pevných bateriových elektrolytech &amp; skryté výměny</span>
+        </h1>
+
+        <p class="demo-meta" data-lang="en">
+          <strong>Public dataset &amp; DOI:</strong> Morgan 2021 Argyrodite Li6PS5X AIMD (70 ps, 500 K) + Kuhn 2013 Tetragonal LGPS benchmark &middot; <code>DOI: 10.1021/acs.chemmater.0c03738</code> &middot; <code>DOI: 10.1039/c3ee41728j</code>
+        </p>
+        <p class="demo-meta" data-lang="cz">
+          <strong>Veřejný dataset &amp; DOI:</strong> Morgan 2021 Argyrodite Li6PS5X AIMD (70 ps, 500 K) + Kuhn 2013 Tetragonal LGPS benchmark &middot; <code>DOI: 10.1021/acs.chemmater.0c03738</code> &middot; <code>DOI: 10.1039/c3ee41728j</code>
+        </p>
+
+        <p class="lead" data-lang="en">Exact per-edge continuity (0 error), 39 hidden (1,1) flux == 0 swaps, O(T) loop-erasure peeling, 3-axis anisotropic Haven ratio (H_R(z) = 0.6082), and exact integer Z Gauss linking Lk + Fox R_3 with H2 UNLINKED_HIDDEN_SWAP guard.</p>
+        <p class="lead" data-lang="cz">Přesná kontinuita na každé hraně (chyba 0), 39 skrytých (1,1) výměn při flux == 0, O(T) loupání smyček, 3-osý anizotropní Havenův poměr (H_R(z) = 0,6082) a celočíselné Z svázání Lk + Fox R_3 s pojistkou H2 UNLINKED_HIDDEN_SWAP.</p>
+
+        <div class="demo-limit">
+          <p data-lang="en"><strong>Honest limit (#8):</strong> Single-run collective D_sigma carries 10–15% statistical SE on 70 ps AIMD windows and does not replace &gt; 1 ns PFG-NMR/EIS; Voronoi hysteresis does not suppress thermal oscillations above threshold; hidden (1,1) swaps do not imply Lk != 0.</p>
+          <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Jednorázové kolektivní D_sigma nese v 70 ps AIMD okně 10–15 % statistickou odchylku a nenahrazuje &gt; 1 ns PFG-NMR/EIS; Voronoi hystereze nepotlačí tepelné kmity nad zvolenou mez; skryté (1,1) výměny samy o sobě neznamenají Lk != 0.</p>
+        </div>
+
+        <div class="demo-actions">
+          <a class="btn btn-secondary" href="tools.html#k02">
+            <span data-lang="en">Tool Details (K-02)</span>
+            <span data-lang="cz">Detail nástroje (K-02)</span>
+          </a>
+          <a class="btn btn-secondary" href="demos/k02_argyrodite_demo.html" target="_blank" rel="noopener noreferrer">
+            <span data-lang="en">Raw SHA-256 Artifact (6.8 KB) &#x2197;</span>
+            <span data-lang="cz">Surový SHA-256 artefakt (6,8 KB) &#x2197;</span>
+          </a>
+          <span class="demo-sha-pill">SHA-256: <code>235bc82bd2cc</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="live-report">
+      <div class="container">
+        <div class="status-banner demo-fidelity-note" data-lang="cz">
+          <strong>Poznámka k věrnosti výstupu:</strong> Samotná strojová tabulka a graf níže zachovávají originální anglické tokeny z výstupu nástroje pro 1:1 shodu se surovým SHA-256 artefaktem (<code>235bc82bd2cc</code>).
+        </div>
+
+        <article class="card demo-report-body demo-theme-teal">
+          <h2 class="demo-report-title">Public Demo K-02 — LGPS/Argyrodite Correlated Channels vs. Caged Intracage Swaps</h2><p><span class="badge">CORRELATED_RIVER</span> H_R: <code>0.6082</code> | D*: <code>0.299894</code> | D_sigma: <code>0.493070</code> (SE <code>18.07%</code>) | hop_eff: <code>0.1776</code> | hid11: <code>39</code></p><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-label="IonicLoop-XRay Diagnostic Profile" class="demo-report-svg">
+<rect x="0" y="0" width="760" height="290" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+<text x="16" y="24" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a">IonicLoop-XRay: Sliding H_R(t), 3-Axis Anisotropy &amp; Topology Breakdown</text>
+<rect x="24" y="46" width="220" height="150" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<text x="32" y="62" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">Sliding H_R(lag)</text>
+<line x1="52" y1="150" x2="232" y2="150" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<text x="28" y="153" font-family="ui-monospace,monospace" font-size="9" fill="#64748b">1.0</text>
+<circle cx="56" cy="161" r="3.5" fill="#0f766e"/>
+<circle cx="99" cy="166" r="3.5" fill="#0f766e"/>
+<circle cx="142" cy="154" r="3.5" fill="#2563eb"/>
+<circle cx="185" cy="121" r="3.5" fill="#b91c1c"/>
+<circle cx="228" cy="99" r="3.5" fill="#b91c1c"/>
+<polyline fill="none" stroke="#1e293b" stroke-width="1.8" points="56,161 99,166 142,154 185,121 228,99"/>
+<text x="32" y="191" font-family="ui-monospace,monospace" font-size="9.5" fill="#0f172a">H_R=0.61 (CORRELATED_RIVER)</text>
+<rect x="264" y="46" width="224" height="150" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<text x="272" y="62" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">3-Axis Anisotropy (H_R, D_sig)</text>
+<text x="272" y="94" font-family="ui-monospace,monospace" font-size="10.5" fill="#1e293b">H_Rx=1.00</text>
+<rect x="360" y="83" width="114" height="14" fill="#e2e8f0" rx="2"/>
+<text x="272" y="128" font-family="ui-monospace,monospace" font-size="10.5" fill="#1e293b">H_Ry=1.00</text>
+<rect x="360" y="117" width="114" height="14" fill="#e2e8f0" rx="2"/>
+<text x="272" y="162" font-family="ui-monospace,monospace" font-size="10.5" fill="#1e293b">H_Rz=0.61</text>
+<rect x="360" y="151" width="114" height="14" fill="#e2e8f0" rx="2"/>
+<rect x="360" y="151" width="110" height="14" fill="#0f766e" rx="2"/>
+<text x="272" y="191" font-family="ui-monospace,monospace" font-size="9.5" fill="#0f172a">Aniso max/min: inf</text>
+<rect x="508" y="46" width="228" height="150" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<text x="516" y="62" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">Topology &amp; Swap Breakdown</text>
+<text x="516" y="89" font-family="ui-monospace,monospace" font-size="9.5" fill="#1e293b">TRANSPORT_RIVER</text>
+<rect x="618" y="79" width="86" height="12" fill="#e2e8f0" rx="2"/>
+<rect x="618" y="79" width="4" height="12" fill="#0f766e" rx="2"/>
+<text x="708" y="89" font-family="ui-monospace,monospace" font-size="9.5" fill="#0f172a">1</text>
+<text x="516" y="116" font-family="ui-monospace,monospace" font-size="9.5" fill="#1e293b">CLOSED_LOOP</text>
+<rect x="618" y="106" width="86" height="12" fill="#e2e8f0" rx="2"/>
+<rect x="618" y="106" width="4" height="12" fill="#d97706" rx="2"/>
+<text x="708" y="116" font-family="ui-monospace,monospace" font-size="9.5" fill="#0f172a">1</text>
+<text x="516" y="143" font-family="ui-monospace,monospace" font-size="9.5" fill="#1e293b">LINKED_SWAP</text>
+<rect x="618" y="133" width="86" height="12" fill="#e2e8f0" rx="2"/>
+<text x="708" y="143" font-family="ui-monospace,monospace" font-size="9.5" fill="#0f172a">0</text>
+<text x="516" y="170" font-family="ui-monospace,monospace" font-size="9.5" fill="#1e293b">UNLINKED_SWAP</text>
+<rect x="618" y="160" width="86" height="12" fill="#e2e8f0" rx="2"/>
+<rect x="618" y="160" width="86" height="12" fill="#dc2626" rx="2"/>
+<text x="708" y="170" font-family="ui-monospace,monospace" font-size="9.5" fill="#0f172a">39</text>
+<rect x="24" y="212" width="712" height="58" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<text x="34" y="232" font-family="ui-monospace,monospace" font-size="10.5" fill="#0f172a">Hops: raw=1,678 | closed=1,380 | net=298 (eff=18%) | hid11=39 | k-cyc=0 | stall=0.415</text>
+<text x="34" y="254" font-family="ui-monospace,monospace" font-size="10.5" fill="#475569">TF-13-T2 Swap Topology: UNLINKED_HIDDEN_SWAP (max|Lk|=0, R_3=9/9)</text>
+</svg></div><section><h3>3-Axis Anisotropy</h3><div class="table-scroll"><table><thead><tr><th>Axis</th><th>D*</th><th>D_sigma</th><th>H_R</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>0.000000</code></td><td><code>0.000000</code></td><td><code>1.0000</code></td></tr><tr><td><code>y</code></td><td><code>0.000000</code></td><td><code>0.000000</code></td><td><code>1.0000</code></td></tr><tr><td><code>z</code></td><td><code>0.899682</code></td><td><code>1.479209</code></td><td><code>0.6082</code></td></tr></tbody></table></div></section><section><h3>Recurrent Monodromy Decomposition</h3><p>Recurrent: <code>True</code> | TRANSPORT_RIVER: <code>1</code> | CLOSED_LOOP: <code>1</code> | Total Drift: <code>(4, 0, 0)</code></p></section><section><h3>Exact 0-Float Z Swap-Cycle Topology (TF-13-T2)</h3><p>Verdict: <code>UNLINKED_HIDDEN_SWAP</code> | Components: <code>2</code> | max|Lk|: <code>0</code> | Fox R_3: <code>9/9</code> | Pairwise Lk: <code>{(0, 1): 0}</code></p><p><strong>H2 Guard:</strong> H2 Guard (TF-13-T2): 39 zero-flux hidden swap(s) detected, yet exact Lk=0 and Fox R_3=9==9 (unlinked — hid11 &gt; 0 does NOT imply Lk != 0!).</p></section><div class="lim"><strong>Honest Boundaries:</strong> Single-trajectory collective D_sigma carries finite-sample variance (<code>d_sigma_rel_stderr</code>); hysteresis suppresses rattling only below threshold; and <code>hid11 &gt; 0</code> does NOT imply topological linking (<code>UNLINKED_HIDDEN_SWAP</code> H2 guard).</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        <p data-lang="en">Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
+        <p data-lang="cz">Nativní webové zobrazení deterministického SHA-256 reportu — 0 skriptů v surovém artefaktu, přísná CSP, světlý i tmavý motiv.</p>
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">62d92c2</span> · <span data-metric="sync_date">2026-12-31</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
+        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
+        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
+        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
+        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
+        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
