@@ -3,9 +3,9 @@
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
   "safety_policy": "RESPONSIBLE_DISCLOSURE_ZERO_HARM",
-  "sync_commit": "fccb93b",
-  "sync_date": "2027-01-01",
-  "findings_count": 8,
+  "sync_commit": "b10b551",
+  "sync_date": "2027-01-02",
+  "findings_count": 9,
   "findings": [
     {
       "id": "human-gem-curation",
@@ -136,7 +136,7 @@
     {
       "id": "htimmr-sbml-and-erasure",
       "category": "curation",
-      "status_badge": "VERIFIED · PUBLIC CURATION",
+      "status_badge": "VERIFIED · PREPARED FOR MAINTAINERS · LEAN 4 PROVEN",
       "badge_variant": "proven",
       "zone": "ZONE_1_2_CURATION",
       "domain_en": "Immunometabolism · HTimmR (BioModels) × Marson Cell 2026",
@@ -145,11 +145,29 @@
       "title_cz": "Vymazání booleovské AND-logiky v legacy SBML T-buněčném modelu HTimmR",
       "fact_en": "100% Boolean AND-logic erasure (0 vs. 753 in Human-GEM) in HTimmR.xml (BioModels MODEL2101270002, PMID:34758307) stripped 216 OXPHOS subunits and collapsed signal against 30,952 human T-cell CRISPRi perturbations (Marson Cell 2026, PMID:42664972: OR = 1.13 NS vs. erased AND-only OR = 2.81, p = 2.65e-7; Stim48hr OR = 3.09), alongside 921 orphaned enzymes and fragile site FRA1I wired as an enzyme.",
       "fact_cz": "100 % vymazání booleovské AND-logiky (0 vs. 753 v Human-GEM) v HTimmR.xml (BioModels MODEL2101270002, PMID:34758307) připravilo 216 podjednotek OXPHOS o status hrdla a zničilo signál proti 30 952 lidským T-buněčným CRISPRi perturbacím (Marson Cell 2026, PMID:42664972: OR = 1,13 NS vs. ztracené AND-only OR = 2,81, p = 2,65e-7; Stim48hr OR = 3,09), vedle 921 osiřelých enzymů a fragilního místa FRA1I zapojeného jako enzym.",
-      "summary_en": "Exact zero-float auditing of the public human CD4+ T-cell model HTimmR.xml combined with zero-free-parameter validation against 30,952 primary human T-cell CRISPRi perturbations revealed six HGNC- and machine-verified defects introduced by flat legacy SBML L2V3 <listOfModifiers> export: total loss of protein-complex AND bottlenecks (restoring GPR recovers OR = 1.45, p = 1.24e-3), 24.0% unused enzymes, non-Ensembl entities including chromosomal fragile site FRA1I, 7,334+ malformed MIRIAM URNs, missing biomass objective, and 19 fractional reactions (max_den = 10,000).",
-      "summary_cz": "Přesný celočíselný audit veřejného lidského CD4+ T-buněčného modelu HTimmR.xml v kombinaci s křížovou validací bez volných parametrů proti 30 952 lidským T-buněčným CRISPRi perturbacím odhalil šest strojově a přes HGNC ověřených vad vzniklých plochým exportem legacy SBML L2V3 <listOfModifiers>: úplnou ztrátu AND-hrdel proteinových komplexů (obnova GPR vrací OR = 1,45, p = 1,24e-3), 24,0 % nepoužitých enzymů, ne-Ensembl entity včetně chromozomálního fragilního místa FRA1I, 7 334+ poškozených MIRIAM URN, chybějící biomasu a 19 zlomkových reakcí (max_den = 10 000).",
-      "safety_boundary_en": "[DATA CURATION & COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Purely public-database SBML/HGNC curation and perturbation benchmarking; zero clinical claims or treatment guidance.",
-      "safety_boundary_cz": "[POUZE KURACE DAT A VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Čistě kurace veřejných databází SBML/HGNC a výpočetní benchmark perturbací; žádná klinická ani léčebná tvrzení.",
+      "summary_en": "Exact zero-float auditing of the public human CD4+ T-cell model HTimmR.xml combined with zero-free-parameter validation against 30,952 primary human T-cell CRISPRi perturbations revealed six HGNC- and machine-verified defects introduced by flat legacy SBML L2V3 <listOfModifiers> export: total loss of protein-complex AND bottlenecks (restoring GPR recovers OR = 1.45, p = 1.24e-3), 24.0% unused enzymes, non-Ensembl entities including chromosomal fragile site FRA1I, 7,334+ malformed MIRIAM URNs, missing biomass objective, and 19 fractional reactions (max_den = 10,000). The general AND-to-OR collapse law is now also machine-proven in Lean 4 without Classical.choice: it leaves stoichiometry and FBA completely unchanged while collapsing essential multi-subunit dependencies for k >= 2 from k down to 0.",
+      "summary_cz": "Přesný celočíselný audit veřejného lidského CD4+ T-buněčného modelu HTimmR.xml v kombinaci s křížovou validací bez volných parametrů proti 30 952 lidským T-buněčným CRISPRi perturbacím odhalil šest strojově a přes HGNC ověřených vad vzniklých plochým exportem legacy SBML L2V3 <listOfModifiers>: úplnou ztrátu AND-hrdel proteinových komplexů (obnova GPR vrací OR = 1,45, p = 1,24e-3), 24,0 % nepoužitých enzymů, ne-Ensembl entity včetně chromozomálního fragilního místa FRA1I, 7 334+ poškozených MIRIAM URN, chybějící biomasu a 19 zlomkových reakcí (max_den = 10 000). Ztráta AND → OR je nyní navíc obecně strojově dokázána v Lean 4 bez axiomu výběru: zachovává stechiometrii i FBA beze změny, ale pro k >= 2 sráží esenciální podjednotky z k na 0.",
+      "safety_boundary_en": "[DATA CURATION & COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Prepared as a self-contained maintainer MRE package for BioModels / HTimmR authors (human-reviewed before submission); zero clinical claims or treatment guidance.",
+      "safety_boundary_cz": "[POUZE KURACE DAT A VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Připraveno jako soběstačný MRE balíček pro správce BioModels / autory HTimmR (před odesláním prochází lidskou kontrolou); žádná klinická ani léčebná tvrzení.",
       "link_href": "demo-k13.html"
+    },
+    {
+      "id": "cmipb-v51-age-confounder-and-mfi-batch",
+      "category": "benchmark",
+      "status_badge": "PUBLIC BENCHMARK · BOUNDARY #8",
+      "badge_variant": "hyp",
+      "zone": "ZONE_1_2_BENCHMARK",
+      "domain_en": "Human Immunology Benchmarks · CMI-PB (172 Subjects, 2020–2023)",
+      "domain_cz": "Benchmarky lidské imunologie · CMI-PB (172 osob, 2020–2023)",
+      "title_en": "Age Confounding, API Version Gap & 869× MFI Batch Shift in CMI-PB",
+      "title_cz": "Věkový konfounder, rozdíl API verzí a 869× batch skok MFI v CMI-PB",
+      "fact_en": "Across all 4 CMI-PB human cohorts (172 subjects: 85 wP / 87 aP, PMID:38490204 & PMID:40163550), api/v5 leaves 2023_dataset (N = 54) blinded (0 post-boost rows) while unblinded api/v5_1 reveals it is the only cohort with broad age overlap (51/54 vs. 0% in 2020/2021); raw MFI jumps 869.3× (2020 vs. 2022) and plasmablasts are silently renamed (ASCs, 21 subjects in 2022).",
+      "fact_cz": "Napříč všemi 4 lidskými kohortami CMI-PB (172 lidí: 85 wP / 87 aP, PMID:38490204 & PMID:40163550) nechává api/v5 kohortu 2023_dataset (N = 54) zaslepenou (0 post-boost záznamů), zatímco odslepené api/v5_1 ukazuje, že jde o jedinou kohortu se širokým věkovým překryvem (51/54 vs. 0 % v 2020/2021); syrové MFI skáče 869,3× (2020 vs. 2022) a plazmablasty jsou tiše přejmenovány (ASCs, 21 subjektů v 2022).",
+      "summary_en": "Exact integer auditing of all four public CMI-PB cohorts showed that 2020 and 2021 have 0% birth-year overlap between wP and aP priming groups — making unblinded api/v5_1 (2023_dataset) essential to separate true priming memory from age confounding — and documented an 869.3× raw MFI scale shift plus a silent 2022 cell-label rename ('ASCs (Plasmablasts)' to 'Antibody secreting B cells (ASCs)'). Scale-invariant zero-parameter exact-integer basal deviations recover cross-cohort signal without overfitting, while exact zero-RNG Jackknife intervals expose the honest small-sample noise floor (±0.29 median CI half-width, up to ±0.43..±0.49 in 2022, n = 21).",
+      "summary_cz": "Přesný celočíselný audit všech čtyř veřejných kohort CMI-PB ukázal, že roky 2020 a 2021 mají 0 % věkového překryvu mezi skupinami wP a aP — odslepené api/v5_1 (2023_dataset) je proto nezbytné k oddělení imunitní paměti od věkového konfounderu — a zdokumentoval 869,3× skok syrového MFI i tiché přejmenování plazmablastů v roce 2022 ('ASCs (Plasmablasts)' na 'Antibody secreting B cells (ASCs)'). Škálově invariantní bezparametrické celočíselné odchylky obnovují signál přes batch skoky bez přefitování, zatímco přesný 0-RNG Jackknife ukazuje poctivou mez malého vzorku (medián pološířky 95 % CI ±0,29, v 2022 při n = 21 až ±0,43..±0,49).",
+      "safety_boundary_en": "[COMPUTATIONAL RESEARCH — NOT MEDICAL ADVICE] Purely methodological audit of public immunology benchmark tables; small cohort sizes carry wide ±0.29..±0.49 confidence intervals and support zero clinical or vaccination guidance.",
+      "safety_boundary_cz": "[VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Čistě metodický audit veřejných imunologických benchmarkových tabulek; malé kohorty nesou široké intervaly spolehlivosti ±0,29..±0,49 a nepodporují žádná klinická ani očkovací doporučení.",
+      "link_href": "progress.html#milestones"
     }
   ]
 }

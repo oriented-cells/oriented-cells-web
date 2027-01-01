@@ -199,6 +199,7 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
     """Internal Zone-3/4 construction recipes & private module/tool names forbidden on public pages."""
     return [
         ("z3_opt_mod", "Optical" + "V4Common"),
+        ("z3_opt_rc", "Optical" + "RippleCarryV4"),
         ("z3_rt_mod", "RetroTrace" + "Bridges"),
         ("z3_rxn_4g2_mul", "4\u00d7" + "G2"),
         ("z3_rxn_4g2_x", "4x" + "G2"),
@@ -238,7 +239,7 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
     """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9]|20[0-9]|21[0-7])\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9]|20[0-9]|21[0-9]|22[0-5])\b", re.IGNORECASE)),
         ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[1246])\b", re.IGNORECASE)),
     ]
 

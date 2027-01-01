@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "fccb93b",
-  "sync_date": "2027-01-01",
+  "sync_commit": "b10b551",
+  "sync_date": "2027-01-02",
   "supported_layouts": [
     "flow",
     "cycle",
@@ -547,6 +547,254 @@
           "tone": "proven",
           "title": "Žádné černé skříňky — nezávislý offline audit",
           "sub": "Třetí strana ověří certifikát přímo jádrem Lean 4, aniž by musela věřit výpočetnímu programu."
+        }
+      }
+    },
+    {
+      "id": "research-blindspots-to-lines",
+      "page": "research.html",
+      "layout": "compare",
+      "en": {
+        "title": "How Five Mainstream Blind Spots Lead to Our Verifiable Results",
+        "desc": "Side-by-side comparison pairing five recurring blind spots in conventional floating-point and average-based methods with the exact integer, topological, and Lean 4 verified results they uncover.",
+        "caption": "Research compass (Zone 1-2): every verified finding and open MIT tool grows out of removing one of these five systematic measurement blind spots.",
+        "columns": [
+          {
+            "tone": "limit",
+            "eyebrow": "5 MAINSTREAM BLIND SPOTS",
+            "heading": "What Standard Methods Miss",
+            "items": [
+              {
+                "label": "1. float64 illusion:",
+                "detail": "53-bit rounding hides 26.9% wei drift & biomass noise"
+              },
+              {
+                "label": "2. Zero-flux average:",
+                "detail": "short MSD mixes 95.9% caged loops with real flow"
+              },
+              {
+                "label": "3. Surface similarity:",
+                "detail": "paralog-only screens & flat SBML erase AND bottlenecks"
+              },
+              {
+                "label": "4. Unbounded budgets:",
+                "detail": "128 GB servers hide Lean RAM spikes & jamming cliffs"
+              },
+              {
+                "label": "5. Mixed time scales:",
+                "detail": "1-step logs & unblinded cohorts mask age and spacing"
+              }
+            ],
+            "footer": "hidden drift · blind averages · silent loss"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "5 VERIFIABLE RESULTS",
+            "heading": "What Exact Auditing Proves",
+            "items": [
+              {
+                "label": "1. Exact Z/Q proofs:",
+                "detail": "bit-exact balances + < 0.72 s Lean 4 ledger cert"
+              },
+              {
+                "label": "2. Toric homology:",
+                "detail": "H_1(T^3; Z) restores 23.6x electrolyte ranking"
+              },
+              {
+                "label": "3. Structural topology:",
+                "detail": "45,081 pools, 31.82x STRING & proven AND-loss law"
+              },
+              {
+                "label": "4. Low-RAM Lean 4:",
+                "detail": "405 open MIT theorems (< 2 s, 52/52 forged rejected)"
+              },
+              {
+                "label": "5. Multi-scale checks:",
+                "detail": "197 nights, 586k tests & CMI-PB 172-subject audit"
+              }
+            ],
+            "footer": "0 RNG · 0-float · 405 MIT + 3,257 internal"
+          }
+        ],
+        "bridge": {
+          "title": "Shared Method Across Domains (Zero Black Boxes)",
+          "sub": "Replace opaque averages and float tolerances with exact conservation, explicit topology, and machine-checked proofs."
+        }
+      },
+      "cz": {
+        "title": "Jak 5 slepých brýlí mainstreamu vede k našim ověřitelným výsledkům",
+        "desc": "Srovnání pěti opakujících se slepých míst běžných float64 a průměrovacích metod s přesnými celočíselnými, topologickými a v Lean 4 ověřenými výsledky projektu OrientedCells.",
+        "caption": "Výzkumný kompas (Zóna 1-2): každý ověřený nález i otevřený MIT nástroj vznikl odstraněním jedné z těchto pěti systematických slepých skvrn měření.",
+        "columns": [
+          {
+            "tone": "limit",
+            "eyebrow": "5 SLEPÝCH BRÝLÍ MAINSTREAMU",
+            "heading": "Co běžné metody přehlížejí",
+            "items": [
+              {
+                "label": "1. Iluze float64:",
+                "detail": "53bitové zaokrouhlení skryje 26,9 % wei chyb i šum"
+              },
+              {
+                "label": "2. Průměr při flux = 0:",
+                "detail": "krátké MSD smíchá 95,9 % klecových smyček s tokem"
+              },
+              {
+                "label": "3. Povrchová shoda:",
+                "detail": "paralogové sítě a ploché SBML mažou AND hrdla"
+              },
+              {
+                "label": "4. Bez rozpočtu:",
+                "detail": "128 GB servery zakryjí RAM pasti i práh zahlcení"
+              },
+              {
+                "label": "5. Smíchané škály:",
+                "detail": "1-krokové logy a kohorty bez překryvu klamou věkem"
+              }
+            ],
+            "footer": "skrytý drift · slepé průměry · tichá ztráta"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "5 OVĚŘITELNÝCH VÝSLEDKŮ",
+            "heading": "Co odhaluje přesný audit",
+            "items": [
+              {
+                "label": "1. Přesné Z/Q důkazy:",
+                "detail": "bitově přesné bilance + < 0,72 s Lean 4 certifikát"
+              },
+              {
+                "label": "2. Torická homologie:",
+                "detail": "H_1(T^3; Z) vrací 23,6x pořadí pevných elektrolytů"
+              },
+              {
+                "label": "3. Topologie sítí:",
+                "detail": "45 081 bazénů, 31,82x STRING a důkaz ztráty AND"
+              },
+              {
+                "label": "4. Úsporný Lean 4:",
+                "detail": "405 otevřených MIT vět (< 2 s, 52/52 padělků)"
+              },
+              {
+                "label": "5. Víceškálové testy:",
+                "detail": "197 nocí, 586 tis. testů a audit CMI-PB (172 lidí)"
+              }
+            ],
+            "footer": "0 RNG · 0-float · 405 MIT + 3 257 interních"
+          }
+        ],
+        "bridge": {
+          "title": "Jednotná metoda napříč obory (bez černých skříněk)",
+          "sub": "Nahradit neprůhledné průměry a float tolerance přesným zachováním, topologií a strojovým důkazem."
+        }
+      }
+    },
+    {
+      "id": "progress-verification-ladder",
+      "page": "progress.html",
+      "layout": "flow",
+      "en": {
+        "title": "From Hypothesis to Verified Proof",
+        "desc": "Four-step verification ladder: Phase 0 multi-angle public-data survey, 0-float exact integer Python verification, 0-Mathlib Lean 4 machine proofs, and double-gated open MIT releases and public findings.",
+        "caption": "Verification discipline: ideas earn public release only after passing cheap Phase 0 falsification, bit-exact integer checks, formal Lean 4 verification, and our double IP + safety gate.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. PHASE 0 SURVEY",
+            "heading": "Public Ground Truth",
+            "lines": [
+              "Multi-angle check at $0",
+              "Falsify weak ideas early"
+            ],
+            "footer": "public data · Rule #8"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "2. 0-FLOAT PYTHON",
+            "heading": "Exact Integer Core",
+            "lines": [
+              "Zero RNG, zero rounding",
+              "Cross-OS bit-exact parity"
+            ],
+            "footer": "0-float · Python stdlib"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "3. 0-MATHLIB LEAN 4",
+            "heading": "Machine-Checked Proof",
+            "lines": [
+              "Standard axioms, 0 sorry",
+              "Builds in < 2 s on laptop"
+            ],
+            "footer": "3,662 PURE · 113 modules"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "4. OPEN MIT & FINDINGS",
+            "heading": "Public Verified Value",
+            "lines": [
+              "9 live MIT repos & 5 demos",
+              "9 curated public findings"
+            ],
+            "footer": "405 MIT · SHA-256 · CC-BY"
+          }
+        ],
+        "banner": {
+          "tone": "teal",
+          "title": "Double-Gated Release: Zone 1-2 IP Firewall + Zero-Harm Safety",
+          "sub": "Every milestone and finding below is verified offline, cross-checked against public datasets, and clearly labeled with limits."
+        }
+      },
+      "cz": {
+        "title": "Od hypotézy k ověřenému důkazu",
+        "desc": "Čtyřstupňový žebříček ověřování: Fáze 0 víceúhlový průzkum na veřejných datech, 0-float přesný celočíselný Python, 0-Mathlib strojové důkazy v Lean 4 a dvojitě prověřené otevřené MIT balíky a nálezy.",
+        "caption": "Ověřovací disciplína: myšlenka se dostane ven až po levné falsifikaci ve Fázi 0, bitově přesném celočíselném ověření, strojovém důkazu v Lean 4 a dvojité IP + bezpečnostní bráně.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. FÁZE 0 PRŮZKUM",
+            "heading": "Veřejná data nejdřív",
+            "lines": [
+              "Víceúhlový test za 0 Kč",
+              "Slabé směry vyřadit včas"
+            ],
+            "footer": "veřejná data · Pravidlo #8"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "2. 0-FLOAT PYTHON",
+            "heading": "Celočíselný výpočet",
+            "lines": [
+              "0 RNG, nulové zaokrouhlení",
+              "Bitová shoda napříč OS"
+            ],
+            "footer": "0-float · Python stdlib"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "3. 0-MATHLIB LEAN 4",
+            "heading": "Strojový důkaz jádra",
+            "lines": [
+              "Standardní axiomy, 0 sorry",
+              "Build pod 2 s na notebooku"
+            ],
+            "footer": "3 662 PURE · 113 modulů"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "4. MIT BALÍKY A NÁLEZY",
+            "heading": "Veřejný ověřený užitek",
+            "lines": [
+              "9 MIT repozitářů a 5 ukázek",
+              "9 ověřených nálezů v datech"
+            ],
+            "footer": "405 MIT · SHA-256 · CC-BY"
+          }
+        ],
+        "banner": {
+          "tone": "teal",
+          "title": "Dvojitá brána zveřejnění: IP Firewall Zóny 1-2 + bezpečnost",
+          "sub": "Každý milník i nález níže prochází lokálním ověřením, kontrolou nad veřejnými daty a nese poctivé hranice."
         }
       }
     }

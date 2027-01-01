@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Průlomy, postup a ověřené nálezy — OrientedCells</title>
-  <meta name="description" content="Kompaktní vědecké průlomy bez verzového šumu, bezeztrátový skládací archiv vývoje, 8 ověřených nálezů nad veřejnými daty a 6 aktivních pilířů projektu.">
+  <meta name="description" content="Kompaktní vědecké průlomy bez verzového šumu, bezeztrátový skládací archiv vývoje, 9 ověřených nálezů nad veřejnými daty a 6 aktivních pilířů projektu.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script src="../assets/theme-init.js?v=34ff1aa1"></script>
   <link rel="stylesheet" href="../assets/style.css?v=8426a5d8">
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/progress.html">
   <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt" title="Průvodce pro AI agenty (CZ)">
   <meta property="og:title" content="Průlomy, postup a ověřené nálezy — OrientedCells">
-  <meta property="og:description" content="Kompaktní vědecké průlomy bez verzového šumu, bezeztrátový skládací archiv vývoje, 8 ověřených nálezů nad veřejnými daty a 6 aktivních pilířů projektu.">
+  <meta property="og:description" content="Kompaktní vědecké průlomy bez verzového šumu, bezeztrátový skládací archiv vývoje, 9 ověřených nálezů nad veřejnými daty a 6 aktivních pilířů projektu.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/cz/progress.html">
   <meta property="og:locale" content="cs_CZ">
@@ -112,7 +112,7 @@
             
             <span>Živý postup a nálezy · Veřejná Zóna 1–2</span>
           </span>
-          <span class="badge">sync <span data-metric="sync_commit">fccb93b</span> · <span data-metric="sync_date">2027-01-01</span></span>
+          <span class="badge">sync <span data-metric="sync_commit">b10b551</span> · <span data-metric="sync_date">2027-01-02</span></span>
         </div>
         <h1>
           
@@ -120,11 +120,11 @@
         </h1>
         
         <p class="lead">
-          Nezahlcujeme čtenáře drobnými patchi ani verzovým šumem. Zaznamenáváme skutečné vědecké a technické průlomy, nově odhalené chyby ve veřejných datech a přehled šesti pilířů (<strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných MIT vět + <strong data-metric="theorems_research_cz">3 095</strong> interních = <strong data-metric="theorems_total_cz">3 500</strong> strojově ověřených vět ve <strong data-metric="modules_total">110</strong> modulech) — starší etapy průběžně a bezeztrátově komprimujeme do skládacího archivu, aby zůstala viditelná celá cesta krok za krokem bez přetlaku.
+          Nezahlcujeme čtenáře drobnými patchi ani verzovým šumem. Zaznamenáváme skutečné vědecké a technické průlomy, nově odhalené chyby ve veřejných datech a přehled šesti pilířů (<strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných MIT vět + <strong data-metric="theorems_research_cz">3 257</strong> interních = <strong data-metric="theorems_total_cz">3 662</strong> strojově ověřených vět ve <strong data-metric="modules_total">113</strong> modulech) — starší etapy průběžně a bezeztrátově komprimujeme do skládacího archivu, aby zůstala viditelná celá cesta krok za krokem bez přetlaku.
         </p>
         
         <p class="value-cue">
-          <strong>Co vám tato stránka přinese (2–3 min):</strong> Přehled skutečných průlomů bez balastu, 8 konkrétních nálezů a kurátorských oprav ve veřejných vědeckých databázích a bezeztrátový skládací archiv vývoje projektu.
+          <strong>Co vám tato stránka přinese (2–3 min):</strong> Přehled skutečných průlomů bez balastu, 9 konkrétních nálezů a kurátorských oprav ve veřejných vědeckých databázích a bezeztrátový skládací archiv vývoje projektu.
         </p>
 
         <div class="actions">
@@ -134,11 +134,11 @@
           </a>
           <a class="btn btn-secondary" href="#history-archive">
             
-            <span>Archiv vývoje (4 dřívější kroky) ↓</span>
+            <span>Archiv vývoje (5 dřívějších kroků) ↓</span>
           </a>
           <a class="btn btn-secondary" href="#verified-findings">
             
-            <span>8 ověřených nálezů ↓</span>
+            <span>9 ověřených nálezů ↓</span>
           </a>
           <a class="btn btn-secondary" href="#active-tracks">
             
@@ -167,7 +167,81 @@
           </p>
         </div>
 
+        <figure class="diagram-frame dg-figure" data-diagram-id="progress-verification-ladder" data-diagram-layout="flow">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 312" role="img" aria-labelledby="dg-progress-verification-ladder-cz-title dg-progress-verification-ladder-cz-desc">
+    <title id="dg-progress-verification-ladder-cz-title">Od hypotézy k ověřenému důkazu</title>
+    <desc id="dg-progress-verification-ladder-cz-desc">Čtyřstupňový žebříček ověřování: Fáze 0 víceúhlový průzkum na veřejných datech, 0-float přesný celočíselný Python, 0-Mathlib strojové důkazy v Lean 4 a dvojitě prověřené otevřené MIT balíky a nálezy.</desc>
+    <defs>
+      <marker id="dg-progress-verification-ladder-cz-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" class="dg-marker-fill"/>
+      </marker>
+    </defs>
+    <rect x="13" y="16" width="202" height="201" rx="10" class="dg-box dg-tone-accent"/>
+    <text x="114" y="40" text-anchor="middle" class="dg-eyebrow dg-text-accent">1. FÁZE 0 PRŮZKUM</text>
+    <text x="114" y="64" text-anchor="middle" class="dg-title">Veřejná data nejdřív</text>
+    <text x="114" y="90" text-anchor="middle" class="dg-body">Víceúhlový test za 0 Kč</text>
+    <text x="114" y="111" text-anchor="middle" class="dg-body">Slabé směry vyřadit včas</text>
+    <text x="114" y="203" text-anchor="middle" class="dg-code dg-text-accent">veřejná data · Pravidlo #8</text>
+    <line x1="215" y1="116" x2="234" y2="116" class="dg-arrow" marker-end="url(#dg-progress-verification-ladder-cz-arrow)"/>
+    <rect x="237" y="16" width="202" height="201" rx="10" class="dg-box dg-tone-teal"/>
+    <text x="338" y="40" text-anchor="middle" class="dg-eyebrow dg-text-teal">2. 0-FLOAT PYTHON</text>
+    <text x="338" y="64" text-anchor="middle" class="dg-title">Celočíselný výpočet</text>
+    <text x="338" y="90" text-anchor="middle" class="dg-body">
+      <tspan x="338" dy="0">0 RNG, nulové</tspan>
+      <tspan x="338" dy="16">zaokrouhlení</tspan>
+    </text>
+    <text x="338" y="127" text-anchor="middle" class="dg-body">Bitová shoda napříč OS</text>
+    <text x="338" y="203" text-anchor="middle" class="dg-code dg-text-teal">0-float · Python stdlib</text>
+    <line x1="439" y1="116" x2="458" y2="116" class="dg-arrow" marker-end="url(#dg-progress-verification-ladder-cz-arrow)"/>
+    <rect x="461" y="16" width="202" height="201" rx="10" class="dg-box dg-tone-proven"/>
+    <text x="562" y="40" text-anchor="middle" class="dg-eyebrow dg-text-proven">3. 0-MATHLIB LEAN 4</text>
+    <text x="562" y="64" text-anchor="middle" class="dg-title">Strojový důkaz jádra</text>
+    <text x="562" y="90" text-anchor="middle" class="dg-body">Standardní axiomy, 0 sorry</text>
+    <text x="562" y="111" text-anchor="middle" class="dg-body">Build pod 2 s na notebooku</text>
+    <text x="562" y="203" text-anchor="middle" class="dg-code dg-text-proven">3 662 PURE · 113 modulů</text>
+    <line x1="663" y1="116" x2="682" y2="116" class="dg-arrow" marker-end="url(#dg-progress-verification-ladder-cz-arrow)"/>
+    <rect x="685" y="16" width="202" height="201" rx="10" class="dg-box dg-tone-hyp"/>
+    <text x="786" y="40" text-anchor="middle" class="dg-eyebrow dg-text-hyp">4. MIT BALÍKY A NÁLEZY</text>
+    <text x="786" y="64" text-anchor="middle" class="dg-title">
+      <tspan x="786" dy="0">Veřejný ověřený</tspan>
+      <tspan x="786" dy="18">užitek</tspan>
+    </text>
+    <text x="786" y="108" text-anchor="middle" class="dg-body">
+      <tspan x="786" dy="0">9 MIT repozitářů a 5</tspan>
+      <tspan x="786" dy="16">ukázek</tspan>
+    </text>
+    <text x="786" y="145" text-anchor="middle" class="dg-body">
+      <tspan x="786" dy="0">9 ověřených nálezů v</tspan>
+      <tspan x="786" dy="16">datech</tspan>
+    </text>
+    <text x="786" y="203" text-anchor="middle" class="dg-code dg-text-hyp">405 MIT · SHA-256 · CC-BY</text>
+    <rect x="13" y="235" width="874" height="63" rx="10" class="dg-subbox dg-tone-teal"/>
+    <text x="450" y="257" text-anchor="middle" class="dg-pill-title dg-text-teal">Dvojitá brána zveřejnění: IP Firewall Zóny 1-2 + bezpečnost</text>
+    <text x="450" y="276" text-anchor="middle" class="dg-body">Každý milník i nález níže prochází lokálním ověřením, kontrolou nad veřejnými daty a nese poctivé hranice.</text>
+  </svg>
+  <figcaption class="diagram-caption">Ověřovací disciplína: myšlenka se dostane ven až po levné falsifikaci ve Fázi 0, bitově přesném celočíselném ověření, strojovém důkazu v Lean 4 a dvojité IP + bezpečnostní bráně.</figcaption>
+</figure>
+
         <ol class="progress-timeline">
+          <li class="timeline-item" data-milestone-id="ms-09-3662-ripple-adder-mt30-cmipb" data-milestone-bucket="recent">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2027-01-02</span>
+                <span class="badge badge-proven">FORMAL &amp; BENCHMARK MILESTONE · 3,662</span>
+              </div>
+              <h3>
+                
+                <span><span data-metric="theorems_total_cz">3 662</span> strojově ověřených vět (<span data-metric="modules_total">113</span> modulů): vratná 2bitová 3D kaskádní sčítačka (32/32), jubilejní 30. bez-Mathlib modul bez axiomu výběru a imunologický benchmark CMI-PB (172 osob)</span>
+              </h3>
+              <p class="timeline-fact">
+                
+                <span><span data-metric="theorems_m3_libs">405</span> veřejně ověřitelných MIT + <span data-metric="theorems_research_cz">3 257</span> interních (<span data-metric="theorems_total_cz">3 662</span> / <span data-metric="modules_total">113</span> modulů) · vratná 2bitová 3D kaskádní sčítačka (32/32) · 30. bez-Mathlib modul (0 <code>Classical.choice</code>) · 20. izolovaný fyzikální modul · <span data-metric="complexity_probes">28</span> sond komplexity (CMI-PB 172 lidí)</span>
+              </p>
+              
+              <p>Dosáhli jsme <span data-metric="theorems_total_cz">3 662</span> strojově ověřených <code>PURE</code> vět v Lean 4 napříč <span data-metric="modules_total">113</span> moduly (<span data-metric="theorems_m3_libs">405</span> veřejně ověřitelných MIT vět v 5 samostatných knihovnách + <span data-metric="theorems_research_cz">3 257</span> interních výzkumných vět napříč <span data-metric="modules_core">46</span> moduly jádra, <span data-metric="modules_math_probes">30</span> matematiky a <span data-metric="modules_physics">20</span> fyziky, <code>0 sorry</code>, <code>0 RNG</code>): formálně jsme dokázali vratnou 2bitovou 3D kaskádní sčítačku (všech <code>32/32</code> kombinací vstupů) na mřížce <code>ℤ³</code>, dokončili jubilejní 30. bez-Mathlib matematický modul bez axiomu výběru (<code>0 Classical.choice</code> — homeostáza a obecný důkaz kolapsu genetické <code>GPR</code> algebry), dosáhli 20 izolovaných fyzikálních modulů a provedli druhý lidský imunologický benchmark <code>CMI-PB</code> (172 lidí; pouze výpočetní výzkum — není lékařská rada).</p>
+            </div>
+          </li>
+
           <li class="timeline-item" data-milestone-id="ms-08-3500-3d-full-adder" data-milestone-bucket="recent">
             <div class="timeline-card">
               <div class="timeline-meta">
@@ -176,14 +250,14 @@
               </div>
               <h3>
                 
-                <span><span data-metric="theorems_total_cz">3 500</span> strojově ověřených vět (<span data-metric="modules_total">110</span> modulů) a formální důkaz vratné 1bitové 3D sčítačky (8/8 vstupů) na mřížce <code>ℤ³</code> (<code>D ≥ 3</code>)</span>
+                <span>3 500 strojově ověřených vět (110 modulů) a formální důkaz vratné 1bitové 3D sčítačky (8/8 vstupů) na mřížce <code>ℤ³</code> (<code>D ≥ 3</code>)</span>
               </h3>
               <p class="timeline-fact">
                 
-                <span><span data-metric="theorems_m3_libs">405</span> veřejně ověřitelných MIT + <span data-metric="theorems_research_cz">3 095</span> interních (<span data-metric="theorems_total_cz">3 500</span> / <span data-metric="modules_total">110</span> modulů) · exaktní vratná 1bitová 3D sčítačka 8/8 na <code>ℤ³</code> s přenosem do <code>D ≥ 3</code> · <span data-metric="complexity_probes">27</span> sond komplexity a kurace HTimmR SBML</span>
+                <span>405 veřejně ověřitelných MIT + 3 095 interních (3 500 / 110 modulů) · exaktní vratná 1bitová 3D sčítačka 8/8 na <code>ℤ³</code> s přenosem do <code>D ≥ 3</code> · 27 sond komplexity a kurace HTimmR SBML</span>
               </p>
               
-              <p>Překročili jsme milník <span data-metric="theorems_total_cz">3 500</span> strojově ověřených <code>PURE</code> vět v Lean 4 napříč <span data-metric="modules_total">110</span> moduly (<span data-metric="theorems_m3_libs">405</span> veřejně ověřitelných MIT vět v 5 samostatných knihovnách + <span data-metric="theorems_research_cz">3 095</span> interních výzkumných vět napříč <span data-metric="modules_core">45</span> moduly jádra, <span data-metric="modules_math_probes">29</span> matematiky a <span data-metric="modules_physics">19</span> fyziky, <code>0 sorry</code>, <code>0 RNG</code>), včetně formálního důkazu plné vratné 1bitové 3D sčítačky (všech <code>8/8</code> kombinací vstupů) na nekonečné celočíselné mřížce <code>ℤ³</code> s přesnými fázovými limity a přenosem do libovolné dimenze <code>D ≥ 3</code>; rozšířili jsme empirické sondy komplexních systémů na <span data-metric="complexity_probes">27</span> o nový kurátorský nález vymazané <code>AND</code>-logiky v lidském T-buněčném SBML modelu (pouze výpočetní výzkum — není lékařská rada).</p>
+              <p>Překročili jsme milník 3 500 strojově ověřených <code>PURE</code> vět v Lean 4 napříč 110 moduly (405 veřejně ověřitelných MIT vět v 5 samostatných knihovnách + 3 095 interních výzkumných vět napříč 45 moduly jádra, 29 matematiky a 19 fyziky, <code>0 sorry</code>, <code>0 RNG</code>), včetně formálního důkazu plné vratné 1bitové 3D sčítačky (všech <code>8/8</code> kombinací vstupů) na nekonečné celočíselné mřížce <code>ℤ³</code> s přesnými fázovými limity a přenosem do libovolné dimenze <code>D ≥ 3</code>; rozšířili jsme empirické sondy komplexních systémů na 27 o nový kurátorský nález vymazané <code>AND</code>-logiky v lidském T-buněčném SBML modelu (pouze výpočetní výzkum — není lékařská rada).</p>
             </div>
           </li>
 
@@ -225,40 +299,39 @@
             </div>
           </li>
 
-          <li class="timeline-item" data-milestone-id="ms-05-ground-truth" data-milestone-bucket="recent">
-            <div class="timeline-card">
-              <div class="timeline-meta">
-                <span class="timeline-date">2026-12-31</span>
-                <span class="badge badge-hyp">PUBLIC BENCHMARK</span>
-              </div>
-              <h3>
-                
-                <span>Empirické benchmarky nad veřejnými daty a mapa poctivých hranic</span>
-              </h3>
-              <p class="timeline-fact">
-                
-                <span>108 BiGG modelů · 197 spánkových nocí · 586 437 paměťových testů · SynLethDB 3.0 &amp; UAV-FD</span>
-              </p>
-              
-              <p>Predikce ověřeny proti lidmi potvrzeným veřejným datasetům (197 nocí Sleep-EDF, 586 437 testů rozloženého učení, kurace citací a štítků <code>SynLethDB 3.0</code> a reálné lety <code>UAV-FD</code>) včetně otevřeného zveřejnění hranic selhání (acyklické praní peněz na <code>AMLNet v2.0</code>, zácpa při uzavřeném výfuku, analogový ořez EEG a nelékařský rámec spánkových horizontů).</p>
-            </div>
-          </li>
-
         </ol>
 
         <details class="archive-disclosure" id="history-archive">
           <summary class="archive-summary">
             <span class="archive-summary-title">
               
-              <span>Archiv vývoje — dřívější kroky (2026-12-27 – 2026-12-30 · 4 milníky)</span>
+              <span>Archiv vývoje — dřívější kroky (2026-12-27 – 2026-12-31 · 5 milníků)</span>
               
-              <span class="archive-summary-sub">100 % bezeztrátová denní historie od založení axiomů a skrytých výměn po zpevnění knihoven M3/A3 — rozbalit kliknutím</span>
+              <span class="archive-summary-sub">100 % bezeztrátová denní historie od založení axiomů a skrytých výměn po zpevnění knihoven M3/A3 a empirické benchmarky — rozbalit kliknutím</span>
             </span>
             <span class="archive-chevron" aria-hidden="true">&#x25B8;</span>
           </summary>
 
           <div class="archive-body">
             <ol class="progress-timeline progress-timeline-archive">
+              <li class="timeline-item" data-milestone-id="ms-05-ground-truth" data-milestone-bucket="archived">
+                <div class="timeline-card">
+                  <div class="timeline-meta">
+                    <span class="timeline-date">2026-12-31</span>
+                    <span class="badge badge-hyp">PUBLIC BENCHMARK</span>
+                  </div>
+                  <h4>
+                    
+                    <span>Empirické benchmarky nad veřejnými daty a mapa poctivých hranic</span>
+                  </h4>
+                  <p class="timeline-fact">
+                    
+                    <span>108 BiGG modelů · 197 spánkových nocí · 586 437 paměťových testů · SynLethDB 3.0 &amp; UAV-FD</span>
+                  </p>
+                  
+                  <p>Predikce ověřeny proti lidmi potvrzeným veřejným datasetům (197 nocí Sleep-EDF, 586 437 testů rozloženého učení, kurace citací a štítků <code>SynLethDB 3.0</code> a reálné lety <code>UAV-FD</code>) včetně otevřeného zveřejnění hranic selhání (acyklické praní peněz na <code>AMLNet v2.0</code>, zácpa při uzavřeném výfuku, analogový ořez EEG a nelékařský rámec spánkových horizontů).</p>
+                </div>
+              </li>
               <li class="timeline-item" data-milestone-id="ms-04-m3-a3-hardening" data-milestone-bucket="archived">
                 <div class="timeline-card">
                   <div class="timeline-meta">
@@ -353,7 +426,7 @@
           </h2>
           
           <p>
-            Osm konkrétních, reprodukovatelných nálezů a kurátorských oprav ve veřejných datech odhalených našimi přesnými celočíselnými nástroji s nulovým RNG — ukotvených v <code>data/findings.json</code> a prověřených dvojitou bránou 4-zónového IP Firewallu i bezpečnostní brány „nikoho neohrozit“.
+            Devět konkrétních, reprodukovatelných nálezů a kurátorských oprav ve veřejných datech odhalených našimi přesnými celočíselnými nástroji s nulovým RNG — ukotvených v <code>data/findings.json</code> a prověřených dvojitou bránou 4-zónového IP Firewallu i bezpečnostní brány „nikoho neohrozit“.
           </p>
         </div>
 
@@ -575,7 +648,7 @@
 
           <article class="card finding-card finding-card-curation" data-finding-id="htimmr-sbml-and-erasure">
             <div class="badge-row">
-              <span class="badge badge-proven">VERIFIED · PUBLIC CURATION</span>
+              <span class="badge badge-proven">VERIFIED · PREPARED FOR MAINTAINERS · LEAN 4 PROVEN</span>
               
               <span class="badge badge-limit">NENÍ LÉKAŘSKÁ RADA</span>
             </div>
@@ -589,14 +662,42 @@
             </p>
             
             <p>
-              Přesný celočíselný audit veřejného lidského CD4+ T-buněčného modelu <code>HTimmR.xml</code> proti 30 952 primárním lidským T-buněčným CRISPRi perturbacím odhalil šest strojově a přes HGNC ověřených vad z plochého exportu <code>SBML L2V3 &lt;listOfModifiers&gt;</code>: úplnou ztrátu <code>AND</code>-hrdel proteinových komplexů (obnova <code>GPR</code> vrací <code>OR = 1,45, p = 1,24e-3</code>), 921 osiřelých enzymů (24,0 %), chromozomální fragilní místo <code>FRA1I</code> zapojené jako enzym, 7 334+ poškozených MIRIAM URN, chybějící biomasu a 19 zlomkových reakcí.
+              Přesný celočíselný audit veřejného lidského CD4+ T-buněčného modelu <code>HTimmR.xml</code> proti 30 952 primárním lidským T-buněčným CRISPRi perturbacím odhalil šest strojově a přes HGNC ověřených vad z plochého exportu <code>SBML L2V3 &lt;listOfModifiers&gt;</code>: úplnou ztrátu <code>AND</code>-hrdel proteinových komplexů (obnova <code>GPR</code> vrací <code>OR = 1,45, p = 1,24e-3</code>), 921 osiřelých enzymů (24,0 %), chromozomální fragilní místo <code>FRA1I</code> zapojené jako enzym, 7 334+ poškozených MIRIAM URN, chybějící biomasu a 19 zlomkových reakcí. Ztráta <code>AND → OR</code> je nyní navíc obecně strojově dokázána v Lean 4 bez axiomu výběru: zachovává stechiometrii i FBA beze změny, ale pro <code>k ≥ 2</code> sráží esenciální podjednotky z <code>k</code> na <code>0</code>.
             </p>
             
-            <p class="finding-boundary"><strong>Hranice (#8):</strong> [POUZE KURACE DAT A VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Čistě kurace veřejných databází SBML/HGNC a výpočetní benchmark perturbací; žádná klinická ani léčebná tvrzení.</p>
+            <p class="finding-boundary"><strong>Hranice (#8):</strong> [POUZE KURACE DAT A VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Připraveno jako soběstačný MRE balíček pro správce BioModels / autory <code>HTimmR</code> (před odesláním schvaluje člověk); žádná klinická ani léčebná tvrzení.</p>
             <div class="card-actions">
               <a class="path-chip" href="demo-k13.html">
                 
                 <span>Ukázka metabolického auditu (K-13) →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card finding-card finding-card-bench" data-finding-id="cmipb-v51-age-confounder-and-mfi-batch">
+            <div class="badge-row">
+              <span class="badge badge-hyp">PUBLIC BENCHMARK · BOUNDARY #8</span>
+              
+              <span class="badge badge-limit">NENÍ LÉKAŘSKÁ RADA</span>
+            </div>
+            <h3>
+              
+              <span>9. Věkový konfounder, rozdíl API verzí a 869× batch skok MFI v CMI-PB</span>
+            </h3>
+            <p class="finding-fact">
+              
+              <span>4 kohorty CMI-PB (172 lidí: 85 wP / 87 aP, PMID:38490204 &amp; PMID:40163550): api/v5 nechává 2023_dataset (N = 54) zaslepený, zatímco api/v5_1 odkrývá jedinou kohortu se širokým věkovým překryvem (51/54 vs. 0 % v 2020/2021) · 869,3× skok MFI a tiché přejmenování plazmablastů (ASCs) v 2022</span>
+            </p>
+            
+            <p>
+              Přesný celočíselný audit všech čtyř veřejných kohort <code>CMI-PB</code> ukázal, že roky <code>2020</code> a <code>2021</code> mají <code>0 %</code> věkového překryvu mezi skupinami — odslepené <code>api/v5_1</code> (<code>2023_dataset</code>) je proto klíčové k oddělení imunitní paměti od věkového konfounderu — a zdokumentoval <code>869,3×</code> skok syrového <code>MFI</code> i tiché přejmenování plazmablastů (<code>ASCs</code>) v roce <code>2022</code>. Přesný 0-RNG Jackknife zároveň ukazuje poctivý limit malého vzorku (medián pološířky CI <code>±0,29</code>, v <code>2022</code> při <code>n = 21</code> až <code>±0,43..±0,49</code>).
+            </p>
+            
+            <p class="finding-boundary"><strong>Hranice (#8):</strong> [VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Čistě metodický audit veřejných imunologických benchmarkových tabulek; malé kohorty nesou široké intervaly spolehlivosti <code>±0,29..±0,49</code> a nepodporují žádná klinická ani očkovací doporučení.</p>
+            <div class="card-actions">
+              <a class="path-chip" href="progress.html#milestones">
+                
+                <span>Zobrazit milník 2027-01-02 ↑</span>
               </a>
             </div>
           </article>
@@ -613,7 +714,7 @@
           </h2>
           
           <p>
-            Kompaktní živý přehled všech šesti pilířů (<strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných MIT + <strong data-metric="theorems_research_cz">3 095</strong> interních = <strong data-metric="theorems_total_cz">3 500</strong> strojově ověřených vět ve <strong data-metric="modules_total">110</strong> modulech, <strong data-metric="lean_m3_packages">5</strong> MIT knihoven Lean 4, <strong data-metric="demos_count">5</strong> živých ukázek, <strong data-metric="papers_count">4</strong> otevřené studie) strojově svázaný s <code>data/metrics.json</code> a <code>data/progress.json</code>.
+            Kompaktní živý přehled všech šesti pilířů (<strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných MIT + <strong data-metric="theorems_research_cz">3 257</strong> interních = <strong data-metric="theorems_total_cz">3 662</strong> strojově ověřených vět ve <strong data-metric="modules_total">113</strong> modulech, <strong data-metric="lean_m3_packages">5</strong> MIT knihoven Lean 4, <strong data-metric="demos_count">5</strong> živých ukázek, <strong data-metric="papers_count">4</strong> otevřené studie) strojově svázaný s <code>data/metrics.json</code> a <code>data/progress.json</code>.
           </p>
         </div>
 
@@ -628,11 +729,11 @@
             </h3>
             <p class="progress-card-stat">
               
-              <span><span data-metric="modules_core">45</span> modulů jádra · <span data-metric="theorems_core_cz">1 363</span> interních vět · <span data-metric="sorry_count">0</span> sorry</span>
+              <span><span data-metric="modules_core">46</span> modulů jádra · <span data-metric="theorems_core_cz">1 469</span> interních vět · <span data-metric="sorry_count">0</span> sorry</span>
             </p>
             
             <p>
-              Pět bezparametrových axiomů (<code>A1–A5</code>), jedinečnost <code>D = 3</code>, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť, formální bezodpadová retrosyntéza a ověřená vratná 1bitová 3D sčítačka (<code>8/8</code> vstupů na <code>ℤ³</code>, přenos do <code>D ≥ 3</code>) s nulovým RNG a čistými standardními axiomy Lean 4.
+              Pět bezparametrových axiomů (<code>A1–A5</code>), jedinečnost <code>D = 3</code>, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť, formální bezodpadová retrosyntéza a ověřené vratné 1bitová i 2bitová 3D kaskádní sčítačky (<code>32/32</code> vstupů na <code>ℤ³</code>, přenos do <code>D ≥ 3</code>) s nulovým RNG a čistými standardními axiomy Lean 4.
             </p>
             <div class="card-actions">
               <a class="path-chip" href="research.html#theorems">
@@ -652,11 +753,11 @@
             </h3>
             <p class="progress-card-stat">
               
-              <span><span data-metric="lean_m3_packages">5</span>/<span data-metric="lean_m3_packages">5</span> MIT knihoven · <span data-metric="theorems_m3_libs">405</span> veřejně ověřitelných vět · <span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span> padělků zamítnuto · <span data-metric="modules_math_probes">29</span> matematických sond (<span data-metric="theorems_math_probes_cz">1 374</span> interních vět)</span>
+              <span><span data-metric="lean_m3_packages">5</span>/<span data-metric="lean_m3_packages">5</span> MIT knihoven · <span data-metric="theorems_m3_libs">405</span> veřejně ověřitelných vět · <span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span> padělků zamítnuto · <span data-metric="modules_math_probes">30</span> matematických sond (<span data-metric="theorems_math_probes_cz">1 414</span> interních vět)</span>
             </p>
             
             <p>
-              Samostatné MIT knihovny živě na GitHubu (<code>ExactRankCert</code>, <code>ExactKnotZ</code>, <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> s <code>Hodge4D</code>, <code>PeriodSchurZ</code>, <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code>) s buildem pod <code>2 s</code> a přímými importy jader, opřené o <span data-metric="modules_math_probes">29</span> izolovaných matematických sond.
+              Samostatné MIT knihovny živě na GitHubu (<code>ExactRankCert</code>, <code>ExactKnotZ</code>, <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> s <code>Hodge4D</code>, <code>PeriodSchurZ</code>, <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code>) s buildem pod <code>2 s</code> a přímými importy jader, opřené o <span data-metric="modules_math_probes">30</span> izolovaných bez-Mathlib matematických sond (včetně důkazů homeostázy a genetické <code>GPR</code> algebry bez axiomu výběru).
             </p>
             <div class="card-actions">
               <a class="path-chip" href="tools.html#m3-libs">
@@ -704,7 +805,7 @@
             </h3>
             <p class="progress-card-stat">
               
-              <span><span data-metric="physics_probes">22</span> sond · <span data-metric="modules_physics">19</span> zero-Mathlib modulů Lean 4 · <span data-metric="theorems_physics">358</span> interních vět</span>
+              <span><span data-metric="physics_probes">23</span> sond · <span data-metric="modules_physics">20</span> zero-Mathlib modulů Lean 4 · <span data-metric="theorems_physics">374</span> interních vět</span>
             </p>
             
             <p>
@@ -728,11 +829,11 @@
             </h3>
             <p class="progress-card-stat">
               
-              <span><span data-metric="complexity_probes">27</span> sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0, HTimmR &amp; UAV-FD</span>
+              <span><span data-metric="complexity_probes">28</span> sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0, HTimmR, CMI-PB (172) &amp; UAV-FD</span>
             </p>
             
             <p>
-              Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality a lidského T-buněčného SBML modelu (<code>SynLethDB 3.0</code>, <code>HTimmR</code> × Marson Cell 2026), testy z reálných letů (<code>UAV-FD</code>) a tvrdé hranice predikčních horizontů.
+              Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality a lidské imunologie (<code>SynLethDB 3.0</code>, <code>HTimmR</code> × Marson Cell 2026, <code>CMI-PB</code> 172 osob ve 4 kohortách), testy z reálných letů (<code>UAV-FD</code>) a tvrdé hranice predikčních horizontů.
             </p>
             <div class="card-actions">
               <a class="path-chip" href="principles.html#human-learning-sleep">
@@ -770,7 +871,7 @@
         <div class="callout callout-ip cards-after-table" id="open-vs-protected">
           
           <p>
-            <strong>Co je otevřené dnes vs. co chráníme jako interní R&amp;D:</strong> Vše se štítkem <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code>, <code>OPEN PAPERS</code> nebo <code>PUBLIC BENCHMARK</code> (Zóny 1–2: <strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných MIT vět v <strong data-metric="lean_m3_packages">5</strong> knihovnách Lean 4, <strong data-metric="live_github_repos">9</strong> živých repozitářů na GitHubu, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> ukázek, <strong data-metric="papers_count">4</strong> otevřené studie, obecné principy i poctivé hranice selhání) si můžete okamžitě stáhnout a nezávisle ověřit. Položky se štítkem <code>INTERNAL R&amp;D</code> (Zóny 3–4: <strong data-metric="theorems_research_cz">3 095</strong> interních strojově ověřených vět, rozpracované 3D konstrukce a nízkoúrovňový výzkum hardwarové/překladačové efektivity) chráníme do dozrání.
+            <strong>Co je otevřené dnes vs. co chráníme jako interní R&amp;D:</strong> Vše se štítkem <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code>, <code>OPEN PAPERS</code> nebo <code>PUBLIC BENCHMARK</code> (Zóny 1–2: <strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných MIT vět v <strong data-metric="lean_m3_packages">5</strong> knihovnách Lean 4, <strong data-metric="live_github_repos">9</strong> živých repozitářů na GitHubu, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> ukázek, <strong data-metric="papers_count">4</strong> otevřené studie, obecné principy i poctivé hranice selhání) si můžete okamžitě stáhnout a nezávisle ověřit. Položky se štítkem <code>INTERNAL R&amp;D</code> (Zóny 3–4: <strong data-metric="theorems_research_cz">3 257</strong> interních strojově ověřených vět, rozpracované 3D konstrukce a nízkoúrovňový výzkum hardwarové/překladačové efektivity) chráníme do dozrání.
           </p>
         </div>
 
@@ -802,7 +903,7 @@
         
         <p>Kompaktní průlomy, bezeztrátový archiv vývoje a dvojitě prověřené nálezy — strojově svázané s <code>data/progress.json</code> a <code>data/findings.json</code>.</p>
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">fccb93b</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">b10b551</span> · <span data-metric="sync_date">2027-01-02</span>
         </div>
       </div>
       <div class="footer-links">

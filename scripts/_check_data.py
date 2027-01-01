@@ -640,8 +640,8 @@ def check_findings_json(
         errors.append(f"data/findings.json sync_commit '{fdata.get('sync_commit')}' != metrics.json")
 
     items = fdata.get("findings")
-    if not isinstance(items, list) or len(items) != 8 or fdata.get("findings_count") != 8:
-        errors.append("data/findings.json expected 8 findings")
+    if not isinstance(items, list) or len(items) != 9 or fdata.get("findings_count") != 9:
+        errors.append("data/findings.json expected 9 findings")
         return {"findings": 0}
 
     for p_label, req_tokens in (

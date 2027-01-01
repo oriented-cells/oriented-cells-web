@@ -21,6 +21,8 @@ REQUIRED_DIAGRAM_IDS = (
     "principles-open-vs-closed",
     "principles-communication",
     "tools-proof-pipeline",
+    "research-blindspots-to-lines",
+    "progress-verification-ladder",
 )
 REQUIRED_LAYOUTS = ("flow", "cycle", "layers", "compare")
 ALLOWED_TONES = {"accent", "teal", "proven", "hyp", "limit", "ip", "muted", "surface"}
@@ -136,8 +138,8 @@ def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[
                     _check_len(col.get("heading"), 44, f"{did}.{lc}.columns[{i}].heading", fail)
                     _check_len(col.get("footer"), 48, f"{did}.{lc}.columns[{i}].footer", fail)
                     items = col.get("items")
-                    if not isinstance(items, list) or not (2 <= len(items) <= 4):
-                        fail(f"{did}.{lc}.columns[{i}].items: expected 2..4 items")
+                    if not isinstance(items, list) or not (2 <= len(items) <= 5):
+                        fail(f"{did}.{lc}.columns[{i}].items: expected 2..5 items")
                     else:
                         for j, it in enumerate(items):
                             _check_len(it.get("label") if isinstance(it, dict) else "", 34, f"{did}.{lc}.col[{i}].item[{j}].label", fail)

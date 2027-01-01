@@ -1,11 +1,11 @@
 # OrientedCells
 
-> Independent foundational research project (OrientedCells Research, synced 2027-01-01, commit `fccb93b`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
+> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `b10b551`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
 
 ## Verified Accounting (Strict Terminology)
 
 - **Publicly verifiable open Lean 4 theorems (MIT today):** `405` theorems across `5` standalone zero-Mathlib libraries (`17` modules, `< 2 s` build, `< 450 MB` RAM, `52/52` forged certificates rejected).
-- **Internal research core (gradual Zone 3 release):** `3,095` additional machine-verified Lean 4 theorems (`1,363` core in `45` modules + `1,374` math in `29` modules + `358` physics in `19` modules) — total `3,500` machine-verified theorems across `110` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Internal research core (gradual Zone 3 release):** `3,257` additional machine-verified Lean 4 theorems (`1,469` core in `46` modules + `1,414` math in `30` modules + `374` physics in `20` modules) — total `3,662` machine-verified theorems across `113` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
 - **Open-source repositories live on GitHub (MIT):** `9` (`5` Lean 4 libraries + `4` zero-dependency Python tools; plus `1` Python tool in pre-release, `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `4` open Zone 1–2 papers).
 - **Authorship & Identity:** Pseudonymous verification-first identity (`OrientedCells Research`) protecting quiet solo research; trust rests on locally verifiable code, proofs, and SHA-256 artifacts, with filtered asynchronous contact via GitHub Issue Forms.
 
@@ -55,7 +55,7 @@
 - [data/demos.json](https://oriented-cells-site.oriented-cells.workers.dev/data/demos.json): SHA-256 manifest of all 6 raw demo artifacts (incl. Lean 4 cert)
 - [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json): Active tracks and daily-dated milestones (recent + archived)
 - [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json): Double-gated verified findings & database curation items
-- [data/diagrams.json](https://oriented-cells-site.oriented-cells.workers.dev/data/diagrams.json): Declarative EN/CZ source for all 5 CSP-clean SVG web diagrams
+- [data/diagrams.json](https://oriented-cells-site.oriented-cells.workers.dev/data/diagrams.json): Declarative EN/CZ source for all 7 CSP-clean SVG web diagrams
 - [data/links.json](https://oriented-cells-site.oriented-cells.workers.dev/data/links.json): Official repository and contact links
 - [data/audio-summaries.json](https://oriented-cells-site.oriented-cells.workers.dev/data/audio-summaries.json): Synchronized EN/CZ spoken summaries for all 16 public pages (Web Speech API reader)
 - [sitemap.xml](https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml): Full bilingual XML sitemap (32 EN+CZ URLs with hreflang)

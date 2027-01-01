@@ -2,8 +2,8 @@
   "schema_version": "1.2",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "fccb93b",
-  "sync_date": "2027-01-01",
+  "sync_commit": "b10b551",
+  "sync_date": "2027-01-02",
   "editorial_policy": {
     "max_recent_milestones": 5,
     "date_granularity": "YYYY-MM-DD",
@@ -12,17 +12,17 @@
     "archive_split_threshold": 15
   },
   "summary": {
-    "theorems_total": 3500,
-    "theorems_research": 3095,
-    "theorems_core": 1363,
-    "theorems_math_probes": 1374,
-    "theorems_physics": 358,
+    "theorems_total": 3662,
+    "theorems_research": 3257,
+    "theorems_core": 1469,
+    "theorems_math_probes": 1414,
+    "theorems_physics": 374,
     "theorems_m3_libs": 405,
-    "modules_total": 110,
-    "modules_core": 45,
-    "modules_math_probes": 29,
+    "modules_total": 113,
+    "modules_core": 46,
+    "modules_math_probes": 30,
     "modules_m3_libs": 17,
-    "modules_physics": 19,
+    "modules_physics": 20,
     "m3_tamper_rejected": 52,
     "python_a3_packages": 9,
     "lean_m3_packages": 5,
@@ -30,8 +30,8 @@
     "live_github_repos": 9,
     "demos_count": 5,
     "papers_count": 4,
-    "physics_probes": 22,
-    "complexity_probes": 27,
+    "physics_probes": 23,
+    "complexity_probes": 28,
     "rng_count": 0,
     "sorry_count": 0
   },
@@ -43,14 +43,14 @@
       "zone": "ZONE_3_GRADUAL",
       "title_en": "Formal Core & Verification",
       "title_cz": "Formální jádro a verifikace",
-      "stat_en": "45 core modules · 1,363 internal machine-verified theorems · 0 sorry",
-      "stat_cz": "45 modulů jádra · 1 363 interních strojově ověřených vět · 0 sorry",
-      "summary_en": "Five parameter-free axioms (A1–A5), D = 3 uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, formal zero-waste retrosynthesis, and a verified reversible 1-bit 3D full adder (8/8 inputs on Z^3, transferable to D >= 3) with zero RNG and standard Lean 4 axioms only.",
-      "summary_cz": "Pět bezparametrových axiomů (A1–A5), jedinečnost D = 3, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť, formální bezodpadová retrosyntéza a ověřená vratná 1bitová 3D sčítačka (8/8 vstupů na Z^3, přenos do D >= 3) s nulovým RNG a čistými standardními axiomy Lean 4.",
+      "stat_en": "46 core modules · 1,469 internal machine-verified theorems · 0 sorry",
+      "stat_cz": "46 modulů jádra · 1 469 interních strojově ověřených vět · 0 sorry",
+      "summary_en": "Five parameter-free axioms (A1–A5), D = 3 uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, formal zero-waste retrosynthesis, and verified reversible 1-bit and 2-bit 3D ripple-carry adders (32/32 inputs on Z^3, transferable to D >= 3) with zero RNG and standard Lean 4 axioms only.",
+      "summary_cz": "Pět bezparametrových axiomů (A1–A5), jedinečnost D = 3, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť, formální bezodpadová retrosyntéza a ověřené vratné 1bitová i 2bitová 3D kaskádní sčítačky (32/32 vstupů na Z^3, přenos do D >= 3) s nulovým RNG a čistými standardními axiomy Lean 4.",
       "link_href": "research.html#theorems",
       "metrics": {
-        "modules_core": 45,
-        "theorems_core": 1363,
+        "modules_core": 46,
+        "theorems_core": 1469,
         "sorry_count": 0
       }
     },
@@ -61,18 +61,18 @@
       "zone": "ZONE_2_OPEN",
       "title_en": "Standalone Zero-Mathlib Lean 4 Libraries (M3)",
       "title_cz": "Samostatné 0-Mathlib knihovny Lean 4 (M3)",
-      "stat_en": "5/5 MIT libraries · 405 publicly verifiable theorems · 52/52 forged rejected · 29 math probes (1,374 internal theorems)",
-      "stat_cz": "5/5 MIT knihoven · 405 veřejně ověřitelných vět · 52/52 padělků zamítnuto · 29 matematických sond (1 374 interních vět)",
-      "summary_en": "Self-contained MIT packages live on GitHub (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) building in under 2 seconds with direct core imports, backed by 29 isolated mathematical probes.",
-      "summary_cz": "Samostatné MIT knihovny živě na GitHubu (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) s buildem pod 2 sekundy a přímými importy jader, opřené o 29 izolovaných matematických sond.",
+      "stat_en": "5/5 MIT libraries · 405 publicly verifiable theorems · 52/52 forged rejected · 30 math probes (1,414 internal theorems)",
+      "stat_cz": "5/5 MIT knihoven · 405 veřejně ověřitelných vět · 52/52 padělků zamítnuto · 30 matematických sond (1 414 interních vět)",
+      "summary_en": "Self-contained MIT packages live on GitHub (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) building in under 2 seconds with direct core imports, backed by 30 isolated zero-Mathlib mathematical probes (including choice-free homeostasis and genetic GPR algebra proofs).",
+      "summary_cz": "Samostatné MIT knihovny živě na GitHubu (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) s buildem pod 2 sekundy a přímými importy jader, opřené o 30 izolovaných bez-Mathlib matematických sond (včetně důkazů homeostázy a genetické GPR algebry bez axiomu výběru).",
       "link_href": "tools.html#m3-libs",
       "metrics": {
         "lean_m3_packages": 5,
         "modules_m3_libs": 17,
         "theorems_m3_libs": 405,
         "m3_tamper_rejected": 52,
-        "modules_math_probes": 29,
-        "theorems_math_probes": 1374
+        "modules_math_probes": 30,
+        "theorems_math_probes": 1414
       }
     },
     {
@@ -101,15 +101,15 @@
       "zone": "ZONE_1_BOUNDARIES",
       "title_en": "Deterministic Physics & Scale Boundaries",
       "title_cz": "Deterministická fyzika a měřítkové hranice",
-      "stat_en": "22 probes · 19 zero-Mathlib Lean 4 modules · 358 internal theorems",
-      "stat_cz": "22 sond · 19 zero-Mathlib modulů Lean 4 · 358 interních vět",
+      "stat_en": "23 probes · 20 zero-Mathlib Lean 4 modules · 374 internal theorems",
+      "stat_cz": "23 sond · 20 zero-Mathlib modulů Lean 4 · 374 interních vět",
       "summary_en": "Isolated lock-free Lean 4 proofs and deterministic scaling tests mapping conservation laws, open-sink bounds, unified discrete 3D regimes, quadrupole back-reaction limits, and physical memory/energy hierarchy boundaries without ad-hoc continuum patches.",
       "summary_cz": "Izolované bez-zámkové důkazy v Lean 4 a deterministické měřítkové testy mapující zákony zachování, meze otevřeného odvodu, sjednocené diskrétní 3D režimy, kvadrupólové zpětnovazební hranice a limity paměťově-energetické hierarchie bez umělých záplat.",
       "link_href": "research.html#boundaries",
       "metrics": {
-        "physics_probes": 22,
-        "modules_physics": 19,
-        "theorems_physics": 358
+        "physics_probes": 23,
+        "modules_physics": 20,
+        "theorems_physics": 374
       }
     },
     {
@@ -119,13 +119,13 @@
       "zone": "ZONE_1_BENCHMARKS",
       "title_en": "Complex Systems & Empirical Ground-Truth Validation",
       "title_cz": "Komplexní systémy a empirické ověření nad reálnými daty",
-      "stat_en": "27 probes · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0, HTimmR & UAV-FD",
-      "stat_cz": "27 sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0, HTimmR & UAV-FD",
-      "summary_en": "Direct falsification and benchmarking against public human-confirmed datasets: sleep consolidation and spaced-learning horizons, metabolic synthetic-lethality and human T-cell SBML curation (SynLethDB 3.0, HTimmR × Marson Cell 2026), real flight fault tests (UAV-FD), and hard predictability-horizon boundaries.",
-      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality a lidského T-buněčného SBML modelu (SynLethDB 3.0, HTimmR × Marson Cell 2026), testy z reálných letů (UAV-FD) a tvrdé hranice predikčních horizontů.",
+      "stat_en": "28 probes · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0, HTimmR, CMI-PB (172) & UAV-FD",
+      "stat_cz": "28 sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0, HTimmR, CMI-PB (172) & UAV-FD",
+      "summary_en": "Direct falsification and benchmarking against public human-confirmed datasets: sleep consolidation and spaced-learning horizons, metabolic synthetic-lethality and human immunology curation (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 subjects across 4 cohorts), real flight fault tests (UAV-FD), and hard predictability-horizon boundaries.",
+      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality a lidské imunologie (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 osob ve 4 kohortách), testy z reálných letů (UAV-FD) a tvrdé hranice predikčních horizontů.",
       "link_href": "principles.html#human-learning-sleep",
       "metrics": {
-        "complexity_probes": 27
+        "complexity_probes": 28
       }
     },
     {
@@ -147,6 +147,19 @@
     }
   ],
   "milestones": [
+    {
+      "id": "ms-09-3662-ripple-adder-mt30-cmipb",
+      "bucket": "recent",
+      "date": "2027-01-02",
+      "zone_badge": "FORMAL & BENCHMARK MILESTONE · 3,662",
+      "badge_variant": "proven",
+      "title_en": "3,662 Machine-Verified Theorems (113 Modules): Reversible 2-Bit 3D Ripple-Carry Adder (32/32), 30th Choice-Free Zero-Mathlib Module & CMI-PB Immunology Benchmark (172 Subjects)",
+      "title_cz": "3 662 strojově ověřených vět (113 modulů): vratná 2bitová 3D kaskádní sčítačka (32/32), jubilejní 30. bez-Mathlib modul bez axiomu výběru a imunologický benchmark CMI-PB (172 osob)",
+      "fact_en": "405 openly verifiable MIT + 3,257 internal theorems (3,662 / 113 modules) · reversible 2-bit 3D ripple-carry adder (32/32) · 30th zero-Mathlib module (0 Classical.choice) for homeostasis & GPR algebra · 20th isolated physics module · 28th complexity probe (CMI-PB 172 subjects)",
+      "fact_cz": "405 veřejně ověřitelných MIT + 3 257 interních vět (3 662 / 113 modulů) · vratná 2bitová 3D kaskádní sčítačka (32/32) · 30. bez-Mathlib modul (0 Classical.choice) pro homeostázu a GPR algebru · 20. izolovaný fyzikální modul · 28. sonda komplexity (CMI-PB 172 lidí)",
+      "summary_en": "Reached 3,662 machine-verified PURE Lean 4 theorems across 113 modules (405 openly verifiable MIT theorems in 5 standalone libraries + 3,257 internal research theorems across 46 core, 30 math, and 20 physics modules, 0 sorry, 0 RNG): formally proved a complete reversible 2-bit 3D ripple-carry adder (all 32/32 input combinations) on Z^3, completed our 30th standalone zero-Mathlib mathematics module with zero Classical.choice (proving exact integer homeostasis deadbands and general Boolean GPR AND-to-OR collapse), reached 20 isolated physics modules, and audited a second human immunology benchmark (CMI-PB across 172 subjects; computational research only — not medical advice).",
+      "summary_cz": "Dosáhli jsme 3 662 strojově ověřených PURE vět v Lean 4 napříč 113 moduly (405 veřejně ověřitelných MIT vět v 5 samostatných knihovnách + 3 257 interních výzkumných vět napříč 46 moduly jádra, 30 matematiky a 20 fyziky, 0 sorry, 0 RNG): formálně jsme dokázali vratnou 2bitovou 3D kaskádní sčítačku (všech 32/32 vstupů) na mřížce Z^3, dokončili jubilejní 30. bez-Mathlib matematický modul bez axiomu výběru (0 Classical.choice — homeostáza a obecný důkaz kolapsu genetické GPR algebry), dosáhli 20 izolovaných fyzikálních modulů a provedli druhý lidský imunologický benchmark CMI-PB (172 lidí; pouze výpočetní výzkum — není lékařská rada)."
+    },
     {
       "id": "ms-08-3500-3d-full-adder",
       "bucket": "recent",
@@ -188,7 +201,7 @@
     },
     {
       "id": "ms-05-ground-truth",
-      "bucket": "recent",
+      "bucket": "archived",
       "date": "2026-12-31",
       "zone_badge": "PUBLIC BENCHMARK",
       "badge_variant": "hyp",
