@@ -32,7 +32,7 @@ OrientedCells investigates whether recurring patterns across physics, crystals, 
 5. **One Common Thread Across Five Sectors:** Physics, materials/energy, biology, lean adaptive tech, and research operations — each row separating verified facts from working analogies and explicit failure limits.
 6. **Mechanically Coupled Anti-Drift Layers:** Fast machine layers (`Fast`, `metrics.json`) and human-readable layers (`Spec`, web prose) are bound by automated equivalence theorems and `check_site.py`.
 7. **Selective Membrane (3-Layer Feedback Filtering):** Self-serve docs & forms (Layer 0) -> edge triage (Layer 1) -> compressed high-signal findings to core (Layer 2), protecting low cognitive load (`AS-IS`, zero SLA).
-8. **Thermodynamics of Communication:** Words are compression nodes requiring shared ground without jargon, pacing below jamming, respect for specialization, and zero manipulation (`InverseUnpack` observability limits).
+8. **Thermodynamics of Communication (5 Transfer Boundaries):** Words are compression nodes requiring shared ground without jargon, pacing below jamming, respect for specialization, dynamic partner models (`InverseUnpack` observability limits), and Boundary 5 — pairing low entry friction with clear, truthful specialized value for the receiver (`Delta E_net > 0`), with zero manipulation.
 
 Empirical ground-truth check on public human archives (**NOT MEDICAL ADVICE**): across 197 Sleep-EDF nights (`DOI: 10.13026/C2X676`), uninterrupted blocks `>= 30 min` reach deep `SWS` `30.45x` more often than blocks `< 15 min`; across 586,437 memory tests (`OSF pn2bh` + Duolingo HLR), spaced repetition without overload improves long-term recall by `+10.08 pp` (randomized) and `+5.19 pp` (2-step delayed field logs).
 
