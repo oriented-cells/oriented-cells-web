@@ -16,7 +16,7 @@
 - [Tools Catalog (EN)](https://oriented-cells-site.oriented-cells.workers.dev/tools.html): Exact accounting of 9 live MIT GitHub repos, pre-release, and dual-license/on-prem packages
 - [Live Demo Gallery (EN)](https://oriented-cells-site.oriented-cells.workers.dev/demos.html): 5 reproducible HTML5/SVG tool reports with SHA-256 hashes + downloadable `< 0.72 s` Lean 4 proof certificate
 - [Research & 4 Open Papers (EN)](https://oriented-cells-site.oriented-cells.workers.dev/research.html): 4 Zone 1–2 working papers (CC-BY-4.0), 4-zone disclosure policy, theorem accounting, and falsified boundaries
-- [Breakthroughs, Progress & 7 Verified Findings (EN)](https://oriented-cells-site.oriented-cells.workers.dev/progress.html): Compact recent milestones, lossless history archive, and 7 double-gated findings
+- [Breakthroughs, Progress & Verified Findings (EN)](https://oriented-cells-site.oriented-cells.workers.dev/progress.html): Compact recent milestones, lossless history archive, and double-gated findings
 - [Support, Identity & Filtered Contact (EN)](https://oriented-cells-site.oriented-cells.workers.dev/support.html): Pseudonymous identity, passive low-cognitive-load support model, and 3-layer feedback policy
 - [Czech Edition / Česká verze (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/): Pure Czech site mirror + [Czech AI Guide](https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt)
 - [Full Single-File Markdown Overview](https://oriented-cells-site.oriented-cells.workers.dev/llms-full.txt): Complete self-contained text summary of the entire public site
@@ -53,8 +53,9 @@
 - [data/metrics.json](https://oriented-cells-site.oriented-cells.workers.dev/data/metrics.json): Canonical counts, versions, and sync metadata
 - [data/papers.json](https://oriented-cells-site.oriented-cells.workers.dev/data/papers.json): Open paper catalog with SHA-256 hashes and BibTeX
 - [data/demos.json](https://oriented-cells-site.oriented-cells.workers.dev/data/demos.json): SHA-256 manifest of all 6 raw demo artifacts (incl. Lean 4 cert)
-- [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json): 6 active tracks and 7 daily-dated milestones (recent + archived)
-- [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json): 7 double-gated verified findings & database curation items
+- [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json): Active tracks and daily-dated milestones (recent + archived)
+- [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json): Double-gated verified findings & database curation items
+- [data/diagrams.json](https://oriented-cells-site.oriented-cells.workers.dev/data/diagrams.json): Declarative EN/CZ source for all 5 CSP-clean SVG web diagrams
 - [data/links.json](https://oriented-cells-site.oriented-cells.workers.dev/data/links.json): Official repository and contact links
 - [data/audio-summaries.json](https://oriented-cells-site.oriented-cells.workers.dev/data/audio-summaries.json): Synchronized EN/CZ spoken summaries for all 16 public pages (Web Speech API reader)
 - [sitemap.xml](https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml): Full bilingual XML sitemap (32 EN+CZ URLs with hreflang)

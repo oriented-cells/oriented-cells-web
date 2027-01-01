@@ -49,6 +49,7 @@ class SiteHTMLInspector(HTMLParser):
         self.visible_text_parts: List[str] = []
         self.has_glossary = False
         self.has_reader_root = False
+        self.has_reader_noscript = False
         self.reader_page_id = ""
         self.reader_lang = ""
 
@@ -57,6 +58,7 @@ class SiteHTMLInspector(HTMLParser):
         self._depth = 0
         self._in_hero_depth = 0
         self._in_hero_actions_depth = 0
+        self._in_reader_root_depth = 0
         self._in_non_visible = 0
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, str | None]]) -> None:
@@ -90,6 +92,11 @@ class SiteHTMLInspector(HTMLParser):
             self.has_reader_root = True
             self.reader_page_id = attr_map.get("data-page-id", "")
             self.reader_lang = attr_map.get("data-reader-lang", "")
+            if self._in_reader_root_depth == 0:
+                self._in_reader_root_depth = self._depth
+
+        if self._in_reader_root_depth > 0 and tl == "noscript":
+            self.has_reader_noscript = True
 
         if tl == "section" and "hero" in cls_tokens and self._in_hero_depth == 0:
             self._in_hero_depth = self._depth
@@ -187,6 +194,8 @@ class SiteHTMLInspector(HTMLParser):
             self._in_hero_actions_depth = 0
         if self._in_hero_depth == self._depth:
             self._in_hero_depth = 0
+        if self._in_reader_root_depth == self._depth:
+            self._in_reader_root_depth = 0
         while self._metric_stack and self._metric_stack[-1][0] == self._depth:
             _, key, buf = self._metric_stack.pop()
             text = " ".join("".join(buf).split())
@@ -398,10 +407,11 @@ def check_html_and_assets(
             if inspector.svg_diagram_count < 2:
                 errors.append(f"{page}: expected >= 2 inline SVG diagrams, found {inspector.svg_diagram_count}")
 
-    # Verify every internal link and anchor target relative to each page's directory
+    # Verify every internal link and anchor target relative to each page's directory (AF48-10 symlink-safe)
     from pathlib import Path  # noqa: PLC0415
 
-    target_is_file_cache: Dict[str, bool] = {}
+    web_root_resolved = web_root.resolve()
+    target_is_file_cache: Dict[Path, bool] = {}
     for page, inspector in inspectors.items():
         page_dir = (web_root / page).parent
         for ref_attr, raw_target in inspector.links:
@@ -412,16 +422,16 @@ def check_html_and_assets(
                 if frag and frag not in inspector.ids:
                     errors.append(f"{page}: broken same-page anchor '#{frag}'")
                 continue
-            resolved_path = os.path.normpath(os.path.join(str(page_dir), target_file))
+            resolved_path = (page_dir / target_file).resolve()
             exists_ok = target_is_file_cache.get(resolved_path)
             if exists_ok is None:
-                exists_ok = os.path.isfile(resolved_path)
+                exists_ok = resolved_path.is_file()
                 target_is_file_cache[resolved_path] = exists_ok
             if not exists_ok:
                 errors.append(f"{page}: broken relative {ref_attr}='{raw_target}'")
                 continue
             try:
-                rel_target = Path(resolved_path).relative_to(web_root).as_posix()
+                rel_target = resolved_path.relative_to(web_root_resolved).as_posix()
             except ValueError:
                 errors.append(f"{page}: relative {ref_attr}='{raw_target}' escapes web root")
                 continue
@@ -613,6 +623,19 @@ def check_reader_gate(
             "audio-summaries.json",
             "reader-speaking",
             "pagehide",
+            "document.readyState",
+            "Messenger",
+            "Instagram",
+            "2500",
+            "onstart",
+            "Copy link",
+            "Zkopírovat odkaz",
+            "Link copied!",
+            "Odkaz zkopírován!",
+            "navigator.clipboard",
+            "data-reader-browser-notice",
+            "data-reader-copy-link",
+            "Chrome, Safari, Edge",
         ):
             if tok not in js_txt:
                 fail(f"assets/reader.js missing required token '{tok}'")
@@ -621,9 +644,18 @@ def check_reader_gate(
     css_path = web_root / "assets" / "style.css"
     if css_path.is_file():
         css_txt = css_path.read_text(encoding="utf-8")
-        for marker in (".reader-bar-wrap", ".reader-panel", ".reader-speaking"):
+        for marker in (
+            ".reader-bar-wrap",
+            ".reader-panel",
+            ".reader-speaking",
+            ".reader-browser-notice",
+            ".reader-noscript",
+            ".sr-only",
+            ".dg-figure",
+            ".dg-svg",
+        ):
             if marker not in css_txt:
-                fail(f"assets/style.css missing reader rule '{marker}'")
+                fail(f"assets/style.css missing reader/diagram rule '{marker}'")
 
     # 3. Validate data/audio-summaries.json
     summaries_path = web_root / "data" / "audio-summaries.json"
@@ -700,6 +732,8 @@ def check_reader_gate(
                 fail(f"{page}: data-page-id='{insp.reader_page_id}' != '{base_page}'")
             if insp.reader_lang != expected_lang:
                 fail(f"{page}: data-reader-lang='{insp.reader_lang}' != '{expected_lang}'")
+            if not insp.has_reader_noscript:
+                fail(f"{page}: missing <noscript> audio reader notice inside [data-reader-root]")
 
     insp_404 = inspectors.get("404.html")
     if insp_404 is not None and insp_404.has_reader_root:

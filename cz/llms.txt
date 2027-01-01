@@ -16,7 +16,7 @@
 - [Katalog nástrojů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html): Přesná aritmetika 9 živých MIT repozitářů a výzkumných balíků
 - [Galerie 5 živých ukázek (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html): 5 reprodukovatelných výstupů se SHA-256 + stažitelný `< 0,72 s` Lean 4 důkaz
 - [Výzkum a 4 otevřené studie (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/research.html): 4 vědecké práce Zóny 1–2 (CC-BY-4.0), 4-zónová politika, rozpad vět a vyvrácené hranice
-- [Průlomy, postup a 7 ověřených nálezů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/progress.html): Kompaktní milníky, bezeztrátový archiv a 7 dvojitě prověřených nálezů
+- [Průlomy, postup a ověřené nálezy (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/progress.html): Kompaktní milníky, bezeztrátový archiv a dvojitě prověřené nálezy
 - [Podpora, identita a kontakt (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/support.html): Pseudonymní identita, pasivní podpora bez SLA a 3-vrstvá filtrace zpětné vazby
 
 ## Čtyři otevřené vědecké studie Zóny 1–2 (CC-BY-4.0)
@@ -38,7 +38,7 @@
 
 - [Hlavní AI průvodce (EN llms.txt)](https://oriented-cells-site.oriented-cells.workers.dev/llms.txt)
 - [Kompletní jedno-souborový Markdown přehled (llms-full.txt)](https://oriented-cells-site.oriented-cells.workers.dev/llms-full.txt)
-- [data/metrics.json](https://oriented-cells-site.oriented-cells.workers.dev/data/metrics.json) · [data/papers.json](https://oriented-cells-site.oriented-cells.workers.dev/data/papers.json) · [data/demos.json](https://oriented-cells-site.oriented-cells.workers.dev/data/demos.json) · [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json) · [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json) · [sitemap.xml](https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml)
+- [data/metrics.json](https://oriented-cells-site.oriented-cells.workers.dev/data/metrics.json) · [data/papers.json](https://oriented-cells-site.oriented-cells.workers.dev/data/papers.json) · [data/demos.json](https://oriented-cells-site.oriented-cells.workers.dev/data/demos.json) · [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json) · [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json) · [data/diagrams.json](https://oriented-cells-site.oriented-cells.workers.dev/data/diagrams.json) · [sitemap.xml](https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml)
 
 ## Povinné hranice bezpečnosti a interpretace
 

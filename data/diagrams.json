@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.0",
+  "project_name": "OrientedCells",
+  "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
+  "sync_commit": "fccb93b",
+  "sync_date": "2027-01-01",
+  "supported_layouts": [
+    "flow",
+    "cycle",
+    "layers",
+    "compare"
+  ],
+  "diagrams": [
+    {
+      "id": "index-axioms-to-tools",
+      "page": "index.html",
+      "layout": "flow",
+      "en": {
+        "title": "From 5 Simple Rules to Verified Science Tools",
+        "desc": "Four-step pipeline showing how OrientedCells connects five local integer axioms A1-A5 and a 3D deterministic lattice to machine-checked Lean 4 proofs and practical 0-float scientific tools.",
+        "caption": "Architecture overview: public mathematical libraries and 0-float tools deliver standalone verified value today while broader physical hypotheses remain openly testable.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. FIVE AXIOMS (A1-A5)",
+            "heading": "Minimal Local Rules",
+            "lines": [
+              "Exact integer conservation",
+              "3D cubic lattice, zero RNG"
+            ],
+            "footer": "ΔM = 0 · 0 RNG"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "2. 3D DETERMINISTIC WORLD",
+            "heading": "Exact Mechanics",
+            "lines": [
+              "No floating-point drift",
+              "Open envelopes & loops"
+            ],
+            "footer": "100% reproducible"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "3. LEAN 4 MACHINE PROOFS",
+            "heading": "Formal Verification",
+            "lines": [
+              "Compiler-checked theorems",
+              "Zero sorry, zero handwaving"
+            ],
+            "footer": "405 public MIT theorems"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "4. 0-FLOAT EXACT TOOLS",
+            "heading": "Useful Science Today",
+            "lines": [
+              "Exact integer data audits",
+              "Runs on ordinary laptops"
+            ],
+            "footer": "0-float · 0 dependencies"
+          }
+        ],
+        "banner": {
+          "tone": "teal",
+          "title": "Independent Value Guarantee",
+          "sub": "Public math libraries & 0-float tools stand on standalone proofs even while broader physics hypotheses stay open."
+        }
+      },
+      "cz": {
+        "title": "Od 5 jednoduchých pravidel k ověřeným nástrojům",
+        "desc": "Čtyřkrokové schéma ukazující cestu od pěti lokálních celočíselných axiomů A1-A5 a 3D deterministického světa přes strojové důkazy Lean 4 k praktickým 0-float vědeckým nástrojům.",
+        "caption": "Přehled architektury: veřejné matematické knihovny a 0-float nástroje přinášejí samostatný ověřený užitek už dnes, zatímco širší fyzikální domněnka zůstává otevřeně testovatelná.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. PĚT AXIOMŮ (A1-A5)",
+            "heading": "Minimální pravidla",
+            "lines": [
+              "Přesné zachování v celých číslech",
+              "3D krychlová mřížka, 0 RNG"
+            ],
+            "footer": "ΔM = 0 · 0 RNG"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "2. 3D DETERMINISTICKÝ SVĚT",
+            "heading": "Přesná mechanika",
+            "lines": [
+              "Žádný skrytý drift zaokrouhlení",
+              "Otevřené obálky a smyčky"
+            ],
+            "footer": "100 % reprodukovatelné"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "3. STROJOVÉ DŮKAZY LEAN 4",
+            "heading": "Formální ověření",
+            "lines": [
+              "Každou větu ověří kompilátor",
+              "0 sorry, 0 neověřených skoků"
+            ],
+            "footer": "405 veřejných MIT vět"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "4. 0-FLOAT VĚDECKÉ NÁSTROJE",
+            "heading": "Užitek už dnes",
+            "lines": [
+              "Přesné celočíselné audity dat",
+              "Běží na běžném notebooku"
+            ],
+            "footer": "0-float · 0 závislostí"
+          }
+        ],
+        "banner": {
+          "tone": "teal",
+          "title": "Garance nezávislého užitku",
+          "sub": "Veřejné knihovny a 0-float nástroje stojí na vlastních důkazech i při otevřené širší fyzikální domněnce."
+        }
+      }
+    },
+    {
+      "id": "principles-tetrad",
+      "page": "principles.html",
+      "layout": "cycle",
+      "en": {
+        "title": "Thermodynamic Tetrad: Motivation, Utility, Will, and Intelligence",
+        "desc": "Closed four-stage feedback cycle connecting Motivation (landscape direction), Utility (usable net exergy gain), Will with Self-vs-World Comparator (efference copy), and Intelligence (long-term efficiency below overload rho < 0.35).",
+        "caption": "Boundary note: this thermodynamic tetrad models adaptive action and value transfer in conserved networks; it does not claim to exhaust human consciousness, emotion, or social psychology.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. MOTIVATION",
+            "heading": "Landscape: Where",
+            "lines": [
+              "Tilted energy landscape",
+              "Attractors (↑) & repulsors (↓)"
+            ],
+            "footer": "broken symmetry = direction"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "2. UTILITY (EXERGY)",
+            "heading": "Usable Net Gain",
+            "lines": [
+              "Gain for specific receiver",
+              "minus E_in + λ·Q_waste"
+            ],
+            "footer": "ΔE_net > 0 · 0 manipulation"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "3. WILL + COMPARATOR",
+            "heading": "Directed Action: How",
+            "lines": [
+              "Separates self vs. world",
+              "efference copy feedback"
+            ],
+            "footer": "NO-COMPARATOR < NO-WILL"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "4. INTELLIGENCE",
+            "heading": "Long-Term Efficiency",
+            "lines": [
+              "Sustained net-positive return",
+              "per energy & waste budget"
+            ],
+            "footer": "I_eff = H_eff / (E_in + λQ)"
+          }
+        ],
+        "feedback": {
+          "title": "Long-Term Feedback Loop (efference copy)",
+          "sub": "Extends horizon, cuts future load & exports excess (ρ < 0.35)"
+        }
+      },
+      "cz": {
+        "title": "Termodynamická čtveřice: Motivace, Užitek, Vůle a Inteligence",
+        "desc": "Uzavřený čtyřkrokový zpětnovazební cyklus propojující Motivaci (směr krajiny), Užitek (využitelný čistý zisk exergie), Vůli s komparátorem sebe vs. světa (efference copy) a Inteligenci (dlouhodobou účinnost pod prahem zahlcení rho < 0,35).",
+        "caption": "Poctivá hranice: tato termodynamická čtveřice popisuje adaptivní jednání a přenos užitku v zachovaných sítích — netvrdí, že vyčerpává lidské vědomí, emoce či společenskou psychologii.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. MOTIVACE",
+            "heading": "Krajina: kam",
+            "lines": [
+              "Naklonění krajiny obálky",
+              "Atraktory (↑) a repulzory (↓)"
+            ],
+            "footer": "zlomení symetrie = směr"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "2. UŽITEK (EXERGIE)",
+            "heading": "Využitelný čistý zisk",
+            "lines": [
+              "Přínos pro příjemce Ω",
+              "minus E_in + λ·Q_waste"
+            ],
+            "footer": "ΔE_net > 0 · 0 manipulace"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "3. VŮLE + KOMPARÁTOR",
+            "heading": "Směřovaný zásah: jak",
+            "lines": [
+              "Odděluje sebe vs. svět",
+              "zpětná vazba efference copy"
+            ],
+            "footer": "NO-COMPARATOR < NO-WILL"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "4. INTELIGENCE",
+            "heading": "Dlouhodobá účinnost",
+            "lines": [
+              "Trvale kladný čistý užitek",
+              "na jednotku energie a odpadu"
+            ],
+            "footer": "I_eff = H_eff / (E_in + λQ)"
+          }
+        ],
+        "feedback": {
+          "title": "Dlouhodobá zpětná vazba (efference copy)",
+          "sub": "Prodlužuje horizont, snižuje zátěž a odvádí přebytek (ρ < 0,35)"
+        }
+      }
+    },
+    {
+      "id": "principles-open-vs-closed",
+      "page": "principles.html",
+      "layout": "compare",
+      "en": {
+        "title": "Open vs. Closed Envelope and Overload Threshold (ρ < 0.35)",
+        "desc": "Side-by-side comparison showing why a strictly closed conserved envelope stalls and jams once load reaches rho >= 0.35, whereas an open envelope with excess export and WAKE-to-SLEEP consolidation adapts sustainably.",
+        "caption": "Stability boundary: static zero-flux structures win in fixed calm regimes, while adaptive learning and repair require an open exhaust boundary kept below the jamming threshold (ρ < 0.35).",
+        "columns": [
+          {
+            "tone": "limit",
+            "eyebrow": "CLOSED ENVELOPE · CLOSED-SINK",
+            "heading": "Stagnation & Jamming (ρ ≥ 0.35)",
+            "items": [
+              {
+                "label": "Zero excess export:",
+                "detail": "conserved waste pressure builds inside the boundary"
+              },
+              {
+                "label": "Memory lock-in:",
+                "detail": "cannot permanently overwrite or reset internal state"
+              },
+              {
+                "label": "Abrupt brittle cliff:",
+                "detail": "freezes in congestion once load crosses ρ ≥ 0.35"
+              }
+            ],
+            "footer": "I_active = 0 · brittle under drift"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "OPEN ENVELOPE · ACTIVE SINK",
+            "heading": "Adaptive Growth (ρ < 0.35)",
+            "items": [
+              {
+                "label": "Continuous export:",
+                "detail": "excess pressure leaves cleanly across open boundary"
+              },
+              {
+                "label": "WAKE → SLEEP cycle:",
+                "detail": "live working memory stays lean; history archived losslessly"
+              },
+              {
+                "label": "Sustained net gain:",
+                "detail": "self-repair & learning maintain ΔE_net > 0 over time"
+              }
+            ],
+            "footer": "ρ < 0.35 · ΔE_net > 0 · lossless archive"
+          }
+        ],
+        "bridge": {
+          "title": "Engineering Rule: Match Regime to Environment",
+          "sub": "Use static zero-flux certifiers where rules are fixed; use open export + WAKE → SLEEP wherever inputs drift."
+        }
+      },
+      "cz": {
+        "title": "Otevřená vs. uzavřená obálka a práh zahlcení (ρ < 0,35)",
+        "desc": "Srovnání dvou sloupců ukazující, proč uzavřená zachovaná obálka bez odvodu přebytků ustrne a zamrzne při zahlcení rho >= 0,35, zatímco otevřená obálka s odvodem odpadu a cyklem WAKE-SLEEP dlouhodobě roste.",
+        "caption": "Hranice stability: statické bezprůtokové struktury vítězí v neměnném prostředí, zatímco adaptivní učení a oprava vyžadují otevřený odvod přebytků pod prahem zahlcení (ρ < 0,35).",
+        "columns": [
+          {
+            "tone": "limit",
+            "eyebrow": "UZAVŘENÁ OBÁLKA · CLOSED-SINK",
+            "heading": "Stagnace a zahlcení (ρ ≥ 0,35)",
+            "items": [
+              {
+                "label": "Nulový odvod odpadu:",
+                "detail": "zachovaný přetlak se hromadí uvnitř hranice"
+              },
+              {
+                "label": "Zámek paměti:",
+                "detail": "nelze trvale přepsat ani vyčistit vnitřní stav"
+              },
+              {
+                "label": "Křehký zlom:",
+                "detail": "při překročení ρ ≥ 0,35 soustava zamrzne v zácpě"
+              }
+            ],
+            "footer": "I_active = 0 · křehká při změně podmínek"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "OTEVŘENÁ OBÁLKA · AKTIVNÍ ODVOD",
+            "heading": "Adaptivní růst (ρ < 0,35)",
+            "items": [
+              {
+                "label": "Průběžný odvod:",
+                "detail": "přebytečný tlak odchází čistě přes otevřenou hranici"
+              },
+              {
+                "label": "Cyklus WAKE → SLEEP:",
+                "detail": "živá paměť zůstává štíhlá, historie v bezeztrátovém archivu"
+              },
+              {
+                "label": "Trvalý čistý zisk:",
+                "detail": "sebeoprava a učení drží dlouhodobě ΔE_net > 0"
+              }
+            ],
+            "footer": "ρ < 0,35 · ΔE_net > 0 · bezeztrátový archiv"
+          }
+        ],
+        "bridge": {
+          "title": "Inženýrské pravidlo: Volte režim podle prostředí",
+          "sub": "Statické certifikátory pro pevná pravidla; otevřený odvod + WAKE → SLEEP všude tam, kde se vstupy mění."
+        }
+      }
+    },
+    {
+      "id": "principles-communication",
+      "page": "principles.html",
+      "layout": "layers",
+      "en": {
+        "title": "Thermodynamics of Communication Across Two Envelopes",
+        "desc": "Layered diagram from Envelope A (sender) across Shared Ground and three channel boundaries (Activation Barrier, Channel Jamming rho >= 0.35, Specialization) to Envelope B (receiver black box) with an observable InverseUnpack feedback loop.",
+        "caption": "Communication between two specialized envelopes succeeds by lowering activation barriers, pacing below jamming, respecting specialization, and updating revocable black-box models purely from observable feedback.",
+        "left": {
+          "tone": "accent",
+          "eyebrow": "ENVELOPE A (M_Ω1)",
+          "heading": "Sender & Compression",
+          "lines": [
+            "Words = compressed nodes",
+            "Strips domain jargon",
+            "Tailored curriculum"
+          ],
+          "footer": "dynamic model of B"
+        },
+        "center": {
+          "eyebrow": "SHARED GROUND · 3 CHANNEL BOUNDARIES",
+          "layers": [
+            {
+              "tone": "muted",
+              "label": "1. Activation Barrier:",
+              "detail": "step down to shared base, never force"
+            },
+            {
+              "tone": "hyp",
+              "label": "2. Channel Jamming (ρ ≥ 0.35):",
+              "detail": "pace, batch & WAKE → SLEEP"
+            },
+            {
+              "tone": "proven",
+              "label": "3. Specialization (↑ / ↓):",
+              "detail": "align with attractor, respect repulsor"
+            }
+          ]
+        },
+        "right": {
+          "tone": "teal",
+          "eyebrow": "ENVELOPE B (M_Ω2)",
+          "heading": "Receiver (Black Box)",
+          "lines": [
+            "Selective membrane ∂Ω₂",
+            "Own Attractor (↑) / Repulsor (↓)",
+            "Interior never fully visible"
+          ],
+          "footer": "InverseUnpack limit"
+        },
+        "feedback": {
+          "title": "4. Dynamic Model of Unknown Envelope (InverseUnpack)",
+          "sub": "refine from observable reactions → lower friction (ΔE_net > 0) · 0 manipulation"
+        }
+      },
+      "cz": {
+        "title": "Termodynamika komunikace mezi dvěma obálkami",
+        "desc": "Vrstvený diagram od Obálky A (odesílatel) přes Společné dno a tři hranice kanálu (Aktivační bariéra, Přetlak rho >= 0,35, Specializace) k Obálce B (příjemce jako černá skříňka) se zpětnou vazbou InverseUnpack bez manipulace.",
+        "caption": "Komunikace mezi dvěma specializovanými obálkami funguje snížením aktivační bariéry, dávkováním pod prahem zácpy, respektem ke specializaci a revidovatelným modelem cizí obálky čistě z pozorovatelných reakcí.",
+        "left": {
+          "tone": "accent",
+          "eyebrow": "OBÁLKA A (M_Ω1)",
+          "heading": "Odesílatel a komprese",
+          "lines": [
+            "Slova = kompresní uzly",
+            "Odstraňuje oborový šum",
+            "Volí kurikulum na míru"
+          ],
+          "footer": "dynamický model B"
+        },
+        "center": {
+          "eyebrow": "SPOLEČNÉ DNO · 3 HRANICE KANÁLU",
+          "layers": [
+            {
+              "tone": "muted",
+              "label": "1. Aktivační bariéra:",
+              "detail": "sestup na společné dno, nikdy silou"
+            },
+            {
+              "tone": "hyp",
+              "label": "2. Přetlak (ρ ≥ 0,35):",
+              "detail": "dávkování, struktura a WAKE → SLEEP"
+            },
+            {
+              "tone": "proven",
+              "label": "3. Specializace (↑ / ↓):",
+              "detail": "sladit s atraktorem, ctít repulzor"
+            }
+          ]
+        },
+        "right": {
+          "tone": "teal",
+          "eyebrow": "OBÁLKA B (M_Ω2)",
+          "heading": "Příjemce (černá skříňka)",
+          "lines": [
+            "Selektivní membrána ∂Ω₂",
+            "Vlastní Atraktor (↑) / Repulzor (↓)",
+            "Vnitřek není nikdy zcela vidět"
+          ],
+          "footer": "hranice InverseUnpack"
+        },
+        "feedback": {
+          "title": "4. Dynamický model cizí obálky (InverseUnpack)",
+          "sub": "zpřesňování z pozorovatelných reakcí → nižší tření (ΔE_net > 0) · 0 manipulace"
+        }
+      }
+    },
+    {
+      "id": "tools-proof-pipeline",
+      "page": "tools.html",
+      "layout": "flow",
+      "en": {
+        "title": "How a Verified Proof Is Built Without Black Boxes",
+        "desc": "Four-stage verification pipeline: zero-RNG deterministic input, 0-float exact integer computation emitting witnesses, independent zero-Mathlib Lean 4 kernel checking, and publicly reproducible SHA-256 outputs.",
+        "caption": "Zero-trust verification pipeline: computation and proof checking are cleanly separated so anyone can independently re-verify every certificate offline in under two seconds.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. ZERO-RNG INPUT",
+            "heading": "Deterministic Data",
+            "lines": [
+              "Exact integer/rational data",
+              "No Monte Carlo seed luck"
+            ],
+            "footer": "0 RNG · bit-exact"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "2. 0-FLOAT COMPUTATION",
+            "heading": "Exact Integer Core",
+            "lines": [
+              "Zero rounding drift",
+              "Emits checkable witnesses"
+            ],
+            "footer": "0-float · Python stdlib"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "3. LEAN 4 PROOF CHECK",
+            "heading": "Independent Kernel",
+            "lines": [
+              "Zero-Mathlib verifier",
+              "Rejects 52/52 forged proofs"
+            ],
+            "footer": "0 sorry · < 2 s build"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "4. PUBLIC OUTPUT",
+            "heading": "Verifiable Artifact",
+            "lines": [
+              "SHA-256 + replayable log",
+              "Re-check locally offline"
+            ],
+            "footer": "MIT · 0 black boxes"
+          }
+        ],
+        "banner": {
+          "tone": "proven",
+          "title": "No Silent Black Boxes — Independent Offline Audit",
+          "sub": "A third party verifies the certificate directly against the Lean 4 kernel without trusting the search solver."
+        }
+      },
+      "cz": {
+        "title": "Jak vzniká ověřený důkaz bez černých skříněk",
+        "desc": "Čtyřkroková ověřovací pipeline: 0 RNG deterministický vstup, 0-float celočíselný výpočet s důkazovým svědkem, nezávislé jádro Lean 4 bez Mathlib a veřejně reprodukovatelný výstup se SHA-256 otiskem.",
+        "caption": "Ověřovací pipeline bez slepé důvěry: výpočet a kontrola důkazu jsou přísně oddělené, takže kdokoliv může každý certifikát nezávisle ověřit offline za necelé dvě sekundy.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. 0 RNG VSTUP",
+            "heading": "Deterministická data",
+            "lines": [
+              "Přesná celočíselná data",
+              "Žádná náhoda ani seedy"
+            ],
+            "footer": "0 RNG · bitově přesné"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "2. 0-FLOAT VÝPOČET",
+            "heading": "Celočíselné jádro",
+            "lines": [
+              "Nulový drift zaokrouhlení",
+              "Vydá ověřitelného svědka"
+            ],
+            "footer": "0-float · Python stdlib"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "3. NEZÁVISLÝ LEAN 4",
+            "heading": "Strojový certifikátor",
+            "lines": [
+              "Zero-Mathlib jádro ověří důkaz",
+              "Zamítne 52/52 padělků"
+            ],
+            "footer": "0 sorry · build < 2 s"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "4. VEŘEJNÝ VÝSTUP",
+            "heading": "Ověřitelný artefakt",
+            "lines": [
+              "SHA-256 a přehratelný log",
+              "Lokální kontrola offline"
+            ],
+            "footer": "MIT · 0 černých skříněk"
+          }
+        ],
+        "banner": {
+          "tone": "proven",
+          "title": "Žádné černé skříňky — nezávislý offline audit",
+          "sub": "Třetí strana ověří certifikát přímo jádrem Lean 4, aniž by musela věřit výpočetnímu programu."
+        }
+      }
+    }
+  ]
+}

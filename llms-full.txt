@@ -87,7 +87,7 @@ Empirical ground-truth check on public human archives (**NOT MEDICAL ADVICE**): 
 
 ---
 
-## 5. Seven Double-Gated Verified Findings & Curation (`/progress.html#verified-findings`)
+## 5. 8 Double-Gated Verified Findings & Curation (`/progress.html#verified-findings`)
 
 - **Human-GEM v2.2.0 Data Curation (4 Reproducible Issues):** 4 curated items: GBGT1 pseudogene (R_MAR08198, PMID:23255552), monomeric Class II PI3K AND-clauses across 5 reactions (PIK3C2A and PIK3C2B, PMID:34857952), monomeric CYP4F2 and CYP4F3 in R_MAR05427, and max_den = 25,000,000 in R_MAR12140. — [DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a polite, self-contained MRE package for SysBioChalmers/Human-GEM maintainers (reviewed by a human before submission).
 - **SynLethDB 3.0 Citation & Label Curation (985 Rows):** 985 Decipher rows in Human.SL.detailed.tsv (Zenodo 22843223) store truncated pubmed_id = 3965078 (an unrelated 1985 Cancer article) instead of PMID:24150940 (PMC3965078), alongside 38.8% (14,708 / 37,943) non-experimental predictions. — [DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a reproducible citation-hygiene MRE for SynLethDB 3.0 maintainers (zero clinical claims; human-reviewed before submission).

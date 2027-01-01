@@ -9,9 +9,9 @@
   <meta name="description" content="Katalog 9 živých otevřených MIT repozitářů na GitHubu (5 samostatných knihoven v Lean 4 se 405 veřejně ověřitelnými větami + 4 bez-závislostní Python nástroje) a dalších výzkumných balíků.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script src="../assets/theme-init.js?v=34ff1aa1"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=d59515b6">
+  <link rel="stylesheet" href="../assets/style.css?v=8426a5d8">
   <script src="../assets/app.js?v=d747484b" defer></script>
-  <script src="../assets/reader.js?v=f718f428" defer></script>
+  <script src="../assets/reader.js?v=70b7280a" defer></script>
   <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html">
   <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/tools.html">
   <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html">
@@ -100,6 +100,7 @@
             <span data-reader-toggle-label>Poslechnout stránku</span>
             <span class="reader-meta-hint">Souhrn i celá stránka · 0,75×–3,0×</span>
           </button>
+          <noscript><p class="reader-noscript">Vestavěný audio přehrávač (0,75×–3,0×) je k dispozici při zapnutém JavaScriptu v podporovaném prohlížeči (Chrome, Safari, Edge nebo Firefox).</p></noscript>
           <div class="reader-panel is-hidden" id="reader-panel" data-reader-panel hidden></div>
         </div>
       </div>
@@ -153,6 +154,52 @@
             Legenda katalogových kódů: <code>M3</code> označuje samostatnou knihovnu v Lean 4 bez Mathlib; <code>A3</code> (<code>K-XX</code>) označuje ověřený deterministický nástroj v Pythonu bez vnějších běhových závislostí.
           </p>
         </div>
+
+        <figure class="diagram-frame dg-figure" data-diagram-id="tools-proof-pipeline" data-diagram-layout="flow">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 278" role="img" aria-labelledby="dg-tools-proof-pipeline-cz-title dg-tools-proof-pipeline-cz-desc">
+    <title id="dg-tools-proof-pipeline-cz-title">Jak vzniká ověřený důkaz bez černých skříněk</title>
+    <desc id="dg-tools-proof-pipeline-cz-desc">Čtyřkroková ověřovací pipeline: 0 RNG deterministický vstup, 0-float celočíselný výpočet s důkazovým svědkem, nezávislé jádro Lean 4 bez Mathlib a veřejně reprodukovatelný výstup se SHA-256 otiskem.</desc>
+    <defs>
+      <marker id="dg-tools-proof-pipeline-cz-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" class="dg-marker-fill"/>
+      </marker>
+    </defs>
+    <rect x="13" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-accent"/>
+    <text x="114" y="40" text-anchor="middle" class="dg-eyebrow dg-text-accent">1. 0 RNG VSTUP</text>
+    <text x="114" y="64" text-anchor="middle" class="dg-title">Deterministická data</text>
+    <text x="114" y="90" text-anchor="middle" class="dg-body">Přesná celočíselná data</text>
+    <text x="114" y="111" text-anchor="middle" class="dg-body">Žádná náhoda ani seedy</text>
+    <text x="114" y="169" text-anchor="middle" class="dg-code dg-text-accent">0 RNG · bitově přesné</text>
+    <line x1="215" y1="99" x2="234" y2="99" class="dg-arrow" marker-end="url(#dg-tools-proof-pipeline-cz-arrow)"/>
+    <rect x="237" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-teal"/>
+    <text x="338" y="40" text-anchor="middle" class="dg-eyebrow dg-text-teal">2. 0-FLOAT VÝPOČET</text>
+    <text x="338" y="64" text-anchor="middle" class="dg-title">Celočíselné jádro</text>
+    <text x="338" y="90" text-anchor="middle" class="dg-body">Nulový drift zaokrouhlení</text>
+    <text x="338" y="111" text-anchor="middle" class="dg-body">Vydá ověřitelného svědka</text>
+    <text x="338" y="169" text-anchor="middle" class="dg-code dg-text-teal">0-float · Python stdlib</text>
+    <line x1="439" y1="99" x2="458" y2="99" class="dg-arrow" marker-end="url(#dg-tools-proof-pipeline-cz-arrow)"/>
+    <rect x="461" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-proven"/>
+    <text x="562" y="40" text-anchor="middle" class="dg-eyebrow dg-text-proven">3. NEZÁVISLÝ LEAN 4</text>
+    <text x="562" y="64" text-anchor="middle" class="dg-title">Strojový certifikátor</text>
+    <text x="562" y="90" text-anchor="middle" class="dg-body">
+      <tspan x="562" dy="0">Zero-Mathlib jádro ověří</tspan>
+      <tspan x="562" dy="16">důkaz</tspan>
+    </text>
+    <text x="562" y="127" text-anchor="middle" class="dg-body">Zamítne 52/52 padělků</text>
+    <text x="562" y="169" text-anchor="middle" class="dg-code dg-text-proven">0 sorry · build &lt; 2 s</text>
+    <line x1="663" y1="99" x2="682" y2="99" class="dg-arrow" marker-end="url(#dg-tools-proof-pipeline-cz-arrow)"/>
+    <rect x="685" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-hyp"/>
+    <text x="786" y="40" text-anchor="middle" class="dg-eyebrow dg-text-hyp">4. VEŘEJNÝ VÝSTUP</text>
+    <text x="786" y="64" text-anchor="middle" class="dg-title">Ověřitelný artefakt</text>
+    <text x="786" y="90" text-anchor="middle" class="dg-body">SHA-256 a přehratelný log</text>
+    <text x="786" y="111" text-anchor="middle" class="dg-body">Lokální kontrola offline</text>
+    <text x="786" y="169" text-anchor="middle" class="dg-code dg-text-hyp">MIT · 0 černých skříněk</text>
+    <rect x="13" y="201" width="874" height="63" rx="10" class="dg-subbox dg-tone-proven"/>
+    <text x="450" y="223" text-anchor="middle" class="dg-pill-title dg-text-proven">Žádné černé skříňky — nezávislý offline audit</text>
+    <text x="450" y="242" text-anchor="middle" class="dg-body">Třetí strana ověří certifikát přímo jádrem Lean 4, aniž by musela věřit výpočetnímu programu.</text>
+  </svg>
+  <figcaption class="diagram-caption">Ověřovací pipeline bez slepé důvěry: výpočet a kontrola důkazu jsou přísně oddělené, takže kdokoliv může každý certifikát nezávisle ověřit offline za necelé dvě sekundy.</figcaption>
+</figure>
 
         <div class="grid-3" id="m3-libs">
           <div class="card card-tool">

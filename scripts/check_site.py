@@ -59,6 +59,7 @@ def main(argv: List[str] | None = None) -> int:
         check_papers_gate,
         check_progress_json,
     )
+    from _check_diagrams import check_diagrams_gate  # noqa: PLC0415
     from _check_firewalls import (  # noqa: PLC0415
         REQUIRED_HTML_PAGES,
         REQUIRED_HTTP_PATHS,
@@ -99,6 +100,9 @@ def main(argv: List[str] | None = None) -> int:
     ai_ok = check_ai_agent_files(web_root, metrics_data, links_mode, links_data, errors)
     html_stats = check_html_and_assets(web_root, metric_values, links_mode, links_data, errors)
     reader_ok = check_reader_gate(web_root, metrics_data, html_stats["inspectors"], errors)
+    diagrams_ok, diagrams_count = check_diagrams_gate(
+        web_root, audit_root, is_monorepo, metrics_data, errors, text_cache=text_cache
+    )
     term_errors = check_terminology_and_jargon(
         web_root, audit_root, is_monorepo, html_stats["inspectors"], errors, text_cache=text_cache
     )
@@ -121,7 +125,7 @@ def main(argv: List[str] | None = None) -> int:
         missing_audio = [n for n in req_audio if not (audio_dir / n).is_file()]
         for mn in missing_audio:
             errors.append(f"AUDIO_FIREWALL: missing required monorepo audio script audio/{mn}")
-        audio_err = bool(missing_audio) or any(re.search(r"audio[/\]", err) is not None for err in errors)
+        audio_err = bool(missing_audio) or any(re.search(r"audio[/\\]", err) is not None for err in errors)
         audio_firewall_status = "FAIL" if audio_err else "PASS"
     else:
         for forbidden_dir in ("audio", "web-" + "src", "reporty-" + "spravcum"):
@@ -142,6 +146,7 @@ def main(argv: List[str] | None = None) -> int:
         f"TERMINOLOGY_ERRORS={term_errors} | "
         f"AI_AGENT_FILES={'PASS' if ai_ok else 'FAIL'} | "
         f"PAPERS_GATE={'PASS' if papers_ok else 'FAIL'} ({papers_count}) | "
+        f"DIAGRAMS_GATE={'PASS' if diagrams_ok else 'FAIL'} ({diagrams_count}) | "
         f"READER_GATE={'PASS' if reader_ok else 'FAIL'} | "
         f"BUILD_SITE_CHECK={content_stats['build_site_check']} | "
         f"PROGRESS={progress_stats['tracks']}t/{progress_stats['milestones']}m({progress_stats['recent']}r+{progress_stats['archived']}a) | "

@@ -9,9 +9,9 @@
   <meta name="description" content="Zpět k přesným základům: 405 veřejně ověřitelných MIT vět v Lean 4, 9 živých open-source repozitářů, 5 živých ukázek s SHA-256 a 4 otevřené vědecké studie.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script src="../assets/theme-init.js?v=34ff1aa1"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=d59515b6">
+  <link rel="stylesheet" href="../assets/style.css?v=8426a5d8">
   <script src="../assets/app.js?v=d747484b" defer></script>
-  <script src="../assets/reader.js?v=f718f428" defer></script>
+  <script src="../assets/reader.js?v=70b7280a" defer></script>
   <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/">
   <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/">
   <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/">
@@ -100,6 +100,7 @@
             <span data-reader-toggle-label>Poslechnout stránku</span>
             <span class="reader-meta-hint">Souhrn i celá stránka · 0,75×–3,0×</span>
           </button>
+          <noscript><p class="reader-noscript">Vestavěný audio přehrávač (0,75×–3,0×) je k dispozici při zapnutém JavaScriptu v podporovaném prohlížeči (Chrome, Safari, Edge nebo Firefox).</p></noscript>
           <div class="reader-panel is-hidden" id="reader-panel" data-reader-panel hidden></div>
         </div>
       </div>
@@ -375,6 +376,76 @@
             </p>
           </div>
         </div>
+
+        <figure class="diagram-frame dg-figure" data-diagram-id="index-axioms-to-tools" data-diagram-layout="flow">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 308" role="img" aria-labelledby="dg-index-axioms-to-tools-cz-title dg-index-axioms-to-tools-cz-desc">
+    <title id="dg-index-axioms-to-tools-cz-title">Od 5 jednoduchých pravidel k ověřeným nástrojům</title>
+    <desc id="dg-index-axioms-to-tools-cz-desc">Čtyřkrokové schéma ukazující cestu od pěti lokálních celočíselných axiomů A1-A5 a 3D deterministického světa přes strojové důkazy Lean 4 k praktickým 0-float vědeckým nástrojům.</desc>
+    <defs>
+      <marker id="dg-index-axioms-to-tools-cz-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" class="dg-marker-fill"/>
+      </marker>
+    </defs>
+    <rect x="13" y="16" width="202" height="197" rx="10" class="dg-box dg-tone-accent"/>
+    <text x="114" y="40" text-anchor="middle" class="dg-eyebrow dg-text-accent">1. PĚT AXIOMŮ (A1-A5)</text>
+    <text x="114" y="64" text-anchor="middle" class="dg-title">Minimální pravidla</text>
+    <text x="114" y="90" text-anchor="middle" class="dg-body">
+      <tspan x="114" dy="0">Přesné zachování v celých</tspan>
+      <tspan x="114" dy="16">číslech</tspan>
+    </text>
+    <text x="114" y="127" text-anchor="middle" class="dg-body">
+      <tspan x="114" dy="0">3D krychlová mřížka, 0</tspan>
+      <tspan x="114" dy="16">RNG</tspan>
+    </text>
+    <text x="114" y="199" text-anchor="middle" class="dg-code dg-text-accent">ΔM = 0 · 0 RNG</text>
+    <line x1="215" y1="114" x2="234" y2="114" class="dg-arrow" marker-end="url(#dg-index-axioms-to-tools-cz-arrow)"/>
+    <rect x="237" y="16" width="202" height="197" rx="10" class="dg-box dg-tone-teal"/>
+    <text x="338" y="40" text-anchor="middle" class="dg-eyebrow dg-text-teal">
+      <tspan x="338" dy="0">2. 3D DETERMINISTICKÝ</tspan>
+      <tspan x="338" dy="14">SVĚT</tspan>
+    </text>
+    <text x="338" y="78" text-anchor="middle" class="dg-title">Přesná mechanika</text>
+    <text x="338" y="104" text-anchor="middle" class="dg-body">
+      <tspan x="338" dy="0">Žádný skrytý drift</tspan>
+      <tspan x="338" dy="16">zaokrouhlení</tspan>
+    </text>
+    <text x="338" y="141" text-anchor="middle" class="dg-body">Otevřené obálky a smyčky</text>
+    <text x="338" y="199" text-anchor="middle" class="dg-code dg-text-teal">100 % reprodukovatelné</text>
+    <line x1="439" y1="114" x2="458" y2="114" class="dg-arrow" marker-end="url(#dg-index-axioms-to-tools-cz-arrow)"/>
+    <rect x="461" y="16" width="202" height="197" rx="10" class="dg-box dg-tone-proven"/>
+    <text x="562" y="40" text-anchor="middle" class="dg-eyebrow dg-text-proven">
+      <tspan x="562" dy="0">3. STROJOVÉ DŮKAZY LEAN</tspan>
+      <tspan x="562" dy="14">4</tspan>
+    </text>
+    <text x="562" y="78" text-anchor="middle" class="dg-title">Formální ověření</text>
+    <text x="562" y="104" text-anchor="middle" class="dg-body">
+      <tspan x="562" dy="0">Každou větu ověří</tspan>
+      <tspan x="562" dy="16">kompilátor</tspan>
+    </text>
+    <text x="562" y="141" text-anchor="middle" class="dg-body">
+      <tspan x="562" dy="0">0 sorry, 0 neověřených</tspan>
+      <tspan x="562" dy="16">skoků</tspan>
+    </text>
+    <text x="562" y="199" text-anchor="middle" class="dg-code dg-text-proven">405 veřejných MIT vět</text>
+    <line x1="663" y1="114" x2="682" y2="114" class="dg-arrow" marker-end="url(#dg-index-axioms-to-tools-cz-arrow)"/>
+    <rect x="685" y="16" width="202" height="197" rx="10" class="dg-box dg-tone-hyp"/>
+    <text x="786" y="40" text-anchor="middle" class="dg-eyebrow dg-text-hyp">
+      <tspan x="786" dy="0">4. 0-FLOAT VĚDECKÉ</tspan>
+      <tspan x="786" dy="14">NÁSTROJE</tspan>
+    </text>
+    <text x="786" y="78" text-anchor="middle" class="dg-title">Užitek už dnes</text>
+    <text x="786" y="104" text-anchor="middle" class="dg-body">
+      <tspan x="786" dy="0">Přesné celočíselné audity</tspan>
+      <tspan x="786" dy="16">dat</tspan>
+    </text>
+    <text x="786" y="141" text-anchor="middle" class="dg-body">Běží na běžném notebooku</text>
+    <text x="786" y="199" text-anchor="middle" class="dg-code dg-text-hyp">0-float · 0 závislostí</text>
+    <rect x="13" y="231" width="874" height="63" rx="10" class="dg-subbox dg-tone-teal"/>
+    <text x="450" y="253" text-anchor="middle" class="dg-pill-title dg-text-teal">Garance nezávislého užitku</text>
+    <text x="450" y="272" text-anchor="middle" class="dg-body">Veřejné knihovny a 0-float nástroje stojí na vlastních důkazech i při otevřené širší fyzikální domněnce.</text>
+  </svg>
+  <figcaption class="diagram-caption">Přehled architektury: veřejné matematické knihovny a 0-float nástroje přinášejí samostatný ověřený užitek už dnes, zatímco širší fyzikální domněnka zůstává otevřeně testovatelná.</figcaption>
+</figure>
       </div>
     </section>
 

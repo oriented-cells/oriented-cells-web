@@ -74,6 +74,7 @@ REQUIRED_HTTP_PATHS = (
         "/data/progress.json",
         "/data/findings.json",
         "/data/papers.json",
+        "/data/diagrams.json",
         "/data/audio-summaries.json",
         "/assets/style.css",
         "/assets/app.js",

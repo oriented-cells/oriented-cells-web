@@ -9,9 +9,9 @@
   <meta name="description" content="Catalog of 9 live open-source MIT GitHub repositories (5 standalone Lean 4 libraries with 405 publicly verifiable theorems + 4 zero-dependency Python tools), plus pre-release and dual-license packages.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script src="assets/theme-init.js?v=34ff1aa1"></script>
-  <link rel="stylesheet" href="assets/style.css?v=d59515b6">
+  <link rel="stylesheet" href="assets/style.css?v=8426a5d8">
   <script src="assets/app.js?v=d747484b" defer></script>
-  <script src="assets/reader.js?v=f718f428" defer></script>
+  <script src="assets/reader.js?v=70b7280a" defer></script>
   <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/tools.html">
   <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/tools.html">
   <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html">
@@ -100,6 +100,7 @@
             <span data-reader-toggle-label>Listen to this page</span>
             <span class="reader-meta-hint">Summary &amp; Full Page · 0.75×–3.0×</span>
           </button>
+          <noscript><p class="reader-noscript">Built-in audio reader (0.75×–3.0×) is available when JavaScript is enabled in Chrome, Safari, Edge, or Firefox.</p></noscript>
           <div class="reader-panel is-hidden" id="reader-panel" data-reader-panel hidden></div>
         </div>
       </div>
@@ -153,6 +154,52 @@
           </p>
           
         </div>
+
+        <figure class="diagram-frame dg-figure" data-diagram-id="tools-proof-pipeline" data-diagram-layout="flow">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 278" role="img" aria-labelledby="dg-tools-proof-pipeline-en-title dg-tools-proof-pipeline-en-desc">
+    <title id="dg-tools-proof-pipeline-en-title">How a Verified Proof Is Built Without Black Boxes</title>
+    <desc id="dg-tools-proof-pipeline-en-desc">Four-stage verification pipeline: zero-RNG deterministic input, 0-float exact integer computation emitting witnesses, independent zero-Mathlib Lean 4 kernel checking, and publicly reproducible SHA-256 outputs.</desc>
+    <defs>
+      <marker id="dg-tools-proof-pipeline-en-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" class="dg-marker-fill"/>
+      </marker>
+    </defs>
+    <rect x="13" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-accent"/>
+    <text x="114" y="40" text-anchor="middle" class="dg-eyebrow dg-text-accent">1. ZERO-RNG INPUT</text>
+    <text x="114" y="64" text-anchor="middle" class="dg-title">Deterministic Data</text>
+    <text x="114" y="90" text-anchor="middle" class="dg-body">Exact integer/rational data</text>
+    <text x="114" y="111" text-anchor="middle" class="dg-body">No Monte Carlo seed luck</text>
+    <text x="114" y="169" text-anchor="middle" class="dg-code dg-text-accent">0 RNG · bit-exact</text>
+    <line x1="215" y1="99" x2="234" y2="99" class="dg-arrow" marker-end="url(#dg-tools-proof-pipeline-en-arrow)"/>
+    <rect x="237" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-teal"/>
+    <text x="338" y="40" text-anchor="middle" class="dg-eyebrow dg-text-teal">2. 0-FLOAT COMPUTATION</text>
+    <text x="338" y="64" text-anchor="middle" class="dg-title">Exact Integer Core</text>
+    <text x="338" y="90" text-anchor="middle" class="dg-body">Zero rounding drift</text>
+    <text x="338" y="111" text-anchor="middle" class="dg-body">Emits checkable witnesses</text>
+    <text x="338" y="169" text-anchor="middle" class="dg-code dg-text-teal">0-float · Python stdlib</text>
+    <line x1="439" y1="99" x2="458" y2="99" class="dg-arrow" marker-end="url(#dg-tools-proof-pipeline-en-arrow)"/>
+    <rect x="461" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-proven"/>
+    <text x="562" y="40" text-anchor="middle" class="dg-eyebrow dg-text-proven">3. LEAN 4 PROOF CHECK</text>
+    <text x="562" y="64" text-anchor="middle" class="dg-title">Independent Kernel</text>
+    <text x="562" y="90" text-anchor="middle" class="dg-body">Zero-Mathlib verifier</text>
+    <text x="562" y="111" text-anchor="middle" class="dg-body">
+      <tspan x="562" dy="0">Rejects 52/52 forged</tspan>
+      <tspan x="562" dy="16">proofs</tspan>
+    </text>
+    <text x="562" y="169" text-anchor="middle" class="dg-code dg-text-proven">0 sorry · &lt; 2 s build</text>
+    <line x1="663" y1="99" x2="682" y2="99" class="dg-arrow" marker-end="url(#dg-tools-proof-pipeline-en-arrow)"/>
+    <rect x="685" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-hyp"/>
+    <text x="786" y="40" text-anchor="middle" class="dg-eyebrow dg-text-hyp">4. PUBLIC OUTPUT</text>
+    <text x="786" y="64" text-anchor="middle" class="dg-title">Verifiable Artifact</text>
+    <text x="786" y="90" text-anchor="middle" class="dg-body">SHA-256 + replayable log</text>
+    <text x="786" y="111" text-anchor="middle" class="dg-body">Re-check locally offline</text>
+    <text x="786" y="169" text-anchor="middle" class="dg-code dg-text-hyp">MIT · 0 black boxes</text>
+    <rect x="13" y="201" width="874" height="63" rx="10" class="dg-subbox dg-tone-proven"/>
+    <text x="450" y="223" text-anchor="middle" class="dg-pill-title dg-text-proven">No Silent Black Boxes — Independent Offline Audit</text>
+    <text x="450" y="242" text-anchor="middle" class="dg-body">A third party verifies the certificate directly against the Lean 4 kernel without trusting the search solver.</text>
+  </svg>
+  <figcaption class="diagram-caption">Zero-trust verification pipeline: computation and proof checking are cleanly separated so anyone can independently re-verify every certificate offline in under two seconds.</figcaption>
+</figure>
 
         <div class="grid-3" id="m3-libs">
           <div class="card card-tool">

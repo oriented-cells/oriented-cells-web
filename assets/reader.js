@@ -17,6 +17,8 @@
   var VOICE_STORAGE_KEY = "oriented_cells_reader_voice";
   var SPEED_VALUES = ["0.75", "1", "1.25", "1.5", "2", "2.5", "3"];
   var MAX_CHUNK_CHARS = 220;
+  var SPEECH_WATCHDOG_MS = 2500;
+  var IN_APP_BROWSER_RE = /(?:FBAN|FBAV|Messenger|Instagram|Line\/|TikTok|LinkedInApp|Snapchat|MicroMessenger|;\s*wv\))/i;
 
   var I18N = {
     en: {
@@ -45,8 +47,13 @@
       finished: "Finished",
       emptyFull: "No readable text blocks found on this page.",
       summaryError: "Could not load summary JSON — switch to Full Page mode to read directly from the page.",
-      unsupported: "Browser speech synthesis is unavailable here. You can read the synchronized text summary below.",
-      speechError: "Your browser could not start speech output for this voice. Try another voice or read the text below.",
+      unsupported: "This page includes a built-in audio reader (0.75×–3.0×), but in-app browsers (such as Messenger) do not support speech output. Open this page in Chrome, Safari, Edge, or Firefox (menu ⋮ / ⋯ → Open in browser), or copy the link below.",
+      stubWarning: "This browser did not start audio playback (common in Messenger or in-app browsers). Open this page in Chrome, Safari, Edge, or Firefox (menu ⋮ / ⋯ → Open in browser), or copy the link below.",
+      copyLink: "Copy link",
+      linkCopied: "Link copied!",
+      copyFallbackHint: "Copy URL manually:",
+      readSummaryBtn: "Read text summary",
+      speechError: "Your browser could not start speech output for this voice. Try another voice, open in Chrome/Safari/Edge/Firefox, or read the text below.",
       approxMin: "min",
       decimalSep: ".",
     },
@@ -76,8 +83,13 @@
       finished: "Dočteno",
       emptyFull: "Na této stránce nebyly nalezeny čitelné bloky textu.",
       summaryError: "Souhrn se nepodařilo načíst — přepněte na režim Celá stránka.",
-      unsupported: "Syntéza řeči prohlížeče zde není dostupná. Níže si můžete přečíst synchronizovaný textový souhrn.",
-      speechError: "Prohlížeč nespustil hlasový výstup pro zvolený hlas. Zkuste jiný hlas nebo textový souhrn níže.",
+      unsupported: "Tato stránka má vestavěný audio přehrávač (0,75×–3,0×), ale vestavěný prohlížeč (např. Messenger) čtení nahlas nepodporuje. Otevřete stránku v Chrome, Safari, Edge nebo Firefoxu (menu ⋮ / ⋯ → Otevřít v prohlížeči), případně zkopírujte odkaz.",
+      stubWarning: "Tento prohlížeč nespustil hlasové přehrávání (typické pro Messenger nebo vestavěné prohlížeče). Otevřete stránku v Chrome, Safari, Edge nebo Firefoxu (menu ⋮ / ⋯ → Otevřít v prohlížeči), případně zkopírujte odkaz.",
+      copyLink: "Zkopírovat odkaz",
+      linkCopied: "Odkaz zkopírován!",
+      copyFallbackHint: "Zkopírujte adresu ručně:",
+      readSummaryBtn: "Přečíst textový souhrn",
+      speechError: "Prohlížeč nespustil hlasový výstup pro zvolený hlas. Zkuste jiný hlas, otevřete stránku v Chrome/Safari/Edge/Firefoxu nebo si přečtěte text níže.",
       approxMin: "min",
       decimalSep: ",",
     },
@@ -91,10 +103,63 @@
   function hasSpeechApi() {
     return (
       typeof window !== "undefined" &&
-      "speechSynthesis" in window &&
-      window.speechSynthesis !== null &&
+      Boolean(window.speechSynthesis) &&
+      typeof window.speechSynthesis.speak === "function" &&
       typeof window.SpeechSynthesisUtterance === "function"
     );
+  }
+
+  function isInAppBrowser() {
+    try {
+      var ua = (typeof navigator !== "undefined" && navigator.userAgent) ? String(navigator.userAgent) : "";
+      return IN_APP_BROWSER_RE.test(ua);
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function copyCurrentUrl(onSuccess, onManualFallback) {
+    var href = String(window.location.href || "");
+    if (
+      typeof navigator !== "undefined" &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
+      navigator.clipboard.writeText(href).then(
+        function () {
+          onSuccess();
+        },
+        function () {
+          copyCurrentUrlLegacy(href, onSuccess, onManualFallback);
+        }
+      );
+      return;
+    }
+    copyCurrentUrlLegacy(href, onSuccess, onManualFallback);
+  }
+
+  function copyCurrentUrlLegacy(href, onSuccess, onManualFallback) {
+    var ta = null;
+    try {
+      ta = document.createElement("textarea");
+      ta.value = href;
+      ta.setAttribute("readonly", "true");
+      ta.className = "sr-only";
+      document.body.appendChild(ta);
+      ta.select();
+      var copied = typeof document.execCommand === "function" && document.execCommand("copy");
+      document.body.removeChild(ta);
+      ta = null;
+      if (copied) {
+        onSuccess();
+        return;
+      }
+    } catch (_err) {
+      if (ta && ta.parentNode) {
+        ta.parentNode.removeChild(ta);
+      }
+    }
+    onManualFallback(href);
   }
 
   function safeStorageGet(key, fallback) {
@@ -339,7 +404,9 @@
     var speechLangPrefix = lang === "cz" ? "cs" : "en";
     var t = I18N[lang];
     var pageId = root.getAttribute("data-page-id") || "index.html";
+    var readerBar = root.querySelector(".reader-bar");
     var speechSupported = hasSpeechApi();
+    var inAppBrowser = isInAppBrowser();
 
     var storedRate = safeStorageGet(RATE_STORAGE_KEY, "1");
     if (SPEED_VALUES.indexOf(storedRate) === -1) {
@@ -363,11 +430,113 @@
       status: "idle",
       sessionToken: 0,
       activeHighlightEl: null,
-      previewOpen: !speechSupported,
+      previewOpen: !speechSupported || inAppBrowser,
       uiBuilt: false,
+      stubDetected: false,
+      watchdogTimer: null,
+      copyResetTimer: null,
     };
 
     var ui = {};
+
+    function isAudioAvailable() {
+      return speechSupported && !state.stubDetected;
+    }
+
+    function clearWatchdog() {
+      if (state.watchdogTimer !== null) {
+        window.clearTimeout(state.watchdogTimer);
+        state.watchdogTimer = null;
+      }
+    }
+
+    function showBrowserNotice(reason) {
+      if (!readerBar) {
+        return;
+      }
+      var msg = reason === "stub" ? t.stubWarning : t.unsupported;
+      if (!ui.browserNotice) {
+        var box = elCreate("div", "reader-browser-notice");
+        box.setAttribute("role", "status");
+        box.setAttribute("aria-live", "polite");
+        box.setAttribute("data-reader-browser-notice", "true");
+
+        var msgEl = elCreate("p", "reader-notice-text", msg);
+        box.appendChild(msgEl);
+
+        var actions = elCreate("div", "reader-notice-actions");
+
+        var copyBtn = elCreate("button", "reader-ctrl-btn reader-ctrl-primary", t.copyLink);
+        copyBtn.type = "button";
+        copyBtn.setAttribute("data-reader-copy-link", "true");
+
+        var copyFeedback = elCreate("span", "reader-copy-feedback is-hidden", "");
+        copyFeedback.setAttribute("data-reader-copy-feedback", "true");
+
+        var manualInput = elCreate("input", "reader-copy-url is-hidden");
+        manualInput.type = "text";
+        manualInput.readOnly = true;
+        manualInput.setAttribute("aria-label", t.copyFallbackHint);
+
+        copyBtn.addEventListener("click", function () {
+          copyCurrentUrl(
+            function () {
+              copyBtn.textContent = t.linkCopied;
+              copyFeedback.textContent = t.linkCopied;
+              copyFeedback.classList.remove("is-hidden");
+              manualInput.classList.add("is-hidden");
+              if (state.copyResetTimer !== null) {
+                window.clearTimeout(state.copyResetTimer);
+              }
+              state.copyResetTimer = window.setTimeout(function () {
+                copyBtn.textContent = t.copyLink;
+                state.copyResetTimer = null;
+              }, 2500);
+            },
+            function (href) {
+              manualInput.value = href;
+              manualInput.classList.remove("is-hidden");
+              manualInput.focus();
+              manualInput.select();
+              copyFeedback.textContent = t.copyFallbackHint;
+              copyFeedback.classList.remove("is-hidden");
+            }
+          );
+        });
+
+        var readSummaryBtn = elCreate("button", "reader-ctrl-btn", t.readSummaryBtn);
+        readSummaryBtn.type = "button";
+        readSummaryBtn.setAttribute("data-reader-open-summary", "true");
+        readSummaryBtn.addEventListener("click", function () {
+          state.mode = "summary";
+          state.previewOpen = true;
+          if (!state.open) {
+            toggleBtn.click();
+          } else {
+            loadSummaryData();
+            updateControlsUi();
+          }
+        });
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(readSummaryBtn);
+        actions.appendChild(copyFeedback);
+        box.appendChild(actions);
+        box.appendChild(manualInput);
+
+        if (panel && panel.parentNode === readerBar) {
+          readerBar.insertBefore(box, panel);
+        } else {
+          readerBar.appendChild(box);
+        }
+        ui.browserNotice = box;
+        ui.browserNoticeText = msgEl;
+      } else {
+        ui.browserNoticeText.textContent = msg;
+        ui.browserNotice.classList.remove("is-hidden");
+      }
+      ui.browserNotice.setAttribute("data-reader-notice-reason", reason || "unsupported");
+    }
 
     function clearHighlight() {
       if (state.activeHighlightEl) {
@@ -396,7 +565,7 @@
       if (!mainEl) {
         return;
       }
-      var active = state.open && state.mode === "full" && speechSupported;
+      var active = state.open && state.mode === "full" && isAudioAvailable();
       if (active) {
         mainEl.setAttribute("data-reader-full-active", "true");
       } else {
@@ -416,6 +585,7 @@
       if (!state.uiBuilt) {
         return;
       }
+      var audioOk = isAudioAvailable();
       var total = state.items.length;
       var shownIdx = total > 0 ? Math.min(state.itemIndex + 1, total) : 0;
       ui.progress.textContent = shownIdx + " / " + total;
@@ -428,17 +598,17 @@
         ui.playBtn.textContent = t.play;
       }
 
-      ui.playBtn.disabled = !speechSupported || total === 0;
-      ui.stopBtn.disabled = !speechSupported || state.status === "idle";
-      ui.prevBtn.disabled = !speechSupported || total === 0 || state.itemIndex <= 0;
-      ui.nextBtn.disabled = !speechSupported || total === 0 || state.itemIndex >= total - 1;
+      ui.playBtn.disabled = !audioOk || total === 0;
+      ui.stopBtn.disabled = !audioOk || state.status === "idle";
+      ui.prevBtn.disabled = !audioOk || total === 0 || state.itemIndex <= 0;
+      ui.nextBtn.disabled = !audioOk || total === 0 || state.itemIndex >= total - 1;
 
       ui.modeSummaryBtn.setAttribute("aria-pressed", state.mode === "summary" ? "true" : "false");
       ui.modeSummaryBtn.classList.toggle("reader-mode-active", state.mode === "summary");
       ui.modeFullBtn.setAttribute("aria-pressed", state.mode === "full" ? "true" : "false");
       ui.modeFullBtn.classList.toggle("reader-mode-active", state.mode === "full");
 
-      ui.clickHint.classList.toggle("is-hidden", state.mode !== "full" || !speechSupported);
+      ui.clickHint.classList.toggle("is-hidden", state.mode !== "full" || !audioOk);
       ui.previewToggleBtn.classList.toggle("is-hidden", state.mode !== "summary");
       ui.previewToggleBtn.textContent = state.previewOpen ? t.hideText : t.showText;
       ui.previewToggleBtn.setAttribute("aria-expanded", state.previewOpen ? "true" : "false");
@@ -449,6 +619,7 @@
     }
 
     function cancelSpeechQuietly() {
+      clearWatchdog();
       state.sessionToken += 1;
       if (speechSupported) {
         try {
@@ -466,7 +637,8 @@
     function stopReading() {
       cancelSpeechQuietly();
       if (state.uiBuilt) {
-        setStatusMessage(speechSupported ? t.ready : t.unsupported, !speechSupported);
+        var audioOk = isAudioAvailable();
+        setStatusMessage(audioOk ? t.ready : (state.stubDetected ? t.stubWarning : t.unsupported), !audioOk);
         updateControlsUi();
       }
     }
@@ -594,10 +766,21 @@
         }
       }
 
+      var started = false;
+
+      utter.onstart = function () {
+        if (token !== state.sessionToken) {
+          return;
+        }
+        started = true;
+        clearWatchdog();
+      };
+
       utter.onend = function () {
         if (token !== state.sessionToken) {
           return;
         }
+        clearWatchdog();
         state.chunkIndex += 1;
         speakCurrentChunk(token);
       };
@@ -606,6 +789,7 @@
         if (token !== state.sessionToken) {
           return;
         }
+        clearWatchdog();
         var errCode = ev && ev.error ? String(ev.error) : "";
         if (errCode === "canceled" || errCode === "interrupted") {
           return;
@@ -613,6 +797,9 @@
         state.status = "idle";
         clearHighlight();
         setStatusMessage(t.speechError, true);
+        if (inAppBrowser) {
+          showBrowserNotice("stub");
+        }
         if (state.mode === "summary") {
           state.previewOpen = true;
         }
@@ -623,19 +810,48 @@
       setStatusMessage(t.speaking + " (" + (state.itemIndex + 1) + " / " + state.items.length + ")", false);
       updateControlsUi();
 
+      clearWatchdog();
+      state.watchdogTimer = window.setTimeout(function () {
+        state.watchdogTimer = null;
+        if (token !== state.sessionToken || started) {
+          return;
+        }
+        var actuallySpeaking = false;
+        try {
+          actuallySpeaking = Boolean(window.speechSynthesis && window.speechSynthesis.speaking);
+        } catch (_err) {
+          actuallySpeaking = false;
+        }
+        if (actuallySpeaking) {
+          return;
+        }
+        cancelSpeechQuietly();
+        state.stubDetected = true;
+        showBrowserNotice("stub");
+        setStatusMessage(t.stubWarning, true);
+        if (state.mode === "summary") {
+          state.previewOpen = true;
+        }
+        updateControlsUi();
+      }, SPEECH_WATCHDOG_MS);
+
       try {
         window.speechSynthesis.speak(utter);
       } catch (_err) {
+        clearWatchdog();
         state.status = "idle";
+        state.stubDetected = true;
         clearHighlight();
-        setStatusMessage(t.speechError, true);
+        showBrowserNotice("stub");
+        setStatusMessage(t.stubWarning, true);
         updateControlsUi();
       }
     }
 
     function startReadingAt(index) {
-      if (!speechSupported) {
-        setStatusMessage(t.unsupported, true);
+      if (!isAudioAvailable()) {
+        showBrowserNotice(state.stubDetected ? "stub" : "unsupported");
+        setStatusMessage(state.stubDetected ? t.stubWarning : t.unsupported, true);
         state.previewOpen = true;
         updateControlsUi();
         return;
@@ -654,10 +870,14 @@
     }
 
     function handlePlayPause() {
-      if (!speechSupported) {
+      if (!isAudioAvailable()) {
+        showBrowserNotice(state.stubDetected ? "stub" : "unsupported");
+        setStatusMessage(state.stubDetected ? t.stubWarning : t.unsupported, true);
+        updateControlsUi();
         return;
       }
       if (state.status === "speaking") {
+        clearWatchdog();
         try {
           window.speechSynthesis.pause();
           state.status = "paused";
@@ -701,7 +921,7 @@
           var p = elCreate("p", "reader-preview-para", paraText);
           p.setAttribute("data-reader-para-idx", String(idx));
           p.addEventListener("click", function () {
-            if (speechSupported) {
+            if (isAudioAvailable()) {
               startReadingAt(idx);
             }
           });
@@ -723,7 +943,7 @@
             state.items.push({ text: entry.paragraphs[i], element: null });
           }
           renderSummaryPreview(entry);
-          setStatusMessage(speechSupported ? t.ready : t.unsupported, !speechSupported);
+          setStatusMessage(isAudioAvailable() ? t.ready : (state.stubDetected ? t.stubWarning : t.unsupported), !isAudioAvailable());
           updateControlsUi();
           return;
         }
@@ -774,7 +994,7 @@
       if (!state.items.length) {
         setStatusMessage(t.emptyFull, true);
       } else {
-        setStatusMessage(speechSupported ? t.ready : t.unsupported, !speechSupported);
+        setStatusMessage(isAudioAvailable() ? t.ready : (state.stubDetected ? t.stubWarning : t.unsupported), !isAudioAvailable());
       }
       updateControlsUi();
     }
@@ -913,7 +1133,7 @@
       settings.appendChild(ui.previewToggleBtn);
 
       var rowMeta = elCreate("div", "reader-meta-row");
-      ui.statusText = elCreate("span", "reader-status", speechSupported ? t.ready : t.unsupported);
+      ui.statusText = elCreate("span", "reader-status", isAudioAvailable() ? t.ready : (state.stubDetected ? t.stubWarning : t.unsupported));
       ui.statusText.setAttribute("role", "status");
       ui.statusText.setAttribute("aria-live", "polite");
       ui.clickHint = elCreate("span", "reader-click-hint is-hidden", t.clickHint);
@@ -964,7 +1184,7 @@
 
     if (mainEl) {
       mainEl.addEventListener("click", function (ev) {
-        if (!state.open || state.mode !== "full" || !speechSupported) {
+        if (!state.open || state.mode !== "full" || !isAudioAvailable()) {
           return;
         }
         var target = ev.target;
@@ -988,9 +1208,19 @@
       });
     }
 
+    if (!speechSupported) {
+      showBrowserNotice("unsupported");
+    } else if (inAppBrowser) {
+      showBrowserNotice("inapp");
+    }
+
     window.addEventListener("pagehide", stopReading);
     window.addEventListener("beforeunload", stopReading);
   }
 
-  document.addEventListener("DOMContentLoaded", initReader);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initReader);
+  } else {
+    initReader();
+  }
 })();
