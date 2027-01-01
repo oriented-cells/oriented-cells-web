@@ -221,7 +221,7 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
     """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[01])\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-8])\b", re.IGNORECASE)),
         ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[124])\b", re.IGNORECASE)),
     ]
 
@@ -1145,27 +1145,33 @@ def check_progress_json(
     daily_iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
     coarse_quarter_re = re.compile(r"\b20\d{2}-Q[1-4]\b", re.IGNORECASE)
     coarse_month_re = re.compile(r"\b20\d{2}-(?:0[1-9]|1[0-2])(?![-\d])")
+    all_iso = True
 
     raw_progress_json = (web_root / "data" / "progress.json").read_text(encoding="utf-8")
     for label, pat in (("quarter", coarse_quarter_re), ("month-only", coarse_month_re)):
         if pat.search(raw_progress_json):
+            all_iso = False
             errors.append(f"data/progress.json contains forbidden coarse {label} date (must use exact YYYY-MM-DD)")
         if ms_sec_html and pat.search(ms_sec_html):
+            all_iso = False
             errors.append(f"progress.html#milestones contains forbidden coarse {label} date (must use exact YYYY-MM-DD)")
 
     if ms_sec_html:
         html_dates = re.findall(r'<span\s+class="timeline-date">\s*([^<]+?)\s*</span>', ms_sec_html)
         if len(html_dates) != len(milestones):
+            all_iso = False
             errors.append(
                 f"progress.html#milestones has {len(html_dates)} .timeline-date spans, expected {len(milestones)}"
             )
         for hdate in html_dates:
             if not daily_iso_re.match(hdate):
+                all_iso = False
                 errors.append(f"progress.html .timeline-date '{hdate}' must match strict YYYY-MM-DD")
             else:
                 try:
                     datetime.date.fromisoformat(hdate)
                 except ValueError:
+                    all_iso = False
                     errors.append(f"progress.html .timeline-date '{hdate}' is not a valid calendar date")
 
     for ms in milestones:
@@ -1179,11 +1185,13 @@ def check_progress_json(
         bucket = str(ms.get("bucket", ""))
         mdate = str(ms.get("date", ""))
         if not daily_iso_re.match(mdate):
+            all_iso = False
             errors.append(f"data/progress.json milestone '{mid}' date '{mdate}' must match strict YYYY-MM-DD")
         else:
             try:
                 datetime.date.fromisoformat(mdate)
             except ValueError:
+                all_iso = False
                 errors.append(f"data/progress.json milestone '{mid}' date '{mdate}' is not a valid calendar date")
         target_slice = recent_html if bucket == "recent" else arch_html
         slice_label = "progress.html#milestones (recent)" if bucket == "recent" else "progress.html#history-archive (archived)"
@@ -1199,7 +1207,13 @@ def check_progress_json(
     if 'class="progress-timeline"' in research_html or 'class="findings-grid"' in research_html:
         errors.append("research.html must stay lightened without duplicated progress-timeline or findings-grid")
 
-    return {"tracks": len(tracks), "milestones": len(milestones), "recent": len(recent_ms), "archived": len(archived_ms)}
+    return {
+        "tracks": len(tracks),
+        "milestones": len(milestones),
+        "recent": len(recent_ms),
+        "archived": len(archived_ms),
+        "all_iso": all_iso,
+    }
 
 
 def check_findings_json(
@@ -1473,7 +1487,7 @@ def _collect_public_targets(audit_root: Path, web_root: Path, is_monorepo: bool)
             cand = audit_root / rel_name
             if cand.is_file():
                 public_targets.append(cand)
-        for sub_name in ("templates", "kampane", "reporty-" + "spravcum"):
+        for sub_name in ("templates", "kampane", "audio", "reporty-" + "spravcum"):
             sub_dir = audit_root / sub_name
             if sub_dir.is_dir():
                 for path in sorted(sub_dir.rglob("*")):
@@ -1730,9 +1744,9 @@ def check_content_anti_drift(
     support_html = (web_root / "support.html").read_text(encoding="utf-8")
     if p_count != 8:
         fail(f"metrics.json counts.principles_count expected 8, got {p_count}")
-    if tot_thms != 3431 or tot_mods != 107 or m3_thms != 405 or res_thms != 3026:
+    if tot_thms != 3437 or tot_mods != 107 or m3_thms != 405 or res_thms != 3032:
         fail(
-            f"metrics.json expected 3431 (405+3026) theorems / 107 modules (a55851b), "
+            f"metrics.json expected 3437 (405+3032) theorems / 107 modules (45fabb7), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
     if 'id="principle-8"' not in principles_html or "Principle 8" not in principles_html or "Princip 8" not in principles_html:
@@ -1932,6 +1946,22 @@ def main() -> int:
     zone3_stats = check_zone3_firewall(
         audit_root, web_root, is_monorepo, errors, public_targets=public_targets, text_cache=text_cache
     )
+    if is_monorepo:
+        audio_dir = audit_root / "audio"
+        req_audio = ("README.md", "overview-en.md", "overview-cz.md")
+        missing_audio = [n for n in req_audio if not (audio_dir / n).is_file()]
+        for mn in missing_audio:
+            errors.append(f"AUDIO_FIREWALL: missing required monorepo audio script audio/{mn}")
+        audio_err = bool(missing_audio) or any(
+            re.search(r"audio[/\\]", err) is not None for err in errors
+        )
+        audio_firewall_status = "FAIL" if audio_err else "PASS"
+    else:
+        if (web_root / "audio").exists():
+            errors.append("AUDIO_FIREWALL: unpublished monorepo audio/ scripts must not exist in standalone web")
+            audio_firewall_status = "FAIL"
+        else:
+            audio_firewall_status = "PASS"
     http_ok = check_local_http(web_root, errors)
 
     summary = (
@@ -1940,12 +1970,14 @@ def main() -> int:
         f"LINKS_MODE={links_mode} | "
         f"PAGES={len(REQUIRED_HTML_PAGES)} | "
         f"PROGRESS={progress_stats['tracks']}t/{progress_stats['milestones']}m({progress_stats['recent']}r+{progress_stats['archived']}a) | "
+        f"ALL_ISO={progress_stats.get('all_iso', False)} | "
         f"FINDINGS={findings_stats['findings']} | "
         f"DEMOS={demo_stats['demos_verified']} ({demo_stats['demo_files_verified']} files SHA256) | "
         f"HTTP_200={http_ok}/{len(REQUIRED_HTTP_PATHS)} | "
         f"METRIC_SLOTS={html_stats['metric_slots']} (DRIFT={html_stats['metric_drift']}) | "
         f"CONTENT_CHECKS={content_stats['content_checks']} (CONTENT_DRIFT={content_stats['content_drift']}) | "
         f"STALE_ERRORS={stale_stats['stale_errors']} | "
+        f"AUDIO_FIREWALL={audio_firewall_status} | "
         f"HTML_LINKS={html_stats['html_links']} | "
         f"MD_FILES={md_stats['md_files']} | "
         f"MD_LINKS={md_stats['md_links']} | "

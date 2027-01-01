@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "a55851b",
+  "sync_commit": "45fabb7",
   "sync_date": "2027-01-01",
   "editorial_policy": {
     "max_recent_milestones": 5,
@@ -12,10 +12,10 @@
     "archive_split_threshold": 15
   },
   "summary": {
-    "theorems_total": 3431,
-    "theorems_research": 3026,
+    "theorems_total": 3437,
+    "theorems_research": 3032,
     "theorems_core": 1360,
-    "theorems_math_probes": 1324,
+    "theorems_math_probes": 1330,
     "theorems_physics": 342,
     "theorems_m3_libs": 405,
     "modules_total": 107,
@@ -60,8 +60,8 @@
       "zone": "ZONE_2_OPEN",
       "title_en": "Standalone Zero-Mathlib Lean 4 Libraries (M3)",
       "title_cz": "Samostatné 0-Mathlib knihovny Lean 4 (M3)",
-      "stat_en": "5/5 MIT libraries · 405 public theorems · 52/52 forged rejected · 28 math probes (1,324 theorems)",
-      "stat_cz": "5/5 MIT knihoven · 405 veřejných vět · 52/52 padělků zamítnuto · 28 matematických sond (1 324 vět)",
+      "stat_en": "5/5 MIT libraries · 405 public theorems · 52/52 forged rejected · 28 math probes (1,330 theorems)",
+      "stat_cz": "5/5 MIT knihoven · 405 veřejných vět · 52/52 padělků zamítnuto · 28 matematických sond (1 330 vět)",
       "summary_en": "Self-contained MIT packages live on GitHub (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) building in under 2 seconds with direct core imports, backed by 28 isolated mathematical probes.",
       "summary_cz": "Samostatné MIT knihovny živě na GitHubu (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) s buildem pod 2 sekundy a přímými importy jader, opřené o 28 izolovaných matematických sond.",
       "link_href": "tools.html#m3-libs",
@@ -71,7 +71,7 @@
         "theorems_m3_libs": 405,
         "m3_tamper_rejected": 52,
         "modules_math_probes": 28,
-        "theorems_math_probes": 1324
+        "theorems_math_probes": 1330
       }
     },
     {
@@ -147,17 +147,17 @@
   ],
   "milestones": [
     {
-      "id": "ms-07-3431-hw-mre",
+      "id": "ms-07-3437-hw-mre",
       "bucket": "recent",
       "date": "2027-01-01",
       "zone_badge": "INTERNAL R&D",
       "badge_variant": "ip",
-      "title_en": "3,431 Verified Theorems (107 Modules), Formal Hardware Efficiency & 4/4 Maintainer Reports",
-      "title_cz": "3 431 ověřených vět (107 modulů), formální hardwarová efektivita a 4/4 reportů správcům",
-      "fact_en": "3,431 PURE theorems / 107 modules · 28 math, 21 physics & 24 complexity probes · 4/4 maintainer MRE packages prepared",
-      "fact_cz": "3 431 PURE vět / 107 modulů · 28 matematických, 21 fyzikálních & 24 komplexitních sond · 4/4 MRE balíčků správcům",
-      "summary_en": "Expanded formal verification to 28 isolated math probes (1,324 theorems, including formal bit-sliced, halo, and strip-fusion equivalence proofs) and 18 zero-Mathlib physics modules (342 theorems across 21 probes, including unified discrete 3D 1PN boundaries), reached 24 complexity probes, launched this dedicated /progress page with lossless archive, and completed a 4/4 batch of reproducible curation and diagnostic MRE reports for upstream maintainers (zero floats, zero RNG; low-level hardware kernels stay protected in Zones 3–4).",
-      "summary_cz": "Formální základna rozšířena na 28 izolovaných matematických sond (1 324 vět včetně formálních důkazů bit-sliced, halo a strip-fúzní ekvivalence) a 18 zero-Mathlib fyzikálních modulů (342 vět napříč 21 sondami vč. sjednocených diskrétních 3D 1PN hranic), dosaženo 24 komplexitních sond, spuštěna samostatná stránka /progress se skládacím archivem a dokončena kompletní 4/4 dávka reprodukovatelných kurátorských a diagnostických MRE reportů pro správce externích projektů (0 floatů, 0 RNG; nízkoúrovňová jádra zůstávají chráněna v Zónách 3–4)."
+      "title_en": "3,437 Verified Theorems (107 Modules), Formal Hardware Efficiency & 4/4 Maintainer Reports",
+      "title_cz": "3 437 ověřených vět (107 modulů), formální hardwarová efektivita a 4/4 reportů správcům",
+      "fact_en": "3,437 PURE theorems / 107 modules · 28 math, 21 physics & 24 complexity probes · 4/4 maintainer MRE packages prepared",
+      "fact_cz": "3 437 PURE vět / 107 modulů · 28 matematických, 21 fyzikálních & 24 komplexitních sond · 4/4 MRE balíčků správcům",
+      "summary_en": "Expanded formal verification to 28 isolated math probes (1,330 theorems, including formal bit-sliced, halo, and strip-fusion equivalence proofs) and 18 zero-Mathlib physics modules (342 theorems across 21 probes, including unified discrete 3D 1PN boundaries), reached 24 complexity probes, launched this dedicated /progress page with lossless archive, and completed a 4/4 batch of reproducible curation and diagnostic MRE reports for upstream maintainers (zero floats, zero RNG; low-level hardware kernels stay protected in Zones 3–4).",
+      "summary_cz": "Formální základna rozšířena na 28 izolovaných matematických sond (1 330 vět včetně formálních důkazů bit-sliced, halo a strip-fúzní ekvivalence) a 18 zero-Mathlib fyzikálních modulů (342 vět napříč 21 sondami vč. sjednocených diskrétních 3D 1PN hranic), dosaženo 24 komplexitních sond, spuštěna samostatná stránka /progress se skládacím archivem a dokončena kompletní 4/4 dávka reprodukovatelných kurátorských a diagnostických MRE reportů pro správce externích projektů (0 floatů, 0 RNG; nízkoúrovňová jádra zůstávají chráněna v Zónách 3–4)."
     },
     {
       "id": "ms-06-native-demos",
