@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "4ad6d2b",
+  "sync_commit": "fccb93b",
   "sync_date": "2027-01-01",
   "editorial_policy": {
     "max_recent_milestones": 5,
@@ -12,14 +12,14 @@
     "archive_split_threshold": 15
   },
   "summary": {
-    "theorems_total": 3497,
-    "theorems_research": 3092,
-    "theorems_core": 1360,
+    "theorems_total": 3500,
+    "theorems_research": 3095,
+    "theorems_core": 1363,
     "theorems_math_probes": 1374,
     "theorems_physics": 358,
     "theorems_m3_libs": 405,
-    "modules_total": 109,
-    "modules_core": 44,
+    "modules_total": 110,
+    "modules_core": 45,
     "modules_math_probes": 29,
     "modules_m3_libs": 17,
     "modules_physics": 19,
@@ -31,7 +31,7 @@
     "demos_count": 5,
     "papers_count": 4,
     "physics_probes": 22,
-    "complexity_probes": 25,
+    "complexity_probes": 27,
     "rng_count": 0,
     "sorry_count": 0
   },
@@ -43,14 +43,14 @@
       "zone": "ZONE_3_GRADUAL",
       "title_en": "Formal Core & Verification",
       "title_cz": "Formální jádro a verifikace",
-      "stat_en": "44 core modules · 1,360 internal machine-verified theorems · 0 sorry",
-      "stat_cz": "44 modulů jádra · 1 360 interních strojově ověřených vět · 0 sorry",
-      "summary_en": "Five parameter-free axioms (A1–A5), D = 3 uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, and formal zero-waste retrosynthesis with zero RNG and standard Lean 4 axioms only.",
-      "summary_cz": "Pět bezparametrových axiomů (A1–A5), jedinečnost D = 3, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť a formální bezodpadová retrosyntéza s nulovým RNG a čistými standardními axiomy Lean 4.",
+      "stat_en": "45 core modules · 1,363 internal machine-verified theorems · 0 sorry",
+      "stat_cz": "45 modulů jádra · 1 363 interních strojově ověřených vět · 0 sorry",
+      "summary_en": "Five parameter-free axioms (A1–A5), D = 3 uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, formal zero-waste retrosynthesis, and a verified reversible 1-bit 3D full adder (8/8 inputs on Z^3, transferable to D >= 3) with zero RNG and standard Lean 4 axioms only.",
+      "summary_cz": "Pět bezparametrových axiomů (A1–A5), jedinečnost D = 3, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť, formální bezodpadová retrosyntéza a ověřená vratná 1bitová 3D sčítačka (8/8 vstupů na Z^3, přenos do D >= 3) s nulovým RNG a čistými standardními axiomy Lean 4.",
       "link_href": "research.html#theorems",
       "metrics": {
-        "modules_core": 44,
-        "theorems_core": 1360,
+        "modules_core": 45,
+        "theorems_core": 1363,
         "sorry_count": 0
       }
     },
@@ -119,13 +119,13 @@
       "zone": "ZONE_1_BENCHMARKS",
       "title_en": "Complex Systems & Empirical Ground-Truth Validation",
       "title_cz": "Komplexní systémy a empirické ověření nad reálnými daty",
-      "stat_en": "25 probes · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0 & UAV-FD",
-      "stat_cz": "25 sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0 & UAV-FD",
-      "summary_en": "Direct falsification and benchmarking against public human-confirmed datasets: sleep consolidation and spaced-learning horizons, metabolic synthetic-lethality curation (SynLethDB 3.0), real flight fault tests (UAV-FD), and hard predictability-horizon boundaries.",
-      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality (SynLethDB 3.0), testy z reálných letů (UAV-FD) a tvrdé hranice predikčních horizontů.",
+      "stat_en": "27 probes · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0, HTimmR & UAV-FD",
+      "stat_cz": "27 sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0, HTimmR & UAV-FD",
+      "summary_en": "Direct falsification and benchmarking against public human-confirmed datasets: sleep consolidation and spaced-learning horizons, metabolic synthetic-lethality and human T-cell SBML curation (SynLethDB 3.0, HTimmR × Marson Cell 2026), real flight fault tests (UAV-FD), and hard predictability-horizon boundaries.",
+      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality a lidského T-buněčného SBML modelu (SynLethDB 3.0, HTimmR × Marson Cell 2026), testy z reálných letů (UAV-FD) a tvrdé hranice predikčních horizontů.",
       "link_href": "principles.html#human-learning-sleep",
       "metrics": {
-        "complexity_probes": 25
+        "complexity_probes": 27
       }
     },
     {
@@ -147,6 +147,19 @@
     }
   ],
   "milestones": [
+    {
+      "id": "ms-08-3500-3d-full-adder",
+      "bucket": "recent",
+      "date": "2027-01-01",
+      "zone_badge": "FORMAL MILESTONE · 3,500",
+      "badge_variant": "proven",
+      "title_en": "3,500 Machine-Verified Theorems (110 Modules) & Formal Reversible 1-Bit 3D Full Adder (8/8 Inputs) on Z^3 (D >= 3)",
+      "title_cz": "3 500 strojově ověřených vět (110 modulů) a formální důkaz vratné 1bitové 3D sčítačky (8/8 vstupů) na mřížce Z^3 (D >= 3)",
+      "fact_en": "405 openly verifiable MIT + 3,095 internal theorems (3,500 / 110 modules) · exact 8/8 reversible 1-bit 3D full adder on infinite Z^3 & D >= 3 transfer · 27 complexity probes & HTimmR SBML curation",
+      "fact_cz": "405 veřejně ověřitelných MIT + 3 095 interních vět (3 500 / 110 modulů) · exaktní vratná 1bitová 3D sčítačka 8/8 na nekonečné Z^3 s přenosem do D >= 3 · 27 sond komplexity a kurace HTimmR SBML",
+      "summary_en": "Crossed 3,500 machine-verified PURE Lean 4 theorems across 110 modules (405 openly verifiable MIT theorems in 5 standalone libraries + 3,095 internal research theorems across 45 core, 29 math, and 19 physics modules, 0 sorry, 0 RNG), including a formal proof of a complete reversible 1-bit 3D full adder (all 8/8 input combinations) on the infinite integer lattice Z^3 with exact phase limits and dimensional transfer to arbitrary D >= 3; expanded complex-systems ground-truth probes to 27 with a new public human T-cell SBML AND-logic curation finding (computational research only — not medical advice).",
+      "summary_cz": "Překročili jsme milník 3 500 strojově ověřených PURE vět v Lean 4 napříč 110 moduly (405 veřejně ověřitelných MIT vět v 5 samostatných knihovnách + 3 095 interních výzkumných vět napříč 45 moduly jádra, 29 matematiky a 19 fyziky, 0 sorry, 0 RNG), včetně formálního důkazu plné vratné 1bitové 3D sčítačky (všech 8/8 kombinací vstupů) na nekonečné celočíselné mřížce Z^3 s přesnými fázovými limity a přenosem do libovolné dimenze D >= 3; rozšířili jsme empirické sondy komplexních systémů na 27 o nový kurátorský nález vymazané AND-logiky v lidském T-buněčném SBML modelu (pouze výpočetní výzkum — není lékařská rada)."
+    },
     {
       "id": "ms-07-3497-open-papers",
       "bucket": "recent",
@@ -188,7 +201,7 @@
     },
     {
       "id": "ms-04-m3-a3-hardening",
-      "bucket": "recent",
+      "bucket": "archived",
       "date": "2026-12-30",
       "zone_badge": "OPEN / MIT",
       "badge_variant": "proven",

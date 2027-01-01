@@ -3,9 +3,9 @@
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
   "safety_policy": "RESPONSIBLE_DISCLOSURE_ZERO_HARM",
-  "sync_commit": "4ad6d2b",
+  "sync_commit": "fccb93b",
   "sync_date": "2027-01-01",
-  "findings_count": 7,
+  "findings_count": 8,
   "findings": [
     {
       "id": "human-gem-curation",
@@ -132,6 +132,24 @@
       "safety_boundary_en": "[NOT MEDICAL ADVICE] Observational and randomized public cognitive/sleep benchmark analysis only — excludes REM ultradian cycles, circadian Process C, and pharmacology; never replaces medical guidance.",
       "safety_boundary_cz": "[NENÍ LÉKAŘSKÁ RADA] Pouze analýza veřejných kognitivních a spánkových datasetů — nezahrnuje REM ultradiánní cykly, cirkadiánní proces C ani farmakologii; nikdy nenahrazuje lékařskou péči.",
       "link_href": "principles.html#human-learning-sleep"
+    },
+    {
+      "id": "htimmr-sbml-and-erasure",
+      "category": "curation",
+      "status_badge": "VERIFIED · PUBLIC CURATION",
+      "badge_variant": "proven",
+      "zone": "ZONE_1_2_CURATION",
+      "domain_en": "Immunometabolism · HTimmR (BioModels) × Marson Cell 2026",
+      "domain_cz": "Imunometabolismus · HTimmR (BioModels) × Marson Cell 2026",
+      "title_en": "Legacy SBML AND-Logic Erasure in Human T-Cell Model HTimmR",
+      "title_cz": "Vymazání booleovské AND-logiky v legacy SBML T-buněčném modelu HTimmR",
+      "fact_en": "100% Boolean AND-logic erasure (0 vs. 753 in Human-GEM) in HTimmR.xml (BioModels MODEL2101270002, PMID:34758307) stripped 216 OXPHOS subunits and collapsed signal against 30,952 human T-cell CRISPRi perturbations (Marson Cell 2026, PMID:42664972: OR = 1.13 NS vs. erased AND-only OR = 2.81, p = 2.65e-7; Stim48hr OR = 3.09), alongside 921 orphaned enzymes and fragile site FRA1I wired as an enzyme.",
+      "fact_cz": "100 % vymazání booleovské AND-logiky (0 vs. 753 v Human-GEM) v HTimmR.xml (BioModels MODEL2101270002, PMID:34758307) připravilo 216 podjednotek OXPHOS o status hrdla a zničilo signál proti 30 952 lidským T-buněčným CRISPRi perturbacím (Marson Cell 2026, PMID:42664972: OR = 1,13 NS vs. ztracené AND-only OR = 2,81, p = 2,65e-7; Stim48hr OR = 3,09), vedle 921 osiřelých enzymů a fragilního místa FRA1I zapojeného jako enzym.",
+      "summary_en": "Exact zero-float auditing of the public human CD4+ T-cell model HTimmR.xml combined with zero-free-parameter validation against 30,952 primary human T-cell CRISPRi perturbations revealed six HGNC- and machine-verified defects introduced by flat legacy SBML L2V3 <listOfModifiers> export: total loss of protein-complex AND bottlenecks (restoring GPR recovers OR = 1.45, p = 1.24e-3), 24.0% unused enzymes, non-Ensembl entities including chromosomal fragile site FRA1I, 7,334+ malformed MIRIAM URNs, missing biomass objective, and 19 fractional reactions (max_den = 10,000).",
+      "summary_cz": "Přesný celočíselný audit veřejného lidského CD4+ T-buněčného modelu HTimmR.xml v kombinaci s křížovou validací bez volných parametrů proti 30 952 lidským T-buněčným CRISPRi perturbacím odhalil šest strojově a přes HGNC ověřených vad vzniklých plochým exportem legacy SBML L2V3 <listOfModifiers>: úplnou ztrátu AND-hrdel proteinových komplexů (obnova GPR vrací OR = 1,45, p = 1,24e-3), 24,0 % nepoužitých enzymů, ne-Ensembl entity včetně chromozomálního fragilního místa FRA1I, 7 334+ poškozených MIRIAM URN, chybějící biomasu a 19 zlomkových reakcí (max_den = 10 000).",
+      "safety_boundary_en": "[DATA CURATION & COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Purely public-database SBML/HGNC curation and perturbation benchmarking; zero clinical claims or treatment guidance.",
+      "safety_boundary_cz": "[POUZE KURACE DAT A VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Čistě kurace veřejných databází SBML/HGNC a výpočetní benchmark perturbací; žádná klinická ani léčebná tvrzení.",
+      "link_href": "demo-k13.html"
     }
   ]
 }
