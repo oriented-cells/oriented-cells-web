@@ -38,6 +38,7 @@ REQUIRED_HTML_PAGES = [
     "tools.html",
     "demos.html",
     "research.html",
+    "progress.html",
     "support.html",
     "404.html",
 ] + REQUIRED_DEMO_PAGES
@@ -59,6 +60,7 @@ REQUIRED_HTTP_PATHS = (
         "/tools.html",
         "/demos.html",
         "/research.html",
+        "/progress.html",
         "/support.html",
         "/404.html",
         "/data/metrics.json",
@@ -210,13 +212,15 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
         ("z3_bl_48", "b-" + "48"),
         ("z3_bl_50", "b-" + "50"),
         ("z3_salt3", "salt_" + "3"),
+        ("z3_kern_f4", "fused" + "4"),
+        ("z3_kern_o67", "opt-" + "67"),
     ]
 
 
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
     """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-2])\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-7])\b", re.IGNORECASE)),
         ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[124])\b", re.IGNORECASE)),
     ]
 
@@ -765,6 +769,12 @@ def check_html_and_assets(web_root: Path, metric_values: Dict[str, str], errors:
         if "assets/app.js" not in inspector.script_srcs:
             errors.append(f"{page}: missing external <script src='assets/app.js'>")
 
+        if page != "404.html":
+            nav_targets = {tgt for attr, tgt in inspector.links if attr == "href"}
+            for req_nav in ("index.html", "principles.html", "tools.html", "demos.html", "research.html", "progress.html", "support.html"):
+                if req_nav not in nav_targets:
+                    errors.append(f"{page}: missing top/footer navigation link to '{req_nav}'")
+
         if page == "principles.html":
             if inspector.svg_lang_counts["en"] < 2 or inspector.svg_lang_counts["cz"] < 2:
                 errors.append(
@@ -948,21 +958,21 @@ def check_progress_json(
     metrics_data: Dict[str, object],
     errors: List[str],
 ) -> Dict[str, int]:
-    """Validate data/progress.json schema and 1:1 parity with metrics.json & research.html#research-progress."""
+    """Validate data/progress.json (schema 1.1) and 1:1 parity with progress.html, index.html & research.html."""
     progress_path = web_root / "data" / "progress.json"
     if not progress_path.is_file():
         errors.append("Missing data/progress.json")
-        return {"tracks": 0, "milestones": 0}
+        return {"tracks": 0, "milestones": 0, "recent": 0, "archived": 0}
 
     try:
         pdata = json.loads(progress_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         errors.append(f"Invalid JSON in data/progress.json: {exc}")
-        return {"tracks": 0, "milestones": 0}
+        return {"tracks": 0, "milestones": 0, "recent": 0, "archived": 0}
 
     if not isinstance(pdata, dict):
         errors.append("data/progress.json root must be a JSON object")
-        return {"tracks": 0, "milestones": 0}
+        return {"tracks": 0, "milestones": 0, "recent": 0, "archived": 0}
 
     for field in (
         "schema_version",
@@ -970,12 +980,16 @@ def check_progress_json(
         "disclosure_zone",
         "sync_commit",
         "sync_date",
+        "editorial_policy",
         "summary",
         "tracks",
         "milestones",
     ):
         if field not in pdata:
             errors.append(f"data/progress.json missing required top-level field '{field}'")
+
+    if pdata.get("schema_version") != "1.1":
+        errors.append(f"data/progress.json schema_version expected '1.1', got '{pdata.get('schema_version')}'")
 
     if pdata.get("disclosure_zone") != "ZONE_1_2_PUBLIC_ONLY":
         errors.append(f"data/progress.json disclosure_zone must be 'ZONE_1_2_PUBLIC_ONLY', got '{pdata.get('disclosure_zone')}'")
@@ -988,6 +1002,21 @@ def check_progress_json(
         errors.append(
             f"data/progress.json sync_date '{pdata.get('sync_date')}' != metrics.json '{metrics_data.get('sync_date')}'"
         )
+
+    policy = pdata.get("editorial_policy")
+    max_recent = 5
+    if not isinstance(policy, dict):
+        errors.append("data/progress.json 'editorial_policy' must be an object")
+    else:
+        mr = policy.get("max_recent_milestones")
+        if not isinstance(mr, int) or not (1 <= mr <= 5):
+            errors.append(f"data/progress.json editorial_policy.max_recent_milestones must be 1..5, got {mr!r}")
+        else:
+            max_recent = mr
+        if policy.get("patch_noise") is not False:
+            errors.append("data/progress.json editorial_policy.patch_noise must be false")
+        if not str(policy.get("compression_rule", "")).strip():
+            errors.append("data/progress.json editorial_policy.compression_rule must be non-empty")
 
     summary = pdata.get("summary")
     counts = metrics_data.get("counts", {})
@@ -1027,87 +1056,112 @@ def check_progress_json(
     if not isinstance(tracks, list) or not (5 <= len(tracks) <= 8):
         errors.append(f"data/progress.json expected 5..8 tracks, got {len(tracks) if isinstance(tracks, list) else type(tracks).__name__}")
         tracks = []
-    if not isinstance(milestones, list) or not (6 <= len(milestones) <= 10):
-        errors.append(f"data/progress.json expected 6..10 milestones, got {len(milestones) if isinstance(milestones, list) else type(milestones).__name__}")
+    if not isinstance(milestones, list) or not (6 <= len(milestones) <= 20):
+        errors.append(f"data/progress.json expected 6..20 milestones, got {len(milestones) if isinstance(milestones, list) else type(milestones).__name__}")
         milestones = []
 
+    recent_ms = [m for m in milestones if isinstance(m, dict) and m.get("bucket") == "recent"]
+    archived_ms = [m for m in milestones if isinstance(m, dict) and m.get("bucket") == "archived"]
+    if len(recent_ms) + len(archived_ms) != len(milestones):
+        errors.append("data/progress.json every milestone must specify bucket='recent' or bucket='archived'")
+    if not (1 <= len(recent_ms) <= max_recent):
+        errors.append(
+            f"data/progress.json recent milestones count {len(recent_ms)} violates 1..{max_recent} compression limit"
+        )
+    if len(archived_ms) < 3:
+        errors.append(f"data/progress.json expected >= 3 verbatim archived milestones, got {len(archived_ms)}")
+
+    progress_html = (web_root / "progress.html").read_text(encoding="utf-8") if (web_root / "progress.html").is_file() else ""
     research_html = (web_root / "research.html").read_text(encoding="utf-8")
     index_html = (web_root / "index.html").read_text(encoding="utf-8")
 
-    sec_match = re.search(
-        r'<section\s+class="section"\s+id="research-progress">.*?</section>',
-        research_html,
-        re.DOTALL,
-    )
-    sec_html = sec_match.group(0) if sec_match else ""
-    if not sec_html:
-        errors.append("research.html missing <section class=\"section\" id=\"research-progress\">")
-    else:
-        if 'id="open-vs-protected"' not in sec_html:
-            errors.append("research.html#research-progress missing #open-vs-protected callout")
+    ms_sec_match = re.search(r'<section\s+class="section"\s+id="milestones">.*?</section>', progress_html, re.DOTALL)
+    ms_sec_html = ms_sec_match.group(0) if ms_sec_match else ""
+    arch_match = re.search(r'<details\s+class="archive-disclosure"\s+id="history-archive">.*?</details>', ms_sec_html, re.DOTALL)
+    arch_html = arch_match.group(0) if arch_match else ""
+    recent_html = ms_sec_html[: arch_match.start()] if arch_match else ms_sec_html
 
-        if isinstance(summary, dict):
-            required_tokens = [
-                str(pdata.get("sync_commit", "")),
-                str(pdata.get("sync_date", "")),
-                _format_en(int(summary.get("theorems_total", 0))),
-                _format_cz(int(summary.get("theorems_total", 0))),
-                _format_en(int(summary.get("theorems_research", 0))),
-                _format_cz(int(summary.get("theorems_research", 0))),
-                _format_en(int(summary.get("theorems_core", 0))),
-                _format_cz(int(summary.get("theorems_core", 0))),
-                _format_en(int(summary.get("theorems_math_probes", 0))),
-                _format_cz(int(summary.get("theorems_math_probes", 0))),
-                str(int(summary.get("theorems_physics", 0))),
-                str(int(summary.get("theorems_m3_libs", 0))),
-                str(int(summary.get("modules_total", 0))),
-                str(int(summary.get("modules_core", 0))),
-                str(int(summary.get("modules_math_probes", 0))),
-                str(int(summary.get("modules_physics", 0))),
-                str(int(summary.get("physics_probes", 0))),
-                str(int(summary.get("complexity_probes", 0))),
-                str(int(summary.get("m3_tamper_rejected", 0))),
-            ]
-            for tok in required_tokens:
-                if tok and tok not in sec_html:
-                    errors.append(f"research.html#research-progress missing synced metric token '{tok}' from progress.json")
+    tracks_match = re.search(r'<section\s+class="section"\s+id="active-tracks">.*?</section>', progress_html, re.DOTALL)
+    tracks_html = tracks_match.group(0) if tracks_match else ""
 
-        for tr in tracks:
-            if not isinstance(tr, dict):
-                errors.append("data/progress.json track entry must be an object")
-                continue
-            for req_k in ("id", "status_badge", "zone", "title_en", "title_cz", "summary_en", "summary_cz", "metrics"):
-                if not tr.get(req_k):
-                    errors.append(f"data/progress.json track '{tr.get('id', '?')}' missing '{req_k}'")
-            tid = str(tr.get("id", ""))
-            if tid and f'data-track-id="{tid}"' not in sec_html:
-                errors.append(f"research.html#research-progress missing track card data-track-id='{tid}'")
-            t_metrics = tr.get("metrics")
-            if isinstance(t_metrics, dict) and isinstance(counts, dict):
-                for mk, mv in t_metrics.items():
-                    if mk in counts and counts[mk] != mv:
-                        errors.append(
-                            f"data/progress.json track '{tid}' metrics.{mk}={mv} != metrics.json counts.{mk}={counts[mk]}"
-                        )
+    if not ms_sec_html:
+        errors.append('progress.html missing <section class="section" id="milestones">')
+    if not arch_html:
+        errors.append('progress.html missing collapsible <details class="archive-disclosure" id="history-archive">')
+    if not tracks_html:
+        errors.append('progress.html missing <section class="section" id="active-tracks">')
+    elif 'id="open-vs-protected"' not in tracks_html:
+        errors.append("progress.html#active-tracks missing #open-vs-protected callout")
 
-        for ms in milestones:
-            if not isinstance(ms, dict):
-                errors.append("data/progress.json milestone entry must be an object")
-                continue
-            for req_k in ("id", "date", "zone_badge", "title_en", "title_cz", "fact_en", "fact_cz", "summary_en", "summary_cz"):
-                if not ms.get(req_k):
-                    errors.append(f"data/progress.json milestone '{ms.get('id', '?')}' missing '{req_k}'")
-            mid = str(ms.get("id", ""))
-            mdate = str(ms.get("date", ""))
-            if mid and f'data-milestone-id="{mid}"' not in sec_html:
-                errors.append(f"research.html#research-progress missing milestone data-milestone-id='{mid}'")
-            if mdate and mdate not in sec_html:
-                errors.append(f"research.html#research-progress missing milestone date '{mdate}'")
+    if isinstance(summary, dict) and progress_html:
+        required_tokens = [
+            str(pdata.get("sync_commit", "")),
+            str(pdata.get("sync_date", "")),
+            _format_en(int(summary.get("theorems_total", 0))),
+            _format_cz(int(summary.get("theorems_total", 0))),
+            _format_en(int(summary.get("theorems_research", 0))),
+            _format_cz(int(summary.get("theorems_research", 0))),
+            _format_en(int(summary.get("theorems_core", 0))),
+            _format_cz(int(summary.get("theorems_core", 0))),
+            _format_en(int(summary.get("theorems_math_probes", 0))),
+            _format_cz(int(summary.get("theorems_math_probes", 0))),
+            str(int(summary.get("theorems_physics", 0))),
+            str(int(summary.get("theorems_m3_libs", 0))),
+            str(int(summary.get("modules_total", 0))),
+            str(int(summary.get("modules_core", 0))),
+            str(int(summary.get("modules_math_probes", 0))),
+            str(int(summary.get("modules_physics", 0))),
+            str(int(summary.get("physics_probes", 0))),
+            str(int(summary.get("complexity_probes", 0))),
+            str(int(summary.get("m3_tamper_rejected", 0))),
+        ]
+        for tok in required_tokens:
+            if tok and tok not in progress_html:
+                errors.append(f"progress.html missing synced metric token '{tok}' from progress.json")
 
-    if 'href="research.html#research-progress"' not in index_html:
-        errors.append("index.html missing link href='research.html#research-progress'")
+    for tr in tracks:
+        if not isinstance(tr, dict):
+            errors.append("data/progress.json track entry must be an object")
+            continue
+        for req_k in ("id", "status_badge", "zone", "title_en", "title_cz", "summary_en", "summary_cz", "metrics"):
+            if not tr.get(req_k):
+                errors.append(f"data/progress.json track '{tr.get('id', '?')}' missing '{req_k}'")
+        tid = str(tr.get("id", ""))
+        if tid and f'data-track-id="{tid}"' not in tracks_html:
+            errors.append(f"progress.html#active-tracks missing track card data-track-id='{tid}'")
+        t_metrics = tr.get("metrics")
+        if isinstance(t_metrics, dict) and isinstance(counts, dict):
+            for mk, mv in t_metrics.items():
+                if mk in counts and counts[mk] != mv:
+                    errors.append(
+                        f"data/progress.json track '{tid}' metrics.{mk}={mv} != metrics.json counts.{mk}={counts[mk]}"
+                    )
 
-    return {"tracks": len(tracks), "milestones": len(milestones)}
+    for ms in milestones:
+        if not isinstance(ms, dict):
+            errors.append("data/progress.json milestone entry must be an object")
+            continue
+        for req_k in ("id", "bucket", "date", "zone_badge", "title_en", "title_cz", "fact_en", "fact_cz", "summary_en", "summary_cz"):
+            if not ms.get(req_k):
+                errors.append(f"data/progress.json milestone '{ms.get('id', '?')}' missing '{req_k}'")
+        mid = str(ms.get("id", ""))
+        bucket = str(ms.get("bucket", ""))
+        mdate = str(ms.get("date", ""))
+        target_slice = recent_html if bucket == "recent" else arch_html
+        slice_label = "progress.html#milestones (recent)" if bucket == "recent" else "progress.html#history-archive (archived)"
+        if mid and f'data-milestone-id="{mid}"' not in target_slice:
+            errors.append(f"{slice_label} missing milestone data-milestone-id='{mid}'")
+        if mdate and mdate not in target_slice:
+            errors.append(f"{slice_label} missing milestone date '{mdate}'")
+
+    if 'href="progress.html"' not in index_html:
+        errors.append("index.html missing link href='progress.html'")
+    if 'href="progress.html#milestones"' not in research_html or 'id="research-progress"' not in research_html:
+        errors.append("research.html missing compact signpost (#research-progress -> progress.html#milestones)")
+    if 'class="progress-timeline"' in research_html or 'class="findings-grid"' in research_html:
+        errors.append("research.html must stay lightened without duplicated progress-timeline or findings-grid")
+
+    return {"tracks": len(tracks), "milestones": len(milestones), "recent": len(recent_ms), "archived": len(archived_ms)}
 
 
 def check_findings_json(
@@ -1115,7 +1169,7 @@ def check_findings_json(
     metrics_data: Dict[str, object],
     errors: List[str],
 ) -> Dict[str, int]:
-    """Validate data/findings.json schema, double-gate safety disclaimers, and 1:1 HTML parity."""
+    """Validate data/findings.json schema, double-gate safety disclaimers, and 1:1 HTML parity on progress.html."""
     findings_path = web_root / "data" / "findings.json"
     if not findings_path.is_file():
         errors.append("Missing data/findings.json")
@@ -1168,18 +1222,19 @@ def check_findings_json(
         )
         items = []
 
+    progress_html = (web_root / "progress.html").read_text(encoding="utf-8") if (web_root / "progress.html").is_file() else ""
     research_html = (web_root / "research.html").read_text(encoding="utf-8")
     demos_html = (web_root / "demos.html").read_text(encoding="utf-8")
     index_html = (web_root / "index.html").read_text(encoding="utf-8")
 
     sec_match = re.search(
         r'<section\s+class="section section-alt"\s+id="verified-findings">.*?</section>',
-        research_html,
+        progress_html,
         re.DOTALL,
     )
     sec_html = sec_match.group(0) if sec_match else ""
     if not sec_html:
-        errors.append("research.html missing <section class=\"section section-alt\" id=\"verified-findings\">")
+        errors.append('progress.html missing <section class="section section-alt" id="verified-findings">')
     else:
         for req_tok in (
             'id="responsible-disclosure-policy"',
@@ -1189,7 +1244,7 @@ def check_findings_json(
             "V\u00ddPO\u010cETN\u00cd HYPOT\u00c9ZA \u2014 NEN\u00cd L\u00c9KA\u0158SK\u00c1 RADA",
         ):
             if req_tok not in sec_html:
-                errors.append(f"research.html#verified-findings missing mandatory safety token '{req_tok}'")
+                errors.append(f"progress.html#verified-findings missing mandatory safety token '{req_tok}'")
 
         for item in items:
             if not isinstance(item, dict):
@@ -1212,7 +1267,7 @@ def check_findings_json(
                 if not item.get(req_k):
                     errors.append(f"data/findings.json item '{fid or '?'}' missing '{req_k}'")
             if fid and f'data-finding-id="{fid}"' not in sec_html:
-                errors.append(f"research.html#verified-findings missing card data-finding-id='{fid}'")
+                errors.append(f"progress.html#verified-findings missing card data-finding-id='{fid}'")
             if fid in {"non-paralog-metabolic-2ko", "spaced-learning-sleep-confounds"}:
                 if "NOT MEDICAL ADVICE" not in str(item.get("safety_boundary_en", "")):
                     errors.append(f"data/findings.json '{fid}' missing NOT MEDICAL ADVICE in safety_boundary_en")
@@ -1224,10 +1279,12 @@ def check_findings_json(
                 if "V\u00ddPO\u010cETN\u00cd HYPOT\u00c9ZA \u2014 NEN\u00cd L\u00c9KA\u0158SK\u00c1 RADA" not in str(item.get("safety_boundary_cz", "")):
                     errors.append("data/findings.json 'non-paralog-metabolic-2ko' missing Czech COMPUTATIONAL HYPOTHESIS disclaimer")
 
-    if 'href="research.html#verified-findings"' not in demos_html:
-        errors.append("demos.html missing link href='research.html#verified-findings'")
-    if 'href="research.html#verified-findings"' not in index_html:
-        errors.append("index.html missing link href='research.html#verified-findings'")
+    if 'href="progress.html#verified-findings"' not in demos_html:
+        errors.append("demos.html missing link href='progress.html#verified-findings'")
+    if 'href="progress.html#verified-findings"' not in index_html:
+        errors.append("index.html missing link href='progress.html#verified-findings'")
+    if 'href="progress.html#verified-findings"' not in research_html:
+        errors.append("research.html missing link href='progress.html#verified-findings'")
 
     return {"findings": len(items)}
 
@@ -1726,8 +1783,8 @@ def check_content_anti_drift(
             or "405" not in org_md
             or "52/52" not in org_md
             or "demos.html" not in org_md
-            or "research.html#research-progress" not in org_md
-            or "research.html#verified-findings" not in org_md
+            or "progress.html" not in org_md
+            or "progress.html#verified-findings" not in org_md
             or f"CubicalDEC `v{cubical_ver}`" not in org_md
             or f"ToricLoopCert `v{toric_ver}`" not in org_md
             or "Hodge4D.lean" not in org_md
@@ -1844,7 +1901,7 @@ def main() -> int:
         f"MODE={'monorepo' if is_monorepo else 'standalone'} | "
         f"LINKS_MODE={links_mode} | "
         f"PAGES={len(REQUIRED_HTML_PAGES)} | "
-        f"PROGRESS={progress_stats['tracks']}t/{progress_stats['milestones']}m | "
+        f"PROGRESS={progress_stats['tracks']}t/{progress_stats['milestones']}m({progress_stats['recent']}r+{progress_stats['archived']}a) | "
         f"FINDINGS={findings_stats['findings']} | "
         f"DEMOS={demo_stats['demos_verified']} ({demo_stats['demo_files_verified']} files SHA256) | "
         f"HTTP_200={http_ok}/{len(REQUIRED_HTTP_PATHS)} | "
