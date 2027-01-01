@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper 3: Exact Integer Metabolic Topology Auditing — OrientedCells</title>
+  <meta name="description" content="Open Technical Report (CC-BY-4.0, COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE): 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% non-paralog convergence in Human-GEM v2.2.0, and 985 truncated PMIDs in SynLethDB 3.0.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-metabolic-topology.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-metabolic-topology.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-metabolic-topology.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-metabolic-topology.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="Paper 3: Exact Integer Metabolic Topology Auditing — OrientedCells">
+  <meta property="og:description" content="Open Technical Report (CC-BY-4.0, COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE): 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% non-paralog convergence in Human-GEM v2.2.0, and 985 truncated PMIDs in SynLethDB 3.0.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/paper-metabolic-topology.html">
+  <meta property="og:locale" content="en_US">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span>Skip to content</span>
+    
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html"><span>Overview</span></a>
+          <a href="principles.html"><span>Principles</span></a>
+          <a href="tools.html"><span>Tools</span></a>
+          <a href="demos.html"><span>Demos</span></a>
+          <a href="research.html" aria-current="page"><span>Research</span></a>
+          <a href="progress.html"><span>Progress</span></a>
+          <a href="support.html"><span>Support</span></a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="paper-metabolic-topology.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/paper-metabolic-topology.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="research.html#papers">
+            <span>&larr; Back to Open Papers</span>
+            
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-proven">PAPER 3 · ZONE 1–2 TECHNICAL REPORT</span>
+          <span class="badge badge-limit">COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE</span>
+          
+          <span class="badge">CC-BY-4.0 · OrientedCells Research · 2027-01-01</span>
+        </div>
+
+        <h1>
+          <span>Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in <code>Human-GEM v2.2.0</code></span>
+          
+        </h1>
+
+        <p class="demo-meta">
+          <strong>Status:</strong> Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned · <strong>Open Tool:</strong> <code>RAF-CRNT-Audit v<span data-metric="k13_version">1.6.1</span></code> (MIT, zero external dependencies)
+        </p>
+
+        <div class="callout callout-limit">
+          <p>
+            <strong>MANDATORY SAFETY NOTICE — COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE:</strong> All metabolic topology audits, double-knockout (<code>2-KO</code>) gene pairs, and database-curation items in this paper are static computational analyses over public genome-scale models. They make zero clinical claims, exclude enzyme kinetics, thermodynamics (<code>ΔG</code>), and tissue expression, and every predicted gene pair requires independent wet-lab <code>CRISPR dKO</code> validation.
+          </p>
+          
+        </div>
+
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="papers/metabolic-topology-2027.md" download="metabolic-topology-2027.md">
+            <span>Download Markdown Paper (.md) ↓</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="demo-k13.html">
+            <span>Open Live Demo (K-13) →</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/oriented-cells/raf-crnt-audit" data-link-slot="repo:raf-crnt-audit" data-live-only target="_blank" rel="noopener noreferrer">
+            <span>RAF-CRNT-Audit (MIT) ↗</span>
+            
+          </a>
+          <span class="demo-sha-pill">MD SHA-256: <code>a1e6e1974e04</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>
+            <span>Four Reproducible Findings Over Public Metabolic Databases</span>
+            
+          </h2>
+          <ul>
+            <li><strong>108/108 BiGG Models:</strong> Exact rational/integer (<code>ℚ/ℤ</code>) conservation auditing runs across all 108 public BiGG models (auditing human <code>Recon3D</code> in <code>&lt; 0.5 s</code>), surfacing <strong><span data-metric="bigg_fba_blind_pools_en">45,081</span> FBA-blind topological <code>2-KO</code> cofactor pools</strong> and <strong data-metric="bigg_sl_candidates">129</strong> structural synthetic-lethality candidates.</li>
+            
+            <li><strong>Non-Paralog Convergence in <code>Human-GEM v2.2.0</code>:</strong> Across <code>44</code> enzymatic <code>2-KO</code> candidates, <strong>88.6% (<code>39/44</code>) are non-paralogs</strong> (<code>0%</code> sequence identity) missed by both steady-state FBA and paralog CRISPR libraries, yet enriched <strong><code>31.82×</code></strong> in <code>STRING ≥ 0.4</code> (<code>p = 4.34 × 10⁻²⁰</code>).</li>
+            
+            <li><strong>Four <code>Human-GEM v2.2.0</code> Curation Fixes:</strong> Inactivated pseudogene <code>GBGT1</code> (<code>R_MAR08198</code>, <code>PMID:23255552</code>), monomeric Class II PI3K <code>AND</code>-clauses (<code>PIK3C2A/B</code>, <code>PMID:34857952</code>), monomeric <code>CYP4F2/3</code> (<code>R_MAR05427</code>), and exact rational denominator <code>max_den = 25,000,000</code> in <code>R_MAR12140</code>.</li>
+            
+            <li><strong><code>SynLethDB 3.0</code> Citation Hygiene (<code>985</code> Rows):</strong> All <code>985</code> <code>Decipher</code> rows in <code>Human.SL.detailed.tsv</code> (<code>Zenodo 22843223</code>) store truncated <code>pubmed_id = 3965078</code> instead of <code>PMID:24150940</code> (<code>PMC3965078</code>), alongside <code>38.8%</code> (<code>14,708 / 37,943</code>) non-experimental computational/text-mining rows.</li>
+            
+          </ul>
+        </div>
+
+        <div class="card cards-after-table" id="bibtex">
+          <h2>BibTeX</h2>
+          <pre class="bibtex-block"><code>@misc{orientedcells2027metabolic,
+  title        = {Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0},
+  author       = {{OrientedCells Research}},
+  year         = {2027},
+  month        = {jan},
+  howpublished = {Open Technical Report (CC-BY-4.0), OrientedCells},
+  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned. Computational research only -- not medical advice}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        <p>Open technical report (CC-BY-4.0) — Computational research only, not medical advice · SHA-256 verified in <code>data/papers.json</code>.</p>
+        
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

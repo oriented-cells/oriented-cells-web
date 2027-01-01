@@ -1,0 +1,65 @@
+# OrientedCells
+
+> Independent foundational research project (OrientedCells Research, synced 2027-01-01, commit `4ad6d2b`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
+
+## Verified Accounting (Strict Terminology)
+
+- **Publicly verifiable open Lean 4 theorems (MIT today):** `405` theorems across `5` standalone zero-Mathlib libraries (`17` modules, `< 2 s` build, `< 450 MB` RAM, `52/52` forged certificates rejected).
+- **Internal research core (gradual Zone 3 release):** `3,092` additional machine-verified Lean 4 theorems (`1,360` core in `44` modules + `1,374` math in `29` modules + `358` physics in `19` modules) — total `3,497` machine-verified theorems across `109` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Open-source repositories live on GitHub (MIT):** `9` (`5` Lean 4 libraries + `4` zero-dependency Python tools; plus `1` Python tool in pre-release, `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `4` open Zone 1–2 papers).
+- **Authorship & Identity:** Pseudonymous verification-first identity (`OrientedCells Research`) protecting quiet solo research; trust rests on locally verifiable code, proofs, and SHA-256 artifacts, with filtered asynchronous contact via GitHub Issue Forms.
+
+## Main Pages (Pure English `/` and Pure Czech `/cz/`)
+
+- [Overview (EN)](https://oriented-cells-site.oriented-cells.workers.dev/): Mission, verified metrics, 4 entry paths, 11-point Rulebook, and plain-language glossary
+- [8 Principles of Stable Systems (EN)](https://oriented-cells-site.oriented-cells.workers.dev/principles.html): Motivation–Will–Intelligence, I_eff metric, two stability regimes, WAKE->SLEEP, communication boundaries, and public sleep/learning benchmarks
+- [Tools Catalog (EN)](https://oriented-cells-site.oriented-cells.workers.dev/tools.html): Exact accounting of 9 live MIT GitHub repos, pre-release, and dual-license/on-prem packages
+- [Live Demo Gallery (EN)](https://oriented-cells-site.oriented-cells.workers.dev/demos.html): 5 reproducible HTML5/SVG tool reports with SHA-256 hashes + downloadable `< 0.72 s` Lean 4 proof certificate
+- [Research & 4 Open Papers (EN)](https://oriented-cells-site.oriented-cells.workers.dev/research.html): 4 Zone 1–2 working papers (CC-BY-4.0), 4-zone disclosure policy, theorem accounting, and falsified boundaries
+- [Breakthroughs, Progress & 7 Verified Findings (EN)](https://oriented-cells-site.oriented-cells.workers.dev/progress.html): Compact recent milestones, lossless history archive, and 7 double-gated findings
+- [Support, Identity & Filtered Contact (EN)](https://oriented-cells-site.oriented-cells.workers.dev/support.html): Pseudonymous identity, passive low-cognitive-load support model, and 3-layer feedback policy
+- [Czech Edition / Česká verze (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/): Pure Czech site mirror + [Czech AI Guide](https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt)
+- [Full Single-File Markdown Overview](https://oriented-cells-site.oriented-cells.workers.dev/llms-full.txt): Complete self-contained text summary of the entire public site
+
+## Open Working Papers & Technical Reports (Zone 1–2, CC-BY-4.0)
+
+- [Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[ε] Degenerations, and Zero-Mathlib Lean 4 Verification](https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html): Standalone pure-mathematics preprint separating Eto's transpose-symmetric tensor W'_2 (trapped below Yu's binary UDCP ceiling < 1.4800634) from unimodular U_* attaining the full ternary EMCP capacity log_2 3 ≈ 1.5849625, with finite-N milestones N = 28/34/50/62, degree-2/4 degenerations, and asymmetric non-monomial obstructions. ([etg-emcp-separation-2026.tex](https://oriented-cells-site.oriented-cells.workers.dev/papers/etg-emcp-separation-2026.tex), [etg-emcp-separation-2026.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/etg-emcp-separation-2026.md))
+- [Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology & Zero-Mathlib Lean 4 Certificates](https://oriented-cells-site.oriented-cells.workers.dev/paper-toric-electrolytes.html): Technical report showing how 95.9% closed zero-net-flux loops in Li6PS5Cl 0% invert short-window tracer MSD against superionic 50% (23.6x collective conductivity), paired with open MIT ToricLoopCert v0.1.0 (36 publicly verifiable Lean 4 theorems, 11/11 forged rejected). ([toric-electrolytes-2027.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/toric-electrolytes-2027.md))
+- [Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0](https://oriented-cells-site.oriented-cells.workers.dev/paper-metabolic-topology.html): Open technical report over MIT RAF-CRNT-Audit v1.6.1 documenting 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% (39/44) non-paralog enzymatic 2-KO pairs in Human-GEM v2.2.0 (31.82x STRING enrichment), 4 Human-GEM curation fixes, and 985 truncated PMIDs in SynLethDB 3.0. ([metabolic-topology-2027.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/metabolic-topology-2027.md))
+- [Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38](https://oriented-cells-site.oriented-cells.workers.dev/paper-lean4-low-ram.html): Practical engineering paper summarizing five standalone zero-Mathlib MIT Lean 4 libraries (405 publicly verifiable theorems, 52/52 forged rejected, < 2 s build), MIT static linter LeanKernel-FastTrack, and four Init-only low-RAM A/B pitfalls directly measured on Lean v4.38.0-rc2. ([lean4-low-ram-2027.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/lean4-low-ram-2027.md))
+
+## Live Open-Source MIT GitHub Repositories (9 Live)
+
+- [exact-rank-cert](https://github.com/oriented-cells/exact-rank-cert): Zero-Mathlib Lean 4 rational matrix rank (`83` theorems)
+- [exact-knot-z](https://github.com/oriented-cells/exact-knot-z): Zero-Mathlib Lean 4 integer Kauffman/Jones invariants (`112` theorems)
+- [cubical-dec](https://github.com/oriented-cells/cubical-dec): Zero-Mathlib Lean 4 3D/4D discrete exterior calculus + `Hodge4D.lean` (`135` theorems)
+- [period-schur-z](https://github.com/oriented-cells/period-schur-z): Zero-Mathlib Lean 4 periodic identifiability & Block Schur (`39` theorems)
+- [toric-loop-cert](https://github.com/oriented-cells/toric-loop-cert): Zero-Mathlib Lean 4 discrete toric homology on `T^3` (`36` theorems, `11/11` forged rejected)
+- [lean-kernel-fasttrack](https://github.com/oriented-cells/lean-kernel-fasttrack): Static Lean 4 kernel trap & axiom-purity linter (`v1.2.1`, `action.yml`)
+- [exactlink-z](https://github.com/oriented-cells/exactlink-z): Exact integer 3D linking & chirality for DNA/proteins (`v1.2.2`)
+- [slm-bitslice3d](https://github.com/oriented-cells/slm-bitslice3d): 64-threshold x 3-axis 3D micro-CT percolation & tortuosity (`v1.3.1`, 0 CUDA)
+- [raf-crnt-audit](https://github.com/oriented-cells/raf-crnt-audit): Exact `Q/Z` SBML metabolic auditor (`v1.6.1`, 108 BiGG + `Human-GEM v2.2.0`)
+
+## Live Public-Data Demos (5 Native Pages + Raw SHA-256 Artifacts)
+
+- [Solid-State Battery Electrolyte Transport & Hidden-Swap X-Ray (K-02)](https://oriented-cells-site.oriented-cells.workers.dev/demo-k02.html): Morgan 2021 Argyrodite Li6PS5X AIMD (70 ps, 500 K) + Kuhn 2013 Tetragonal LGPS benchmark
+- [Exact 0-Float Metabolic CRNT, RAF & 2-KO Synthetic-Lethality Pre-Flight Audit (K-13)](https://oriented-cells-site.oriented-cells.workers.dev/demo-k13.html): SysBioChalmers Human-GEM v2.2.0 & BiGG e_coli_core / iJO1366 + Ito et al. 2021 CRISPR dKO
+- [Exact uint256 On-Chain Wash-Trading Audit & Standalone Lean 4 Proof Certificate (K-16)](https://oriented-cells-site.oriented-cells.workers.dev/demo-k16.html): Victor & Weintraud WWW '21 Ethereum DEX (EtherDelta/IDEX) + AMLNet v2.0 H1 boundary
+- [Lean 4 Pure-Kernel Performance & Axiom-Purity Linter (K-04)](https://oriented-cells-site.oriented-cells.workers.dev/demo-k04.html): Standalone 4-register ARX state-machine benchmark (bench_naive.lean vs bench_fasttrack.lean)
+- [64-Threshold 3-Axis Micro-CT Porosity, Percolation & Geodesic Tortuosity Sweep (K-07)](https://oriented-cells-site.oriented-cells.workers.dev/demo-k07.html): Berea Sandstone Micro-CT & PoreSpy 3D benchmark (deterministic anisotropic 24^3 demo)
+
+## Machine-Readable JSON & SEO Endpoints
+
+- [data/metrics.json](https://oriented-cells-site.oriented-cells.workers.dev/data/metrics.json): Canonical counts, versions, and sync metadata
+- [data/papers.json](https://oriented-cells-site.oriented-cells.workers.dev/data/papers.json): Open paper catalog with SHA-256 hashes and BibTeX
+- [data/demos.json](https://oriented-cells-site.oriented-cells.workers.dev/data/demos.json): SHA-256 manifest of all 6 raw demo artifacts (incl. Lean 4 cert)
+- [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json): 6 active tracks and 7 daily-dated milestones (recent + archived)
+- [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json): 7 double-gated verified findings & database curation items
+- [data/links.json](https://oriented-cells-site.oriented-cells.workers.dev/data/links.json): Official repository and contact links
+- [sitemap.xml](https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml): Full bilingual XML sitemap (32 EN+CZ URLs with hreflang)
+
+## Mandatory Epistemic & Safety Boundaries
+
+- **Not medical advice:** All metabolic topology (`RAF-CRNT-Audit`, `Human-GEM`, `SynLethDB 3.0`) and sleep/learning benchmarks are computational research and data curation only; every biological candidate requires independent wet-lab validation.
+- **Not investment advice:** On-chain `uint256` ledger audits (`CycleLedger-Cert`) measure arithmetic precision and cyclic wash volume only; they do not catch acyclic AML layering.
+- **Honest physical boundaries:** Our broader unified micro-architecture hypothesis is a working compass, not a finished theory of everything. Closed-sink systems jam above `rho >= 0.35`, and discrete bio-signal filtering fails under hard analog clipping.

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+
+<html lang="cs" data-base-path=".." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog nástrojů — OrientedCells</title>
+  <meta name="description" content="Katalog 9 živých otevřených MIT repozitářů na GitHubu (5 samostatných knihoven v Lean 4 se 405 veřejně ověřitelnými větami + 4 bez-závislostní Python nástroje) a dalších výzkumných balíků.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script src="../assets/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/tools.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/tools.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt" title="Průvodce pro AI agenty (CZ)">
+  <meta property="og:title" content="Katalog nástrojů — OrientedCells">
+  <meta property="og:description" content="Katalog 9 živých otevřených MIT repozitářů na GitHubu (5 samostatných knihoven v Lean 4 se 405 veřejně ověřitelnými větami + 4 bez-závislostní Python nástroje) a dalších výzkumných balíků.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html">
+  <meta property="og:locale" content="cs_CZ">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    
+    <span>Přeskočit na obsah</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <a href="index.html">
+            
+            <span>Úvod</span>
+          </a>
+          <a href="principles.html">
+            
+            <span>Principy</span>
+          </a>
+          <a href="tools.html" aria-current="page">
+            
+            <span>Nástroje</span>
+          </a>
+          <a href="demos.html">
+            
+            <span>Ukázky</span>
+          </a>
+          <a href="research.html">
+            
+            <span>Výzkum</span>
+          </a>
+          <a href="progress.html">
+            
+            <span>Postup</span>
+          </a>
+          <a href="support.html">
+            
+            <span>Podpora</span>
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Přepínač motivu">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="Systémový motiv (Auto)" aria-label="Systémový motiv (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Světlý motiv" aria-label="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Tmavý motiv" aria-label="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Přepínač jazyka">
+            <a class="lang-btn" href="../tools.html" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+            <a class="lang-btn lang-btn-active" href="tools.html" lang="cs" hreflang="cs" aria-current="true" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">
+          
+          <span><span data-metric="live_github_repos">9</span> živých MIT repozitářů · <span data-metric="python_a3_packages">9</span> Python A3 + <span data-metric="lean_m3_packages">5</span> Lean 4 M3</span>
+        </span>
+        <h1>
+          
+          <span>Katalog přesných nástrojů a knihoven</span>
+        </h1>
+        
+        <p class="lead">
+          Každý nástroj níže běží 100 % deterministicky bez náhodných generátorů a stojí na samostatné matematice nezávislé na pravdivosti naší fyzikální hypotézy. Všechny balíky poskytujeme v nízko-tlakovém režimu <code>AS-IS</code> (bez SLA a bez zakázkového vývoje).
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout">
+          
+          <p>
+            <strong>Přesná aritmetika portfolia (celkem 14 ověřených balíků):</strong> <strong><span data-metric="live_github_repos">9</span> živých otevřených MIT repozitářů na GitHubu už dnes</strong> = <strong data-metric="lean_m3_packages">5</strong> samostatných zero-Mathlib knihoven v Lean 4 (<code>M3</code>, <strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných vět, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> zamítnutých padělků) + <strong data-metric="live_mit_python_repos">4</strong> bez-závislostní nástroje v Pythonu (<code>A3</code>). K tomu <strong>1</strong> další MIT Python nástroj ve finální přípravě (<code>ETG-PortAudit</code>), <strong>4</strong> pokročilé Dual-License / On-Prem Python balíky (<code>K-02</code>, <code>K-03</code>, <code>K-05</code>, <code>K-16</code>), <a href="demos.html"><strong data-metric="demos_count">5</strong> živých ukázek se SHA-256 otisky</a> a <a href="research.html#papers"><strong data-metric="papers_count">4</strong> otevřené vědecké studie</a>.
+          </p>
+        </div>
+
+        <div class="status-banner" data-live-only>
+          
+          <span><strong>Živě na GitHubu:</strong> Všech <strong data-metric="live_github_repos">9</strong> MIT repozitářů (<strong data-metric="lean_m3_packages">5</strong> Lean 4 + <strong data-metric="live_mit_python_repos">4</strong> Python) si můžete hned dnes naklonovat, sestavit a ověřit na <a href="https://github.com/oriented-cells" data-link-slot="github_org" target="_blank" rel="noopener noreferrer">GitHubu (<code>oriented-cells</code>) ↗</a>.</span>
+        </div>
+        <div class="status-banner is-hidden" data-staging-only>
+          
+          <span><strong>Staging náhled:</strong> Všech <strong data-metric="mit_export_ready_packages">10</strong> MIT balíků (<strong data-metric="lean_m3_packages">5</strong> knihoven v Lean 4 se <strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelnými větami + 5 Python balíků) prochází samostatným exportem; <strong data-metric="live_github_repos">9</strong> běží živě na GitHubu.</span>
+        </div>
+
+        <div class="section-head">
+          <h2>
+            
+            <span>1. Otevřené vědecké balíky (MIT) — <span data-metric="live_github_repos">9</span> živě na GitHubu</span>
+          </h2>
+          
+          <p>
+            Legenda katalogových kódů: <code>M3</code> označuje samostatnou knihovnu v Lean 4 bez Mathlib; <code>A3</code> (<code>K-XX</code>) označuje ověřený deterministický nástroj v Pythonu bez vnějších běhových závislostí.
+          </p>
+        </div>
+
+        <div class="grid-3" id="m3-libs">
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ExactRankCert <code>v0.1.0</code></h3>
+              
+              <p>Zero-Mathlib certifikace racionální hodnosti (<code>rk_ℚ</code>) a <code>KO-1</code> v Lean 4 (<strong data-metric="m3_exact_rank_cert">83</strong> veřejně ověřitelných vět; přímý import jádra, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            </div>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="https://github.com/oriented-cells/exact-rank-cert" data-link-slot="repo:exact-rank-cert" target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ExactKnotZ <code>v0.1.0</code></h3>
+              
+              <p>Zero-Mathlib celočíselný Jonesův invariant a certifikáty <code>Q_56</code> mutantů (<strong data-metric="m3_exact_knot_z">112</strong> veřejně ověřitelných vět; přímý import jádra, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            </div>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="https://github.com/oriented-cells/exact-knot-z" data-link-slot="repo:exact-knot-z" target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>CubicalDEC <code>v<span data-metric="cubical_dec_version">0.2.0</span></code></h3>
+              
+              <p>Zero-Mathlib kubický DEC: Poincaréovo lemma, 3D magnetická hvězda, Huangova věta bez odmocnin a 4D Hodgeova hvězda <code>Hodge4D.lean</code> (<code>★_2² = +I</code> + BPS mez; <strong data-metric="m3_cubical_dec">135</strong> veřejně ověřitelných vět, <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            </div>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="https://github.com/oriented-cells/cubical-dec" data-link-slot="repo:cubical-dec" target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>PeriodSchurZ <code>v0.1.0</code></h3>
+              
+              <p>Zero-Mathlib periodická identifikovatelnost, <code>π(N)</code> a Block Schur certifikáty (<strong data-metric="m3_period_schur_z">39</strong> veřejně ověřitelných vět; <code>CITATION.cff</code> + <code>lake-manifest.json</code>).</p>
+            </div>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="https://github.com/oriented-cells/period-schur-z" data-link-slot="repo:period-schur-z" target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool" id="toric-loop-cert">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Lean 4 · M3 · NEW</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ToricLoopCert <code>v<span data-metric="toric_loop_cert_version">0.1.0</span></code></h3>
+              
+              <p>Zero-Mathlib diskrétní homologie smyček na toru <code>T³</code>, bezdělení Havenův poměr a certifikáty Nyquistova rozbalení (<strong data-metric="m3_toric_loop_cert">36</strong> veřejně ověřitelných vět, 11/11 zamítnutých padělků, <code>&lt; 0,25 s</code>).</p>
+            </div>
+            <div class="card-actions">
+              <a class="path-chip" href="paper-toric-electrolytes.html">
+                
+                <span>Technická zpráva →</span>
+              </a>
+              <a class="path-chip" href="https://github.com/oriented-cells/toric-loop-cert" data-link-slot="repo:toric-loop-cert" data-live-only target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool" id="k04">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-04</span>
+                <span class="badge">MIT · GitHub · action.yml</span>
+              </div>
+              <h3>LeanKernel-FastTrack <code>v1.2.1</code></h3>
+              
+              <p>Statický Lean 4 linter a bez-zámkový ověřovač odhalující pasti exponenciálního zpomalení, OOM a skryté axiomy (včetně kořenového <code>action.yml</code> pro CI).</p>
+            </div>
+            <div class="card-actions">
+              <a class="path-chip" href="demo-k04.html">
+                
+                <span>Živá ukázka →</span>
+              </a>
+              <a class="path-chip" href="https://github.com/oriented-cells/lean-kernel-fasttrack" data-link-slot="repo:lean-kernel-fasttrack" data-live-only target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool" id="k01">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-01</span>
+                <span class="badge">MIT · GitHub</span>
+              </div>
+              <h3>ExactLink-Z <code>v1.2.2</code></h3>
+              
+              <p>Přesný celočíselný (bez plovoucí desetinné čárky) auditor 3D svázání a chirality DNA a uzlových proteinů (PDB/mmCIF) s &lt;1 s exportem Lean 4 důkazu.</p>
+            </div>
+            <div class="card-actions" data-live-only>
+              <a class="path-chip" href="https://github.com/oriented-cells/exactlink-z" data-link-slot="repo:exactlink-z" target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool" id="k07">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-07</span>
+                <span class="badge">MIT · GitHub · C99/OpenCL</span>
+              </div>
+              <h3>SLM-BitSlice3D <code>v1.3.1</code></h3>
+              
+              <p>3D micro-CT analýza pórů a perkolace napříč 3 osami a 64 prahy na běžných noteboocích s integrovanou grafikou — bez NVIDIA CUDA.</p>
+            </div>
+            <div class="card-actions">
+              <a class="path-chip" href="demo-k07.html">
+                
+                <span>Živá ukázka →</span>
+              </a>
+              <a class="path-chip" href="https://github.com/oriented-cells/slm-bitslice3d" data-link-slot="repo:slm-bitslice3d" data-live-only target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool" id="k12">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-12</span>
+                <span class="badge">MIT · Pre-Release</span>
+              </div>
+              <h3>ETG-PortAudit <code>v1.0.0</code></h3>
+              
+              <p>Exaktní racionální auditor hodnosti a zachování portů pro vratné brány a síťové topologie, propojený s <code>ExactRankCert</code> (finální před-publikační balení).</p>
+            </div>
+            <div class="card-actions">
+              <a class="path-chip" href="paper-etg-emcp.html">
+                
+                <span>Studie ETG/EMCP →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card card-tool" id="k13">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-proven">Python · A3 · K-13</span>
+                <span class="badge">MIT · GitHub · action.yml</span>
+              </div>
+              <h3>RAF-CRNT-Audit <code>v<span data-metric="k13_version">1.6.1</span></code></h3>
+              
+              <p>Přesný celočíselný a racionální SBML auditor metabolických sítí bez plovoucí čárky (<code>FastExactRAFIndex</code>, 6-třídní GPR, RAF∩2-KO, filtr <code>[F11]</code> monomerních paralogů-AND, kořenový <code>action.yml</code>) nad <strong data-metric="bigg_models">108</strong> BiGG modely (<strong data-metric="bigg_fba_blind_pools_cz">45 081</strong> FBA-slepých 2-KO bazénů) + <code>44</code> enzymatických genových párů na <code>Human-GEM v2.2.0</code> ověřených proti <code>SynLethDB 3.0</code>, Ito CRISPR dKO a <code>DepMap</code>.</p>
+            </div>
+            <div class="card-actions">
+              <a class="path-chip" href="demo-k13.html">
+                
+                <span>Živá ukázka →</span>
+              </a>
+              <a class="path-chip" href="paper-metabolic-topology.html">
+                
+                <span>Studie →</span>
+              </a>
+              <a class="path-chip" href="https://github.com/oriented-cells/raf-crnt-audit" data-link-slot="repo:raf-crnt-audit" data-live-only target="_blank" rel="noopener noreferrer">
+                
+                <span>GitHub repozitář ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="dual-license">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            
+            <span>2. Dual-License nástroje (AGPL-3.0 + jednorázová komerční licence AS-IS)</span>
+          </h2>
+          
+          <p>
+            Otevřené ke kontrole a zdarma pro akademický výzkum a AGPL projekty; pro uzavřené komerční nasazení připravujeme samoobslužný jednorázový nákup licence v aktuálním stavu (<code>AS-IS</code>) přes Merchant of Record — bez zakázkových služeb a bez SLA.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-tool" id="k02">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-hyp">Python · A3 · K-02</span>
+                <span class="badge">AGPL-3.0 + Commercial AS-IS</span>
+              </div>
+              <h3>IonicLoop-XRay <code>v<span data-metric="k02_version">1.1.1</span></code></h3>
+              
+              <p>Přesné oddělení uzavřených neproduktivních iontových smyček od skutečného transportu a skrytých výměn přímo z VASP AIMD trajektorií pevných elektrolytů (<strong>84,8× rychlejší</strong> celočíselné <code>Lk</code> + Fox <code>R_3</code>).</p>
+            </div>
+            <div class="card-actions">
+              <a class="path-chip" href="demo-k02.html">
+                
+                <span>Živá HTML5/SVG ukázka →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card" id="k03">
+            <div class="badge-row">
+              <span class="badge badge-hyp">Python · A3 · K-03</span>
+              <span class="badge">AGPL-3.0 + Commercial AS-IS</span>
+            </div>
+            <h3>HiddenState-Witness <code>v1.0.0</code></h3>
+            
+            <p>Modelově nezávislý deterministický black-box auditor rekonstruující minimální stavový automat pro odhalení skryté paměti či úniku bočních kanálů.</p>
+          </div>
+
+          <div class="card" id="k05">
+            <div class="badge-row">
+              <span class="badge badge-hyp">Python · A3 · K-05</span>
+              <span class="badge">AGPL-3.0 + Commercial AS-IS</span>
+            </div>
+            <h3>FermatRegge-NDT <code>v1.0.1</code></h3>
+            
+            <p>Bezparametrový 3D geometrický auditor odlišující skutečné vnitřní dutiny a vady v betonu a kompozitech od numerických artefaktů hrubé sítě.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card" id="k16">
+            <div class="badge-row">
+              <span class="badge badge-hyp">Python · A3 · K-16</span>
+              <span class="badge">Self-Serve On-Prem AS-IS</span>
+            </div>
+            <h2>
+              
+              <span>3. Samoobslužný komerční On-Prem balík (AS-IS)</span>
+            </h2>
+            <h3>CycleLedger-Cert <code>v<span data-metric="k16_version">1.1.0</span></code></h3>
+            
+            <p>
+              Exaktní celočíselný <code>uint256</code> auditor wash-tradingu a kauzálních cyklů nad účetními a on-chain knihami (bez zaokrouhlovacích chyb float64), který ke každému nálezu přiloží nezávisle ověřitelný <strong>&lt; 0,72 s</strong> lokální <code>PURE []</code> Lean 4 důkaz. Plánováno jako samostatný on-prem balík formou jednorázové licence <code>AS-IS</code> (bez 24/7 SaaS SLA závazků).
+            </p>
+            <div class="actions">
+              <a class="path-chip" href="demo-k16.html">
+                
+                <span>Živá ukázka &amp; stažitelný Lean 4 cert →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="badge-row">
+              
+              <span class="badge badge-ip">CHRÁNĚNÉ IP · POUZE BENCHMARKY</span>
+            </div>
+            <h2>
+              
+              <span>4. Chráněné výzkumné jádro (IP Firewall)</span>
+            </h2>
+            <h3>NeuroEdge-SpikeIP</h3>
+            
+            <p>
+              Uzavřené bez-násobičkové diskrétní neuro-signální jádro (přesná celočíselná aritmetika, 0 násobení). Veřejně prezentováno výhradně formou agregovaných naměřených benchmarků (<strong data-metric="spike_latency_x86_cz">49,1–58,9 µs</strong> x86_64 / <strong data-metric="spike_latency_arm_cz">29,8 µs</strong> ARMv9.2 pro <strong data-metric="spike_channels_cz">1 024</strong> kanálů na veřejném sEMG datasetu PhysioNet GRABMyo). Zdrojový kód a interní struktury zůstávají přísně chráněny.
+            </p>
+          </div>
+        </div>
+
+        <details class="glossary-box" id="glossary">
+          <summary>
+            
+            <span>Nerozumíte některému pojmu? Stručný slovníček</span>
+          </summary>
+          <dl class="glossary-list">
+            <dt><code>M3</code> &amp; <code>A3</code></dt>
+            
+            <dd>Štítky zralosti: <code>M3</code> označuje samostatnou knihovnu v Lean 4 bez Mathlib připravenou k použití; <code>A3</code> označuje ověřený samostatný nástroj v Pythonu bez závislostí.</dd>
+            <dt><code>AS-IS</code> &amp; Zero SLA</dt>
+            
+            <dd>Software je poskytován v aktuálním ověřeném stavu bez smluvních garancí doby odezvy či 24/7 podpory, aby výzkum zůstal klidný a nezávislý.</dd>
+            <dt><code>FBA</code> &amp; <code>2-KO</code></dt>
+            
+            <dd>Analýza rovnováhy toků (<code>FBA</code>) odhaduje ustálený metabolismus buňky pomocí lineárního programování v plovoucí čárce; <code>2-KO</code> testuje současné vyřazení dvou genů (syntetická letalita).</dd>
+            <dt><code>float64</code> vs. <code>uint256</code></dt>
+            
+            <dd>64bitová čísla s plovoucí desetinnou čárkou (<code>float64</code>) tiše zaokrouhlují celá čísla nad 53 bitů, čímž zkreslují 256bitové účetní částky (<code>uint256</code>) a kontrolu bilancí.</dd>
+            <dt><span>Zamítnutí padělaných certifikátů (<code>52/52</code>)</span></dt>
+            
+            <dd>Zátěžové negativní testy dokazující, že při podvržení jediného čísla v certifikátu jej jádro Lean 4 deterministicky zamítne s návratovým kódem <code>1</code>.</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        
+        <p>Ověřený katalog otevřených a výzkumných nástrojů — všechna čísla strojově svázána s <code>data/metrics.json</code>.</p>
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Úvod</span></a>
+        <a href="principles.html"><span>Principy</span></a>
+        <a href="tools.html"><span>Nástroje</span></a>
+        <a href="demos.html"><span>Ukázky</span></a>
+        <a href="research.html"><span>Výzkum</span></a>
+        <a href="progress.html"><span>Postup</span></a>
+        <a href="support.html"><span>Podpora</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

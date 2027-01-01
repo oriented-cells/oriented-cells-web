@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+
+<html lang="cs" data-base-path=".." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie reálných ukázek — OrientedCells</title>
+  <meta name="description" content="Pět reálných reprodukovatelných HTML5/SVG ukázek srovnávajících běžné nástroje s přesnými celočíselnými a Lean 4 certifikátory OrientedCells včetně stažitelného důkazu pod 0,72 s.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script src="../assets/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/demos.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/demos.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt" title="Průvodce pro AI agenty (CZ)">
+  <meta property="og:title" content="Galerie reálných ukázek — OrientedCells">
+  <meta property="og:description" content="Pět reálných reprodukovatelných HTML5/SVG ukázek srovnávajících běžné nástroje s přesnými celočíselnými a Lean 4 certifikátory OrientedCells včetně stažitelného důkazu pod 0,72 s.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html">
+  <meta property="og:locale" content="cs_CZ">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    
+    <span>Přeskočit na obsah</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <a href="index.html">
+            
+            <span>Úvod</span>
+          </a>
+          <a href="principles.html">
+            
+            <span>Principy</span>
+          </a>
+          <a href="tools.html">
+            
+            <span>Nástroje</span>
+          </a>
+          <a href="demos.html" aria-current="page">
+            
+            <span>Ukázky</span>
+          </a>
+          <a href="research.html">
+            
+            <span>Výzkum</span>
+          </a>
+          <a href="progress.html">
+            
+            <span>Postup</span>
+          </a>
+          <a href="support.html">
+            
+            <span>Podpora</span>
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Přepínač motivu">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="Systémový motiv (Auto)" aria-label="Systémový motiv (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Světlý motiv" aria-label="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Tmavý motiv" aria-label="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Přepínač jazyka">
+            <a class="lang-btn" href="../demos.html" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+            <a class="lang-btn lang-btn-active" href="demos.html" lang="cs" hreflang="cs" aria-current="true" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">
+          
+          <span><span data-metric="demos_count">5</span> reálných výstupů · 0 mockupů · 0 skriptů · SHA-256 ověřeno</span>
+        </span>
+        <h1>
+          
+          <span>Běžné nástroje vs. Naše výsledky: galerie reálných ukázek</span>
+        </h1>
+        
+        <p class="lead">
+          Každý report níže je skutečný, napříč OS deterministický HTML5/SVG výstup vygenerovaný přímo našimi nástroji (celkem ~70 KB, 0 JavaScriptu, 0 externích CDN, ověřeno bit-za-bitem přes SHA-256 v <code>data/demos.json</code>). Otevřete živý report přímo v prohlížeči — nebo si stáhněte samostatný Lean 4 důkazní certifikát ověřitelný lokálně za <code>&lt; 0,72 s</code>.
+        </p>
+
+        <div class="callout callout-ip">
+          
+          <p>
+            <strong>Ověřitelný důkaz bez úniku zdrojového kódu (Zóna 1–2):</strong> Otevřené MIT nástroje (<code>K-13</code>, <code>K-04</code>, <code>K-07</code>) publikují plný kód i reporty; u Dual-License / komerčních balíků (<code>K-02</code>, <code>K-16</code>) zveřejňujeme skutečné HTML5/SVG reporty a nezávisle strojově ověřitelné Lean 4 certifikáty — kdokoli si ověří samotný výsledek bez odhalení chráněného zdrojového kódu Zóny 4. <a href="progress.html#verified-findings">Prohlédnout 7 ověřených nálezů &amp; kuraci dat →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="demo-stack">
+
+          <article class="card demo-card" id="demo-k02">
+            <div class="badge-row">
+              <span class="badge badge-hyp">K-02 · IonicLoop-XRay v<span data-metric="k02_version">1.1.1</span></span>
+              <span class="badge">Solid-State Batteries · AIMD</span>
+              
+              <span class="badge badge-ip">Veřejný report (bez zdrojáku Zóny 4)</span>
+            </div>
+            <h2>
+              
+              <span>1. Transport iontů v pevných bateriových elektrolytech &amp; skryté výměny</span>
+            </h2>
+            
+            <p class="demo-meta">
+              <strong>Veřejný dataset &amp; DOI:</strong> Morgan 2021 Argyrodite Li<sub>6</sub>PS<sub>5</sub>X AIMD (70 ps, 500 K) + Kuhn 2013 Tetragonal LGPS benchmark · <code>DOI: 10.1021/acs.chemmater.0c03738</code> · <code>DOI: 10.1039/c3ee41728j</code>
+            </p>
+
+            <div class="demo-compare">
+              <div class="demo-col demo-col-std">
+                
+                <h3>Co vidí běžné nástroje (short-lag MSD / D*)</h3>
+                
+                <p>Krátkočasové <code>MSD</code> / <code>D*</code> smíchává kmitání uvnitř klece, uzavřené 48h smyčky a skutečný DC transport náboje — na uspořádaném Li<sub>6</sub>PS<sub>5</sub>Cl (0 % neuspořádanosti) vypadá 2 ps <code>D*</code> dokonce <strong>vyšší</strong> než na superionickém 50 % neuspořádaném vzorku přesto, že má 23,6× nižší DC vodivost.</p>
+              </div>
+              <div class="demo-col demo-col-ours">
+                
+                <h3>Co navíc a bez zaokrouhlování odhalíme my</h3>
+                
+                <p>Přesná kontinuita na každé hraně (<code>flux == wl_out − wl_in</code>, chyba <code>0</code>), <strong>39 skrytých (1,1) výměn při <code>flux == 0</code></strong>, <code>O(T)</code> loupání smyček oddělující 55–62 % Voronoi chvění + 91–96 % uzavřených klecových smyček, 3-osý anizotropní Havenův poměr (<code>H_R(z) = 0,6082</code>, <code>D_σ(z) = 1,4792</code>) a <strong>84,8× rychlejší</strong> celočíselné <code>ℤ</code> svázání <code>Lk</code> + Fox <code>R_3</code> s pojistkou <code>H2 UNLINKED_HIDDEN_SWAP</code>.</p>
+              </div>
+            </div>
+
+            <div class="demo-limit">
+              
+              <p><strong>Poctivý limit (#8):</strong> Jednorázové kolektivní <code>D_σ</code> nese v 70 ps AIMD okně 10–15 % statistickou odchylku a nenahrazuje &gt; 1 ns PFG-NMR/EIS; Voronoi hystereze nepotlačí tepelné kmity nad zvolenou mez; skryté (1,1) výměny samy o sobě neznamenají <code>Lk ≠ 0</code>.</p>
+            </div>
+
+            <div class="demo-actions">
+              <a class="btn btn-primary" href="demo-k02.html">
+                
+                <span>Otevřít živý report (K-02)</span>
+              </a>
+              <a class="btn btn-secondary" href="paper-toric-electrolytes.html">
+                
+                <span>Technická zpráva →</span>
+              </a>
+              <a class="btn btn-secondary" href="tools.html#k02">
+                
+                <span>Detail nástroje (K-02)</span>
+              </a>
+              <a class="btn btn-secondary" href="../demos/k02_argyrodite_demo.html" target="_blank" rel="noopener noreferrer">
+                
+                <span>Surový SHA-256 artefakt (6,8 KB) ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card demo-card" id="demo-k13">
+            <div class="badge-row">
+              <span class="badge badge-proven">K-13 · RAF-CRNT-Audit v<span data-metric="k13_version">1.6.1</span></span>
+              <span class="badge">MIT Open Source · Systems Biology</span>
+              
+              <span class="badge badge-limit">NENÍ LÉKAŘSKÁ RADA</span>
+            </div>
+            <h2>
+              
+              <span>2. Přesný celočíselný audit lidského metabolismu (CRNT, RAF &amp; 2-KO syntetická letalita)</span>
+            </h2>
+            
+            <p class="demo-meta">
+              <strong>Veřejný dataset &amp; DOI:</strong> SysBioChalmers Human-GEM v2.2.0 &amp; BiGG <code>e_coli_core</code> / <code>iJO1366</code> + Ito et al. 2021 CRISPR dKO + SynLethDB 3.0 · <code>DOI: 10.1126/scisignal.aaz1482</code> · <code>DOI: 10.1038/s41588-021-00967-z</code>
+            </p>
+
+            <div class="demo-compare">
+              <div class="demo-col demo-col-std">
+                
+                <h3>Co vidí běžné nástroje (COBRApy / MEMOTE float64 LP)</h3>
+                
+                <p><code>float64</code> LP FBA řešiče optimalizují tok biomasy s numerickými tolerancemi, které skrývají zaokrouhlovací drift stechiometrie (<code>10^7–10^21</code>), přehlížejí na biomasu slepé kofaktorové pasti a slepě věří ručně zadaným monomerním paralogovým <code>AND</code> pravidlům.</p>
+              </div>
+              <div class="demo-col demo-col-ours">
+                
+                <h3>Co navíc a bez zaokrouhlování odhalíme my (exaktní ℚ/ℤ)</h3>
+                
+                <p>Přesné celočíselné a racionální <code>ℚ/ℤ</code> RREF kofaktorové bazény bez plovoucí čárky (<code>rk = 26</code>, Feinbergova deficience <code>δ = 2</code>, <code>5</code> bazénů zachování), Hordijk–Steel <code>maxRAF</code> vs. <code>maxCAF</code>, přesný <code>E^T</code> 2-KO kaskádový kolaps (<code>44</code> enzymatických genových párů na Human-GEM v2.2.0: <code>FASN+OXSM [ACP]</code>, <code>ECI2+EHHADH [F5]</code>), <code>[F11]</code> upozornění na monomerní paralog-AND kuraci (<code>PIK3C2A/B</code>, <code>CYP4F2/3</code> s <code>0 FP</code> na <code>HADHA/B</code>) a oddělené transportní páry.</p>
+              </div>
+            </div>
+
+            <div class="demo-limit">
+              
+              <p><strong>Poctivý limit (#8 — NENÍ LÉKAŘSKÁ RADA):</strong> Statický <code>T0/V0</code> stechiometricko-booleovský certifikátor — neřeší dynamické kinetické ODE, termodynamiku (<code>ΔG</code>) ani tkáňovou expresi; každý predikovaný 2-genový SL kandidát vyžaduje empirické ověření (DepMap / CRISPR dKO).</p>
+            </div>
+
+            <div class="demo-actions">
+              <a class="btn btn-primary" href="demo-k13.html">
+                
+                <span>Otevřít živý report (K-13)</span>
+              </a>
+              <a class="btn btn-secondary" href="paper-metabolic-topology.html">
+                
+                <span>Technická zpráva →</span>
+              </a>
+              <a class="btn btn-secondary" href="tools.html#k13">
+                
+                <span>Detail &amp; MIT repo (K-13)</span>
+              </a>
+              <a class="btn btn-secondary" href="../demos/k13_metabolic_sl_demo.html" target="_blank" rel="noopener noreferrer">
+                
+                <span>Surový SHA-256 artefakt (13,4 KB) ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card demo-card demo-card-highlight" id="demo-k16">
+            <div class="badge-row">
+              <span class="badge badge-proven">K-16 · CycleLedger-Cert v<span data-metric="k16_version">1.1.0</span></span>
+              
+              <span class="badge badge-proven">Stažitelný Lean 4 PURE certifikát (&lt; 0,72 s)</span>
+              
+              <span class="badge badge-ip">Pouze výstup a důkaz (bez zdrojáku Zóny 4)</span>
+            </div>
+            <h2>
+              
+              <span>3. Exaktní <code>uint256</code> audit wash-tradingu na Ethereum DEX &amp; stažitelný Lean 4 certifikát</span>
+            </h2>
+            
+            <p class="demo-meta">
+              <strong>Veřejný dataset &amp; DOI:</strong> Victor &amp; Weintraud WWW '21 Ethereum DEX (EtherDelta / IDEX) + AMLNet v2.0 hranice H1 · <code>DOI: 10.5281/zenodo.4540223</code> · <code>DOI: 10.5281/zenodo.16736515</code>
+            </p>
+
+            <div class="demo-compare">
+              <div class="demo-col demo-col-std">
+                
+                <h3>Co vidí běžné nástroje (float64 pandas / GreedyDFS)</h3>
+                
+                <p><code>float64</code> nástroje tiše zaokrouhlí <strong>26,9 %</strong> ERC-20 <code>uint256</code> wei obchodů (drift až <code>8,68×10^9</code> wei; jen v tomto demu <code>9</code> ztrátových transakcí), GreedyDFS loupání cyklů kolísá až o <strong>25 %</strong> dle pořadí hran a prostá přítomnost v cyklu křivě označuje poctivé market-makery (přesnost jen <code>42,7 %</code>).</p>
+              </div>
+              <div class="demo-col demo-col-ours">
+                
+                <h3>Co navíc odhalíme a strojově dokážeme my (exaktní ℤ + Lean 4)</h3>
+                
+                <p>Přesné celočíselné <code>ℤ</code> zachování v <code>uint256</code> bez plovoucí čárky + na pořadí nezávislý min-cost tok (<code>49,05 %</code> wash objemu napříč <code>4</code> kauzálními cykly), filtr cirkularity účtů zvedající přesnost na EtherDelta/IDEX z <code>42,7 % → 93,6 %</code> (IDEX <code>100 % / 0 FP</code>), a <strong>264řádkový samostatný <code>prelude + Init</code> Lean 4 <code>PURE []</code> certifikát</strong>, který si kdokoli sám ověří příkazem <code>lean k16_public_demo_cert.lean</code> pod <code>0,72 s</code>.</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              
+              <p>
+                <strong>Proč si stáhnout <code>.lean</code> certifikát?</strong> Reportu nemusíte věřit na slovo — 12,2 KB soubor <code>k16_public_demo_cert.lean</code> bez Mathlib a bez nestandardních axiomů přímo v jádru Lean 4 dokazuje, že každý nahlášený wash cyklus zachovává bilance, nepřekračuje pozorované hrany a je časově kauzální — <em>aniž by odkryl jediný řádek chráněného zdrojového kódu Zóny 4</em>.
+              </p>
+            </div>
+
+            <div class="demo-limit">
+              
+              <p><strong>Poctivý limit (#8):</strong> Odhaluje přísně cyklický / kruhový wash objem (self-trades a uzavřené kruhy) — nezachytí acyklické řetězce praní peněz / vrstvení (ověřeno <code>0/6</code> na hranici H1 AMLNet v2.0) ani off-chain přiřazení Sybil peněženek.</p>
+            </div>
+
+            <div class="demo-actions">
+              <a class="btn btn-primary" href="demo-k16.html">
+                
+                <span>Otevřít živý report (K-16)</span>
+              </a>
+              <a class="btn btn-secondary" href="../demos/k16_public_demo_cert.lean" download="k16_public_demo_cert.lean">
+                
+                <span>Stáhnout Lean 4 důkazní certifikát (&lt; 0,72 s, 12,2 KB) ↓</span>
+              </a>
+              <a class="btn btn-secondary" href="tools.html#k16">
+                
+                <span>Detail nástroje (K-16)</span>
+              </a>
+              <a class="btn btn-secondary" href="../demos/k16_wash_trading_demo.html" target="_blank" rel="noopener noreferrer">
+                
+                <span>Surový SHA-256 artefakt (6,5 KB) ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card demo-card" id="demo-k04">
+            <div class="badge-row">
+              <span class="badge badge-proven">K-04 · LeanKernel-FastTrack v1.2.1</span>
+              <span class="badge">MIT Open Source · Lean 4 CI</span>
+            </div>
+            <h2>
+              
+              <span>4. Statický linter výkonnostních pastí a čistoty axiomů jádra Lean 4</span>
+            </h2>
+            
+            <p class="demo-meta">
+              <strong>Veřejný dataset &amp; DOI:</strong> Samostatný 4-registrový ARX benchmark (<code>bench_naive.lean</code> vs. <code>bench_fasttrack.lean</code>) · <code>DOI: 10.1007/978-3-030-79876-5_37</code>
+            </p>
+
+            <div class="demo-compare">
+              <div class="demo-col demo-col-std">
+                
+                <h3>Co vidí běžné nástroje (holý <code>lake build</code>)</h3>
+                
+                <p>Holý <code>lake build</code> tiše kompiluje naivní <code>deriving DecidableEq</code>, vícenásobnou zeta-duplikaci <code>let</code>, obrácené <code>Nat.add _ 65537</code> i holé <code>:= rfl</code>, dokud CI nespadne na <code>maxHeartbeats</code>, <code>maxRecDepth</code> nebo mnohagigabajtový OOM jádra.</p>
+              </div>
+              <div class="demo-col demo-col-ours">
+                
+                <h3>Co navíc odhalíme my (13 deterministických pravidel)</h3>
+                
+                <p>13 deterministických statických pravidel (<code>LK01..LK13</code>, <code>0</code> falešných poplachů napříč našimi produkčními moduly Lean 4) ihned zachytí všech <strong>11 nálezů v 5 třídách pastí</strong> (<code>LK03</code>, <code>LK04</code>, <code>LK05</code>, <code>LK06</code>, <code>LK09</code>) v <code>bench_naive.lean</code> oproti <strong>0 nálezům</strong> v <code>bench_fasttrack.lean</code>, plus bez-zámkové <code>--init-only</code> ověření čistoty axiomů (<code>PURE []</code>) pod <code>0,2 s</code> a GitHub SARIF výstup.</p>
+              </div>
+            </div>
+
+            <div class="demo-limit">
+              
+              <p><strong>Poctivý limit (#8):</strong> Statický lexikálně-strukturální linter známých pastí redukce jádra (<code>LK01..LK13</code>) — nenahrazuje typový kontrolér jádra Lean ani neprofiluje libovolné vlastní taktické metaprogramy.</p>
+            </div>
+
+            <div class="demo-actions">
+              <a class="btn btn-primary" href="demo-k04.html">
+                
+                <span>Otevřít živý report (K-04)</span>
+              </a>
+              <a class="btn btn-secondary" href="paper-lean4-low-ram.html">
+                
+                <span>Studie Low-RAM →</span>
+              </a>
+              <a class="btn btn-secondary" href="tools.html#k04">
+                
+                <span>Detail &amp; MIT repo (K-04)</span>
+              </a>
+              <a class="btn btn-secondary" href="../demos/k04_lean_fasttrack_demo.html" target="_blank" rel="noopener noreferrer">
+                
+                <span>Surový SHA-256 artefakt (7,8 KB) ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card demo-card" id="demo-k07">
+            <div class="badge-row">
+              <span class="badge badge-proven">K-07 · SLM-BitSlice3D v1.3.1</span>
+              <span class="badge">MIT Open Source · 3D Micro-CT</span>
+            </div>
+            <h2>
+              
+              <span>5. 64-prahový × 3-osý sweep 3D micro-CT porozity, perkolace a geodetické tortuozity</span>
+            </h2>
+            
+            <p class="demo-meta">
+              <strong>Veřejný dataset &amp; DOI:</strong> Berea Sandstone Micro-CT &amp; PoreSpy 3D benchmark (deterministické anizotropní 24<sup>3</sup> demo) · <code>DOI: 10.17612/P72089</code> · <code>DOI: 10.21105/joss.01296</code>
+            </p>
+
+            <div class="demo-compare">
+              <div class="demo-col demo-col-std">
+                
+                <h3>Co vidí běžné nástroje (1-práh Otsu / PoreSpy / ImageJ)</h3>
+                
+                <p>Jednoprahová Otsu segmentace vyhodnocuje <strong>1 práh v jediné ose</strong>, čímž skrývá prahové útesy perkolace (<code>T_c</code>), rozpad na slepé vs. průchozí póry i směrovou anizotropii, pokud ji ručně nespustíte 192× za sebou.</p>
+              </div>
+              <div class="demo-col demo-col-ours">
+                
+                <h3>Co navíc odhalíme my (192 objemů najednou přes bit-slicing)</h3>
+                
+                <p>Bit-sliced <strong>64-prahový × 3-osý (192-objemový) současný průchod</strong> bez CUDA a bez runtime závislostí (plus 100 % bit-exact C99 / Intel Arc OpenCL zrychlení až do 256<sup>3</sup>), odhalující prahové útesy po osách (<code>T_c(X) = 102,38</code>, <code>T_c(Y) = 126,51</code>, dominantní rychlá osa <code>T_c(Z) = 36,03</code>), rozpad <code>φ_tot = φ_eff + φ_dead + φ_iso</code> a přesnou 3-osou geodetickou tortuozitu (průměrná anizotropie <code>1,6943</code>).</p>
+              </div>
+            </div>
+
+            <div class="demo-limit">
+              
+              <p><strong>Poctivý limit (#8):</strong> Počítá nejkratší geodetickou tortuozitu (<code>l1</code> / euklidovskou <code>sws_579_11</code> bez tunelování stěnami přes diagonálu) a podíly propojených pórů — neřeší difuzní Laplaceovu tortuozitu (TauFactor) ani viskózní Navier–Stokesovu permeabilitu.</p>
+            </div>
+
+            <div class="demo-actions">
+              <a class="btn btn-primary" href="demo-k07.html">
+                
+                <span>Otevřít živý report (K-07)</span>
+              </a>
+              <a class="btn btn-secondary" href="tools.html#k07">
+                
+                <span>Detail &amp; MIT repo (K-07)</span>
+              </a>
+              <a class="btn btn-secondary" href="../demos/k07_microct_anisotropy_demo.html" target="_blank" rel="noopener noreferrer">
+                
+                <span>Surový SHA-256 artefakt (13,4 KB) ↗</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <details class="glossary-box" id="glossary">
+          <summary>
+            
+            <span>Nerozumíte některému pojmu? Stručný slovníček</span>
+          </summary>
+          <dl class="glossary-list">
+            <dt>SHA-256</dt>
+            
+            <dd>Kryptografický otisk každého surového výstupu zapsaný v <code>data/demos.json</code> — kdokoli si ověří 1:1 shodu s originálním během nástroje.</dd>
+            <dt><span>Uzavřená smyčka při nulovém toku (<code>flux = 0</code>)</span></dt>
+            
+            <dd>Částice nebo převody obíhající v uzavřeném kruhu dávají nulový čistý přenos přes hranici, ale v krátkodobých průměrech vypadají jako velká aktivita.</dd>
+            <dt><code>AIMD</code> &amp; <code>MSD</code></dt>
+            
+            <dd>Ab-initio molekulární dynamika (<code>AIMD</code>) simuluje pohyb atomů v bateriových materiálech; střední kvadratické posunutí (<code>MSD</code>) měří průměrnou ušlou vzdálenost v čase.</dd>
+            <dt><code>PURE []</code> Lean 4 Certificate</dt>
+            
+            <dd>Samostatný důkaz v Lean 4, u něhož <code>#print axioms</code> vypíše prázdný seznam (<code>[]</code>) — bez nestandardních axiomů i bez knihovny Mathlib.</dd>
+            <dt><span>Práh perkolace (<code>T_c</code>) &amp; tortuozita</span></dt>
+            
+            <dd><code>T_c</code> je práh obrazu, při němž se póry poprvé propojí z jedné stěny 3D vzorku na protější; geodetická tortuozita měří, o kolik je nejkratší průchozí cesta klikatější než přímka.</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        
+        <p>Reálné cross-OS reprodukovatelné ukázky — 0 mockupů, 0 skriptů, ověřeno přes SHA-256 v <code>data/demos.json</code>.</p>
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Úvod</span></a>
+        <a href="principles.html"><span>Principy</span></a>
+        <a href="tools.html"><span>Nástroje</span></a>
+        <a href="demos.html"><span>Ukázky</span></a>
+        <a href="research.html"><span>Výzkum</span></a>
+        <a href="progress.html"><span>Postup</span></a>
+        <a href="support.html"><span>Podpora</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

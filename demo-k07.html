@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-active-lang="en" data-launch-mode="staging">
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +11,21 @@
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k07.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k07.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k07.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k07.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="K-07 Live Demo: 64-Threshold 3-Axis Micro-CT Porosity &amp; Tortuosity — OrientedCells">
+  <meta property="og:description" content="Native OrientedCells web view of the K-07 SLM-BitSlice3D 64-threshold x 3-axis (192-volume) micro-CT percolation and geodesic tortuosity report.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/demo-k07.html">
+  <meta property="og:locale" content="en_US">
 </head>
-<body data-title-en="K-07 Live Demo: 64-Threshold 3-Axis Micro-CT Porosity &amp; Tortuosity — OrientedCells" data-title-cz="Ukázka K-07: 64-prahový 3-osý sweep 3D micro-CT porozity a tortuozity — OrientedCells">
+<body>
   <a class="skip-link" href="#main">
-    <span data-lang="en">Skip to content</span>
-    <span data-lang="cz">Přeskočit na obsah</span>
+    <span>Skip to content</span>
+    
   </a>
 
   <header class="site-header">
@@ -33,45 +45,45 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">
-            <span data-lang="en">Overview</span>
-            <span data-lang="cz">Úvod</span>
+            <span>Overview</span>
+            
           </a>
           <a href="principles.html">
-            <span data-lang="en">Principles</span>
-            <span data-lang="cz">Principy</span>
+            <span>Principles</span>
+            
           </a>
           <a href="tools.html">
-            <span data-lang="en">Tools</span>
-            <span data-lang="cz">Nástroje</span>
+            <span>Tools</span>
+            
           </a>
           <a href="demos.html" aria-current="page">
-            <span data-lang="en">Demos</span>
-            <span data-lang="cz">Ukázky</span>
+            <span>Demos</span>
+            
           </a>
           <a href="research.html">
-            <span data-lang="en">Research</span>
-            <span data-lang="cz">Výzkum</span>
+            <span>Research</span>
+            
           </a>
           <a href="progress.html">
-            <span data-lang="en">Progress</span>
-            <span data-lang="cz">Postup</span>
+            <span>Progress</span>
+            
           </a>
           <a href="support.html">
-            <span data-lang="en">Support</span>
-            <span data-lang="cz">Podpora</span>
+            <span>Support</span>
+            
           </a>
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
-            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
           </div>
 
-          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="demo-k07.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/demo-k07.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
           </div>
         </div>
       </div>
@@ -83,54 +95,50 @@
       <div class="container">
         <div class="demo-breadcrumb">
           <a class="demo-back-link" href="demos.html">
-            <span data-lang="en">&larr; Back to Demo Gallery</span>
-            <span data-lang="cz">&larr; Zpět na galerii ukázek</span>
+            <span>&larr; Back to Demo Gallery</span>
+            
           </a>
         </div>
 
         <div class="badge-row">
           <span class="eyebrow demo-hero-eyebrow">
-            <span data-lang="en">K-07 · SLM-BitSlice3D v1.3.1</span>
-            <span data-lang="cz">K-07 · SLM-BitSlice3D v1.3.1</span>
+            <span>K-07 · SLM-BitSlice3D v1.3.1</span>
+            
           </span>
           <span class="badge">
-            <span data-lang="en">192 Volumes · 0 CUDA · Bit-Sliced</span>
-            <span data-lang="cz">192 objemů · 0 CUDA · Bit-slicing</span>
+            <span>192 Volumes · 0 CUDA · Bit-Sliced</span>
+            
           </span>
           <span class="badge badge-proven">
-            <span data-lang="en">MIT Open Source · 3D Micro-CT</span>
-            <span data-lang="cz">MIT Open Source · 3D Micro-CT</span>
+            <span>MIT Open Source · 3D Micro-CT</span>
+            
           </span>
         </div>
 
         <h1>
-          <span data-lang="en">64-Threshold × 3-Axis Micro-CT Porosity, Percolation &amp; Geodesic Tortuosity</span>
-          <span data-lang="cz">64-prahový × 3-osý sweep 3D micro-CT porozity, perkolace a geodetické tortuozity</span>
+          <span>64-Threshold × 3-Axis Micro-CT Porosity, Percolation &amp; Geodesic Tortuosity</span>
+          
         </h1>
 
-        <p class="demo-meta" data-lang="en">
+        <p class="demo-meta">
           <strong>Public dataset &amp; DOI:</strong> Berea Sandstone Micro-CT &amp; PoreSpy 3D benchmark (deterministic anisotropic 24^3 demo) &middot; <code>DOI: 10.17612/P72089</code> &middot; <code>DOI: 10.21105/joss.01296</code>
         </p>
-        <p class="demo-meta" data-lang="cz">
-          <strong>Veřejný dataset &amp; DOI:</strong> Berea Sandstone Micro-CT &amp; PoreSpy 3D benchmark (deterministic anisotropic 24^3 demo) &middot; <code>DOI: 10.17612/P72089</code> &middot; <code>DOI: 10.21105/joss.01296</code>
-        </p>
 
-        <p class="lead" data-lang="en">Bit-sliced 64-threshold × 3-axis (192-volume) simultaneous sweep with 0 CUDA / 0 runtime dependencies, resolving per-axis percolation cliffs (T_c(X) = 102.38, T_c(Y) = 126.51, dominant fast axis T_c(Z) = 36.03), separating effective/dead-end/isolated pores, and computing exact 3-axis geodesic tortuosity (mean anisotropy 1.6943).</p>
-        <p class="lead" data-lang="cz">Bit-sliced 64-prahový × 3-osý (192-objemový) současný průchod bez CUDA a bez runtime závislostí, odhalující prahové útesy po osách (T_c(X) = 102,38, T_c(Y) = 126,51, dominantní rychlá osa T_c(Z) = 36,03), rozpad na průchozí/slepé/izolované póry a přesnou 3-osou geodetickou tortuozitu (průměrná anizotropie 1,6943).</p>
+        <p class="lead">Bit-sliced 64-threshold × 3-axis (192-volume) simultaneous sweep with 0 CUDA / 0 runtime dependencies, resolving per-axis percolation cliffs (T_c(X) = 102.38, T_c(Y) = 126.51, dominant fast axis T_c(Z) = 36.03), separating effective/dead-end/isolated pores, and computing exact 3-axis geodesic tortuosity (mean anisotropy 1.6943).</p>
 
         <div class="demo-limit">
-          <p data-lang="en"><strong>Honest limit (#8):</strong> Computes shortest-path geodesic tortuosity (l1 / Euclidean sws_579_11 with zero diagonal wall tunneling) and connected pore fractions — does not solve diffusive Laplace tortuosity (TauFactor) or viscous Navier–Stokes permeability.</p>
-          <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Počítá nejkratší geodetickou tortuozitu (l1 / euklidovskou sws_579_11 bez tunelování stěnami přes diagonálu) a podíly propojených pórů — neřeší difuzní Laplaceovu tortuozitu (TauFactor) ani viskózní Navier–Stokesovu permeabilitu.</p>
+          <p><strong>Honest limit (#8):</strong> Computes shortest-path geodesic tortuosity (l1 / Euclidean sws_579_11 with zero diagonal wall tunneling) and connected pore fractions — does not solve diffusive Laplace tortuosity (TauFactor) or viscous Navier–Stokes permeability.</p>
+          
         </div>
 
         <div class="demo-actions">
           <a class="btn btn-secondary" href="tools.html#k07">
-            <span data-lang="en">Tool Details &amp; MIT Repo (K-07)</span>
-            <span data-lang="cz">Detail &amp; MIT repo (K-07)</span>
+            <span>Tool Details &amp; MIT Repo (K-07)</span>
+            
           </a>
           <a class="btn btn-secondary" href="demos/k07_microct_anisotropy_demo.html" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Raw SHA-256 Artifact (13.4 KB) &#x2197;</span>
-            <span data-lang="cz">Surový SHA-256 artefakt (13,4 KB) &#x2197;</span>
+            <span>Raw SHA-256 Artifact (13.4 KB) &#x2197;</span>
+            
           </a>
           <span class="demo-sha-pill">SHA-256: <code>29260deaaeaf</code></span>
         </div>
@@ -139,9 +147,6 @@
 
     <section class="section" id="live-report">
       <div class="container">
-        <div class="status-banner demo-fidelity-note" data-lang="cz">
-          <strong>Poznámka k věrnosti výstupu:</strong> Samotná strojová tabulka a graf níže zachovávají originální anglické tokeny z výstupu nástroje pro 1:1 shodu se surovým SHA-256 artefaktem (<code>29260deaaeaf</code>).
-        </div>
 
         <article class="card demo-report-body demo-theme-blue">
           <div class="hdr"><div><h2 class="demo-report-title">SLM-BitSlice3D Micro-CT Audit Report</h2><div class="demo-subtitle">Sample: <strong>anisotropic_porous_microct_24cube</strong> · <code>slm-bitslice3d v1.3.1</code> · Backend: <code>py</code> (pure-python-stdlib) · 0 CUDA</div></div><span class="badge">3-AXIS 192 VOLS (L1)</span></div><div class="kpis"><div class="kpi"><span>Volume</span><b>24³ × 192</b></div><div class="kpi"><span>T_c (X / Y / Z)</span><b>102 / 127 / 36</b></div><div class="kpi"><span>Mean Anisotropy A_τ</span><b>1.694</b></div><div class="kpi"><span>Dominant Fast Axis</span><b>Z</b></div><div class="kpi"><span>Elapsed (py)</span><b>0.0 ms</b></div></div><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" role="img" aria-label="Micro-CT porosity and tortuosity curves" class="demo-report-svg">
@@ -209,21 +214,22 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
-        <p data-lang="cz">Nativní webové zobrazení deterministického SHA-256 reportu — 0 skriptů v surovém artefaktu, přísná CSP, světlý i tmavý motiv.</p>
+        <p>Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
+        
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">45fabb7</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
-        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
-        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
-        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
-        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
-        <a href="progress.html"><span data-lang="en">Progress</span><span data-lang="cz">Postup</span></a>
-        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
-        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

@@ -2,19 +2,22 @@
  * Pure vanilla JS, zero external dependencies, strict CSP compatible (no inline handlers).
  * Responsibilities:
  *   1. Theme switcher: Auto (OS prefers-color-scheme) / Light / Dark with localStorage (0 cookies).
- *   2. Bilingual EN (default) <-> CZ toggle with URL ?lang= and localStorage persistence.
- *   3. Safe hydration of [data-metric] elements from ./data/metrics.json (graceful local-file fallback).
- *   4. Single-file Live Switch from ./data/links.json ("staging" vs. "live" mode).
+ *   2. Hash preservation on static EN <-> CZ language links (pure single-language `/` EN and `/cz/` CZ).
+ *   3. Safe hydration of [data-metric] elements from <base>/data/metrics.json (graceful local fallback).
+ *   4. Live Switch hydration from <base>/data/links.json without clobbering pre-baked live HTML.
  */
 
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "oriented_cells_lang";
   var THEME_STORAGE_KEY = "oriented_cells_theme";
-  var SUPPORTED = { en: true, cz: true };
   var SUPPORTED_THEMES = { system: true, light: true, dark: true };
   var activeThemeMode = "system";
+
+  function getBasePath() {
+    var raw = document.documentElement.getAttribute("data-base-path") || ".";
+    return raw.replace(/\/+$/, "") || ".";
+  }
 
   function readSavedTheme() {
     try {
@@ -103,94 +106,21 @@
     });
   }
 
-  function updateLocalizedControlLabels(active) {
-    var ariaAttr = active === "cz" ? "data-aria-cz" : "data-aria-en";
-    var titleAttr = active === "cz" ? "data-title-cz" : "data-title-en";
-
-    var ariaNodes = document.querySelectorAll("[data-aria-en]");
-    for (var i = 0; i < ariaNodes.length; i += 1) {
-      var nextAria = ariaNodes[i].getAttribute(ariaAttr);
-      if (nextAria) {
-        ariaNodes[i].setAttribute("aria-label", nextAria);
-      }
-    }
-
-    var titleNodes = document.querySelectorAll("[data-title-en]");
-    for (var j = 0; j < titleNodes.length; j += 1) {
-      if (titleNodes[j] === document.body) {
-        continue;
-      }
-      var nextTitle = titleNodes[j].getAttribute(titleAttr);
-      if (nextTitle) {
-        titleNodes[j].setAttribute("title", nextTitle);
-      }
-    }
-  }
-
-  function readSavedLang() {
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var queryLang = (params.get("lang") || "").toLowerCase();
-      if (queryLang === "cs") {
-        queryLang = "cz";
-      }
-      if (SUPPORTED[queryLang]) {
-        return queryLang;
-      }
-    } catch (_err) {
-      /* ignore URL parsing issues */
-    }
-    try {
-      var stored = (window.localStorage.getItem(STORAGE_KEY) || "").toLowerCase();
-      if (SUPPORTED[stored]) {
-        return stored;
-      }
-    } catch (_err) {
-      /* localStorage unavailable in strict privacy mode or local-file mode */
-    }
-    return "en";
-  }
-
-  function applyLanguage(lang, persist) {
-    var active = SUPPORTED[lang] ? lang : "en";
-    var root = document.documentElement;
-    root.setAttribute("data-active-lang", active);
-    root.setAttribute("lang", active === "cz" ? "cs" : "en");
-
-    var body = document.body;
-    if (body) {
-      var titleAttr = active === "cz" ? "data-title-cz" : "data-title-en";
-      var nextTitle = body.getAttribute(titleAttr);
-      if (nextTitle) {
-        document.title = nextTitle;
-      }
-    }
-
-    var buttons = document.querySelectorAll("[data-set-lang]");
-    for (var i = 0; i < buttons.length; i += 1) {
-      var btn = buttons[i];
-      var isCurrent = btn.getAttribute("data-set-lang") === active;
-      btn.setAttribute("aria-pressed", isCurrent ? "true" : "false");
-    }
-
-    updateLocalizedControlLabels(active);
-
-    if (persist) {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, active);
-      } catch (_err) {
-        /* ignore storage errors */
-      }
-    }
-  }
-
-  function bindLanguageSwitch() {
-    var buttons = document.querySelectorAll("[data-set-lang]");
-    for (var i = 0; i < buttons.length; i += 1) {
-      buttons[i].addEventListener("click", function (event) {
+  function bindLanguageSwitchHashPreservation() {
+    var links = document.querySelectorAll("a[data-lang-switch]");
+    for (var i = 0; i < links.length; i += 1) {
+      links[i].addEventListener("click", function (event) {
+        var hash = window.location.hash;
+        if (!hash) {
+          return;
+        }
         var target = event.currentTarget;
-        var chosen = target.getAttribute("data-set-lang");
-        applyLanguage(chosen, true);
+        var href = target.getAttribute("href") || "";
+        if (!href || href.indexOf("#") !== -1) {
+          return;
+        }
+        event.preventDefault();
+        window.location.assign(href + hash);
       });
     }
   }
@@ -337,7 +267,7 @@
       return;
     }
     window
-      .fetch("./data/metrics.json", { cache: "no-cache" })
+      .fetch(getBasePath() + "/data/metrics.json", { cache: "no-cache" })
       .then(function (response) {
         return response.ok ? response.json() : null;
       })
@@ -360,32 +290,42 @@
   }
 
   function hydrateLinks() {
+    var preBakedLive = document.documentElement.getAttribute("data-launch-mode") === "live";
     if (typeof window.fetch !== "function") {
-      applyLinksConfig({ launch_mode: "staging" });
+      if (!preBakedLive) {
+        applyLinksConfig({ launch_mode: "staging" });
+      }
       return;
     }
     if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
-      applyLinksConfig({ launch_mode: "staging" });
+      if (!preBakedLive) {
+        applyLinksConfig({ launch_mode: "staging" });
+      }
       return;
     }
     window
-      .fetch("./data/links.json", { cache: "no-cache" })
+      .fetch(getBasePath() + "/data/links.json", { cache: "no-cache" })
       .then(function (response) {
         return response.ok ? response.json() : null;
       })
       .then(function (payload) {
-        applyLinksConfig(payload || { launch_mode: "staging" });
+        if (payload) {
+          applyLinksConfig(payload);
+        } else if (!preBakedLive) {
+          applyLinksConfig({ launch_mode: "staging" });
+        }
       })
       .catch(function () {
-        applyLinksConfig({ launch_mode: "staging" });
+        if (!preBakedLive) {
+          applyLinksConfig({ launch_mode: "staging" });
+        }
       });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     applyTheme(readSavedTheme(), false);
     bindThemeSwitch();
-    applyLanguage(readSavedLang(), false);
-    bindLanguageSwitch();
+    bindLanguageSwitchHashPreservation();
     hydrateMetrics();
     hydrateLinks();
   });

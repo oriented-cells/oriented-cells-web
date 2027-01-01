@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-active-lang="en" data-launch-mode="staging">
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +11,21 @@
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k16.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k16.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k16.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k16.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="K-16 Live Demo: uint256 DEX Wash-Trading &amp; Lean 4 PURE Certificate — OrientedCells">
+  <meta property="og:description" content="Native OrientedCells web view of the K-16 CycleLedger-Cert exact uint256 Ethereum DEX wash-trading report plus downloadable &lt; 0.72 s standalone Lean 4 proof certificate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/demo-k16.html">
+  <meta property="og:locale" content="en_US">
 </head>
-<body data-title-en="K-16 Live Demo: uint256 DEX Wash-Trading &amp; Lean 4 PURE Certificate — OrientedCells" data-title-cz="Ukázka K-16: uint256 audit wash-tradingu &amp; Lean 4 PURE certifikát — OrientedCells">
+<body>
   <a class="skip-link" href="#main">
-    <span data-lang="en">Skip to content</span>
-    <span data-lang="cz">Přeskočit na obsah</span>
+    <span>Skip to content</span>
+    
   </a>
 
   <header class="site-header">
@@ -33,45 +45,45 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">
-            <span data-lang="en">Overview</span>
-            <span data-lang="cz">Úvod</span>
+            <span>Overview</span>
+            
           </a>
           <a href="principles.html">
-            <span data-lang="en">Principles</span>
-            <span data-lang="cz">Principy</span>
+            <span>Principles</span>
+            
           </a>
           <a href="tools.html">
-            <span data-lang="en">Tools</span>
-            <span data-lang="cz">Nástroje</span>
+            <span>Tools</span>
+            
           </a>
           <a href="demos.html" aria-current="page">
-            <span data-lang="en">Demos</span>
-            <span data-lang="cz">Ukázky</span>
+            <span>Demos</span>
+            
           </a>
           <a href="research.html">
-            <span data-lang="en">Research</span>
-            <span data-lang="cz">Výzkum</span>
+            <span>Research</span>
+            
           </a>
           <a href="progress.html">
-            <span data-lang="en">Progress</span>
-            <span data-lang="cz">Postup</span>
+            <span>Progress</span>
+            
           </a>
           <a href="support.html">
-            <span data-lang="en">Support</span>
-            <span data-lang="cz">Podpora</span>
+            <span>Support</span>
+            
           </a>
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
-            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
           </div>
 
-          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="demo-k16.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/demo-k16.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
           </div>
         </div>
       </div>
@@ -83,58 +95,54 @@
       <div class="container">
         <div class="demo-breadcrumb">
           <a class="demo-back-link" href="demos.html">
-            <span data-lang="en">&larr; Back to Demo Gallery</span>
-            <span data-lang="cz">&larr; Zpět na galerii ukázek</span>
+            <span>&larr; Back to Demo Gallery</span>
+            
           </a>
         </div>
 
         <div class="badge-row">
           <span class="eyebrow demo-hero-eyebrow">
-            <span data-lang="en">K-16 · CycleLedger-Cert v<span data-metric="k16_version">1.1.0</span></span>
-            <span data-lang="cz">K-16 · CycleLedger-Cert v<span data-metric="k16_version">1.1.0</span></span>
+            <span>K-16 · CycleLedger-Cert v<span data-metric="k16_version">1.1.0</span></span>
+            
           </span>
           <span class="badge">
-            <span data-lang="en">Ethereum DEX · Standalone Lean 4 PURE Cert</span>
-            <span data-lang="cz">Ethereum DEX · Samostatný Lean 4 PURE certifikát</span>
+            <span>Ethereum DEX · Standalone Lean 4 PURE Cert</span>
+            
           </span>
           <span class="badge badge-ip">
-            <span data-lang="en">Proof Output Only (No Zone-4 Source)</span>
-            <span data-lang="cz">Pouze výstup a důkaz (bez zdrojáku Zóny 4)</span>
+            <span>Proof Output Only (No Zone-4 Source)</span>
+            
           </span>
         </div>
 
         <h1>
-          <span data-lang="en">Exact uint256 On-Chain Wash-Trading Audit &amp; Standalone Lean 4 Proof Certificate</span>
-          <span data-lang="cz">Exaktní uint256 audit wash-tradingu na Ethereum DEX &amp; stažitelný Lean 4 certifikát</span>
+          <span>Exact uint256 On-Chain Wash-Trading Audit &amp; Standalone Lean 4 Proof Certificate</span>
+          
         </h1>
 
-        <p class="demo-meta" data-lang="en">
+        <p class="demo-meta">
           <strong>Public dataset &amp; DOI:</strong> Victor &amp; Weintraud WWW &#x27;21 Ethereum DEX (EtherDelta/IDEX) + AMLNet v2.0 H1 boundary &middot; <code>DOI: 10.5281/zenodo.4540223</code> &middot; <code>DOI: 10.5281/zenodo.16736515</code>
         </p>
-        <p class="demo-meta" data-lang="cz">
-          <strong>Veřejný dataset &amp; DOI:</strong> Victor &amp; Weintraud WWW &#x27;21 Ethereum DEX (EtherDelta/IDEX) + AMLNet v2.0 H1 boundary &middot; <code>DOI: 10.5281/zenodo.4540223</code> &middot; <code>DOI: 10.5281/zenodo.16736515</code>
-        </p>
 
-        <p class="lead" data-lang="en">Exact 0-float Z uint256 conservation (9 transactions would suffer float64 precision loss), order-invariant 49.05% causal wash circulation across 4 certified cycles, plus a standalone 264-line prelude + Init Lean 4 PURE [] proof certificate verifiable locally in &lt; 0.72 s.</p>
-        <p class="lead" data-lang="cz">Přesné 0-float Z zachování v uint256 (9 transakcí by ve float64 utrpělo ztrátu přesnosti), na pořadí nezávislých 49,05 % kauzálního wash objemu napříč 4 certifikovanými cykly a samostatný 264řádkový prelude + Init Lean 4 PURE [] certifikát ověřitelný lokálně pod 0,72 s.</p>
+        <p class="lead">Exact 0-float Z uint256 conservation (9 transactions would suffer float64 precision loss), order-invariant 49.05% causal wash circulation across 4 certified cycles, plus a standalone 264-line prelude + Init Lean 4 PURE [] proof certificate verifiable locally in &lt; 0.72 s.</p>
 
         <div class="demo-limit">
-          <p data-lang="en"><strong>Honest limit (#8):</strong> Strictly detects cyclic / circular wash volume (self-trades &amp; closed rings) — does not catch acyclic money-laundering structuring/layering chains (0/6 on AMLNet v2.0 H1 boundary) or off-chain Sybil wallet attribution.</p>
-          <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Odhaluje přísně cyklický / kruhový wash objem (self-trades a uzavřené kruhy) — nezachytí acyklické řetězce praní peněz / vrstvení (0/6 na hranici H1 AMLNet v2.0) ani off-chain přiřazení Sybil peněženek.</p>
+          <p><strong>Honest limit (#8):</strong> Strictly detects cyclic / circular wash volume (self-trades &amp; closed rings) — does not catch acyclic money-laundering structuring/layering chains (0/6 on AMLNet v2.0 H1 boundary) or off-chain Sybil wallet attribution.</p>
+          
         </div>
 
         <div class="demo-actions">
           <a class="btn btn-primary" href="demos/k16_public_demo_cert.lean" download="k16_public_demo_cert.lean">
-            <span data-lang="en">Download Lean 4 Certificate (&lt; 0.72 s, 12.2 KB) ↓</span>
-            <span data-lang="cz">Stáhnout Lean 4 certifikát (&lt; 0,72 s, 12,2 KB) ↓</span>
+            <span>Download Lean 4 Certificate (&lt; 0.72 s, 12.2 KB) ↓</span>
+            
           </a>
           <a class="btn btn-secondary" href="tools.html#k16">
-            <span data-lang="en">Tool Details (K-16)</span>
-            <span data-lang="cz">Detail nástroje (K-16)</span>
+            <span>Tool Details (K-16)</span>
+            
           </a>
           <a class="btn btn-secondary" href="demos/k16_wash_trading_demo.html" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Raw SHA-256 Artifact (6.5 KB) &#x2197;</span>
-            <span data-lang="cz">Surový SHA-256 artefakt (6,5 KB) &#x2197;</span>
+            <span>Raw SHA-256 Artifact (6.5 KB) &#x2197;</span>
+            
           </a>
           <span class="demo-sha-pill">SHA-256: <code>f38d2288d30c</code></span>
         </div>
@@ -143,9 +151,6 @@
 
     <section class="section" id="live-report">
       <div class="container">
-        <div class="status-banner demo-fidelity-note" data-lang="cz">
-          <strong>Poznámka k věrnosti výstupu:</strong> Samotná strojová tabulka a graf níže zachovávají originální anglické tokeny z výstupu nástroje pro 1:1 shodu se surovým SHA-256 artefaktem (<code>f38d2288d30c</code>).
-        </div>
 
         <article class="card demo-report-body demo-theme-red">
           <h2 class="demo-report-title">Public Demo K-16 — Exact uint256 Ethereum DEX Wash-Trading Audit &amp; Lean 4 PURE Certificate</h2><p><span class="badge">CAUSAL_WASH_CERTIFIED</span> Asset: <code>ETH</code> | Txs: <code>11</code> | Accounts: <code>9</code> | Exact Conservation: <code>True</code> | float64-Lossy Txs: <code>9</code></p><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="CycleLedger Volume Breakdown" class="demo-report-svg">
@@ -192,21 +197,22 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
-        <p data-lang="cz">Nativní webové zobrazení deterministického SHA-256 reportu — 0 skriptů v surovém artefaktu, přísná CSP, světlý i tmavý motiv.</p>
+        <p>Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
+        
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">45fabb7</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
-        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
-        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
-        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
-        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
-        <a href="progress.html"><span data-lang="en">Progress</span><span data-lang="cz">Postup</span></a>
-        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
-        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

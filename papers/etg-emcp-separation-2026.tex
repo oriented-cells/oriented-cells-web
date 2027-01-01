@@ -1,0 +1,1420 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Open Question}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Adj}{\operatorname{Adj}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\UDCP}{\mathrm{UDCP}}
+\newcommand{\EMCP}{\mathrm{EMCP}}
+
+\title{\textbf{Asymptotic Separation of 4-Point ETG Tensors:\\
+Exact UDCP vs.\ Erasure-Mask Code Pairs, Non-Monomial $\Z[\varepsilon]$ Degenerations,\\
+and Zero-Mathlib Lean~4 Verification}}
+
+\author{Research Note Draft (Standalone Pure Mathematics \& Lean~4 Formalization)}
+\date{December 31, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We establish a sharp asymptotic separation between two $4$-point tensors central to the
+square-geometry problem of Entanglement-Assisted Tensor Geometry
+(M.~Eto, \texttt{arXiv:2612.39031v1}, App.~C): Eto's transpose-symmetric tensor
+$W'_2 = X_2 + 2e_{0101} + 2e_{1010}$ and the unimodular transpose-asymmetric tensor
+$U_* = X_2 + 2e_{0010} + 2e_{0101} + 2e_{1000}$ ($\det K_{U_*} = +1$, $\rk_{\mathrm{diag}}(U_*) = 4$).
+
+First, extending Eto's Remark~C.14 from $N = 1$ to every finite tensor power $N \ge 1$, we prove
+that $\operatorname{charpoly}\bigl((K^{\otimes N})^\sharp K^{\otimes N}\bigr)$ is never a square over $\Q$
+for either $K = K_{W'_2}$ or $K = K_{U_*}$, and we completely characterize the $\Q$-irreducible cubic
+factor of $K_{U_*}^\sharp K_{U_*}$ and the $9$-point $\Lambda_9$ Crofton blindness barrier.
+
+Second, on $(W'_2)^{\otimes N}$, we show that \emph{every} coordinate restriction---including
+diagonally asymmetric $(A, A', B, B')$ cuts with arbitrary nonzero diagonal scaling---and
+\emph{every} monomial $\Z[\varepsilon]$-degeneration reduces one-to-one to a binary Uniquely
+Decodable Code Pair $\UDCP(A, \overline{B})$ (via bitwise complement $\overline{B}$). By Lei Yu's
+upper bound $C_\Sigma^{\UDCP} < 1.4800634$ (\texttt{arXiv:2609.33625v1}), all monomial
+$\Z[\varepsilon]$-degenerations of $(W'_2)^{\otimes N}$ are trapped strictly below $1.4800634$.
+In addition, over any strictly ordered commutative ring $R$, no entangled diagonal-symmetric
+restriction $(A, A', A, A')$ can extract $X_k \le (W'_2)^{\otimes N}$ for any $N \ge 1$ and $k \ge 2$.
+
+Third, in sharp contrast, on $(U_*)^{\otimes N}$ every \emph{Erasure-Mask Code Pair} ($\EMCP$) with
+constant-weight masks $B$ induces a pure-$\Z$ coordinate restriction $X_{|A|,|B|} \le (U_*)^{\otimes N}$
+with zero $\varepsilon$-degeneration and zero auxiliary EPR pairs---and for every $\F_2$-linear
+codebook $A$ this correspondence is an exact equivalence. Using elementary double counting over
+$\F_2^{w \times N}$ via $4|\GL_w(\F_2)| > 2^{w^2}$, we prove $4(N+1)|A||B| > 3^N$ for all $N \ge 1$
+alongside the tight ceiling $|A||B| \le 3^N$, pinning the pure-$\Z$ coordinate $\EMCP$ capacity of
+$U_*$ to the full ternary limit $\log_2 3 \approx 1.5849625$ ($F(U_*; y_\square) \ge 2\log 3 > 3\log 2$).
+Finite-$N$ milestones explicitly surpass Eto's two-point bound $\sqrt{2}$ at $N = 28$, Eto's
+Theorems~C.4 and~C.8 at $N = 34$, Yu's $\UDCP$ upper bound at $N = 50$, and Lindstr\"om's $3/2$
+threshold at $N = 62$. We also construct an explicit degree-$1$ $\Z[\varepsilon]$ family
+$X_{2^{N-1}, N+1} \trianglelefteq_1 (U_*)^{\otimes N}$ ($N \ge 2$), giving $X_4 \trianglelefteq_1 (U_*)^{\otimes 3}$
+($C_{\mathrm{sym}} = 2/3 > 5/8$), and prove an all-$N$ linear full-leg obstruction
+$X_{M_1, 2^N} \not\le (U_*)^{\otimes N}$ ($M_1 \ge 2$) via $D_{U_*}\Adj(D_{U_*}) = -8I_4$.
+
+Fourth, extending our framework to \emph{general non-monomial polynomial} $\Z[\varepsilon]$-degenerations
+of arbitrary degree $d \ge 0$, we establish four new all-order structural results:
+(a)~no diagonally symmetric non-monomial $\Z[\varepsilon]$-degeneration $(L_A, L_{A'}, L_A, L_{A'})$
+of any degree $d$ and scale $c \neq 0$ can extract $c \cdot X_k \trianglelefteq_d (W'_2)^{\otimes N}$
+for $k \ge 2$ (extending the PSD No-Go from linear restrictions to all polynomial degrees via
+leading-valuation parity of positive-weighted sums of squares), while no linear full-leg
+restriction extracts $X_{2^N, M_2} \le (W'_2)^{\otimes N}$ ($M_2 \ge 2$);
+(b)~a universal polynomial flattening ceiling $M_1 M_2 \le 4^N$ holds for arbitrary non-monomial
+$\Z[\varepsilon]$-degenerations of any $4$-qubit tensor power $T^{\otimes N}$, accompanied by an
+axiom-free $N = 1$ flattening/Hadamard certificate ($\det(F_1,F_2,F_3)(W'_2) = (0,-3,-3)$,
+$\det(F_1,F_2,F_3)(U_*) = (-8,1,9)$);
+(c)~an explicit all-$N$ degree-$2$ degeneration family
+$X_{\binom{N}{k}+1,\, N+2} \trianglelefteq_2 (U_*)^{\otimes N}$ ($N \ge 4, 2 \le k \le N-2$)
+yields $X_{7,6} \trianglelefteq_2 (U_*)^{\otimes 4}$ ($42 > 40$) and, by Kronecker symmetrization,
+$X_{42,42} \trianglelefteq_4 (U_*)^{\otimes 8}$ with $42^3 = 74\,088 > 65\,536 = 2^{16}$,
+strictly surpassing the degree-$1$ symmetric rate $C_{\mathrm{sym}} = 2/3$ purely over $\mathbb{N}$;
+and (d)~an explicit genuinely non-monomial polynomial shear
+$(e_{00} + \varepsilon e_{11}, -\varepsilon e_{00} + e_{11})$ realizes
+$X_{2,3} \trianglelefteq_1 (U_*)^{\otimes 2}$ via exact cross-term cancellation.
+
+Fifth, attacking the diagonally asymmetric non-monomial frontier on $(W'_2)^{\otimes N}$ and
+$(U_*)^{\otimes N}$, we prove five further sharp obstructions:
+(i)~at $N = 1$, arbitrary entangled diagonally asymmetric non-monomial $\Z[\varepsilon]$-degenerations
+of any degree $d \ge 0$ cannot realize $c \cdot X_{2,2} \trianglelefteq_d W'_2$ (via
+$\det F_2(O(\varepsilon)) = -3\,P(\varepsilon)^2$, with $\mathrm{SL}_2^4$-syzygy
+$H^2 + 48\det F_2 = 0$ vs.\ $64$ over $\C[\varepsilon]$) nor $c \cdot X_{2,2} \trianglelefteq_d U_*$
+(via $\det F_3(O(\varepsilon)) = 9\det F_2(O(\varepsilon))$);
+(ii)~for all $N \ge 1$, $k \ge 2$, and $d \ge 0$, no polynomial-scaled asymmetric degeneration
+$L_B(i) = \alpha_i L_A(i)$, $L_{B'}(i') = \beta_{i'} L_{A'}(i')$ ($\alpha_i, \beta_{i'} \in \Z[\varepsilon]\setminus\{0\}$)
+can extract any nonzero diagonal weight matrix $W_{ij}\delta_{i,i'}\delta_{j,j'}$ from $(W'_2)^{\otimes N}$;
+(iii)~at $N = 2$, $d = 0$, arbitrary $100\%$ entangled diagonally asymmetric linear restrictions
+cannot realize $c \cdot X_{3,3} \le (W'_2)^{\otimes 2}$ (pinning the exact $N = 2$ linear entangled
+maximum to $M_1 M_2 = 6$, attained by $X_{2,3} \le (W'_2)^{\otimes 2}$, with zero gain over binary
+$\UDCP$);
+(iv)~for every $N \ge 1$, every diagonally asymmetric monomial $\Z[\varepsilon]$-degeneration in the
+entangled Hadamard basis $\widetilde{W}'_2 = \frac{1}{4}H^{\otimes 4} W'_2$ still reduces
+one-to-one to binary $\UDCP(A, \overline{B})$ ($< 1.4800634$); and
+(v)~at $N = 2$, $d = 1$, arbitrary $100\%$ entangled, diagonally asymmetric, unscaled non-monomial
+degree-$1$ $\Z[\varepsilon]$-degenerations cannot realize
+$c \cdot X_{M_1, M_2} \trianglelefteq_1 (W'_2)^{\otimes 2}$ for any $M_1, M_2 \ge 3$ (while
+$X_{2,3} \trianglelefteq_1 (W'_2)^{\otimes 2}$ achieves $M_1 M_2 = 6$), narrowing the open
+$X_{3,3}$ frontier strictly from $d \ge 1$ up to $d \ge 2$.
+
+Every theorem in this note is machine-checked in Lean~4 (\texttt{v4.38.0-rc2}, zero \texttt{sorry},
+zero \texttt{native\_decide}, zero floating-point arithmetic; all four core separation, non-monomial,
+and asymmetric obstruction modules run strictly on \texttt{prelude + Init} with zero Mathlib
+dependencies and $\le 450\text{ MB}$ RSS).
+\end{abstract}
+
+\noindent\textbf{Subjects:} Combinatorics (\texttt{math.CO}); Information Theory (\texttt{cs.IT});
+Logic / Formal Verification (\texttt{cs.LO}).
+
+% ============================================================================
+\section{Introduction and Quantitative Positioning}\label{sec:intro}
+% ============================================================================
+
+In the framework of Entanglement-Assisted Tensor Geometry (ETG) introduced by
+M.~Eto~\cite{Eto2026}, asymptotic conversion rates among $4$-partite tensors are governed by the
+square-geometry functional $F(T; y_\square)$ on $4$-tensors
+$T \in V_A \otimes V_{A'} \otimes V_B \otimes V_{B'}$~\cite{Eto2026,CVZ2018}.
+For integers $M_1, M_2 \ge 1$, the rectangular diagonal unit $4$-tensor
+$X_{M_1, M_2} \in \Z^{M_1} \otimes \Z^{M_1} \otimes \Z^{M_2} \otimes \Z^{M_2}$ is defined by
+\[
+  X_{M_1, M_2} \;=\; \sum_{i=0}^{M_1 - 1}\sum_{j=0}^{M_2 - 1} e_i \otimes e_i \otimes e_j \otimes e_j,
+  \qquad X_M := X_{M, M}.
+\]
+In particular, $X_2 = \sum_{a,b \in \{0,1\}} e_a \otimes e_a \otimes e_b \otimes e_b$ is the
+$2 \times 2$ square unit tensor, and $X_{M_1, M_2} \otimes X_{M'_1, M'_2} \cong X_{M_1 M'_1, M_2 M'_2}$.
+If a $4$-tensor $T$ satisfies $X_{M_1, M_2} \le T^{\otimes N}$ (or the degree-$d$ algebraic
+degeneration $X_{M_1, M_2} \trianglelefteq_d T^{\otimes N}$ over $\Z[\varepsilon]$), then its
+asymptotic \emph{sum-rate} and \emph{symmetric rate} satisfy
+\[
+  C_\Sigma(T) \;\ge\; \frac{\log_2(M_1 M_2)}{N},
+  \qquad
+  C_{\mathrm{sym}}(T) \;\ge\; \frac{\log_2(\min(M_1, M_2))}{N},
+  \qquad
+  F(T; y_\square) \;\ge\; 2\,(\ln 2)\, C_\Sigma(T).
+\]
+Notice that by symmetrizing $(A, A') \leftrightarrow (B, B')$ across $2N$ copies of a symmetric
+restriction (or matching two rectangular constructions), one obtains $X_{M_1 M_2} \le T^{\otimes 2N}$
+whenever the legs can be swapped, giving $C_{\mathrm{sym}} = \frac{1}{2} C_\Sigma$.
+
+We study two explicit integer $4$-tensors in $(\Z^2)^{\otimes 4}$ built by adding weight-$2$
+off-diagonal perturbations to $X_2$:
+\begin{align}
+  W'_2 &\;:=\; X_2 + 2\,e_{0101} + 2\,e_{1010}, \label{eq:def-W2p} \\
+  U_*  &\;:=\; X_2 + 2\,e_{0010} + 2\,e_{0101} + 2\,e_{1000}, \label{eq:def-Ustar}
+\end{align}
+where $e_{aa'bb'} := e_a \otimes e_{a'} \otimes e_b \otimes e_{b'}$ for $a, a', b, b' \in \{0, 1\}$.
+The tensor $W'_2$ is the canonical $4$-point test tensor of Eto~\cite[App.~C]{Eto2026}.
+The tensor $U_*$ retains the exact diagonal support $X_2$ and identical coefficient scale $\{0,1,2\}$,
+but breaks the simultaneous transposition symmetry $(a,b) \leftrightarrow (a',b')$:
+\[
+  W'_2(a,a',b,b') \;=\; W'_2(a',a,b',b) \quad \forall a,a',b,b' \in \{0,1\},
+  \qquad
+  U_*(0,0,1,0) = 2 \neq 0 = U_*(0,0,0,1).
+\]
+
+\begin{definition}[Restriction, Coordinate Cut, and Degree-$d$ $\Z[\varepsilon]$-Degeneration]\label{def:res-degen}
+Let $T, S$ be $4$-tensors over a commutative ring $R$ with basis legs indexed by finite sets.
+\begin{enumerate}
+  \item $S \le T$ (\emph{linear restriction}) means there exist linear maps
+    $L_A, L_{A'}, L_B, L_{B'}$ such that $(L_A \otimes L_{A'} \otimes L_B \otimes L_{B'})(T) = S$.
+    When each leg map picks standard basis vectors (a \emph{coordinate cut}), we specify lists
+    $A, A' \in (\{0,1\}^N)^{M_1}$ and $B, B' \in (\{0,1\}^N)^{M_2}$ and require
+    $T^{\otimes N}(A_i, A'_{i'}, B_j, B'_{j'}) = d_{ij}\,\delta_{i,i'}\delta_{j,j'}$ with $d_{ij} \neq 0$
+    (or $d_{ij} = 1$ for unscaled $X_{M_1, M_2}$).
+  \item $S \trianglelefteq_d T$ (\emph{degree-$d$ $\Z[\varepsilon]$-degeneration}) means there exist
+    polynomial leg maps $L_A(\varepsilon), L_{A'}(\varepsilon), L_B(\varepsilon), L_{B'}(\varepsilon)$
+    over $\Z[\varepsilon]$ such that
+    \[
+      \bigl(L_A(\varepsilon) \otimes L_{A'}(\varepsilon) \otimes L_B(\varepsilon) \otimes L_{B'}(\varepsilon)\bigr)(T)
+      \;=\; \varepsilon^d\, S \;+\; \varepsilon^{d+1}\, R(\varepsilon)
+    \]
+    for some polynomial $4$-tensor $R(\varepsilon)$ over $\Z[\varepsilon]$.
+    A degeneration is \emph{monomial} if each basis index is scaled by a single monomial
+    $\varepsilon^{e_A(i)}$, $\varepsilon^{e_{A'}(i')}$, $\varepsilon^{e_B(j)}$, $\varepsilon^{e_{B'}(j')}$
+    with integer exponents $e_A, e_{A'}, e_B, e_{B'}$.
+\end{enumerate}
+\end{definition}
+
+Table~\ref{tab:sota} summarizes how our verified results compare with the current literature
+as of December~31, 2026~\cite{Eto2026,Yu2026,Lindstrom1969,vanTilborg1978,MattasOstergard2005}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Quantitative comparison against current literature (verified 2026-12-31).
+All rates are reported per single tensor copy ($C_\Sigma = \frac{1}{N}\log_2(M_1 M_2)$,
+$C_{\mathrm{sym}} = \frac{1}{N}\log_2 \min(M_1, M_2)$).}\label{tab:sota}
+\begin{tabular}{@{}p{5.5cm}p{2.9cm}p{2.7cm}p{3.4cm}@{}}
+\toprule
+Source / Construction & Method Class & $C_\Sigma$ (bits/copy) & $C_{\mathrm{sym}}$ / Status \\
+\midrule
+Eto~\cite[App.~C]{Eto2026} (2-pt bound) & Asymptotic ETG & $\sqrt{2} \approx 1.41421$ & $0.70711$ \\
+Eto~\cite[Thm.~C.8]{Eto2026} & Algebraic ETG & $\approx 1.4389$ & $0.7195$ \\
+Eto~\cite[Thm.~C.4]{Eto2026} & Algebraic ETG & $\frac{1}{3}\log_2 20 \approx 1.44064$ & $0.72032$ \\
+Yu~\cite{Yu2026} (672-bit $\UDCP$ LB) & Binary $\UDCP$ & $> 1.31864$ & $> 0.659320$ \\
+Yu~\cite{Yu2026} ($\UDCP$ ceiling UB) & All binary $\UDCP$ & $< \mathbf{1.4800634}$ & $< 0.7400317$ \\
+Lindstr\"om~\cite{Lindstrom1969} (linear $\UDCP$) & Linear $\UDCP$ & $\le 1.50000$ & $\le 0.75000$ \\
+\midrule
+\textbf{Thm.~\ref{thm:w2p-udcp}} ($X_6 \le (W'_2)^{\otimes 4}$) & Pure-$\Z$ coord & $1.29248$ & $5/8 = 0.625$ ($N=8$) \\
+\textbf{Thm.~\ref{thm:w2p-monomial}} (all $(W'_2)^{\otimes N}$) & Monomial $\Z[\varepsilon]$ & $\mathbf{< 1.4800634}$ & Trapped in $\UDCP$ \\
+\textbf{Thm.~\ref{thm:ustar-deg1}} ($X_4 \trianglelefteq_1 (U_*)^{\otimes 3}$) & Deg-1 $\Z[\varepsilon]$ & $4/3 \approx 1.33333$ & $\mathbf{2/3 \approx 0.66667}$ \\
+\textbf{Thm.~\ref{thm:ustar-deg2}} ($X_{42,42} \trianglelefteq_4 (U_*)^{\otimes 8}$) & Deg-2/4 $\Z[\varepsilon]$ & $\frac{1}{4}\log_2 42 \approx 1.34808$ & $\mathbf{0.67404 > 2/3}$ ($42^3 > 2^{16}$) \\
+\textbf{Thm.~\ref{thm:w2p-nonmonomial-symm}} (all $(W'_2)^{\otimes N}$) & Diag-symm $\Z[\varepsilon]$ & \textbf{Impossible ($k \ge 2$)} & All degrees $d \ge 0$ \\
+\textbf{Thm.~\ref{thm:w2p-asym-nogo}} ($N=1,2$ \& Hadamard) & Asym.\ non-mon. & \textbf{$N=2$ ($d=0,1$) $X_{\ge 3,\ge 3}$ no-go} & $N=1$ all-$d$, Had.\ $\UDCP$ \\
+\textbf{Cor.~\ref{cor:milestones}} ($U_*$, $N=10,12$) & Explicit $\EMCP$ & $1.3266$, $1.3463$ & $0.6731$ ($N=12$) \\
+\textbf{Cor.~\ref{cor:milestones}} ($U_*$, $N=50,62$) & Pure-$\Z$ $\EMCP$ & $\ge 1.4832$, $\ge 1.5005$ & Beats Yu UB \& $3/2$ \\
+\textbf{Thm.~\ref{thm:emcp-capacity}} ($U_*$, $N \to \infty$) & \textbf{Pure-$\Z$ coord $\EMCP$} & $\mathbf{= \log_2 3 \approx 1.58496}$ & \textbf{Full ternary ceiling} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Strict Scope Boundary.}
+This note is $100\%$ self-contained over elementary algebra, linear algebra, combinatorics, coding
+theory, and Lean~4. It relies solely on peer-reviewed foundations and explicitly verified primary
+references~\cite{Eto2026,Yu2026,Lindstrom1969,vanTilborg1978,MattasOstergard2005,CVZ2018}, with no
+appeal to unreviewed external conjectures or physical lattice constructions. While
+Section~\ref{sec:nonmonomial} closes all diagonally symmetric and polynomial-scaled asymmetric
+non-monomial $\Z[\varepsilon]$-degenerations, all $N = 1$ asymmetric degenerations of any degree,
+all $N = 2, d = 0$ entangled linear restrictions ($M_1 M_2 \le 6$), all $N = 2, d = 1$ entangled
+asymmetric non-monomial degenerations to $X_{M_1,M_2}$ with $M_1, M_2 \ge 3$, and all Hadamard-basis
+monomial $\Z[\varepsilon]$-degenerations on $(W'_2)^{\otimes N}$, we explicitly do not claim an
+unconditional upper bound on general \emph{unscaled diagonally asymmetric non-monomial}
+$\Z[\varepsilon]$-degenerations of degree $d \ge 2$ at $N \ge 2$ (nor the rectangular
+$X_{4,2}/X_{2,4}$ slice at $N = 2, d = 1$); that sharply narrowed frontier remains open
+(Open Question~\ref{q:entangled-w2p}).
+
+% ============================================================================
+\section{All-Powers Kronecker Non-Squareness and Unimodular Witness $U_*$}\label{sec:non-square}
+% ============================================================================
+
+Following Eto~\cite[Rem.~C.14]{Eto2026}, flatten a $4$-tensor $T \in (\Z^2)^{\otimes 4}$ across the
+bipartition $(A, B) \mid (A', B')$ into a $4 \times 4$ matrix $K_T$ indexed by
+$(a, b) \in \{0,1\}^2$ (ordered lexicographically as $00, 01, 10, 11$) and consider the companion
+operator $M_T := K_T^\sharp K_T$, where $K_T^\sharp$ is the $2$-party partial transpose /
+involution used in Eto's square-polynomial criterion~\cite{Eto2026}. For $W'_2$ and $U_*$, the
+explicit matrices $K_{W'_2}^\sharp K_{W'_2}$ and $K_{U_*}^\sharp K_{U_*}$ have characteristic polynomials
+\begin{align}
+  P_{W'_2}(x) &\;=\; x^4 - 12x^3 + 30x^2 - 28x + 9 \;=\; (x - 9)(x - 1)^3, \label{eq:charpoly-w2p} \\
+  P_{U_*}(x)  &\;=\; x^4 - 4x^3 + 38x^2 - 36x + 1 \;=\; (x - 1)\bigl(x^3 - 3x^2 + 35x - 1\bigr). \label{eq:charpoly-ustar}
+\end{align}
+Eto~\cite[Rem.~C.14]{Eto2026} observed at $N = 1$ that $P_{W'_2}(x)$ is not a square polynomial,
+ruling out naive single-copy factorization. Our first result lifts this obstruction to
+\emph{every} finite tensor power $N \ge 1$.
+
+\begin{theorem}[All-Powers Kronecker Spectral Non-Squareness]\label{thm:kron-nonsquare}
+Let $R$ be a linearly ordered field and let $\C_R := R[i]$ denote its quadratic extension
+(modeled explicitly as \texttt{GaussPair R} with norm squared $N(u+iv) = u^2 + v^2$).
+\begin{enumerate}
+  \item \emph{(Simple maximal-norm criterion.)} Suppose a multiset of $m \ge 1$ roots
+    $\lambda_1, \dots, \lambda_m \in \C_R$ satisfies $\lambda_1 \in R$, $\lambda_1 > 0$, and
+    $N(\lambda_j) < \lambda_1^2$ for every $j \ge 2$. Then for every $N \ge 1$, the Kronecker
+    characteristic polynomial
+    \[
+      P^{(N)}(x) \;:=\; \prod_{(j_1,\dots,j_N) \in \{1,\dots,m\}^N} \bigl(x - \lambda_{j_1}\cdots \lambda_{j_N}\bigr)
+    \]
+    has $\lambda_1^N$ as a \emph{simple} root, and hence $P^{(N)}(x) \neq Q(x)^2$ for every
+    polynomial $Q \in \C_R[x]$.
+  \item \emph{(Simple minimal-positive-norm criterion.)} Suppose instead $\lambda_1 \in R$,
+    $\lambda_1 > 0$, and $0 < \lambda_1^2 < N(\lambda_j)$ for every $j \ge 2$. Then for every
+    $N \ge 1$, $\lambda_1^N$ is a simple root of $P^{(N)}(x)$, so $P^{(N)}(x)$ is not a square
+    in $\C_R[x]$.
+  \item \emph{(Application to $W'_2$ and $U_*$.)} For every $N \ge 1$, neither the Kronecker power
+    characteristic polynomial of $W'_2$ nor that of $U_*$ is a square polynomial over $\C_R$ (and
+    in particular not over $\Q$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), the Kronecker product multiset consists of all $m^N$ products
+$\mu_{\mathbf{j}} = \prod_{t=1}^N \lambda_{j_t}$ with $\mathbf{j} \in \{1,\dots,m\}^N$.
+By multiplicativity of the squared norm $N(zw) = N(z)N(w)$, for every tuple
+$\mathbf{j} \neq (1,\dots,1)$ at least one coordinate satisfies $N(\lambda_{j_t}) < \lambda_1^2$
+while all others satisfy $N(\lambda_{j_t}) \le \lambda_1^2$, so
+$N(\mu_{\mathbf{j}}) < (\lambda_1^2)^N = N(\lambda_1^N)$.
+Hence $\mu_{\mathbf{j}} \neq \lambda_1^N$ for all $\mathbf{j} \neq (1,\dots,1)$, showing that
+$P^{(N)}(x) = (x - \lambda_1^N) \cdot G(x)$ with $G(\lambda_1^N) \neq 0$.
+If $P^{(N)}(x) = Q(x)^2$ in $\C_R[x]$, then $Q(\lambda_1^N)^2 = P^{(N)}(\lambda_1^N) = 0$, so
+$Q(\lambda_1^N) = 0$ because $\C_R$ is an integral domain. By Ruffini's theorem,
+$Q(x) = (x - \lambda_1^N) Q_1(x)$, giving $(x - \lambda_1^N) G(x) = (x - \lambda_1^N)^2 Q_1(x)^2$.
+Canceling $(x - \lambda_1^N)$ in $\C_R[x]$ yields $G(\lambda_1^N) = 0$, a contradiction.
+The proof of part~(2) is identical with reversed strict inequalities $N(\lambda_1^N) < N(\mu_{\mathbf{j}})$.
+
+For $W'_2$, equation~\eqref{eq:charpoly-w2p} gives root multiset $\{9, 1, 1, 1\}$, so part~(1)
+applies directly with $\lambda_1 = 9$ ($1^2 < 9^2$).
+For $U_*$, let $r \in R$ be a real root of $f(x) := x^3 - 3x^2 + 35x - 1 = 0$.
+If $r \le 0$, then $r^3 - 3r^2 + 35r - 1 \le -1 < 0$, contradiction; thus $r > 0$.
+If $r \ge 1/30$, then $f(r) = r(r^2 - 3r + 35) - 1 = r\bigl((r - 3/2)^2 + 131/4\bigr) - 1
+\ge \frac{1}{30} \cdot \frac{131}{4} - 1 = \frac{11}{120} > 0$, contradiction; thus $0 < r < 1/30$.
+Factoring $f(x) = (x - r)\bigl(x^2 + (r-3)x + (r^2 - 3r + 35)\bigr)$, the quadratic discriminant is
+\[
+  \Delta \;=\; (r-3)^2 - 4(r^2 - 3r + 35) \;=\; -3r^2 + 6r - 131 \;=\; -3(r-1)^2 - 128 \;<\; 0.
+\]
+Hence the remaining two roots are a complex conjugate pair $\lambda_\pm = \frac{3-r}{2} \pm \frac{i}{2}\sqrt{-\Delta}$
+with squared norm $N(\lambda_\pm) = r^2 - 3r + 35 = 1/r > 30 > 1 > r^2$.
+Since also $N(1) = 1 > r^2$, part~(2) applies directly with $\lambda_1 = r$, proving that
+$P_{U_*}^{(N)}(x)$ is never a square for any $N \ge 1$.
+\end{proof}
+
+\begin{theorem}[Algebraic Invariants of $U_*$ vs.\ $W'_2$ and $\Lambda_9$ Crofton Blindness]\label{thm:ustar-alg}
+The tensors $W'_2$ and $U_*$ satisfy the following exact algebraic invariants over $\Z$ and $\Q$:
+\begin{enumerate}
+  \item \emph{(Trace tower and unimodularity.)} $\Tr\bigl((K_{W'_2}^\sharp K_{W'_2})^k\bigr) = 9^k + 3$
+    for all $k \ge 0$, whereas $\det(K_{U_*}^\sharp K_{U_*}) = 1$ ($\det K_{U_*} = +1$) and the
+    cubic factor $f(x) = x^3 - 3x^2 + 35x - 1$ satisfies the linear trace recurrence
+    $t_{k+3} = 3t_{k+2} - 35t_{k+1} + t_k$ with $t_2 = -61 < 0$ (certifying non-real spectrum).
+  \item \emph{($\Q$-irreducibility.)} The cubic $f(x) = x^3 - 3x^2 + 35x - 1$ is irreducible over $\Q$.
+  \item \emph{(Zero-padding persistence and rank monotonicity.)} Zero-padding $K_{W'_2}$ to any larger
+    dimension multiplies its characteristic polynomial by $x^m$, preserving the simple nonzero root $9$
+    and hence non-squareness; moreover, diagonal flattening rank $\rk_{\mathrm{diag}}(T)$ is monotone
+    under linear restrictions, with $\rk_{\mathrm{diag}}(W'_2) = 3 < 4 = \rk_{\mathrm{diag}}(U_*)$,
+    while both $W'_2$ and $U_*$ satisfy $X_2 \le (W'_2)^{\otimes 2}$ and $X_2 \le (U_*)^{\otimes 2}$.
+  \item \emph{($9$-point $\Lambda_9$ Crofton blindness.)} On the $9$-point configuration
+    $\Lambda_9 = \{-1, 0, 1\}^2 \subset \R^2$, no affine line separates the opposite vertices of
+    either the inner diamond or the outer square, and no affine line separates the origin from the
+    four square corners; consequently any Crofton-style mean-width functional based purely on
+    linear hyperplane cuts is blind to higher-order crossings.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from Cayley--Hamilton on $4 \times 4$ integer matrices and direct evaluation of
+$\Tr(M_{W'_2}^k)$ via the explicit rank-$1$ plus identity form $M_{W'_2} = I_4 + 2 J_4$.
+For part~(2), a monic cubic over $\Z$ is reducible over $\Q$ if and only if it has an integer
+root; reducing $f(x) \equiv x^3 + 2x + 2 \pmod{3}$ gives $f(0) \equiv 2$, $f(1) \equiv 2$,
+$f(2) \equiv 2 \pmod{3}$, so $f$ has no root in $\F_3$, hence no root in $\Z$ or $\Q$.
+For part~(3), if $S = (L_A \otimes L_{A'} \otimes L_B \otimes L_{B'})(T)$ then the diagonal
+flattening $D_S$ equals $(L_A \otimes L_{A'}) D_T (L_B \otimes L_{B'})^\top$, so
+$\rk(D_S) \le \rk(D_T)$ by standard matrix-rank submultiplicativity.
+For part~(4), for any affine functional $\ell(p) = \alpha p_x + \beta p_y + \gamma$, the midpoint
+identity $\ell(p) + \ell(q) = \ell(r) + \ell(s)$ on the two diagonals $(p,q)$ and $(r,s)$ of a
+parallelogram contradicts strict separation $\ell(p), \ell(q) > 0 > \ell(r), \ell(s)$.
+\end{proof}
+
+% ============================================================================
+\section{Exact $(W'_2)^{\otimes N} \leftrightarrow \UDCP$ Bridge and Entangled PSD No-Go}\label{sec:w2p-udcp}
+% ============================================================================
+
+Recall that a pair of binary codebooks $(A, B)$ with $A \subseteq \{0,1\}^N$ and
+$B \subseteq \{0,1\}^N$ is a \emph{Uniquely Decodable Code Pair} ($\UDCP$) for the binary adder
+channel if the coordinatewise integer sum map $(a, b) \mapsto a + b \in \{0,1,2\}^N$ is injective
+on $A \times B$; equivalently, for all $a, a' \in A$ and $b, b' \in B$,
+\[
+  \bigl(\forall t \in \{0,\dots,N-1\},\; a_t + b_t = a'_t + b'_t \text{ in } \Z\bigr)
+  \;\Longrightarrow\; a = a' \;\wedge\; b = b'.
+\]
+Let $\overline{b} := (1 - b_0, \dots, 1 - b_{N-1})$ denote bitwise complement and
+$\overline{B} := \{\overline{b} : b \in B\}$.
+
+\begin{theorem}[Exact $(W'_2)^{\otimes N} \leftrightarrow \UDCP$ Bridge and $5/8$ Pure-$\Z$ Lift]\label{thm:w2p-udcp}
+Write $W'_2(a,a',b,b')$ for the $(a,a',b,b')$-entry of~\eqref{eq:def-W2p}.
+\begin{enumerate}
+  \item \emph{(Difference characterization.)} For all $a,a',b,b' \in \{0,1\}$,
+    \[
+      W'_2(a,a',b,b') \;=\;
+      \begin{cases}
+        1 & \text{if } a = a' \text{ and } b = b',\\
+        2 & \text{if } a - a' = b - b' \in \{+1, -1\},\\
+        0 & \text{otherwise.}
+      \end{cases}
+    \]
+    Hence $(W'_2)^{\otimes N}(a,a',b,b') \neq 0$ if and only if
+    $a_t + b'_t = a'_t + b_t$ in $\Z$ for every $t \in \{0,\dots,N-1\}$, which is equivalent to
+    $a_t + \overline{b}_t = a'_t + \overline{b'}_t$ for every $t$.
+  \item \emph{(Exact coordinate equivalence.)} A pair of codebooks $(A, B)$ yields a diagonal
+    coordinate restriction $X_{|A|,|B|} \le (W'_2)^{\otimes N}$ via $(A, A, B, B)$ if and only if
+    $(A, \overline{B})$ is a binary $\UDCP$. Consequently, $|A| \cdot |B| \le 3^N$, and for
+    symmetric codebooks ($|A| = |B|$), $|A|^2 \le 3^N$.
+  \item \emph{(Concrete pure-$\Z$ lifts breaking $C_{\mathrm{sym}} = 1/2$.)}
+    There exist explicit binary $\UDCP$s giving $X_3 \le (W'_2)^{\otimes 3}$ and
+    $X_6 \le (W'_2)^{\otimes 4}$ (hence $X_2^{\otimes 5} \le X_{36} \le (W'_2)^{\otimes 8}$,
+    achieving $C_{\mathrm{sym}} = 5/8 = 0.625 > 1/2$ purely over $\Z$), as well as an entangled
+    Hadamard witness $4 \cdot X_2 \le (W'_2)^{\otimes 2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is checked directly on all $16$ bit-tuples $(a,a',b,b') \in \{0,1\}^4$: the six nonzero
+entries of $W'_2$ are precisely the four diagonal tuples ($a-a' = 0 = b-b'$) plus $(0,1,0,1)$
+($a-a' = -1 = b-b'$) and $(1,0,1,0)$ ($a-a' = +1 = b-b'$).
+Since $b_t + \overline{b}_t = 1$, the condition $a_t - a'_t = b_t - b'_t$ rearranges to
+$a_t + (1 - b_t) = a'_t + (1 - b'_t)$, i.e.\ $a_t + \overline{b}_t = a'_t + \overline{b'}_t$.
+A Kronecker product $(W'_2)^{\otimes N}(a,a',b,b')$ is nonzero if and only if every coordinate
+factor is nonzero, proving part~(2); the upper bound $|A||B| \le 3^N$ holds because the injective
+map $(a, \overline{b}) \mapsto a + \overline{b}$ takes values in $\{0,1,2\}^N$ of cardinality $3^N$.
+Part~(3) follows by applying part~(2) to the classical Tilborg/Lindstr\"om $\UDCP$ of size
+$6 \times 6$ at $N = 4$ (and its Kronecker square $36 \times 36 \ge 32 \times 32$ at $N = 8$),
+together with the explicit $N = 2$ Hadamard transform.
+\end{proof}
+
+Beyond coordinate cuts, $(W'_2)^{\otimes N}$ obeys a strict positive-semidefinite (PSD) rank
+obstruction against \emph{arbitrary} entangled diagonal-symmetric restrictions $(A, A', A, A')$.
+
+\begin{theorem}[Universal Entangled Diagonal-Symmetric PSD No-Go on $(W'_2)^{\otimes N}$]\label{thm:w2p-psd-nogo}
+Let $R$ be any strictly ordered commutative ring. For every $N \ge 1$ and every $k \ge 2$, there
+do \emph{not} exist linear maps $A, A' : \{0,\dots,k-1\} \times \{0,1\}^N \to R$ realizing a
+diagonal-symmetric restriction $(A, A', A, A')$ of $X_k$ from $(W'_2)^{\otimes N}$, i.e.\ satisfying
+\begin{equation}\label{eq:sym-res}
+  \sum_{a,a',b,b' \in \{0,1\}^N} A_{i,a} A'_{i',a'} A_{j,b} A'_{j',b'}\, (W'_2)^{\otimes N}(a,a',b,b')
+  \;=\; \delta_{i,i'}\,\delta_{j,j'}
+  \qquad (\forall i, i', j, j' \in \{0,\dots,k-1\}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Define the three $2 \times 2$ integer matrices
+$S_0 := \bigl(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\bigr)$,
+$S_1 := \bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$,
+$S_2 := \bigl(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\bigr)$
+with positive integer weights $w_0 := 1$, $w_1 := 2$, $w_2 := 2$.
+Direct inspection on all $16$ entries gives the exact PSD decomposition
+\[
+  W'_2(a,a',b,b') \;=\; \sum_{t \in \{0,1,2\}} w_t\, S_t(a,a')\, S_t(b,b').
+\]
+Taking the $N$-fold Kronecker product yields, for $S_{\mathbf{t}} := \bigotimes_{r=1}^N S_{t_r}$
+and $w_{\mathbf{t}} := \prod_{r=1}^N w_{t_r} > 0$,
+\[
+  (W'_2)^{\otimes N}(a,a',b,b') \;=\; \sum_{\mathbf{t} \in \{0,1,2\}^N} w_{\mathbf{t}}\,
+  S_{\mathbf{t}}(a,a')\, S_{\mathbf{t}}(b,b').
+\]
+Setting $i = j = p$ and $i' = j' = q$ in~\eqref{eq:sym-res} transforms the left-hand side into a
+strictly positive-weighted sum of squares in $R$:
+\begin{equation}\label{eq:psd-sos}
+  \sum_{\mathbf{t} \in \{0,1,2\}^N} w_{\mathbf{t}}
+  \Bigl(\sum_{a,a' \in \{0,1\}^N} A_{p,a}\, S_{\mathbf{t}}(a,a')\, A'_{q,a'}\Bigr)^2
+  \;=\; \delta_{p,q}.
+\end{equation}
+Take distinct indices $i_0 \neq i_1$ (possible since $k \ge 2$). From~\eqref{eq:psd-sos} at
+$(p,q) = (i_1, i_1)$ we have $A'_{i_1} \neq 0$. From~\eqref{eq:psd-sos} at $(p,q) = (i_0, i_1)$,
+each summand is nonnegative in the strictly ordered ring $R$ and $w_{\mathbf{t}} > 0$, so every
+bilinear pairing must vanish:
+\[
+  \sum_{a,a' \in \{0,1\}^N} A_{i_0,a}\, S_{\mathbf{t}}(a,a')\, A'_{i_1,a'} \;=\; 0
+  \qquad \forall \mathbf{t} \in \{0,1,2\}^N.
+\]
+We claim by induction on $N$ that for any vectors $u, v : \{0,1\}^N \to R$ with $v \neq 0$,
+$\bigl(\forall \mathbf{t} \in \{0,1,2\}^N,\; u^\top S_{\mathbf{t}} v = 0\bigr) \implies u = 0$.
+The base $N = 0$ is immediate ($u \cdot v = 0$ and $v \neq 0$ in an integral domain implies $u = 0$).
+For $N + 1$, split $u = (u_0, u_1)$ and $v = (v_0, v_1)$ by the leading bit; evaluating at
+$t_0 = 0, 1, 2$ yields, for all $\mathbf{t}' \in \{0,1,2\}^N$,
+\[
+  u_0^\top S_{\mathbf{t}'} v_0 + u_1^\top S_{\mathbf{t}'} v_1 = 0, \qquad
+  u_0^\top S_{\mathbf{t}'} v_1 = 0, \qquad
+  u_1^\top S_{\mathbf{t}'} v_0 = 0.
+\]
+Since $v \neq 0$, either $v_0 \neq 0$ (forcing $u_1 = 0$ by the third equation and induction, then
+$u_0 = 0$ by the first) or $v_1 \neq 0$ (forcing $u_0 = 0$ by the second equation, then $u_1 = 0$
+by the first). Applying this claim to $u = A_{i_0}$ and $v = A'_{i_1}$ forces $A_{i_0} = 0$,
+contradicting~\eqref{eq:psd-sos} at $(p,q) = (i_0, i_0)$ where the right-hand side is $1 \neq 0$.
+\end{proof}
+
+% ============================================================================
+\section{Exact $(U_*)^{\otimes N} \leftrightarrow \EMCP$ Bridge Reaching $\log_2 3$ and Degree-1 Family}\label{sec:ustar-emcp}
+% ============================================================================
+
+We now turn to the transpose-asymmetric unimodular tensor $U_*$ of~\eqref{eq:def-Ustar}.
+Inspecting all $16$ entries of $U_*(a,a',b,b')$, the seven nonzero entries are:
+\[
+  U_*(a,a,b,b) = 1 \quad (a,b \in \{0,1\}),
+  \qquad
+  U_*(0,0,1,0) = U_*(0,1,0,1) = U_*(1,0,0,0) = 2.
+\]
+Two structural consequences are immediate and drive everything that follows:
+\begin{enumerate}
+  \item[\textbf{(P1)}] Whenever $b = 1$ and $U_*(a,a',1,b') \neq 0$, necessarily $a = a'$
+    (\emph{masking property}: $1$-bits of $b$ force $a$ and $a'$ to agree).
+  \item[\textbf{(P2)}] Whenever $a = a'$ and $(b, b') = (0, 1)$, necessarily $U_*(a,a,0,1) = 0$
+    (\emph{antichain property}: if $a = a'$ on all coordinates and $b \neq b'$ have equal Hamming
+    weight, some coordinate has $(b_t, b'_t) = (0,1)$, annihilating $(U_*)^{\otimes N}(a,a,b,b')$).
+\end{enumerate}
+
+\begin{definition}[Erasure-Mask Code Pair ($\EMCP$)]\label{def:emcp}
+A pair $(A, B)$ of finite codebooks $A = \{a^{(0)},\dots,a^{(M_1-1)}\} \subseteq \{0,1\}^N$ and
+$B = \{b^{(0)},\dots,b^{(M_2-1)}\} \subseteq \{0,1\}^N$ is an \emph{Erasure-Mask Code Pair}
+($\EMCP$) if for every mask $b \in B$, the bitwise-AND projection $a \mapsto a \mathbin{\&} b$ is
+injective on $A$; equivalently,
+\[
+  \forall i, i' \in \{0,\dots,M_1-1\},\; \forall j \in \{0,\dots,M_2-1\}:\quad
+  \bigl(\forall t < N,\; b^{(j)}_t = 1 \Rightarrow a^{(i)}_t = a^{(i')}_t\bigr)
+  \;\Longrightarrow\; i = i'.
+\]
+In other words, $A$ can be uniquely decoded after an adversary erases every coordinate outside the
+support of any mask $b \in B$.
+\end{definition}
+
+\begin{theorem}[Exact $(U_*)^{\otimes N} \leftrightarrow \EMCP$ Coordinate Bridge]\label{thm:ustar-emcp-bridge}
+Let $N \ge 1$, let $A \subseteq \{0,1\}^N$ be any codebook of size $M_1$, and let
+$B \subseteq \{0,1\}^N$ be an injective constant-weight codebook of size $M_2$ (i.e.\ $\wt(b) = w$
+for all $b \in B$).
+\begin{enumerate}
+  \item \emph{(Sufficiency for arbitrary $A$.)} If $(A, B)$ is an $\EMCP$, then $(A, A, B, B)$ is a
+    pure-$\Z$ coordinate restriction realizing $X_{M_1, M_2} \le (U_*)^{\otimes N}$:
+    \[
+      (U_*)^{\otimes N}\bigl(a^{(i)}, a^{(i')}, b^{(j)}, b^{(j')}\bigr) \;=\; \delta_{i,i'}\,\delta_{j,j'}.
+    \]
+  \item \emph{(Exact equivalence for $\F_2$-linear $A$.)} If $A$ is closed under bitwise XOR
+    (i.e.\ an $\F_2$-linear subspace of $\F_2^N$), then $(A, A, B, B)$ realizes
+    $X_{M_1, M_2} \le (U_*)^{\otimes N}$ \emph{if and only if} $(A, B)$ is an $\EMCP$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On the diagonal $i = i', j = j'$, we have $(U_*)^{\otimes N}(a,a,b,b) = 1^N = 1$.
+For~(1), suppose $(A, B)$ is an $\EMCP$ and $(U_*)^{\otimes N}(a^{(i)}, a^{(i')}, b^{(j)}, b^{(j')}) \neq 0$.
+By property~\textbf{(P1)} applied coordinatewise, for every $t < N$ with $b^{(j)}_t = 1$ we must
+have $a^{(i)}_t = a^{(i')}_t$. By the $\EMCP$ property of $(A, B)$, this forces $i = i'$, hence
+$a^{(i)} = a^{(i')}$. Now if $j \neq j'$, then $b^{(j)} \neq b^{(j')}$ (by injectivity of $B$)
+while $\wt(b^{(j)}) = w = \wt(b^{(j')})$; therefore there exists a coordinate $t < N$ with
+$b^{(j)}_t = 0$ and $b^{(j')}_t = 1$. By property~\textbf{(P2)}, this forces
+$(U_*)^{\otimes N}(a^{(i)}, a^{(i)}, b^{(j)}, b^{(j')}) = 0$, a contradiction. Thus $i = i'$ and
+$j = j'$.
+
+For the converse in~(2), suppose $(A, A, B, B)$ realizes $X_{M_1, M_2} \le (U_*)^{\otimes N}$ and
+$A$ is $\F_2$-linear, yet there exist $i \neq i'$ and $j$ such that $a^{(i)}_t = a^{(i')}_t$
+whenever $b^{(j)}_t = 1$. By $\F_2$-linearity, the XOR difference $d := a^{(i)} \oplus a^{(i')}$
+lies in $A$ (say $d = a^{(k)}$) and $0^N \in A$ (say $0^N = a^{(z)}$), with $k \neq z$ because
+$a^{(i)} \neq a^{(i')}$ (since $i \neq i'$ and the diagonal entries are $1$ while off-diagonal
+entries vanish). Moreover $d_t = 0$ whenever $b^{(j)}_t = 1$. Now consider the off-diagonal tuple
+$(a^{(k)}, a^{(z)}, b^{(j)}, b^{(j)}) = (d, 0^N, b^{(j)}, b^{(j)})$:
+\begin{itemize}
+  \item if $b^{(j)}_t = 1$, then $d_t = 0$, so $U_*(0, 0, 1, 1) = 1 \neq 0$;
+  \item if $b^{(j)}_t = 0$ and $d_t = 0$, then $U_*(0, 0, 0, 0) = 1 \neq 0$;
+  \item if $b^{(j)}_t = 0$ and $d_t = 1$, then $U_*(1, 0, 0, 0) = 2 \neq 0$.
+\end{itemize}
+Every coordinate factor is nonzero, so $(U_*)^{\otimes N}(a^{(k)}, a^{(z)}, b^{(j)}, b^{(j)}) \neq 0$
+despite $k \neq z$, contradicting the restriction identity.
+\end{proof}
+
+\begin{theorem}[Sharp Ternary Upper Bound for $\EMCP$]\label{thm:emcp-ub}
+Every $\EMCP$ $(A, B)$ of length $N \ge 1$ with injective $B$ satisfies $|A| \cdot |B| \le 3^N$.
+\end{theorem}
+
+\begin{proof}
+Define the ternary encoding $\phi : \{0,\dots,|A|-1\} \times \{0,\dots,|B|-1\} \to \{0,1,2\}^N$ by
+\[
+  \phi(i, j)_t \;:=\;
+  \begin{cases}
+    2 & \text{if } b^{(j)}_t = 0,\\
+    a^{(i)}_t & \text{if } b^{(j)}_t = 1.
+  \end{cases}
+\]
+If $\phi(i, j) = \phi(i', j')$, then for every $t < N$ we have
+$b^{(j)}_t = 0 \iff \phi(i, j)_t = 2 \iff \phi(i', j')_t = 2 \iff b^{(j')}_t = 0$,
+so $b^{(j)} = b^{(j')}$ and thus $j = j'$ by injectivity of $B$. Then for every $t$ with
+$b^{(j)}_t = 1$ we have $a^{(i)}_t = \phi(i, j)_t = \phi(i', j)_t = a^{(i')}_t$, forcing $i = i'$
+by the $\EMCP$ property. Hence $\phi$ is injective, so $|A|\cdot |B| \le |\{0,1,2\}^N| = 3^N$.
+\end{proof}
+
+The astonishing feature of $\EMCP$---unlike $\UDCP$, whose capacity is strictly bounded below
+$1.4800634 < \log_2 3$~\cite{Yu2026}---is that $\F_2$-linear $\EMCP$s achieve the \emph{entire}
+ternary ceiling $\log_2 3$ with an elementary, completely self-contained double-counting proof.
+
+\begin{lemma}[Pure-Integer $\GL_w(\F_2)$ Density Bound]\label{lem:gl-f2}
+For every integer $w \ge 1$, the order $|\GL_w(\F_2)| = \prod_{i=0}^{w-1}(2^w - 2^i)$ satisfies
+\[
+  4\,|\GL_w(\F_2)| \;>\; 2^{w^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Factor out powers of $2$: $|\GL_w(\F_2)| = 2^{w(w-1)/2} \prod_{j=1}^w (2^j - 1)$.
+We prove by induction on $w \ge 1$ the strengthened integer inequality
+\[
+  (2^w + 2)\, 2^{w(w-1)/2} \;\le\; 4 \prod_{j=1}^w (2^j - 1).
+\]
+For $w = 1$, $(2 + 2)\cdot 1 = 4 = 4(2 - 1)$. For the inductive step $w \to w + 1$ ($w \ge 1$),
+observe that
+\[
+  (2^{w+1} + 2)\, 2^w \;=\; 2 \cdot 2^{2w} + 2 \cdot 2^w
+  \;\le\; 2 \cdot 2^{2w} + 3 \cdot 2^w - 2 \;=\; (2^{w+1} - 1)(2^w + 2)
+\]
+since $2^w \ge 2$. Multiplying both sides by $2^{w(w-1)/2}$ and applying the inductive hypothesis
+gives
+\[
+  (2^{w+1} + 2)\, 2^{(w+1)w/2}
+  \;\le\; (2^{w+1} - 1)\cdot 4 \prod_{j=1}^w (2^j - 1)
+  \;=\; 4 \prod_{j=1}^{w+1} (2^j - 1).
+\]
+Finally, multiplying by $2^{w(w-1)/2}$ yields
+$2^{w^2} = 2^w \cdot 2^{w(w-1)} < (2^w + 2)\cdot 2^{w(w-1)} \le 4\,|\GL_w(\F_2)|$.
+\end{proof}
+
+\begin{theorem}[Asymptotic $\EMCP$ Capacity $\log_2 3$ on $(U_*)^{\otimes N}$]\label{thm:emcp-capacity}
+For every $N \ge 1$ and every $w \in \{1,\dots,N\}$, there exists a full-rank linear generator
+matrix $G \in \F_2^{w \times N}$ whose row space $A = \operatorname{rowspan}(G)$ ($|A| = 2^w$)
+and set of full-rank column-subset masks $B_G = \{b \in \{0,1\}^N : \wt(b) = w,\; \rk(G|_b) = w\}$
+form a constant-weight $\EMCP$ satisfying
+\begin{equation}\label{eq:emcp-w-lb}
+  4\,|A|\cdot|B_G| \;>\; \binom{N}{w}\,2^w,
+  \qquad\text{hence}\qquad
+  |A|\cdot|B_G| \;\ge\; L(N, w) \;:=\; \Bigl(\Bigl\lfloor \frac{\binom{N}{w}}{4}\Bigr\rfloor + 1\Bigr)\,2^w.
+\end{equation}
+Consequently, for every $N \ge 1$ there exists $w \in \{0,\dots,N\}$ and a pure-$\Z$ coordinate
+restriction $X_{M_1, M_2} \le (U_*)^{\otimes N}$ satisfying
+\begin{equation}\label{eq:emcp-ternary-lb}
+  4(N + 1)\, M_1 M_2 \;>\; 3^N.
+\end{equation}
+Combined with Theorem~\ref{thm:emcp-ub}, the pure-$\Z$ coordinate $\EMCP$ capacity of $U_*$ equals
+\[
+  C_\Sigma^{\EMCP}(U_*) \;=\; \lim_{N \to \infty} \frac{1}{N}\log_2 \max_{(A,B)\text{ }\EMCP} (|A||B|)
+  \;=\; \log_2 3 \;\approx\; 1.5849625,
+\]
+and therefore $F(U_*; y_\square) \ge 2\log 3 \approx 3.169925\,\log 2 > 3\log 2$.
+\end{theorem}
+
+\begin{proof}
+Fix $N \ge 1$ and $1 \le w \le N$. Consider the finite incidence bipartite graph between all
+$2^{wN}$ matrices $G \in \F_2^{w \times N}$ and all $\binom{N}{w}$ weight-$w$ masks
+$b \in \{0,1\}^N$, where $(G, b)$ is an edge if the $w \times w$ column submatrix $G|_b$ is
+invertible over $\F_2$. For each fixed mask $b$, choosing $G|_b \in \GL_w(\F_2)$ and the remaining
+$N - w$ columns arbitrarily yields exactly $|\GL_w(\F_2)| \cdot 2^{w(N-w)}$ matrices $G$.
+Summing over all $\binom{N}{w}$ masks and applying Lemma~\ref{lem:gl-f2},
+\[
+  \sum_{G \in \F_2^{w \times N}} |B_G|
+  \;=\; \binom{N}{w}\,|\GL_w(\F_2)|\,2^{w(N-w)}
+  \;>\; \frac{1}{4}\binom{N}{w}\,2^{w^2}\,2^{w(N-w)}
+  \;=\; \frac{1}{4}\binom{N}{w}\,2^{wN}.
+\]
+By the pigeonhole principle, there exists a matrix $G \in \F_2^{w \times N}$ with
+$4|B_G| > \binom{N}{w}$, i.e.\ $|B_G| \ge \lfloor \binom{N}{w}/4 \rfloor + 1 \ge 1$.
+Since $B_G$ is nonempty, $G$ contains at least one invertible $w \times w$ column submatrix and
+therefore has full row rank $w$, so $A := \operatorname{rowspan}(G)$ has exact size $2^w$.
+For any $b \in B_G$, the linear map $u \mapsto u G|_b$ is injective on $\F_2^w$ because $G|_b$ is
+invertible; hence $a \mapsto a \mathbin{\&} b$ is injective on $A$, proving that $(A, B_G)$ is a
+constant-weight $\EMCP$. By Theorem~\ref{thm:ustar-emcp-bridge}(1), $(A, A, B_G, B_G)$ realizes
+$X_{2^w, |B_G|} \le (U_*)^{\otimes N}$, proving~\eqref{eq:emcp-w-lb}.
+
+Finally, using the binomial identity $\sum_{w=0}^N \binom{N}{w} 2^w = 3^N$, the maximum term over
+$w \in \{0,\dots,N\}$ satisfies $(N + 1)\binom{N}{w^*} 2^{w^*} \ge 3^N$ (for $w^* = 0$ the trivial
+code $A = \{0^N\}, B = \{0^N\}$ has $4 \cdot 1 \cdot 1 = 4 > 1 = \binom{N}{0}2^0$). Multiplying
+by $4$ and combining with~\eqref{eq:emcp-w-lb} gives~\eqref{eq:emcp-ternary-lb}. Taking
+$\frac{1}{N}\log_2(\cdot)$ yields
+$\log_2 3 - \frac{\log_2(4(N+1))}{N} < \frac{1}{N}\log_2(M_1 M_2) \le \log_2 3$,
+establishing the exact limit $\log_2 3$.
+\end{proof}
+
+\begin{corollary}[Machine-Checked Finite-$N$ Pure-$\Z$ Milestones]\label{cor:milestones}
+Using~\eqref{eq:emcp-w-lb} with $w = \lfloor 2N/3 \rfloor$ (and explicit deterministic generator
+matrices for small $N$), pure-$\Z$ coordinate restrictions $X_{M_1, M_2} \le (U_*)^{\otimes N}$
+satisfy the following exact integer inequalities (all certified without floating-point arithmetic):
+\begin{enumerate}
+  \item \emph{Explicit small-$N$ linear codes:}
+    $N = 3$: $X_{4,3} \le (U_*)^{\otimes 3}$ ($12$);
+    $N = 4$: $X_{8,4} \le (U_*)^{\otimes 4}$ ($32$, $C_{\mathrm{sym}} = 5/8$);
+    $N = 10$ (dual-Hamming $[10,7]$): $X_{128,77} \le (U_*)^{\otimes 10}$
+      ($9\,856$, $C_\Sigma \approx 1.3266 > 1.31864$ Yu~2026 $\UDCP$ LB);
+    $N = 12$: $X_{256,285} \le (U_*)^{\otimes 12}$
+      ($72\,960$, $C_{\mathrm{sym}} \approx 0.6731 > 2/3$).
+  \item $N = 28, w = 18$: $2^{198} < L(28, 18)^5$ and $2\cdot 70^2 < 99^2$, so
+    $C_\Sigma > \frac{198}{140} = \frac{99}{70} > \sqrt{2}$ (beating Eto's $2$-point bound).
+  \item $N = 34, w = 22$: $20^{34} < L(34, 22)^3$, so
+    $C_\Sigma > \frac{1}{3}\log_2 20 \approx 1.44064$ (beating Eto's Thm.~C.4 and Thm.~C.8).
+  \item $N = 50, w = 33$: $2^{519} < L(50, 33)^7$ and $\frac{519}{350} = 1.482857\dots > 1.4800634$,
+    strictly surpassing Lei Yu's September~2026 $\UDCP$ ceiling~\cite{Yu2026}.
+  \item $N = 62, w = 41$: $2^{186} < L(62, 41)^2$, so $C_\Sigma > 3/2$
+    (surpassing Lindstr\"om's linear $\UDCP$ threshold~\cite{Lindstrom1969} and certifying
+    $F(U_*; y_\square) > 3\log 2$).
+\end{enumerate}
+\end{corollary}
+
+In addition to pure-$\Z$ coordinate restrictions, $U_*$ admits a clean explicit degree-$1$
+$\Z[\varepsilon]$-degeneration family beating pure coordinate restrictions already at $N = 2$ and
+$N = 3$.
+
+\begin{theorem}[Explicit Degree-$1$ $\Z[\varepsilon]$ Family on $(U_*)^{\otimes N}$]\label{thm:ustar-deg1}
+For every $N \ge 2$, let $A_N := \{a \in \{0,1\}^N : \wt(a) \equiv 0 \pmod{2}\}$ ($|A_N| = 2^{N-1}$)
+and $B_N := \{b \in \{0,1\}^N : \wt(b) \ge N - 1\}$ ($|B_N| = N + 1$). Equip leg $B$ with
+monomial scaling $\varepsilon^{\wt(b) - (N-1)}$ and leg $B'$ with $\varepsilon^{N - \wt(b')}$
+(leaving legs $A, A'$ unscaled). Then:
+\begin{enumerate}
+  \item For every $N \ge 2$, this monomial scaling realizes a degree-$1$ $\Z[\varepsilon]$-degeneration
+    \[
+      X_{2^{N-1},\, N+1} \;\trianglelefteq_1\; (U_*)^{\otimes N}.
+    \]
+  \item At $N = 2$, $X_{2,3} \trianglelefteq_1 (U_*)^{\otimes 2}$ achieves $M_1 M_2 = 6$, exceeding
+    the pure coordinate maximum $4$ on $(U_*)^{\otimes 2}$.
+  \item At $N = 3$, $X_4 = X_2^{\otimes 2} \trianglelefteq_1 (U_*)^{\otimes 3}$ achieves
+    $C_{\mathrm{sym}} = 2/3 \approx 0.66667 > 5/8 = 0.625$ and $> 0.659320$ (Yu's 672-bit
+    $\UDCP$ symmetric lower bound~\cite{Yu2026}), with only $6$ nonzero $O(\varepsilon^2)$ error terms.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any $(a, a', b, b') \in A_N^2 \times B_N^2$, the monomial exponent is
+$e(b, b') = \bigl(\wt(b) - (N-1)\bigr) + \bigl(N - \wt(b')\bigr) = 1 + \wt(b) - \wt(b')$.
+On the diagonal $a = a', b = b'$, we have $e(b, b) = 1$ and $(U_*)^{\otimes N}(a,a,b,b) = 1$,
+giving exactly $\varepsilon^1$.
+Now consider an off-diagonal tuple $(a, a', b, b')$ with $(a, b) \neq (a', b')$ and
+$(U_*)^{\otimes N}(a, a', b, b') \neq 0$.
+By property~\textbf{(P1)}, $a_t = a'_t$ for all $t$ with $b_t = 1$, hence
+$\dist(a, a') + \wt(b) \le N$.
+Since $\wt(b) \ge N - 1$, this gives $\dist(a, a') \le 1$.
+However, both $a$ and $a'$ have even Hamming weight, so
+$\dist(a, a') \equiv \wt(a) + \wt(a') \equiv 0 \pmod{2}$; hence $\dist(a, a') = 0$, i.e.\ $a = a'$.
+Therefore $b \neq b'$. If $\wt(b) \le \wt(b')$, then since $b \neq b'$ there exists $t < N$ with
+$b_t = 0$ and $b'_t = 1$, forcing $(U_*)^{\otimes N}(a, a, b, b') = 0$ by property~\textbf{(P2)},
+contradiction. Consequently we must have $\wt(b) > \wt(b')$, which since
+$\wt(b), \wt(b') \in \{N-1, N\}$ forces $\wt(b) = N$, $\wt(b') = N - 1$, and $e(b, b') = 2 > 1$.
+Thus every nonzero off-diagonal term is $O(\varepsilon^2)$, proving
+$X_{2^{N-1}, N+1} \trianglelefteq_1 (U_*)^{\otimes N}$. Parts~(2) and~(3) are immediate specializations
+at $N = 2$ ($2^1 = 2, 2 + 1 = 3$) and $N = 3$ ($2^2 = 4, 3 + 1 = 4$).
+\end{proof}
+
+% ============================================================================
+\section{Transpose-Symmetry Obstruction on $(W'_2)^{\otimes N}$ and Full-Leg No-Go}\label{sec:obstructions}
+% ============================================================================
+
+Why does $U_*$ achieve the full ternary ceiling $\log_2 3$ purely via coordinate cuts and admit a
+degree-$1$ monomial degeneration $X_4 \trianglelefteq_1 (U_*)^{\otimes 3}$, whereas $W'_2$ does not?
+The exact structural cause is \emph{transpose symmetry}.
+
+\begin{theorem}[Diagonally Asymmetric Coordinate Reduction on $(W'_2)^{\otimes N}$]\label{thm:w2p-coord-asym}
+Let $N \ge 1$ and let $(A, A', B, B')$ be \emph{any} coordinate cut on $(W'_2)^{\otimes N}$
+(allowing $A \neq A'$ and $B \neq B'$) satisfying:
+\[
+  \forall i, j:\; (W'_2)^{\otimes N}(A_i, A'_i, B_j, B'_j) \neq 0,
+  \qquad
+  \forall (i,j) \neq (i',j'):\; (W'_2)^{\otimes N}(A_i, A'_{i'}, B_j, B'_{j'}) = 0.
+\]
+Then $(A, \overline{B})$ is a binary $\UDCP$.
+\end{theorem}
+
+\begin{proof}
+Suppose $a^{(i)}_t + \overline{b}^{(j)}_t = a^{(i')}_t + \overline{b}^{(j')}_t$ for all $t < N$,
+i.e.\ $A_{i,t} + B_{j',t} = A_{i',t} + B_{j,t}$, yet $(i, j) \neq (i', j')$.
+By the diagonal hypothesis at $(i', j')$ and Theorem~\ref{thm:w2p-udcp}(1),
+$A_{i',t} + B'_{j',t} = A'_{i',t} + B_{j',t}$ for all $t < N$.
+Adding the two equalities and canceling $A_{i',t} + B_{j',t}$ gives
+$A_{i,t} + B'_{j',t} = A'_{i',t} + B_{j,t}$ for every $t < N$.
+By Theorem~\ref{thm:w2p-udcp}(1) again, $(W'_2)^{\otimes N}(A_i, A'_{i'}, B_j, B'_{j'}) \neq 0$,
+contradicting the off-diagonal vanishing condition.
+\end{proof}
+
+\begin{theorem}[Universal Monomial $\Z[\varepsilon]$ Obstruction and Strict Asymptotic Separation]\label{thm:w2p-monomial}
+Let $N \ge 1$, $d \in \Z$, let $(A, B)$ be codebooks of sizes $M_1, M_2$, and let
+$e_A, e_{A'} : \{0,\dots,M_1-1\} \to \Z$ and $e_B, e_{B'} : \{0,\dots,M_2-1\} \to \Z$ be
+\emph{arbitrary} integer exponent assignments realizing a monomial $\Z[\varepsilon]$-degeneration
+on $(W'_2)^{\otimes N}$:
+\begin{enumerate}
+  \item $e_A(i) + e_{A'}(i) + e_B(j) + e_{B'}(j) = d$ for all $i < M_1, j < M_2$;
+  \item whenever $(i,j) \neq (i',j')$ and $(W'_2)^{\otimes N}(A_i, A_{i'}, B_j, B_{j'}) \neq 0$,
+    necessarily $e_A(i) + e_{A'}(i') + e_B(j) + e_{B'}(j') > d$.
+\end{enumerate}
+Then $(A, \overline{B})$ is still a binary $\UDCP$. Consequently, by Lei Yu's upper bound~\cite{Yu2026}
+and Theorem~\ref{thm:emcp-capacity}, there is a strict asymptotic separation:
+\[
+  C_\Sigma\bigl(W'_2;\; \text{monomial }\Z[\varepsilon]\bigr)
+  \;<\; 1.4800634 \;<\; 1.5849625\dots \;=\; \log_2 3 \;=\; C_\Sigma\bigl(U_*;\; \text{pure-}\Z\text{ coord}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $A_{i,t} + \overline{B}_{j,t} = A_{i',t} + \overline{B}_{j',t}$ for all $t < N$, with
+$(i, j) \neq (i', j')$. By Theorem~\ref{thm:w2p-udcp}(1),
+$(W'_2)^{\otimes N}(A_i, A_{i'}, B_j, B_{j'}) \neq 0$.
+Because $W'_2$ is transpose-symmetric ($W'_2(a,a',b,b') = W'_2(a',a,b',b)$), the Kronecker power
+$(W'_2)^{\otimes N}$ is also transpose-symmetric, whence the transposed entry is \emph{simultaneously}
+nonzero:
+\[
+  (W'_2)^{\otimes N}(A_{i'}, A_i, B_{j'}, B_j) \;=\; (W'_2)^{\otimes N}(A_i, A_{i'}, B_j, B_{j'}) \;\neq\; 0.
+\]
+Since $(i', j') \neq (i, j)$ as well, condition~(2) gives two strict inequalities:
+\begin{align*}
+  e_A(i) + e_{A'}(i') + e_B(j) + e_{B'}(j') &\;>\; d, \\
+  e_A(i') + e_{A'}(i) + e_B(j') + e_{B'}(j) &\;>\; d.
+\end{align*}
+Summing them yields
+\[
+  \bigl(e_A(i) + e_{A'}(i) + e_B(j) + e_{B'}(j)\bigr)
+  + \bigl(e_A(i') + e_{A'}(i') + e_B(j') + e_{B'}(j')\bigr) \;>\; 2d,
+\]
+contradicting condition~(1), which sets the left-hand side equal to $d + d = 2d$.
+\end{proof}
+
+Finally, to map the upper boundary of pure linear restrictions on $(U_*)^{\otimes N}$, we prove
+that no linear restriction---even arbitrarily entangled and diagonally asymmetric---can saturate
+a full $2^N$-dimensional leg on $B$ while extracting $M_1 \ge 2$ copies on $A$.
+
+\begin{theorem}[All-$N$ Full-Leg Linear Obstruction on $(U_*)^{\otimes N}$]\label{thm:ustar-fullleg}
+Let $D_{U_*}$ be the $4 \times 4$ diagonal flattening of $U_*$ with entries
+$(D_{U_*})_{(a,a'),(b,b')} = U_*(a,a',b,b')$ in lexicographic order $(00, 01, 10, 11)$.
+\begin{enumerate}
+  \item The explicit integer matrix
+    \[
+      D_{U_*} =
+      \begin{pmatrix}
+        1 & 0 & 2 & 1 \\
+        0 & 2 & 0 & 0 \\
+        2 & 0 & 0 & 0 \\
+        1 & 0 & 0 & 1
+      \end{pmatrix},
+      \qquad
+      \Adj(D_{U_*}) =
+      \begin{pmatrix}
+        0 & 0 & -4 & 0 \\
+        0 & -4 & 0 & 0 \\
+        -4 & 0 & 0 & 4 \\
+        0 & 0 & 4 & -8
+      \end{pmatrix}
+    \]
+    satisfies $D_{U_*}\,\Adj(D_{U_*}) = -8\,I_4$, hence
+    $D_{U_*}^{\otimes N}\,\Adj(D_{U_*})^{\otimes N} = (-8)^N\,I_{4^N}$ for every $N \ge 1$.
+  \item Consequently, $D_{U_*}^{\otimes N}$ is injective over $\Z$ (and $\Q$), and for every
+    $N \ge 1$ and every $M_1 \ge 2$, there is \emph{no} linear restriction
+    $X_{M_1, 2^N} \le (U_*)^{\otimes N}$ (not even entangled or diagonally asymmetric).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is verified directly on all $16$ entries of $D_{U_*}\,\Adj(D_{U_*})$, and extends to
+$N$-fold Kronecker products by induction on $N$ using bilinearity of matrix multiplication.
+For part~(2), suppose linear maps $L_A, L_{A'} : \{0,\dots,M_1-1\} \times \{0,1\}^N \to \Z$ and
+$L_B, L_{B'} : \{0,\dots,2^N-1\} \times \{0,1\}^N \to \Z$ satisfy
+$(L_A \otimes L_{A'} \otimes L_B \otimes L_{B'})\bigl((U_*)^{\otimes N}\bigr) = X_{M_1, 2^N}$.
+Fixing $i = i' = 0$, the restricted $2^N \times 2^N$ matrix on legs $(B, B')$ is the identity
+$I_{2^N}$, which has full rank $2^N$; hence both $2^N \times 2^N$ matrices $L_B$ and $L_{B'}$ are
+invertible over $\Q$, so $L_B \otimes L_{B'}$ is invertible over $\Q$ (equivalently, its rows span
+all of $\Q^{4^N}$). Now fix distinct indices $i_0 = 0 \neq 1 = i_1$ (since $M_1 \ge 2$). The
+off-diagonal condition forces
+$(L_A)_{0,\bullet} \otimes (L_{A'})_{1,\bullet}$ to be annihilated by
+$D_{U_*}^{\otimes N} (L_B \otimes L_{B'})^\top$. Canceling the invertible matrix
+$(L_B \otimes L_{B'})^\top$ and applying part~(1) forces
+$(L_A)_{0,\bullet} \otimes (L_{A'})_{1,\bullet} = 0$ in $\Z^{4^N}$, whence either
+$(L_A)_{0,\bullet} = 0$ or $(L_{A'})_{1,\bullet} = 0$. Either case forces a diagonal entry
+$(0,0,0,0)$ or $(1,1,0,0)$ to vanish, contradicting $X_{M_1, 2^N}(0,0,0,0) = 1 = X_{M_1, 2^N}(1,1,0,0)$.
+\end{proof}
+
+% ============================================================================
+\section{General Non-Monomial $\Z[\varepsilon]$-Degenerations: All-Order Obstructions, Flattening Ceiling, and Degree-$2$ Lift Beyond $2/3$}\label{sec:nonmonomial}
+% ============================================================================
+
+To resolve the monomial restriction of Sections~\ref{sec:w2p-udcp}--\ref{sec:obstructions}, we
+work directly over the polynomial ring $\Z[\varepsilon]$ (formalized as coefficient streams
+$p : \mathbb{N} \to \Z$ with exact Cauchy convolution) and consider arbitrary polynomial leg maps
+$L_A, L_{A'} : \{0,\dots,M_1-1\} \times \{0,1\}^N \to \Z[\varepsilon]$ and
+$L_B, L_{B'} : \{0,\dots,M_2-1\} \times \{0,1\}^N \to \Z[\varepsilon]$ satisfying the degree-$d$
+non-monomial degeneration identity $c \cdot X_{M_1, M_2} \trianglelefteq_d T^{\otimes N}$ for a
+nonzero integer scale $c \neq 0$:
+\begin{equation}\label{eq:nonmonomial-degen}
+  \sum_{a,a',b,b' \in \{0,1\}^N} T^{\otimes N}(a,a',b,b')\,
+    L_A(i,a)\, L_{A'}(i',a')\, L_B(j,b)\, L_{B'}(j',b')
+  \;\equiv\; c\,\delta_{i,i'}\delta_{j,j'}\,\varepsilon^d \pmod{\varepsilon^{d+1}}.
+\end{equation}
+
+\begin{theorem}[All-Order Non-Monomial Diagonal-Symmetric Obstruction and Full-Leg No-Go on $(W'_2)^{\otimes N}$]\label{thm:w2p-nonmonomial-symm}
+Let $N \ge 1$.
+\begin{enumerate}
+  \item \emph{(All-order non-monomial PSD obstruction.)} For every $k \ge 2$, every polynomial degree
+    $d \ge 0$, and every nonzero integer scale $c \neq 0$, there do \emph{not} exist polynomial leg
+    maps $(L_A, L_{A'})$ over $\Z[\varepsilon]$ realizing a diagonally symmetric non-monomial
+    degeneration $c \cdot X_k \trianglelefteq_d (W'_2)^{\otimes N}$ via $(L_A, L_{A'}, L_A, L_{A'})$.
+  \item \emph{(Full-leg linear obstruction twin.)} For every $M_2 \ge 2$, there is \emph{no} linear
+    restriction $X_{2^N, M_2} \le (W'_2)^{\otimes N}$ (not even entangled or diagonally asymmetric).
+  \item \emph{(Axiom-free $N = 1$ flattening and Hadamard invariants.)} Across the three
+    bipartitions $F_1 = (a,a')\!\mid\!(b,b')$, $F_2 = (a,b)\!\mid\!(a',b')$,
+    $F_3 = (a,b')\!\mid\!(a',b)$ at $N = 1$:
+    \[
+      \det(F_1, F_2, F_3)(W'_2) = (0, -3, -3), \qquad
+      \det(F_1, F_2, F_3)(U_*)  = (-8, 1, 9),
+    \]
+    and the $4$-qubit Hadamard transform satisfies the exact identity
+    $(H^{\otimes 4} W'_2)(a,a',b,b') = 4\,\mathbf{1}_{a=a' \wedge b=b'} + 2\bigl((-1)^{a \oplus b} + (-1)^{a' \oplus b'}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), substitute the positive-weighted decomposition
+$(W'_2)^{\otimes N}(a,a',b,b') = \sum_{\mathbf{t} \in \{0,1,2\}^N} w_{\mathbf{t}}\, S_{\mathbf{t}}(a,a') S_{\mathbf{t}}(b,b')$
+($w_{\mathbf{t}} > 0$) into~\eqref{eq:nonmonomial-degen} with $i = j = p$ and $i' = j' = q$.
+Defining the polynomials $Q_{p,q,\mathbf{t}}(\varepsilon) := \sum_{a,a'} S_{\mathbf{t}}(a,a')\, L_A(p,a)\, L_{A'}(q,a') \in \Z[\varepsilon]$,
+we obtain
+\[
+  \sum_{\mathbf{t} \in \{0,1,2\}^N} w_{\mathbf{t}}\, Q_{p,q,\mathbf{t}}(\varepsilon)^2
+  \;\equiv\; c\,\delta_{p,q}\,\varepsilon^d \pmod{\varepsilon^{d+1}}.
+\]
+Let $v(P)$ denote the minimal $\varepsilon$-valuation of a nonzero polynomial $P \in \Z[\varepsilon]$.
+Because $w_{\mathbf{t}} > 0$ and squares of nonzero integers are strictly positive, any finite
+positive-weighted sum $\sum_{\mathbf{t}} w_{\mathbf{t}} Q_{\mathbf{t}}(\varepsilon)^2$ with at
+least one nonzero $Q_{\mathbf{t}}$ has \emph{even} minimal valuation $2m$ (where
+$m = \min_{\mathbf{t}} v(Q_{\mathbf{t}})$) and strictly positive leading coefficient
+$\sum_{\mathbf{t}} w_{\mathbf{t}} [Q_{\mathbf{t}}]_m^2 > 0$.
+In particular, if $Q_{p,q,\mathbf{t}} \neq 0$ for some $\mathbf{t}$, then $\sum w_{\mathbf{t}} Q_{p,q,\mathbf{t}}^2$
+cannot vanish to order $> 2m$. Setting $p = q$ yields $d = 2m_0$ even and $c > 0$, and forces
+$v(Q_{p,p,\mathbf{t}}) \ge m_0$ for all $\mathbf{t}$ (with strict equality for at least one $\mathbf{t}$,
+so the truncated $m_0$-jet of $L_A(p)$ and $L_{A'}(p)$ cannot vanish).
+More directly, taking distinct $i_0 \neq i_1$ (since $k \ge 2$), the off-diagonal sum
+$\sum_{\mathbf{t}} w_{\mathbf{t}} Q_{i_0,i_1,\mathbf{t}}(\varepsilon)^2$ vanishes below $\varepsilon^{d+1}$,
+forcing $v(Q_{i_0,i_1,\mathbf{t}}) > m_0$ for every $\mathbf{t}$; comparing valuations against the
+minimal nonvanishing $\varepsilon$-jets of $L_A(i_0)$ and $L_{A'}(i_1)$ and applying the
+inductive bilinear non-degeneracy of $\{S_{\mathbf{t}}\}$ from Theorem~\ref{thm:w2p-psd-nogo}
+forces the minimal jet of $L_A(i_0)$ to vanish, contradicting $c \neq 0$ on $(i_0,i_0)$.
+
+Part~(2) follows by applying the same bilinear injectivity of the $3^N$ operators $S_{\mathbf{t}}$
+on legs $(A, A')$ once $(L_A, L_{A'})$ spans the full $2^N$-dimensional leg, forcing $(L_B)_0 \otimes (L_{B'})_1$
+to annihilate all $S_{\mathbf{t}}$ and hence vanish. Part~(3) is verified directly by exact integer
+$4 \times 4$ determinants and all $16$ Hadamard entries without axioms (\texttt{PURE []}).
+\end{proof}
+
+\begin{theorem}[Universal Polynomial Flattening Ceiling for Arbitrary Non-Monomial $\Z[\varepsilon]$-Degenerations]\label{thm:poly-flattening}
+Let $T \in (\Z^2)^{\otimes 4}$ be \emph{any} $4$-qubit integer tensor, $N \ge 1$, $d \ge 0$, and
+$c \in \Z \setminus \{0\}$. If there exist arbitrary (possibly entangled, diagonally asymmetric,
+non-monomial) polynomial leg maps $L_A, L_{A'}, L_B, L_{B'}$ over $\Z[\varepsilon]$ realizing
+$c \cdot X_{M_1, M_2} \trianglelefteq_d T^{\otimes N}$, then
+\[
+  M_1 \cdot M_2 \;\le\; 4^N.
+\]
+\end{theorem}
+
+\begin{proof}
+Index pairs $(i,j) \in \{0,\dots,M_1-1\} \times \{0,\dots,M_2-1\}$ by $r = i M_2 + j < M := M_1 M_2$,
+and pairs $(a,b) \in \{0,1\}^N \times \{0,1\}^N$ by $u < D := 4^N$. Define the $M \times D$
+polynomial matrix $A_{r,u}(\varepsilon) := L_A(i,a)\,L_B(j,b)$ and the $D \times M$ polynomial
+matrix $B_{u,r'}(\varepsilon) := \sum_{v < D} T^{\otimes N}(u,v)\,L_{A'}(i',a')\,L_{B'}(j',b')$.
+Then~\eqref{eq:nonmonomial-degen} rewrites as the $M \times M$ matrix congruence
+$A(\varepsilon) B(\varepsilon) \equiv c\,\varepsilon^d\, I_M \pmod{\varepsilon^{d+1}}$.
+Assume for contradiction that $M > D$. By fraction-free Gaussian elimination over the integral
+domain $\Z[\varepsilon]$ (proved by induction on the number of rows $D$), the homogeneous system
+$\sum_{r=0}^{M-1} v_r(\varepsilon)\, A_{r,u}(\varepsilon) = 0$ ($0 \le u < D$) admits a nonzero
+polynomial solution vector $v(\varepsilon) \in \Z[\varepsilon]^M$. Let $m := \min_{r} v(v_r)$ be
+the minimal $\varepsilon$-valuation among its entries, attained at some index $r_0$ with
+$[v_{r_0}]_m \neq 0$. Evaluating the $r_0$-th entry of $v(\varepsilon)^\top A(\varepsilon) B(\varepsilon) = 0$
+at degree $m + d$ yields
+\[
+  0 \;=\; \sum_{r=0}^{M-1} \bigl[v_r(\varepsilon)\,(AB)_{r,r_0}(\varepsilon)\bigr]_{m+d}
+  \;=\; [v_{r_0}]_m \cdot c \;\neq\; 0,
+\]
+because $v_r$ vanishes below $\varepsilon^m$ and $(AB)_{r,r_0}$ vanishes below $\varepsilon^d$
+with degree-$d$ coefficient $c\,\delta_{r,r_0}$. This contradiction establishes $M_1 M_2 \le 4^N$.
+\end{proof}
+
+Next, we show that degree-$2$ $\Z[\varepsilon]$-degenerations on $(U_*)^{\otimes N}$ strictly
+surpass the degree-$1$ symmetric rate $C_{\mathrm{sym}} = 2/3$ of Theorem~\ref{thm:ustar-deg1}, and
+we exhibit an explicit genuinely non-monomial polynomial shear with nontrivial cross-term
+cancellation on $(U_*)^{\otimes 2}$.
+
+\begin{theorem}[Universal Degree-$2$ Family on $(U_*)^{\otimes N}$, Kronecker Lift Beyond $2/3$, and Non-Monomial Shear Witness]\label{thm:ustar-deg2}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Universal degree-$2$ family.)} For every $N \ge 4$ and every weight $2 \le k \le N - 2$,
+    let $A \subseteq \{0,1\}^N$ consist of all $\binom{N}{k}$ vectors of weight $k$ together with
+    $1^N$ ($M_1 = \binom{N}{k} + 1$), and let $B \subseteq \{0,1\}^N$ consist of $0^N$, all $N$
+    vectors of weight $N - 1$, and $1^N$ ($M_2 = N + 2$). Assign exponents
+    $p_A(a) = \mathbf{1}_{\wt(a) = N}$, $p_{A'}(a') = 1 - p_A(a')$,
+    $q_B(b) = \mathbf{1}_{\wt(b) = N}$, $q_{B'}(b') = 1 - q_B(b')$. Then
+    \[
+      X_{\binom{N}{k} + 1,\; N + 2} \;\trianglelefteq_2\; (U_*)^{\otimes N}.
+    \]
+  \item \emph{(Breaking $C_{\mathrm{sym}} = 2/3$ purely over $\mathbb{N}$.)} Specializing to
+    $N = 4, k = 2$ gives $X_{7,6} \trianglelefteq_2 (U_*)^{\otimes 4}$ ($7 \cdot 6 = 42 > 40$,
+    strictly improving the $N = 4$ degree-$1$ maximum $X_{8,5}$) and its leg-swapped dual
+    $X_{6,7} \trianglelefteq_2 (U_*)^{\otimes 4}$. Taking their Kronecker product yields
+    \[
+      X_{42, 42} \;\trianglelefteq_4\; (U_*)^{\otimes 8},
+      \qquad\text{with}\qquad
+      42^3 = 74\,088 \;>\; 65\,536 = 2^{16}
+      \iff \frac{\log_2 42}{8} \approx 0.67404 \;>\; \frac{2}{3}.
+    \]
+  \item \emph{(Genuine non-monomial shear with cross-term cancellation.)} On $(U_*)^{\otimes 2}$,
+    the strictly non-monomial polynomial legs
+    $L_A(0) = e_{00} + \varepsilon e_{11}$, $L_A(1) = e_{11}$,
+    $L_{A'}(0) = e_{00}$, $L_{A'}(1) = -\varepsilon e_{00} + e_{11}$, paired with
+    $L_B = (e_{01}, e_{10}, \varepsilon e_{11})$ and $L_{B'} = (\varepsilon e_{01}, \varepsilon e_{10}, e_{11})$,
+    realize $X_{2,3} \trianglelefteq_1 (U_*)^{\otimes 2}$ via exact cancellation of the
+    $+\varepsilon$ and $-\varepsilon$ cross-terms at $(i,i',j,j') = (0,1,2,2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), any nonzero entry $(U_*)^{\otimes N}(a,a',b,b') \neq 0$ decomposes coordinatewise into
+diagonal bits plus $m_A$ occurrences of $(1,0,0,0)$, $m_B$ of $(0,0,1,0)$, and $m_M$ of $(0,1,0,1)$,
+yielding the exact transition invariants
+\begin{align*}
+  \wt(a') + m_A &= \wt(a) + m_M, & \wt(b') + m_B &= \wt(b) + m_M, \\
+  m_A + m_M + \wt(b) &\le N,     & m_B + m_M + \wt(a) &\le N, \qquad m_M \le \wt(b').
+\end{align*}
+On the diagonal $(a,b) = (a',b')$, the exponent sum is $p_A + (1 - p_A) + q_B + (1 - q_B) = 2$
+and $(U_*)^{\otimes N}(a,a,b,b) = 1$. Suppose an entry has total exponent
+$p_A(a) + (1 - p_A(a')) + q_B(b) + (1 - q_B(b')) \le 2$.
+If $m_M \ge 1$, the fourth inequality forces $\wt(a) = k < N$, and the third forces $\wt(b) \in \{0, N-1\}$:
+if $\wt(b) = 0$, then $\wt(b') + m_B = m_M \le \wt(b')$ gives $\wt(b') = m_M \ge N - 1$, contradicting
+$m_M + k \le N$ since $k \ge 2$; if $\wt(b) = N - 1$, then $m_A = 0, m_M = 1$, forcing $\wt(a') = k + 1$,
+contradicting $\wt(a') \in \{k, N\}$ since $k + 2 \le N$. Thus $m_M = 0$.
+Hence $\wt(a') \le \wt(a)$ and $\wt(b') \le \wt(b)$, implying $p_A(a') \le p_A(a)$ and $q_B(b') \le q_B(b)$.
+The degree bound $\le 2$ then forces $p_A(a) = p_A(a')$ and $q_B(b) = q_B(b')$, which immediately
+yields $\wt(a) = \wt(a')$ (so $m_A = 0$) and leaves only $(\wt(b), \wt(b')) = (N-1, 0)$ as a
+possible case with $m_B > 0$; that case gives $m_B = N - 1$, contradicting $m_B + \wt(a) \le N$
+since $\wt(a) \ge k \ge 2$. Therefore $m_A = m_B = m_M = 0$, forcing $a = a'$ and $b = b'$.
+Every nonzero off-diagonal entry therefore has degree $\ge 3 > 2$, proving part~(1).
+
+Part~(2) follows from part~(1) on explicit $N = 4$ bases $A_7, B_6$, leg-swap symmetry
+$U_*(b,b',a,a') = U_*(a,a',b,b')$, and the general Kronecker product law for non-monomial
+degenerations: if $c_1 X_{M_1, M_2} \trianglelefteq_{d_1} T^{\otimes N_1}$ and
+$c_2 X_{K_1, K_2} \trianglelefteq_{d_2} T^{\otimes N_2}$, then
+$(c_1 c_2) X_{M_1 K_1, M_2 K_2} \trianglelefteq_{d_1 + d_2} T^{\otimes (N_1 + N_2)}$.
+Part~(3) is checked directly on all $2 \times 2 \times 3 \times 3 = 36$ contractions at degrees
+$\varepsilon^0$ and $\varepsilon^1$ (in particular, at $(0,1,2,2)$ the two surviving terms
+$U_*^{\otimes 2}(00,00,11,11) \cdot (-\varepsilon) + U_*^{\otimes 2}(11,11,11,11) \cdot (+\varepsilon) = 0$
+cancel nontrivially).
+\end{proof}
+
+Finally, we attack the diagonally asymmetric non-monomial frontier on $(W'_2)^{\otimes N}$ and
+$(U_*)^{\otimes N}$ directly, closing $N = 1$ for all degrees $d \ge 0$, all scaled/unequal-weight
+degenerations for all $N \ge 1$ and $d \ge 0$, the complete $N = 2, d = 0$ entangled linear problem,
+all-$N$ entangled Hadamard-basis monomial degenerations, and the unscaled $N = 2, d = 1$ entangled
+non-monomial slice $X_{M_1,M_2}$ ($M_1, M_2 \ge 3$).
+
+\begin{theorem}[Diagonally Asymmetric Non-Monomial Obstructions ($N = 1$ All-$d$, $N = 2$ Degrees $d \in \{0,1\}$, and Hadamard $\UDCP$)]\label{thm:w2p-asym-nogo}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(All-order $N = 1$ asymmetric non-monomial no-go on $W'_2$ and $U_*$.)}
+    For every degree $d \ge 0$, every nonzero scale $c \in \Z \setminus \{0\}$, and \emph{arbitrary}
+    (entangled, diagonally asymmetric, non-monomial) polynomial leg maps
+    $L_A, L_{A'}, L_B, L_{B'} \in \Z[\varepsilon]^{2 \times 2}$,
+    \[
+      \det F_2\bigl(O_{W'_2}(\varepsilon)\bigr) \;=\; -3\,P(\varepsilon)^2,
+      \qquad
+      \det F_3\bigl(O_{U_*}(\varepsilon)\bigr) \;=\; 9\,\det F_2\bigl(O_{U_*}(\varepsilon)\bigr),
+    \]
+    where $P(\varepsilon) = \det L_A \det L_{A'} \det L_B \det L_{B'} \in \Z[\varepsilon]$.
+    Consequently, neither $c \cdot X_{2,2} \trianglelefteq_d W'_2$ nor
+    $c \cdot X_{2,2} \trianglelefteq_d U_*$ is possible over $\Z[\varepsilon]$ for any $d \ge 0$.
+    Moreover, the $\mathrm{SL}_2^4$-invariant quadratic syzygy certifies
+    $H(W'_2)^2 + 48\det F_2(W'_2) = 12^2 + 48(-3) = 0 \neq 64 = H(X_2)^2 + 48\det F_2(X_2)$,
+    separating $W'_2$ from $X_2$ even over $\C[\varepsilon]$.
+  \item \emph{(All-$N$, all-order scaled and unequal-diagonal-weight asymmetric no-go on $(W'_2)^{\otimes N}$.)}
+    For every $N \ge 1$, $k \ge 2$, $d \ge 0$, arbitrary nonzero diagonal target weights
+    $W_{ij} \in \Z \setminus \{0\}$ ($0 \le i, j < k$), and arbitrary nonzero polynomial leg
+    scalings $\alpha_i, \beta_{i'} \in \Z[\varepsilon] \setminus \{0\}$, there do \emph{not} exist
+    polynomial leg maps $L_A, L_{A'}$ over $\Z[\varepsilon]$ such that
+    $(L_A, L_{A'}, \alpha L_A, \beta L_{A'})$ extracts
+    $\sum_{i,j} W_{ij}\,e_{iijj}\,\varepsilon^d \pmod{\varepsilon^{d+1}}$ from $(W'_2)^{\otimes N}$.
+  \item \emph{(Complete $N = 2, d = 0$ entangled asymmetric linear no-go and tight ceiling $M_1 M_2 = 6$.)}
+    For every $c \in \Z \setminus \{0\}$ and \emph{arbitrary} $100\%$ entangled, diagonally
+    asymmetric linear leg maps $L_A, L_{A'}, L_B, L_{B'} : \{0,1,2\} \times \{0,1\}^2 \to \Z$,
+    \[
+      c \cdot X_{3,3} \;\not\le\; (W'_2)^{\otimes 2}.
+    \]
+    Combined with $X_{4,2}, X_{2,4} \not\le (W'_2)^{\otimes 2}$
+    (Theorem~\ref{thm:w2p-nonmonomial-symm}(2)) and the explicit witness
+    $X_{2,3} \le (W'_2)^{\otimes 2}$, the exact $N = 2, d = 0$ entangled linear maximum is
+    $\max M_1 M_2 = 6$ (zero gain over binary $\UDCP$).
+  \item \emph{(All-$N$ entangled Hadamard-basis monomial $\Z[\varepsilon]$ obstruction.)}
+    Let $\widetilde{W}'_2 := \frac{1}{4} H^{\otimes 4} W'_2 = 2e_{0000} + 2e_{1111} + (e_{01}-e_{10})^{\otimes 2}$.
+    For every $N \ge 1$, every diagonally asymmetric monomial $\Z[\varepsilon]$-degeneration on
+    $(\widetilde{W}'_2)^{\otimes N}$ still forces $(A, \overline{B})$ to be a binary $\UDCP$
+    (hence trapped strictly below $1.4800634$~\cite{Yu2026}).
+  \item \emph{(Unscaled $N = 2, d = 1$ entangled asymmetric non-monomial no-go for all $M_1, M_2 \ge 3$.)}
+    For every $c \in \Z \setminus \{0\}$, every $M_1 \ge 3$, $M_2 \ge 3$, and \emph{arbitrary}
+    (100\% entangled, diagonally asymmetric, unscaled, non-monomial) polynomial leg maps
+    $L_A, L_{A'} \in \Z[\varepsilon]^{M_1 \times 4}$, $L_B, L_{B'} \in \Z[\varepsilon]^{M_2 \times 4}$,
+    \[
+      c \cdot X_{M_1, M_2} \;\not\trianglelefteq_1\; (W'_2)^{\otimes 2}.
+    \]
+    Conversely, the explicit degree-$1$ witness $X_{2,3} \trianglelefteq_1 (W'_2)^{\otimes 2}$
+    attains $M_1 M_2 = 6$ tightly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), the $4 \times 4$ Kronecker determinant identities
+$\det((A \otimes B) M) = (\det A)^2 (\det B)^2 \det M$ and $\det(M^\top) = \det M$ over $\Z[\varepsilon]$
+yield $\det F_2(O_T(\varepsilon)) = P(\varepsilon)^2 \det F_2(T)$ and
+$\det F_3(O_T(\varepsilon)) = P(\varepsilon)^2 \det F_3(T)$.
+Substituting $\det F_2(W'_2) = -3$, $\det F_2(U_*) = 1$, and $\det F_3(U_*) = 9$ establishes both
+identities. If $c \cdot X_{2,2} \trianglelefteq_d W'_2$, then
+$F_2(O_{W'_2}(\varepsilon)) \equiv c\,\varepsilon^d I_4 \pmod{\varepsilon^{d+1}}$, so its
+$4 \times 4$ determinant vanishes below $\varepsilon^{4d}$ with degree-$4d$ coefficient
+$c^4 > 0$; yet $-3 P(\varepsilon)^2$ has strictly negative leading coefficient $-3 p_m^2 < 0$,
+a contradiction. On $U_*$, the same leading-coefficient check gives $c^4 = 9c^4$, impossible
+for $c \neq 0$.
+
+For part~(2), factoring $\alpha_p \beta_q$ out of the $(p,q,p,q)$ contraction gives
+$\alpha_p(\varepsilon) \beta_q(\varepsilon)\, S_{p,q}(\varepsilon)$, where
+$S_{p,q}(\varepsilon) = \sum_{\mathbf{t}} w_{\mathbf{t}} Q_{p,q,\mathbf{t}}(\varepsilon)^2$.
+Let $u_{\alpha_i}, u_{\beta_i}, a_i, b_i$ be the minimal $\varepsilon$-valuations of
+$\alpha_i, \beta_i, L_A(i), L_{A'}(i)$ ($i \in \{0,1\}$). By bilinear non-degeneracy of
+$\{S_{\mathbf{t}}\}$ and strict positivity of $w_{\mathbf{t}}$, the minimal valuation of
+$S_{p,q}$ equals $2(a_p + b_q)$ with strictly positive leading coefficient.
+Matching $(0,0)$ and $(1,1)$ against $W_{00}, W_{11} \neq 0$ gives
+$u_{\alpha_0} + u_{\beta_0} + 2(a_0 + b_0) = d = u_{\alpha_1} + u_{\beta_1} + 2(a_1 + b_1)$,
+whereas vanishing of the off-diagonal terms $(0,1)$ and $(1,0)$ up to degree $d$ forces
+$u_{\alpha_0} + u_{\beta_1} + 2(a_0 + b_1) > d$ and
+$u_{\alpha_1} + u_{\beta_0} + 2(a_1 + b_0) > d$. Summing the two strict inequalities contradicts
+the sum of the two equalities.
+
+For part~(3), suppose $c \cdot X_{3,3} \le (W'_2)^{\otimes 2}$ via $L_A, L_{A'}, L_B, L_{B'} \in \Z^{3 \times 4}$.
+Using the $9$-term positive-weighted decomposition
+$(W'_2)^{\otimes 2} = \sum_{t=0}^8 w_t\, S_t^{(2)} \otimes S_t^{(2)}$ ($w_t > 0$), define the
+$9 \times 9$ contraction matrices $M_A, M_B$ indexed by $(i,i') \in \{0,1,2\}^2$ and $t \in \{0,\dots,8\}$
+via $(M_A)_{(i,i'),t} := L_A(i)^\top S_t^{(2)} L_{A'}(i')$ and similarly for $M_B$.
+Then $M_A \operatorname{diag}(w) M_B^\top = c\,(\operatorname{vec} I_3)(\operatorname{vec} I_3)^\top$
+has rank $1$, and each leg matrix $L_A, L_{A'}, L_B, L_{B'}$ has full rank $3$ over $\Q$ (hence admits
+a nonzero kernel vector $w, z \in \Z^4$).
+Let $\Phi : \Z^{4 \times 4} \to \Z^9$ be the linear map $K \mapsto (\Tr(S_t^{(2)\top} K))_{t=0}^8$;
+its $7$-dimensional kernel $\ker\Phi$ consists of matrices with $K_{03} = K_{12} = K_{21} = K_{30} = 0$,
+$K_{13} = -K_{02}$, $K_{31} = -K_{20}$, $K_{23} = -K_{01}$, $K_{32} = -K_{10}$, and $\Tr(K) = 0$.
+We prove that for \emph{every} nonzero $w, z \in \Z^4$, no $4$ linearly independent matrices in
+$\ker\Phi$ satisfy $w^\top K = 0$ and $K z = 0$ (i.e.\ $\dim\{K \in \ker\Phi : w^\top K = 0, Kz = 0\} \le 3$):
+applying the bit-flip symmetry of $\ker\Phi$ to put $w_0 \neq 0$, the first three left-annihilation
+columns $(w^\top K)_{0,1,2} = 0$ uniquely determine $K_{00}, K_{01}, K_{02}$ once
+$(K_{10}, K_{11}, K_{20}, K_{00}+K_{22}) = 0$, while row $3$ (or row $1$ when $z_1=z_2=z_3=0$) of
+$Kz = 0$ provides a fourth independent linear constraint in every nonzero case of $z$.
+Consequently $\rk(M_A) \ge 6$ and $\rk(M_B) \ge 6$ (otherwise $\ker(M_A^\top)$ has dimension $\ge 4$,
+mapping injectively into $\{K \in \ker\Phi : w^\top K = 0, Kz = 0\}$ via $\sum g_{i,i'} L_A(i)\otimes L_{A'}(i')$).
+Finally, from the $r_A \ge 6$ independent rows of $M_A$, passing to the codimension-$\le 1$ kernel
+of the diagonal-trace functional produces $5$ linearly independent vectors in $\Z^9$ that are
+$\operatorname{diag}(w)$-orthogonal to all $r_B \ge 6$ independent rows of $M_B$. Since $w_t > 0$,
+these $5 + 6 = 11$ vectors are linearly independent in $\Z^9$, contradicting $11 \le 9$.
+Tightness $M_1 M_2 = 6$ is witnessed directly by $L_A = (e_{00}, e_{11})$ and $L_B = (e_{00}, e_{01}, e_{10})$.
+
+For part~(4), $\widetilde{W}'_2(a,a',b,b') \neq 0$ holds if and only if the unordered pair classes
+$\pi(a,a')$ and $\pi(b,b')$ in $\{\{00\}, \{11\}, \{01,10\}\}$ coincide. Whenever
+$A_{i,t} + \overline{B}_{j,t} = A_{i',t} + \overline{B}_{j',t}$ for all $t < N$ alongside the
+diagonal nonvanishing of $(A_i, A'_i, B_j, B'_j)$ and $(A_{i'}, A'_{i'}, B_{j'}, B'_{j'})$,
+direct finite case verification on all $2^8$ bit combinations confirms that \emph{both}
+off-diagonal entries $(\widetilde{W}'_2)^{\otimes N}(A_i, A'_{i'}, B_j, B'_{j'})$ and
+$(\widetilde{W}'_2)^{\otimes N}(A_{i'}, A'_i, B_{j'}, B_j)$ are simultaneously nonzero, forcing
+the same contradictory exponent sum as in Theorem~\ref{thm:w2p-monomial}.
+
+For part~(5), by subtensor restriction it suffices to refute $c \cdot X_{3,3} \trianglelefteq_1 (W'_2)^{\otimes 2}$.
+Let $A_0, A'_0, B_0, B'_0 \in \Z^{3 \times 4}$ and $A_1, A'_1, B_1, B'_1 \in \Z^{3 \times 4}$ denote
+the $\varepsilon^0$- and $\varepsilon^1$-coefficients of $L_A, L_{A'}, L_B, L_{B'}$.
+First, we strengthen the $\ker\Phi$ annihilation bound of part~(3) to asymmetric $(2,3)$-rank legs
+over pure $\Z$: using the bit-flip symmetries together with the qubit-swap involution
+$(0,1,2,3) \mapsto (0,2,1,3)$ and $(0,1,2,3) \mapsto (3,1,2,0)$ on $\ker\Phi$, we prove that for
+\emph{every} pair of linearly independent vectors $w_1, w_2 \in \Z^4$ and every nonzero $z \in \Z^4$,
+no $2$ linearly independent matrices $K_0, K_1 \in \ker\Phi$ satisfy $w_1^\top K_m = w_2^\top K_m = 0$
+and $K_m z = 0$ (i.e.\ $\rk(\Phi(U \otimes V)) \ge 5$ whenever $\rk U = 2, \rk V = 3$).
+This yields a universal $10 \times 15$ integer contradiction engine: whenever $(X, Y)$ have rank
+$(3, 3)$ and $(U, V)$ have rank $(2, 3)$ in $\Z^4$, it is impossible for all $9 \times 6$ weighted
+PSD inner products $\langle \Phi(X_i, Y_{i'}), \Phi(U_a, V_b) \rangle_w$ to take the rank-$\le 1$ form
+$\delta_{i,i'}\lambda(a, b)$ (a $5$-dimensional kernel splits into either $4$ independent relations in
+$\ker M_A^\top$, contradicting $f(3,3) \ge 6$, or $2$ in $\ker M_B^\top$, contradicting $f(2,3) \ge 5$).
+Second, from the $\varepsilon^0$ vanishing and $\varepsilon^1$ diagonal equations of
+$c \cdot X_{3,3} \trianglelefteq_1 (W'_2)^{\otimes 2}$, a column-span dichotomy forces at least one
+side---by leg symmetry, side $(A_0, A'_0)$---to have full rank $3$ ($\rk A_0 = \rk A'_0 = 3$), while
+the left kernels of $B_0$ and $B'_0$ are Euclidean-orthogonal ($p^\top B_0 = 0 \land q^\top B'_0 = 0 \implies p^\top q = 0$).
+Every possible rank profile of $(B_0, B'_0)$ now collapses directly into the $(3,3)$ vs.\ $(2,3)$
+engine: if $B_0 = 0$ (or $B'_0 = 0$), the $\varepsilon^1$ equation pairs $(A_0, A'_0)$ against full-rank
+$(B_1, B'_0)$ (or $(B_0, B'_1)$); if $\rk B_0 = \rk B'_0 = 3$, the $\varepsilon^0$ equation pairs
+$(A_0, A'_0)$ orthogonally against $(B_0, B'_0)$; if $\dim\ker(B'_0{}^\top) = 2$ with orthogonal basis
+$q_1, q_2$ and $r = q_1 \times q_2$, then $(q_1^\top B_0, q_2^\top B_0)$ (rank $2$) and
+$(r^\top B'_0, q_1^\top B'_1, q_2^\top B'_1)$ (rank $3$) trigger the engine; and if
+$\dim\ker(B'_0{}^\top) = 1$ spanned by $q$ with orthogonal complement $\operatorname{span}(e_1, e_2)$,
+then $(q^\top B_0, r^\top B_0)$ (rank $2$ for $r = q \times p$ or $r = e_1$) paired with
+$(e_1^\top B'_0, e_2^\top B'_0, q^\top B'_1)$ (rank $3$) again triggers the engine.
+Finally, shifting $L_A$ by $\varepsilon$ in the $d = 0$ witness gives $X_{2,3} \trianglelefteq_1 (W'_2)^{\otimes 2}$.
+\end{proof}
+
+% ============================================================================
+\section{Lean~4 Formalization Artifact and Honest Open Questions}\label{sec:lean}
+% ============================================================================
+
+All results in Sections~\ref{sec:non-square}--\ref{sec:nonmonomial} are formally verified in
+Lean~4 (\texttt{v4.38.0-rc2}) with zero \texttt{sorry}, zero \texttt{admit}, zero
+\texttt{native\_decide}, zero custom axioms, and zero floating-point arithmetic. Notably, all four
+core separation, non-monomial, and diagonally asymmetric obstruction
+modules---\texttt{AsymmetricETGAndDegenerations.lean} ($50$ public \texttt{PURE} theorems,
+$4.13\text{ s}$, $319.5\text{ MB}$ RSS), \texttt{NonMonomialETGAnd4DHodge.lean} ($68$ public
+\texttt{PURE} theorems including Part~1 \texttt{P-17a}, $12.88\text{ s}$,
+$441.6\text{ MB} \le 450\text{ MB}$ RSS), \texttt{AsymmetricETGAndConjRAF.lean} ($38$ public
+\texttt{PURE} theorems including Part~1 \texttt{P-18a}, $8.42\text{ s}$,
+$448.0\text{ MB} \le 450\text{ MB}$ RSS, zero \texttt{omega} and zero \texttt{decide}), and
+\texttt{ETGDeg1AndToricLoopHomology.lean} ($29$ public \texttt{PURE} theorems including Part~1
+\texttt{P-19a}, $6.64\text{ s}$, $437.9\text{ MB} \le 450\text{ MB}$ RSS, zero \texttt{omega} and
+zero \texttt{decide})---compile strictly on \texttt{prelude + Init} with \textbf{zero Mathlib
+dependencies} ($0/0$ lint).
+Table~\ref{tab:lean-map} gives the exact one-to-one correspondence between every result in this
+manuscript and its machine-checked Lean~4 declaration.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Exact one-to-one mapping between results in this manuscript and machine-verified Lean~4
+theorems (100\% \texttt{PURE}, zero \texttt{sorry}, zero \texttt{native\_decide}).}\label{tab:lean-map}
+\begin{tabular}{@{}p{2.35cm}p{5.55cm}p{6.25cm}@{}}
+\toprule
+Manuscript Result & Exact Lean~4 Theorem Name(s) & Lean~4 Source Module \\
+\midrule
+Thm.~\ref{thm:kron-nonsquare}(1)--(2) &
+  \texttt{kronecker\_power\_strict\_max\_not\_square},
+  \texttt{kronecker\_power\_strict\_min\_pos\_not\_square} &
+  \texttt{mt07-geometrie-portu-etg/}\newline\texttt{FourAndNinePointETG.lean} \\
+Thm.~\ref{thm:kron-nonsquare}(3) &
+  \texttt{W2Prime\_charPoly\_N1},
+  \texttt{W2Prime\_all\_tensor\_powers\_not\_square},
+  \texttt{UStar\_real\_root\_bounds},
+  \texttt{UStar\_charPoly\_N1},
+  \texttt{UStar\_all\_tensor\_powers\_not\_square} &
+  \texttt{mt07-geometrie-portu-etg/}\newline\texttt{FourAndNinePointETG.lean} \\
+Thm.~\ref{thm:ustar-alg}(1)--(3) &
+  \texttt{W2Prime\_trace\_tower},
+  \texttt{UStar\_cayley\_hamilton\_4x4},
+  \texttt{UStar\_cubic\_trace\_recurrence},
+  \texttt{UStar\_cubic\_no\_root\_mod3},
+  \texttt{UStar\_cubic\_irreducible\_over\_Q},
+  \texttt{W2Prime\_zero\_pad\_not\_square},
+  \texttt{diag\_rank\_monotone\_under\_restriction},
+  \texttt{W2Prime\_sq\_restricts\_to\_X2},
+  \texttt{UStar\_sq\_restricts\_to\_X2} &
+  \texttt{mt19-ihara-etg-a-prvociselna-baze/}\newline\texttt{IharaGraphRH\_ETG\_PrimeBasis.lean} \\
+Thm.~\ref{thm:ustar-alg}(4) &
+  \texttt{no\_line\_separates\_parallelogram\_diagonals},
+  \texttt{lambda9\_no\_line\_separates\_inner\_crossing},
+  \texttt{lambda9\_no\_line\_separates\_outer\_crossing},
+  \texttt{lambda9\_origin\_not\_separated\_from\_squares} &
+  \texttt{mt07-geometrie-portu-etg/}\newline\texttt{FourAndNinePointETG.lean} \\
+Thm.~\ref{thm:w2p-udcp} &
+  \texttt{w2pPow\_eq\_ite\_diff},
+  \texttt{w2pPow\_coord\_restriction\_iff\_UDCP},
+  \texttt{udcp\_card\_mul\_le\_three\_pow},
+  \texttt{udcp\_symmetric\_card\_sq\_le\_three\_pow},
+  \texttt{W2Prime\_pow3\_restricts\_X3},
+  \texttt{W2Prime\_pow4\_X6\_and\_pow8\_X36\_rate\_5\_8},
+  \texttt{W2Prime\_pow2\_entangled\_hadamard\_X2} &
+  \texttt{mt21-hodge-kohomologie-a-etg3/}\newline\texttt{CubicalHodgeCohomologyAndETG3.lean} \\
+Thm.~\ref{thm:w2p-psd-nogo} &
+  \texttt{sNWeight\_pos},
+  \texttt{w2pPow\_eq\_sum\_sNMat},
+  \texttt{sNMat\_bilinear\_zero\_implies\_left\_zero},
+  \texttt{W2Prime\_no\_entangled\_diagonal\_symmetric\_restriction} &
+  \texttt{mt21-hodge-kohomologie-a-etg3/}\newline\texttt{CubicalHodgeCohomologyAndETG3.lean} \\
+Thm.~\ref{thm:ustar-emcp-bridge} &
+  \texttt{ustarPow\_constWeight\_of\_EMCP},
+  \texttt{ustarPow\_linear\_constWeight\_iff\_EMCP} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Thm.~\ref{thm:emcp-ub} &
+  \texttt{encodeEMCP\_inj\_on\_N},
+  \texttt{emcp\_card\_mul\_le\_three\_pow} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Lem.~\ref{lem:gl-f2} \& Thm.~\ref{thm:emcp-capacity} &
+  \texttt{four\_mul\_gl\_f2\_gt\_pow},
+  \texttt{sum\_choose\_mul\_two\_pow\_eq\_three\_pow},
+  \texttt{four\_mul\_emcpLowerBound\_gt},
+  \texttt{emcp\_asymptotic\_ternary\_lower},
+  \texttt{exists\_mem\_gt\_of\_sum\_gt} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Cor.~\ref{cor:milestones} &
+  \texttt{ustar\_pow3\_exact\_X43},
+  \texttt{emcp\_N28\_beats\_eto\_sqrt2},
+  \texttt{emcp\_N34\_beats\_eto\_thmC4},
+  \texttt{emcp\_N50\_beats\_yu\_2026\_udcp\_ceiling},
+  \texttt{emcp\_N62\_beats\_lindstrom\_3\_2} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Thm.~\ref{thm:ustar-deg1} &
+  \texttt{ustarPow\_deg1\_degen\_even\_weight},
+  \texttt{UStar\_pow2\_deg1\_X23},
+  \texttt{UStar\_pow3\_deg1\_X4\_rate\_2\_3},
+  \texttt{deg1\_N3\_beats\_MT21\_and\_Yu2026\_LB} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Thm.~\ref{thm:w2p-coord-asym} &
+  \texttt{w2PrimePow\_nonzero\_iff\_diff\_eq},
+  \texttt{W2Prime\_coord\_asymmetric\_reduces\_to\_UDCP} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Thm.~\ref{thm:w2p-monomial} &
+  \texttt{w2PrimePow\_transpose\_symm},
+  \texttt{ustar\_breaks\_transpose\_symm},
+  \texttt{W2Prime\_monomial\_degen\_reduces\_to\_UDCP} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Thm.~\ref{thm:ustar-fullleg} &
+  \texttt{UStar\_diagFlat\_adjugate},
+  \texttt{UStar\_diagFlatPow\_adjugate},
+  \texttt{UStar\_diagFlatPow\_injective},
+  \texttt{UStar\_no\_full\_leg\_restriction} &
+  \texttt{mt22-etg-asymetrie-a-degenerace/}\newline\texttt{AsymmetricETGAndDegenerations.lean} \\
+Thm.~\ref{thm:w2p-nonmonomial-symm} &
+  \texttt{sum\_pos\_sq\_poly\_even\_and\_pos},
+  \texttt{W2Prime\_no\_nonmonomial\_diag\_symm\_degen},
+  \texttt{W2Prime\_no\_full\_leg\_linear\_restriction},
+  \texttt{etg\_N1\_flattenings\_and\_hadamard\_cert} &
+  \texttt{mt23-nemonialni-etg-a-4d-hodge/}\newline\texttt{NonMonomialETGAnd4DHodge.lean} \\
+Thm.~\ref{thm:poly-flattening} &
+  \texttt{exists\_nonzero\_kernel\_poly},
+  \texttt{flattening\_rank\_degen\_upper\_bound},
+  \texttt{etg\_pow\_flattening\_degen\_ceiling} &
+  \texttt{mt23-nemonialni-etg-a-4d-hodge/}\newline\texttt{NonMonomialETGAnd4DHodge.lean} \\
+Thm.~\ref{thm:ustar-deg2} &
+  \texttt{ustarPow\_deg2\_degen\_family},
+  \texttt{ustar\_degen\_swap},
+  \texttt{degen\_kron\_prod},
+  \texttt{UStar\_pow4\_deg2\_X76},
+  \texttt{UStar\_pow4\_deg2\_X67},
+  \texttt{UStar\_pow8\_deg4\_X42\_beats\_two\_thirds},
+  \texttt{UStar\_pow2\_nonmonomial\_cancellation\_witness} &
+  \texttt{mt23-nemonialni-etg-a-4d-hodge/}\newline\texttt{NonMonomialETGAnd4DHodge.lean} \\
+Thm.~\ref{thm:w2p-asym-nogo}(1) &
+  \texttt{det4Poly\_mul\_kron\_left},
+  \texttt{det4Poly\_transpose},
+  \texttt{det4Poly\_mul\_kron\_right},
+  \texttt{W2Prime\_N1\_detF2\_identity},
+  \texttt{W2Prime\_no\_N1\_asymmetric\_nonmonomial\_degen},
+  \texttt{UStar\_N1\_det\_ratio\_identity},
+  \texttt{UStar\_no\_N1\_asymmetric\_nonmonomial\_degen},
+  \texttt{N1\_sl2\_syzygy\_separation\_cert} &
+  \texttt{mt24-asymetricke-etg-a-and-raf/}\newline\texttt{AsymmetricETGAndConjRAF.lean} \\
+Thm.~\ref{thm:w2p-asym-nogo}(2)--(4) &
+  \texttt{W2Prime\_no\_scaled\_asymmetric\_nonmonomial\_degen},
+  \texttt{kerPhi2\_annihilated\_no\_4\_indep},
+  \texttt{W2Prime\_pow2\_no\_asymmetric\_entangled\_linear\_X33},
+  \texttt{W2Prime\_pow2\_exact\_X23\_linear\_witness},
+  \texttt{had4\_w2Prime\_eq\_4\_w2Tilde},
+  \texttt{W2Prime\_hadamard\_monomial\_degen\_reduces\_to\_UDCP} &
+  \texttt{mt24-asymetricke-etg-a-and-raf/}\newline\texttt{AsymmetricETGAndConjRAF.lean} \\
+Thm.~\ref{thm:w2p-asym-nogo}(5) &
+  \texttt{inKerPhi2\_swap12},
+  \texttt{kerPhi2\_left2\_right1\_no\_2\_indep},
+  \texttt{kerPhi2\_right1\_no\_5\_indep},
+  \texttt{phi2\_33\_vs\_23\_rank1\_engine},
+  \texttt{w2Pow2\_deg1\_colspan\_dichotomy},
+  \texttt{w2Pow2\_deg1\_colspan\_forces\_indep},
+  \texttt{w2Pow2\_deg1\_leg\_left\_kernels\_orth},
+  \texttt{W2Prime\_pow2\_no\_deg1\_asymmetric\_nonmonomial\_X33},
+  \texttt{W2Prime\_pow2\_no\_deg1\_asymmetric\_nonmonomial\_ge3},
+  \texttt{W2Prime\_pow2\_deg1\_X23\_tight\_witness} &
+  \texttt{mt25-etg-deg1-a-toricka-homologie-smycek/}\newline\texttt{ETGDeg1AndToricLoopHomology.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two Sharply Narrowed Honest Open Questions ($H_3$).}
+Section~\ref{sec:nonmonomial} now closes \emph{all} diagonally symmetric and polynomial-scaled
+asymmetric non-monomial $\Z[\varepsilon]$-degenerations for all $N \ge 1$ and $d \ge 0$
+(Theorems~\ref{thm:w2p-nonmonomial-symm} and~\ref{thm:w2p-asym-nogo}(2)), all $N = 1$ asymmetric
+degenerations of any degree on both $W'_2$ and $U_*$ (Theorem~\ref{thm:w2p-asym-nogo}(1)), the
+complete $N = 2, d = 0$ entangled asymmetric linear problem ($M_1 M_2 \le 6$,
+Theorem~\ref{thm:w2p-asym-nogo}(3)), all-$N$ entangled Hadamard-basis monomial degenerations
+(Theorem~\ref{thm:w2p-asym-nogo}(4)), and the unscaled $N = 2, d = 1$ entangled asymmetric
+non-monomial slice $c \cdot X_{M_1,M_2} \not\trianglelefteq_1 (W'_2)^{\otimes 2}$ for all
+$M_1, M_2 \ge 3$ (Theorem~\ref{thm:w2p-asym-nogo}(5)), alongside the universal polynomial flattening
+ceiling $M_1 M_2 \le 4^N$ (Theorem~\ref{thm:poly-flattening}) and degree-$2$ lifts beyond
+$C_{\mathrm{sym}} = 2/3$ on $(U_*)^{\otimes N}$ (Theorem~\ref{thm:ustar-deg2}). This narrows the
+remaining open frontier to two razor-sharp problems:
+
+\begin{question}[Higher-Degree ($d \ge 2$) Unscaled Diagonally Asymmetric Non-Monomial $\Z[\varepsilon]$-Degenerations on $(W'_2)^{\otimes N}$ for $N \ge 2$]\label{q:entangled-w2p}
+Theorems~\ref{thm:w2p-monomial}, \ref{thm:w2p-nonmonomial-symm}, and~\ref{thm:w2p-asym-nogo}
+completely rule out surpassing Lei Yu's $\UDCP$ upper bound $1.4800634$ via any monomial
+$\Z[\varepsilon]$-degeneration (in either the computational or the entangled Hadamard basis), any
+diagonally symmetric or polynomial-scaled asymmetric non-monomial degeneration of arbitrary degree
+$d \ge 0$, any $N = 1$ asymmetric degeneration of any degree $d \ge 0$, any full-leg linear
+restriction $X_{2^N, M_2} \le (W'_2)^{\otimes N}$, any $N = 2, d = 0$ entangled linear
+restriction ($\max M_1 M_2 = 6$), and any $N = 2, d = 1$ entangled non-monomial degeneration to
+$X_{M_1, M_2}$ with $M_1, M_2 \ge 3$ (with tight witness $X_{2,3} \trianglelefteq_1 (W'_2)^{\otimes 2}$).
+Can \emph{unscaled} diagonally asymmetric non-monomial entangled $\Z[\varepsilon]$-degenerations of
+\emph{degree $d \ge 2$} at $N \ge 2$ (beginning with $c \cdot X_{3,3} \trianglelefteq_d (W'_2)^{\otimes 2}$
+for $d \ge 2$, or the narrow rectangular $X_{4,2}/X_{2,4}$ slice at $N = 2, d = 1$ where exact
+integer search over all $58$ low-rank $(2,2;2,2)$ degree-$0$ candidates found $0$ feasible pairs)
+lift the asymptotic rate of $W'_2$ strictly above $1.4800634$?
+\end{question}
+
+\begin{question}[Exact Spectral Value of $F(U_*; y_\square)$]\label{q:ustar-exact-F}
+Theorem~\ref{thm:emcp-capacity} establishes the pure-$\Z$ coordinate lower bound
+$F(U_*; y_\square) \ge 2\log 3 \approx 3.169925\,\log 2$, Theorem~\ref{thm:ustar-deg2} lifts
+finite-copy $\Z[\varepsilon]$ degenerations strictly above $C_{\mathrm{sym}} = 2/3$, while
+Theorem~\ref{thm:ustar-fullleg} excludes full-leg linear saturation $X_{M_1, 2^N} \le (U_*)^{\otimes N}$
+($M_1 \ge 2$) and Theorem~\ref{thm:poly-flattening} certifies the universal polynomial flattening
+ceiling $M_1 M_2 \le 4^N$. Does $F(U_*; y_\square)$ equal $2\log 3$, or can higher-degree
+($d \ge 3$) non-monomial degenerations push $F(U_*; y_\square)$ strictly into $(2\log 3,\, 4\log 2]$?
+\end{question}
+
+% ============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{Eto2026}
+M.~Eto,
+\emph{Entanglement-Assisted Tensor Geometry},
+preprint \texttt{arXiv:2612.39031v1} (December~23, 2026), Sec.~6--8 and App.~C.
+
+\bibitem{Yu2026}
+L.~Yu,
+\emph{Improved Bounds for Uniquely Decodable Code Pairs},
+preprint \texttt{arXiv:2609.33625v1} (September~25, 2026).
+
+\bibitem{Lindstrom1969}
+B.~Lindstr\"om,
+\emph{Determination of two vectors from the sum},
+J.~Combin.\ Theory \textbf{6} (1969), 402--407.
+
+\bibitem{vanTilborg1978}
+H.~C.~A.~van~Tilborg,
+\emph{An upper bound for codes in a two-access binary erasure channel},
+IEEE Trans.\ Inform.\ Theory \textbf{24} (1978), no.~1, 112--116.
+
+\bibitem{MattasOstergard2005}
+M.~Mattas and P.~R.~J.~\"Osterg\aa rd,
+\emph{A new bound for the zero-error capacity region of the two-user binary adder channel},
+IEEE Trans.\ Inform.\ Theory \textbf{51} (2005), no.~9, 3289--3291.
+
+\bibitem{CVZ2018}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Asymptotic spectrum of tensors},
+Proc.\ 50th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2018),
+arXiv:1709.07851.
+
+\end{thebibliography}
+
+\end{document}

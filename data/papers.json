@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "project_name": "OrientedCells",
+  "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
+  "sync_commit": "4ad6d2b",
+  "sync_date": "2027-01-01",
+  "papers_count": 4,
+  "papers": [
+    {
+      "id": "etg-emcp-separation-2026",
+      "page_en": "paper-etg-emcp.html",
+      "page_cz": "cz/paper-etg-emcp.html",
+      "author": "OrientedCells Research",
+      "date": "2027-01-01",
+      "license": "CC-BY-4.0",
+      "doi": null,
+      "status_en": "Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned",
+      "status_cz": "Otevřený preprint / pracovní studie (CC-BY-4.0) · Trvalá archivace Zenodo DOI v plánu",
+      "category_en": "Pure Mathematics & Lean 4 Verification",
+      "category_cz": "Čistá matematika & verifikace v Lean 4",
+      "title_en": "Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[ε] Degenerations, and Zero-Mathlib Lean 4 Verification",
+      "title_cz": "Asymptotická separace 4-bodových ETG tenzorů: přesná korespondence UDCP vs. Erasure-Mask Code Pairs (EMCP), nemonomické Z[ε] degenerace a Zero-Mathlib verifikace v Lean 4",
+      "summary_en": "Standalone pure-mathematics preprint separating Eto's transpose-symmetric tensor W'_2 (trapped below Yu's binary UDCP ceiling < 1.4800634) from unimodular U_* attaining the full ternary EMCP capacity log_2 3 ≈ 1.5849625, with finite-N milestones N = 28/34/50/62, degree-2/4 degenerations, and asymmetric non-monomial obstructions.",
+      "summary_cz": "Samostatný matematický preprint ostře oddělující Etoův transpozičně symetrický tenzor W'_2 (uzamčený pod Yuovou mezí binárních UDCP < 1,4800634) od unimodulárního U_* dosahujícího plné ternární kapacity EMCP log_2 3 ≈ 1,5849625, s konečnými milníky N = 28/34/50/62, degeneracemi stupně 2/4 a asymetrickými překážkami.",
+      "safety_boundary_en": "Self-contained pure mathematics and formal Lean 4 verification — zero physical claims; unscaled diagonally asymmetric non-monomial degenerations of degree d >= 2 at N >= 2 remain an explicitly open algebraic frontier.",
+      "safety_boundary_cz": "100 % soběstačná čistá matematika a formální ověření v Lean 4 — bez fyzikálních tvrzení; neškálované diagonálně asymetrické nemonomické degenerace stupně d >= 2 pro N >= 2 zůstávají poctivě otevřenou hranicí.",
+      "bibtex": "@misc{orientedcells2027etgemcp,\n  title        = {Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[epsilon] Degenerations, and Zero-Mathlib Lean 4 Verification},\n  author       = {{OrientedCells Research}},\n  year         = {2027},\n  month        = {jan},\n  howpublished = {Open Working Paper / Preprint (CC-BY-4.0), OrientedCells},\n  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}\n}",
+      "files": [
+        {
+          "filename": "etg-emcp-separation-2026.tex",
+          "href": "papers/etg-emcp-separation-2026.tex",
+          "bytes": 88398,
+          "sha256": "7207328da9cf1c1228c87fdf184382b76c13cfea9261a31d5e56484ac5fd59e6",
+          "media_type": "application/x-tex"
+        },
+        {
+          "filename": "etg-emcp-separation-2026.md",
+          "href": "papers/etg-emcp-separation-2026.md",
+          "bytes": 6578,
+          "sha256": "02ce31388bcfb6ac5bf7f66c617834fec9c4c455173268bb27cd2de46fd1627c",
+          "media_type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "id": "toric-electrolytes-2027",
+      "page_en": "paper-toric-electrolytes.html",
+      "page_cz": "cz/paper-toric-electrolytes.html",
+      "author": "OrientedCells Research",
+      "date": "2027-01-01",
+      "license": "CC-BY-4.0",
+      "doi": null,
+      "status_en": "Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned",
+      "status_cz": "Otevřená technická zpráva / preprint (CC-BY-4.0) · Trvalá archivace Zenodo DOI v plánu",
+      "category_en": "Solid-State Batteries & Discrete Homology",
+      "category_cz": "Pevné bateriové elektrolyty & diskrétní homologie",
+      "title_en": "Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology & Zero-Mathlib Lean 4 Certificates",
+      "title_cz": "Odstranění zkreslení klecových smyček s nulovým tokem v pevných bateriových elektrolytech pomocí diskrétní torické homologie a Zero-Mathlib certifikátů v Lean 4",
+      "summary_en": "Technical report showing how 95.9% closed zero-net-flux loops in Li6PS5Cl 0% invert short-window tracer MSD against superionic 50% (23.6x collective conductivity), paired with open MIT ToricLoopCert v0.1.0 (36 publicly verifiable Lean 4 theorems, 11/11 forged rejected).",
+      "summary_cz": "Technická zpráva ukazující, jak 95,9 % uzavřených klecových smyček s nulovým tokem v Li6PS5Cl 0 % převrací krátkočasové MSD proti superionické fázi 50 % (23,6× vyšší kolektivní vodivost), podložená otevřenou MIT knihovnou ToricLoopCert v0.1.0 (36 veřejně ověřitelných vět v Lean 4, 11/11 zamítnutých padělků).",
+      "safety_boundary_en": "Zone 1–2 open Lean 4 library (ToricLoopCert v0.1.0) and public benchmark output only (no proprietary solver internals); 70 ps AIMD windows carry 10–15% statistical SE and do not replace > 1 ns PFG-NMR/EIS.",
+      "safety_boundary_cz": "Pouze otevřená MIT knihovna Lean 4 (ToricLoopCert v0.1.0) a veřejný benchmark (bez interního kódu komerčního řešiče); 70 ps AIMD okna nesou 10–15 % statistickou odchylku a nenahrazují > 1 ns PFG-NMR/EIS.",
+      "bibtex": "@misc{orientedcells2027toric,\n  title        = {Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology and Zero-Mathlib Lean 4 Certificates},\n  author       = {{OrientedCells Research}},\n  year         = {2027},\n  month        = {jan},\n  howpublished = {Open Technical Report (CC-BY-4.0), OrientedCells},\n  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}\n}",
+      "files": [
+        {
+          "filename": "toric-electrolytes-2027.md",
+          "href": "papers/toric-electrolytes-2027.md",
+          "bytes": 6146,
+          "sha256": "1d63ff964bcc9d1cf883a590e8d63f9c9da945697a8ac99ab683edab0ad99e6e",
+          "media_type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "id": "metabolic-topology-2027",
+      "page_en": "paper-metabolic-topology.html",
+      "page_cz": "cz/paper-metabolic-topology.html",
+      "author": "OrientedCells Research",
+      "date": "2027-01-01",
+      "license": "CC-BY-4.0",
+      "doi": null,
+      "status_en": "Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned",
+      "status_cz": "Otevřená technická zpráva / preprint (CC-BY-4.0) · Trvalá archivace Zenodo DOI v plánu",
+      "category_en": "Systems Biology & Database Curation",
+      "category_cz": "Systémová biologie & kurace databází",
+      "title_en": "Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0",
+      "title_cz": "Přesný celočíselný audit topologie metabolismu: 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG a ne-paralogová konvergence v Human-GEM v2.2.0",
+      "summary_en": "Open technical report over MIT RAF-CRNT-Audit v1.6.1 documenting 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% (39/44) non-paralog enzymatic 2-KO pairs in Human-GEM v2.2.0 (31.82x STRING enrichment), 4 Human-GEM curation fixes, and 985 truncated PMIDs in SynLethDB 3.0.",
+      "summary_cz": "Otevřená technická zpráva nad MIT nástrojem RAF-CRNT-Audit v1.6.1 dokumentující 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG, 88,6 % (39/44) ne-paralogových enzymatických 2-KO párů v Human-GEM v2.2.0 (31,82× obohacení v STRING), 4 kurátorské nálezy v Human-GEM a 985 uříznutých PMID v SynLethDB 3.0.",
+      "safety_boundary_en": "[COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Static stoichiometric/Boolean graph auditing excludes kinetics, thermodynamics, and tissue expression; every predicted gene pair requires independent wet-lab CRISPR dKO validation.",
+      "safety_boundary_cz": "[POUZE VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Statický stechiometrický a booleovský audit nezahrnuje kinetiku, termodynamiku ani tkáňovou expresi; každý predikovaný genový pár vyžaduje nezávislé laboratorní ověření CRISPR dKO.",
+      "bibtex": "@misc{orientedcells2027metabolic,\n  title        = {Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0},\n  author       = {{OrientedCells Research}},\n  year         = {2027},\n  month        = {jan},\n  howpublished = {Open Technical Report (CC-BY-4.0), OrientedCells},\n  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned. Computational research only -- not medical advice}\n}",
+      "files": [
+        {
+          "filename": "metabolic-topology-2027.md",
+          "href": "papers/metabolic-topology-2027.md",
+          "bytes": 6153,
+          "sha256": "a1e6e1974e04f789b02f1abc5c40502cd172e1855698b7d4cbf47a481bc04350",
+          "media_type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "id": "lean4-low-ram-2027",
+      "page_en": "paper-lean4-low-ram.html",
+      "page_cz": "cz/paper-lean4-low-ram.html",
+      "author": "OrientedCells Research",
+      "date": "2027-01-01",
+      "license": "CC-BY-4.0",
+      "doi": null,
+      "status_en": "Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned",
+      "status_cz": "Otevřená technická zpráva / preprint (CC-BY-4.0) · Trvalá archivace Zenodo DOI v plánu",
+      "category_en": "Formal Verification & Lean 4 Engineering",
+      "category_cz": "Formální verifikace & inženýrství v Lean 4",
+      "title_en": "Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38",
+      "title_cz": "Strojově ověřené formální knihovny pod 450 MB RAM: pět Zero-Mathlib balíků v Lean 4 (405 vět) a empirické paměťové pasti v Lean v4.38",
+      "summary_en": "Practical engineering paper summarizing five standalone zero-Mathlib MIT Lean 4 libraries (405 publicly verifiable theorems, 52/52 forged rejected, < 2 s build), MIT static linter LeanKernel-FastTrack, and four Init-only low-RAM A/B pitfalls directly measured on Lean v4.38.0-rc2.",
+      "summary_cz": "Praktický inženýrský článek pro Lean 4 komunitu shrnující pět samostatných zero-Mathlib MIT knihoven (405 veřejně ověřitelných vět, 52/52 zamítnutých padělků, build pod 2 s), statický linter LeanKernel-FastTrack a čtyři obecné Init-only paměťové pasti přímo změřené na Lean v4.38.0-rc2.",
+      "safety_boundary_en": "Empirical profiling on Lean v4.38.0-rc2 (Linux x86_64, 15.34 GiB RAM); exact elaboration and kernel RSS footprints may change across future Lean 4 releases; LeanKernel-FastTrack complements and never replaces Lean's kernel typechecker.",
+      "safety_boundary_cz": "Empirické profilování na Lean v4.38.0-rc2 (Linux x86_64, 15,34 GiB RAM); přesná paměťová režie se může v budoucích verzích Lean 4 měnit; statický linter LeanKernel-FastTrack doplňuje a nikdy nenahrazuje typový kontrolér jádra Lean.",
+      "bibtex": "@misc{orientedcells2027lean4ram,\n  title        = {Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38},\n  author       = {{OrientedCells Research}},\n  year         = {2027},\n  month        = {jan},\n  howpublished = {Open Technical Report (CC-BY-4.0), OrientedCells},\n  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}\n}",
+      "files": [
+        {
+          "filename": "lean4-low-ram-2027.md",
+          "href": "papers/lean4-low-ram-2027.md",
+          "bytes": 6669,
+          "sha256": "46e79e91bcbd1cf2662b5657ddabb4a3d135f99adbc6ff97af479a2c0e95d874",
+          "media_type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
   "safety_policy": "RESPONSIBLE_DISCLOSURE_ZERO_HARM",
-  "sync_commit": "45fabb7",
+  "sync_commit": "4ad6d2b",
   "sync_date": "2027-01-01",
   "findings_count": 7,
   "findings": [
@@ -20,7 +20,7 @@
       "fact_en": "4 curated items: GBGT1 pseudogene (R_MAR08198, PMID:23255552), monomeric Class II PI3K AND-clauses across 5 reactions (PIK3C2A and PIK3C2B, PMID:34857952), monomeric CYP4F2 and CYP4F3 in R_MAR05427, and max_den = 25,000,000 in R_MAR12140.",
       "fact_cz": "4 kurátorské nálezy: pseudogen GBGT1 (R_MAR08198, PMID:23255552), monomerní AND u Class II PI3K v 5 reakcích (PIK3C2A and PIK3C2B, PMID:34857952), monomerní CYP4F2 and CYP4F3 v R_MAR05427 a max_den = 25 000 000 v R_MAR12140.",
       "summary_en": "Exact zero-float Q/Z auditing of Human-GEM v2.2.0 (8,349 × 12,677) surfaces four concrete SBML3-FBC curation fixes invisible to floating-point LP tolerances: an evolutionarily inactivated human Forssman synthase gene, two monomeric enzyme families encoded as obligate AND dimers, and a 25-million rational denominator in biomass stoichiometry.",
-      "summary_cz": "Bez-floatový Q/Z audit lidské metabolické sítě Human-GEM v2.2.0 (8 349 × 12 677) odhalil čtyři konkrétní kurátorské chyby neviditelné v plovoucích LP tolerancích: evolučně neaktivní lidský pseudogen, dvě monomerní rodiny enzymů zapsané jako povinný AND dimer a racionální jmenovatel 25 milionů ve stechiometrii biomasy.",
+      "summary_cz": "Přesný celočíselný a racionální Q/Z audit lidské metabolické sítě Human-GEM v2.2.0 (8 349 × 12 677) bez zaokrouhlování odhalil čtyři konkrétní kurátorské chyby neviditelné v plovoucích LP tolerancích: evolučně neaktivní lidský pseudogen, dvě monomerní rodiny enzymů zapsané jako povinný AND dimer a racionální jmenovatel 25 milionů ve stechiometrii biomasy.",
       "safety_boundary_en": "[DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a polite, self-contained MRE package for SysBioChalmers/Human-GEM maintainers (reviewed by a human before submission).",
       "safety_boundary_cz": "[POUZE KURACE DAT — NENÍ LÉKAŘSKÁ RADA] Připraveno jako zdvořilý, 100 % reprodukovatelný MRE balíček pro správce SysBioChalmers/Human-GEM (před odesláním prochází lidskou kontrolou).",
       "link_href": "demo-k13.html"
@@ -71,8 +71,8 @@
       "domain_cz": "Pevné baterie · Diskrétní homologie",
       "title_en": "Short-Window MSD Pitfall in Solid-State Electrolytes",
       "title_cz": "Past krátkého MSD okna v pevných bateriových elektrolytech",
-      "fact_en": "95.9% closed caged loops (flux = 0) in Li6PS5Cl 0% make short-window tracer MSD rank poorly conductive 0% ahead of superionic 50% (23.6× lower collective conductivity) — certifiable via open MIT ToricLoopCert v0.1.0 (36 PURE theorems).",
-      "fact_cz": "95,9 % uzavřených klecových smyček (flux = 0) v Li6PS5Cl 0 % vede k tomu, že krátké MSD ohodnotí slabě vodivých 0 % před superionických 50 % (23,6× nižší kolektivní vodivost) — ověřitelné otevřenou MIT knihovnou ToricLoopCert v0.1.0 (36 PURE vět).",
+      "fact_en": "95.9% closed caged loops (flux = 0) in Li6PS5Cl 0% make short-window tracer MSD rank poorly conductive 0% ahead of superionic 50% (23.6× lower collective conductivity) — certifiable via open MIT ToricLoopCert v0.1.0 (36 publicly verifiable theorems).",
+      "fact_cz": "95,9 % uzavřených klecových smyček (flux = 0) v Li6PS5Cl 0 % vede k tomu, že krátké MSD ohodnotí slabě vodivých 0 % před superionických 50 % (23,6× nižší kolektivní vodivost) — ověřitelné otevřenou MIT knihovnou ToricLoopCert v0.1.0 (36 veřejně ověřitelných vět).",
       "summary_en": "Conventional short-window mean-squared displacement sums local cage rattling together with true macroscopic transport. Distinguishing homologically trivial closed loops in H_1(T^3; Z) removes this distortion — formalized independently in our standalone zero-Mathlib MIT library ToricLoopCert v0.1.0 (11/11 forged certificates rejected).",
       "summary_cz": "Běžné krátkočasové MSD sčítá lokální klecové poskoky se skutečným makroskopickým transportem. Oddělení homologicky triviálních uzavřených smyček v H_1(T^3; Z) tuto chybu odstraňuje — formálně a samostatně ověřitelné v naší otevřené MIT knihovně ToricLoopCert v0.1.0 (11/11 padělků zamítnuto).",
       "safety_boundary_en": "[PUBLIC HOMOLOGY BOUNDARY — NO ZONE-4 SOURCE] Open MIT Lean 4 theorem certificates (ToricLoopCert v0.1.0) and public HTML5/SVG benchmark output only; 70 ps AIMD windows carry 10–15% statistical SE and do not replace > 1 ns PFG-NMR/EIS.",
@@ -92,7 +92,7 @@
       "fact_en": "26.9% (1,623 / 6,038) of historical EtherDelta + IDEX uint256 wei trades lose exact precision when cast to 53-bit IEEE-754 float64 — backed by a public SHA-256 report and < 0.72 s downloadable Lean 4 PURE [] proof.",
       "fact_cz": "26,9 % (1 623 / 6 038) historických uint256 wei obchodů na EtherDelta + IDEX ztrácí přesnost při převodu do 53bitového IEEE-754 float64 — doloženo veřejným SHA-256 reportem a stažitelným < 0,72 s Lean 4 PURE [] důkazem.",
       "summary_en": "Standard analytics stacks silently convert 256-bit integer ledger amounts into 64-bit floating-point numbers, introducing billions-of-wei rounding drift and breaking exact conservation checks. Exact integer arithmetic preserves bit-exact balances and permits standalone kernel-verified cycle proofs.",
-      "summary_cz": "Běžné analytické nástroje tiše převádějí 256bitové celočíselné částky do 64bitových floatů, čímž zavádějí zaokrouhlovací chyby v řádu miliard wei a rozbíjejí exaktní kontrolu zachování. Celočíselná aritmetika zachovává bit-exact bilance a umožňuje samostatný strojový důkaz v Lean 4.",
+      "summary_cz": "Běžné analytické nástroje tiše převádějí 256bitové celočíselné částky do 64bitových čísel s plovoucí čárkou, čímž zavádějí zaokrouhlovací chyby v řádu miliard wei a rozbíjejí exaktní kontrolu zachování. Celočíselná aritmetika zachovává bit-exact bilance a umožňuje samostatný strojový důkaz v Lean 4.",
       "safety_boundary_en": "[ARITHMETIC AUDIT ONLY — NOT INVESTMENT ADVICE] Pure precision measurement on archived public datasets (no Zone-4 solver internals, zero market-manipulation guidance); cyclic checks do not detect acyclic AML layering (0/6 on AMLNet v2.0).",
       "safety_boundary_cz": "[POUZE ARITMETICKÝ AUDIT — NENÍ INVESTIČNÍ RADA] Čisté měření přesnosti nad archivními veřejnými daty (bez zdrojového kódu Zóny 4 a bez návodů k manipulaci); cyklický audit nezachytí acyklické praní peněz (0/6 na AMLNet v2.0).",
       "link_href": "demo-k16.html"

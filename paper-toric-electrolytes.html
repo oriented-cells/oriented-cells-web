@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper 2: Discrete Toric Homology for Solid-State Electrolytes — OrientedCells</title>
+  <meta name="description" content="Open Technical Report (CC-BY-4.0): Eliminating zero-net-flux cage distortion in Li6PS5Cl solid-state electrolytes (95.9% closed loops, 23.6x collective conductivity) via open MIT ToricLoopCert v0.1.0.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-toric-electrolytes.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-toric-electrolytes.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-toric-electrolytes.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-toric-electrolytes.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="Paper 2: Discrete Toric Homology for Solid-State Electrolytes — OrientedCells">
+  <meta property="og:description" content="Open Technical Report (CC-BY-4.0): Eliminating zero-net-flux cage distortion in Li6PS5Cl solid-state electrolytes (95.9% closed loops, 23.6x collective conductivity) via open MIT ToricLoopCert v0.1.0.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/paper-toric-electrolytes.html">
+  <meta property="og:locale" content="en_US">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span>Skip to content</span>
+    
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html"><span>Overview</span></a>
+          <a href="principles.html"><span>Principles</span></a>
+          <a href="tools.html"><span>Tools</span></a>
+          <a href="demos.html"><span>Demos</span></a>
+          <a href="research.html" aria-current="page"><span>Research</span></a>
+          <a href="progress.html"><span>Progress</span></a>
+          <a href="support.html"><span>Support</span></a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="paper-toric-electrolytes.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/paper-toric-electrolytes.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="research.html#papers">
+            <span>&larr; Back to Open Papers</span>
+            
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-proven">PAPER 2 · ZONE 1–2 TECHNICAL REPORT</span>
+          <span class="badge">CC-BY-4.0 · ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></span>
+          <span class="badge">OrientedCells Research · 2027-01-01</span>
+        </div>
+
+        <h1>
+          <span>Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology &amp; Zero-Mathlib Lean 4 Certificates</span>
+          
+        </h1>
+
+        <p class="demo-meta">
+          <strong>Status:</strong> Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned · <strong>Public Data:</strong> Morgan 2021 Argyrodite (<code>DOI: 10.1021/acs.chemmater.0c03738</code>) &amp; Kuhn 2013 LGPS (<code>DOI: 10.1039/c3ee41728j</code>)
+        </p>
+
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="papers/toric-electrolytes-2027.md" download="toric-electrolytes-2027.md">
+            <span>Download Markdown Paper (.md) ↓</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="demo-k02.html">
+            <span>Open Live Demo (K-02) →</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/oriented-cells/toric-loop-cert" data-link-slot="repo:toric-loop-cert" data-live-only target="_blank" rel="noopener noreferrer">
+            <span>ToricLoopCert (MIT) ↗</span>
+            
+          </a>
+          <span class="demo-sha-pill">MD SHA-256: <code>1d63ff964bcc</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>
+            <span>Abstract &amp; Key Finding</span>
+            
+          </h2>
+          <p>
+            Short-window tracer mean-squared displacement (<code>MSD</code> / <code>D*</code>) blends local cage rattling and closed zero-net-flux loops together with genuine macroscopic ion transport. On public lithium argyrodite <code>Li₆PS₅Cl</code> AIMD trajectories (Morgan 2021, 70 ps at 500 K), <strong>95.9% of closed loops</strong> in the poorly conductive ordered phase (<code>0%</code> disorder) carry exact zero net flux (<code>flux = 0</code>), causing short-lag 2 ps <code>MSD</code> to rank poor <code>0%</code> ahead of superionic <code>50%</code> disordered material despite <strong>23.6× higher collective conductivity</strong>.
+          </p>
+          
+          <p>
+            Distinguishing homologically trivial closed loops from winding transport classes in discrete toric homology <code>H₁(T³; ℤ)</code> eliminates this ranking inversion. Every core mathematical property is independently machine-checked in our open-source zero-Mathlib MIT Lean 4 library <strong><code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code></strong> (<strong data-metric="m3_toric_loop_cert">36</strong> publicly verifiable theorems, <code>11/11</code> forged certificates rejected <code>rc=1</code>, <code>&lt; 0.25 s</code> local verification).
+          </p>
+          
+        </div>
+
+        <div class="grid-2 cards-after-table">
+          <div class="card">
+            <h3>
+              <span>Certified Properties in <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code> (MIT)</span>
+              
+            </h3>
+            <ul>
+              <li><strong>Discrete <code>H₁(T³; ℤ)</code> winding separation:</strong> Exact integer proof that zero-winding closed loops contribute identically zero net charge transport across periodic boundaries.</li>
+              
+              <li><strong>Nyquist minimum-image unwrapping certificate:</strong> Rejects aliased jumps crossing the half-box Nyquist limit deterministically.</li>
+              
+              <li><strong>Division-free Haven ratio bounds:</strong> Cross-multiplied integer inequalities free of IEEE-754 floating-point division drift.</li>
+              
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span>Public Benchmark Highlights (<code>K-02</code> Demo)</span>
+              
+            </h3>
+            <ul>
+              <li><strong>95.9%</strong> closed zero-net-flux cage loops isolated in ordered <code>Li₆PS₅Cl</code> <code>0%</code> vs. <strong>23.6×</strong> higher collective conductivity in superionic <code>50%</code>.</li>
+              
+              <li><strong>39 hidden (1,1) swaps</strong> detected at exact per-edge continuity error <code>0</code>, with anisotropic Haven ratio <code>H_R(z) = 0.6082</code> and <code>D_σ(z) = 1.4792</code>.</li>
+              
+              <li><strong>Explicit guard:</strong> hidden (1,1) swaps do <em>not</em> automatically imply nonzero topological linking (<code>UNLINKED_HIDDEN_SWAP</code>).</li>
+              
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-limit cards-after-table">
+          <p>
+            <strong>Honest Physical &amp; Disclosure Boundary (#8):</strong> Single-run collective <code>D_σ</code> over 70 ps AIMD windows carries 10–15% statistical SE and does not replace <code>&gt; 1 ns</code> simulations, PFG-NMR, or EIS. This report covers open MIT <code>ToricLoopCert v0.1.0</code> and reproducible public HTML5/SVG outputs only; proprietary Zone-4 solver internals are excluded.
+          </p>
+          
+        </div>
+
+        <div class="card cards-after-table" id="bibtex">
+          <h2>BibTeX</h2>
+          <pre class="bibtex-block"><code>@misc{orientedcells2027toric,
+  title        = {Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology and Zero-Mathlib Lean 4 Certificates},
+  author       = {{OrientedCells Research}},
+  year         = {2027},
+  month        = {jan},
+  howpublished = {Open Technical Report (CC-BY-4.0), OrientedCells},
+  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        <p>Open technical report (CC-BY-4.0) — OrientedCells Research · SHA-256 verified in <code>data/papers.json</code>.</p>
+        
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

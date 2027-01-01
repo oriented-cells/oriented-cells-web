@@ -1,19 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" data-active-lang="en" data-launch-mode="staging">
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OrientedCells — Exact Foundations, Machine-Verified Tools</title>
-  <meta name="description" content="Back to the exact foundations of reality: deterministic mathematics, machine-verified Lean 4 proofs, and practical zero-dependency tools.">
+  <meta name="description" content="Back to exact foundations: 405 publicly verifiable MIT Lean 4 theorems, 9 live open-source repositories, 5 SHA-256 public-data demos, and 4 open working papers.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="OrientedCells — Exact Foundations, Machine-Verified Tools">
+  <meta property="og:description" content="Back to exact foundations: 405 publicly verifiable MIT Lean 4 theorems, 9 live open-source repositories, 5 SHA-256 public-data demos, and 4 open working papers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/">
+  <meta property="og:locale" content="en_US">
 </head>
-<body data-title-en="OrientedCells — Exact Foundations, Machine-Verified Tools" data-title-cz="OrientedCells — Návrat k základům, strojově ověřené nástroje">
+<body>
   <a class="skip-link" href="#main">
-    <span data-lang="en">Skip to content</span>
-    <span data-lang="cz">Přeskočit na obsah</span>
+    <span>Skip to content</span>
+    
   </a>
 
   <header class="site-header">
@@ -33,45 +45,45 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html" aria-current="page">
-            <span data-lang="en">Overview</span>
-            <span data-lang="cz">Úvod</span>
+            <span>Overview</span>
+            
           </a>
           <a href="principles.html">
-            <span data-lang="en">Principles</span>
-            <span data-lang="cz">Principy</span>
+            <span>Principles</span>
+            
           </a>
           <a href="tools.html">
-            <span data-lang="en">Tools</span>
-            <span data-lang="cz">Nástroje</span>
+            <span>Tools</span>
+            
           </a>
           <a href="demos.html">
-            <span data-lang="en">Demos</span>
-            <span data-lang="cz">Ukázky</span>
+            <span>Demos</span>
+            
           </a>
           <a href="research.html">
-            <span data-lang="en">Research</span>
-            <span data-lang="cz">Výzkum</span>
+            <span>Research</span>
+            
           </a>
           <a href="progress.html">
-            <span data-lang="en">Progress</span>
-            <span data-lang="cz">Postup</span>
+            <span>Progress</span>
+            
           </a>
           <a href="support.html">
-            <span data-lang="en">Support</span>
-            <span data-lang="cz">Podpora</span>
+            <span>Support</span>
+            
           </a>
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
-            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
           </div>
 
-          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="index.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/index.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
           </div>
         </div>
       </div>
@@ -82,126 +94,83 @@
     <section class="hero">
       <div class="container">
         <span class="eyebrow">
-          <span data-lang="en">Exact Foundations · Machine-Verified · Zero RNG</span>
-          <span data-lang="cz">Přesné základy · Strojově ověřeno · 0 RNG</span>
+          <span>Exact Foundations · Machine-Verified · Zero RNG</span>
+          
         </span>
 
         <h1>
-          <span data-lang="en">Back to the exact foundations of reality. For real-world utility today.</span>
-          <span data-lang="cz">Zpět k úplným základům reality. S maximální přesností — pro reálný užitek světa.</span>
+          <span>Back to the exact foundations of reality. For real-world utility today.</span>
+          
         </h1>
 
-        <p class="lead" data-lang="en">
-          We investigate whether a simple, deterministic micro-architecture of conserved energy flows can give rise to the layered patterns seen across physics, biology, materials, and intelligence. We are still at the beginning — yet our exact integer mathematics and formal Lean 4 proofs already yield independent, zero-dependency tools useful today.
+        <p class="lead">
+          We investigate whether a simple, deterministic micro-architecture of conserved energy flows can give rise to the layered patterns seen across physics, biology, materials, and intelligence. We are still at the beginning — yet our exact integer mathematics and formal Lean 4 proofs already yield independent, zero-dependency tools you can verify on your own laptop today.
         </p>
-        <p class="lead" data-lang="cz">
-          Hledáme jednoduchou, deterministickou mikro-architekturu zachovaných toků energie, ze které samovolně vyrůstají složité vzorce přírody, života i inteligence. Jsme stále na začátku — ale už dnes převádíme naši přesnou celočíselnou matematiku a formální důkazy v Lean 4 do samostatných nástrojů, které pomáhají v biologii, materiálech, energetice, bezpečnosti i ověřování softwaru.
-        </p>
-
-        <div class="callout">
-          <p data-lang="en">
-            <strong>Built by One Independent Individual + AI Agents (Passive Support First):</strong> Applying the same thermodynamic principles (<code>ρ &lt; 0.35</code>, open excess export) to ourselves, we deliberately refuse to create products, services, or contracts that force reactive obligations and raise cognitive load. At least to begin with, we sustain OrientedCells primarily through <strong>passive voluntary donations and sponsorships</strong> — keeping our open proofs and tools calm, exact, and independent. <a href="support.html#cognitive-load">Read our low-cognitive-load support model →</a>
-          </p>
-          <p data-lang="cz">
-            <strong>Jeden nezávislý člověk + tým AI agentů (primárně pasivní podpora):</strong> Stejné termodynamické principy (<code>ρ &lt; 0,35</code>, ochrana před zahlcením) uplatňujeme i na vlastní projekt — vědomě odmítáme produkty, služby či závazky nutící k reaktivním akcím a zvyšující kognitivní zátěž. Alespoň pro začátek proto volíme udržitelnost <strong>primárně přes pasivní dobrovolné dary a sponzorství</strong>, aby výzkum i nástroje zůstaly klidné a přesné. <a href="support.html#cognitive-load">Přečíst náš model podpory s nízkou kognitivní zátěží →</a>
-          </p>
-        </div>
 
         <div class="actions">
-          <a class="btn btn-primary" href="tools.html">
-            <span data-lang="en">Explore Tools</span>
-            <span data-lang="cz">Prozkoumat nástroje</span>
+          <a class="btn btn-primary" href="demos.html">
+            <span>Explore <span data-metric="demos_count">5</span> Live Demos</span>
+            
           </a>
-          <a class="btn btn-secondary" href="demos.html">
-            <span data-lang="en"><span data-metric="demos_count">5</span> Live Demos &amp; Lean Cert</span>
-            <span data-lang="cz"><span data-metric="demos_count">5</span> reálných ukázek &amp; Lean cert</span>
-          </a>
-          <a class="btn btn-secondary" href="support.html" data-link-slot="github_org" data-live-only>
-            <span data-lang="en">GitHub Repositories ↗</span>
-            <span data-lang="cz">Repozitáře na GitHubu ↗</span>
-          </a>
-          <a class="btn btn-secondary" href="principles.html">
-            <span data-lang="en"><span data-metric="principles_count">8</span> Stability Principles</span>
-            <span data-lang="cz"><span data-metric="principles_count">8</span> principů stability</span>
-          </a>
-          <a class="btn btn-secondary" href="#rulebook">
-            <span data-lang="en">Read the Rulebook</span>
-            <span data-lang="cz">Přečíst Rulebook</span>
-          </a>
-          <a class="btn btn-secondary" href="support.html">
-            <span data-lang="en">Support Research</span>
-            <span data-lang="cz">Podpořit výzkum</span>
+          <a class="btn btn-secondary" href="https://github.com/oriented-cells" data-link-slot="github_org" target="_blank" rel="noopener noreferrer">
+            <span>GitHub (MIT Code) ↗</span>
+            
           </a>
         </div>
 
         <div class="metrics-strip" aria-label="Verified project metrics">
           <div class="metric-card">
-            <span class="metric-value">
-              <span data-lang="en" data-metric="theorems_total_en">3,437</span>
-              <span data-lang="cz" data-metric="theorems_total_cz">3 437</span>
+            <span class="metric-value" data-metric="theorems_m3_libs">405</span>
+            <span class="metric-label">
+              <strong>Publicly verifiable open Lean 4 theorems (MIT)</strong> across <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib libraries (<strong data-metric="modules_m3_libs">17</strong> modules, <strong data-metric="sorry_count">0</strong> sorry, <strong data-metric="m3_tamper_rejected">52</strong>/<strong data-metric="m3_tamper_rejected">52</strong> forged proofs rejected) — plus <strong data-metric="theorems_research_en">3,092</strong> machine-verified theorems in our internal research core (<strong data-metric="theorems_total_en">3,497</strong> total across <strong data-metric="modules_total">109</strong> modules, released gradually as mature).
             </span>
-            <span class="metric-label" data-lang="en">
-              Public <code>PURE</code> Lean 4 theorems across <strong data-metric="modules_total">107</strong> modules (<strong data-metric="theorems_m3_libs">405</strong> publicly verifiable today in <strong data-metric="lean_m3_packages">5</strong> standalone libraries + <strong data-metric="theorems_research_en">3,032</strong> internal research; <strong data-metric="sorry_count">0</strong> sorry).
-            </span>
-            <span class="metric-label" data-lang="cz">
-              Veřejných <code>PURE</code> vět v Lean 4 napříč <strong data-metric="modules_total">107</strong> moduly (<strong data-metric="theorems_m3_libs">405</strong> veřejně ověřitelných už dnes v <strong data-metric="lean_m3_packages">5</strong> samostatných knihovnách + <strong data-metric="theorems_research_cz">3 032</strong> interních výzkumných; <strong data-metric="sorry_count">0</strong> sorry).
-            </span>
+            
           </div>
 
           <div class="metric-card">
             <span class="metric-value" data-metric="rng_count">0</span>
-            <span class="metric-label" data-lang="en">
-              Random number generators or probabilistic patches in the core research engine.
+            <span class="metric-label">
+              Random number generators or probabilistic crutches in the core research engine.
             </span>
-            <span class="metric-label" data-lang="cz">
-              Náhodných generátorů a statistických berliček v jádru výzkumu.
-            </span>
+            
           </div>
 
           <div class="metric-card">
-            <span class="metric-value">
-              <span data-metric="python_a3_packages">9</span> + <span data-metric="lean_m3_packages">5</span>
+            <span class="metric-value" data-metric="live_github_repos">9</span>
+            <span class="metric-label">
+              <strong>Live open-source MIT repositories on GitHub</strong> (<strong data-metric="lean_m3_packages">5</strong> standalone Lean 4 libraries + <strong data-metric="live_mit_python_repos">4</strong> zero-dependency Python tools) — plus 1 additional Python tool in pre-release, 4 advanced research packages, <strong data-metric="demos_count">5</strong> live web demos with SHA-256 hashes, and <strong data-metric="papers_count">4</strong> open working papers.
             </span>
-            <span class="metric-label" data-lang="en">
-              Standalone zero-dependency Python tools (<code>A3</code>) + zero-Mathlib Lean 4 libraries (<code>M3</code>) — <strong data-metric="mit_export_ready_packages">10</strong> MIT export-ready (9 live on GitHub) + <strong data-metric="demos_count">5</strong> real HTML5/SVG demos.
-            </span>
-            <span class="metric-label" data-lang="cz">
-              Samostatných Python nástrojů bez závislostí (<code>A3</code>) + zero-Mathlib Lean 4 knihoven (<code>M3</code>) — <strong data-metric="mit_export_ready_packages">10</strong> MIT export-ready (9 živě na GitHubu) + <strong data-metric="demos_count">5</strong> reálných HTML5/SVG ukázek.
-            </span>
+            
           </div>
 
           <div class="metric-card">
             <span class="metric-value">100%</span>
-            <span class="metric-label" data-lang="en">
-              Transparent separation of proven theorems, empirical tests, working hypotheses, and falsified limits.
+            <span class="metric-label">
+              Transparent separation of machine-verified proofs, public-data benchmarks, working hypotheses, and honest limits.
             </span>
-            <span class="metric-label" data-lang="cz">
-              Otevřeně oddělené dokázané věty, ověřené testy, pracovní domněnky i vyvrácené hranice.
-            </span>
+            
           </div>
         </div>
 
         <div class="progress-spotlight" id="progress-spotlight">
           <div class="progress-spotlight-copy">
             <div class="badge-row">
-              <span class="badge badge-proven" data-lang="en">ACTIVE PROGRESS · UPDATED <span data-metric="sync_date">2027-01-01</span></span>
-              <span class="badge badge-proven" data-lang="cz">ŽIVÝ POSTUP · AKTUALIZOVÁNO <span data-metric="sync_date">2027-01-01</span></span>
+              <span class="badge badge-proven">ACTIVE PROGRESS · UPDATED <span data-metric="sync_date">2027-01-01</span></span>
+              
             </div>
-            <p data-lang="en">
-              <strong>Breakthroughs, Progress &amp; Verified Findings:</strong> Follow our compact recent milestones, lossless history archive, 7 verified public-data findings, and 6 active tracks — from <strong data-metric="lean_m3_packages">5</strong> open MIT Lean 4 libraries and <strong data-metric="demos_count">5</strong> <code>SHA-256</code> demos to <strong data-metric="theorems_total_en">3,437</strong> verified theorems across <strong data-metric="modules_total">107</strong> modules and completed Phase 1 hardware-aware efficiency research.
+            <p>
+              <strong>Breakthroughs, Open Papers &amp; Verified Findings:</strong> Follow our compact milestones, lossless archive, <strong data-metric="papers_count">4</strong> open working papers (<code>CC-BY-4.0</code>), and 7 verified public-data findings — backed by <strong data-metric="theorems_m3_libs">405</strong> openly verifiable MIT theorems (+ <strong data-metric="theorems_research_en">3,092</strong> internal = <strong data-metric="theorems_total_en">3,497</strong> across <strong data-metric="modules_total">109</strong> modules).
             </p>
-            <p data-lang="cz">
-              <strong>Průlomy, postup a ověřené nálezy:</strong> Sledujte naše kompaktní nejnovější milníky, skládací archiv vývoje, 7 ověřených nálezů a 6 aktivních pilířů — od <strong data-metric="lean_m3_packages">5</strong> otevřených MIT knihoven Lean 4 a <strong data-metric="demos_count">5</strong> <code>SHA-256</code> ukázek až po <strong data-metric="theorems_total_cz">3 437</strong> ověřených vět ve <strong data-metric="modules_total">107</strong> modulech a dokončenou Fázi 1 výzkumu hardwarové efektivity.
-            </p>
+            
           </div>
           <div class="progress-spotlight-action">
             <a class="btn btn-secondary" href="progress.html">
-              <span data-lang="en">View Breakthroughs &amp; Progress →</span>
-              <span data-lang="cz">Zobrazit průlomy a postup →</span>
+              <span>Breakthroughs &amp; Archive →</span>
+              
             </a>
             <a class="btn btn-secondary" href="progress.html#verified-findings">
-              <span data-lang="en">7 Verified Findings →</span>
-              <span data-lang="cz">7 ověřených nálezů →</span>
+              <span>7 Verified Findings →</span>
+              
             </a>
           </div>
         </div>
@@ -212,55 +181,51 @@
       <div class="container">
         <div class="section-head">
           <div class="badge-row">
-            <span class="badge badge-proven" data-lang="en">TAILORED CURRICULUM · PRINCIPLE 8 IN PRACTICE</span>
-            <span class="badge badge-proven" data-lang="cz">KURIKULUM NA MÍRU · PRINCIP 8 V PRAXI</span>
+            <span class="badge badge-proven">TAILORED ENTRY ROUTES</span>
+            
           </div>
           <h2>
-            <span data-lang="en">Choose Your Entry Path</span>
-            <span data-lang="cz">Vyberte svou vstupní cestu</span>
+            <span>Choose Your Entry Path</span>
+            
           </h2>
-          <p data-lang="en">
-            Different readers arrive with different goals and vocabularies. Pick the route matched to your attractor — zero unnecessary jargon, zero forced detours.
+          <p>
+            Different readers arrive with different goals and backgrounds. Pick the route matched to your focus — zero unnecessary jargon, zero forced detours.
           </p>
-          <p data-lang="cz">
-            Každý čtenář přichází s jiným cílem a zázemím. Zvolte cestu sladěnou s vaším atraktorem — bez zbytečného žargonu a bez nucených oklik.
-          </p>
+          
         </div>
 
         <div class="grid-3">
           <article class="card path-card">
             <div>
               <div class="badge-row">
-                <span class="badge" data-lang="en">PATH 1 · CURIOUS EXPLORER</span>
-                <span class="badge" data-lang="cz">CESTA 1 · ŠIROKÁ VEŘEJNOST</span>
+                <span class="badge">PATH 1 · CURIOUS EXPLORER</span>
+                
               </div>
               <h3>
-                <span data-lang="en">Big-Picture Foundations</span>
-                <span data-lang="cz">Velké souvislosti bez žargonu</span>
+                <span>Big-Picture Foundations</span>
+                
               </h3>
-              <p class="path-attractor" data-lang="en">
-                <strong>Attractor:</strong> Clear intuition connecting physics, biology, stability, and communication — no prerequisite formal math required.
+              <p class="path-attractor">
+                <strong>Your goal:</strong> Clear intuition connecting physics, biology, stability, and communication — no prerequisite formal mathematics required.
               </p>
-              <p class="path-attractor" data-lang="cz">
-                <strong>Atraktor:</strong> Srozumitelný přehled spojující fyziku, biologii, stabilitu i lidskou komunikaci — bez technického žargonu.
-              </p>
+              
             </div>
             <div class="path-links">
               <a class="path-chip" href="#mission">
-                <span data-lang="en">1. Mission &amp; Rulebook</span>
-                <span data-lang="cz">1. Mise &amp; Rulebook</span>
+                <span>Mission &amp; Rulebook</span>
+                
               </a>
               <a class="path-chip" href="principles.html">
-                <span data-lang="en">2. Principles 1–8</span>
-                <span data-lang="cz">2. Principy 1–8</span>
+                <span>8 Stability Principles</span>
+                
               </a>
-              <a class="path-chip" href="principles.html#principle-8">
-                <span data-lang="en">3. Communication</span>
-                <span data-lang="cz">3. Komunikace</span>
+              <a class="path-chip" href="progress.html#verified-findings">
+                <span>7 Real-World Findings</span>
+                
               </a>
               <a class="path-chip" href="support.html">
-                <span data-lang="en">4. Support</span>
-                <span data-lang="cz">4. Podpora</span>
+                <span>About &amp; Support</span>
+                
               </a>
             </div>
           </article>
@@ -268,48 +233,30 @@
           <article class="card path-card path-card-domain">
             <div>
               <div class="badge-row">
-                <span class="badge badge-hyp" data-lang="en">PATH 2 · DOMAIN PRACTITIONER</span>
-                <span class="badge badge-hyp" data-lang="cz">CESTA 2 · OBOROVÝ ODBORNÍK</span>
+                <span class="badge badge-hyp">PATH 2 · DOMAIN PRACTITIONER</span>
+                
               </div>
               <h3>
-                <span data-lang="en">Practical Zero-Dependency Tools</span>
-                <span data-lang="cz">Okamžité praktické nástroje</span>
+                <span>Practical Zero-Dependency Tools</span>
+                
               </h3>
-              <p class="path-attractor" data-lang="en">
-                <strong>Attractor:</strong> Direct bridge to exact integer tools for biology, batteries/materials, ledgers, or Lean verification — no theory reading required.
+              <p class="path-attractor">
+                <strong>Your goal:</strong> Direct bridge to exact integer tools for biology, batteries, 3D materials, ledgers, or Lean 4 verification — no theory reading required.
               </p>
-              <p class="path-attractor" data-lang="cz">
-                <strong>Atraktor:</strong> Přímý most k bez-floatovým nástrojům pro biologii, baterie/materiály, účetní knihy nebo Lean 4 — bez nutnosti číst teorii.
-              </p>
+              
             </div>
             <div class="path-links">
               <a class="path-chip" href="demos.html">
-                <span data-lang="en">5 Live Demos</span>
-                <span data-lang="cz">5 živých ukázek</span>
+                <span>5 Live Public-Data Demos</span>
+                
               </a>
-              <a class="path-chip" href="progress.html#verified-findings">
-                <span data-lang="en">Verified Findings</span>
-                <span data-lang="cz">Ověřené nálezy</span>
-              </a>
-              <a class="path-chip" href="tools.html#k13">
-                <span data-lang="en">Biology (K-13)</span>
-                <span data-lang="cz">Biologie (K-13)</span>
-              </a>
-              <a class="path-chip" href="tools.html#k01">
-                <span data-lang="en">DNA / Materials</span>
-                <span data-lang="cz">DNA / Materiály</span>
-              </a>
-              <a class="path-chip" href="tools.html#k16">
-                <span data-lang="en">Ledgers (K-16)</span>
-                <span data-lang="cz">Finance (K-16)</span>
-              </a>
-              <a class="path-chip" href="tools.html#k04">
-                <span data-lang="en">Lean CI (K-04)</span>
-                <span data-lang="cz">Lean CI (K-04)</span>
+              <a class="path-chip" href="tools.html">
+                <span>Full Tools Catalog</span>
+                
               </a>
               <a class="path-chip" href="principles.html#five-sectors">
-                <span data-lang="en">5-Sector Map</span>
-                <span data-lang="cz">Mapa 5 odvětví</span>
+                <span>5-Sector Map</span>
+                
               </a>
             </div>
           </article>
@@ -317,44 +264,69 @@
           <article class="card path-card path-card-research">
             <div>
               <div class="badge-row">
-                <span class="badge badge-proven" data-lang="en">PATH 3 · FORMAL &amp; MATH RESEARCHER</span>
-                <span class="badge badge-proven" data-lang="cz">CESTA 3 · FORMÁLNÍ VĚDEC</span>
+                <span class="badge badge-proven">PATH 3 · FORMAL &amp; MATH RESEARCHER</span>
+                
               </div>
               <h3>
-                <span data-lang="en">Proofs, Manuscripts &amp; Falsifications</span>
-                <span data-lang="cz">Důkazy, rukopisy a hranice</span>
+                <span>Open Papers, Proofs &amp; Limits</span>
+                
               </h3>
-              <p class="path-attractor" data-lang="en">
-                <strong>Attractor:</strong> Zero <code>sorry</code>, zero Mathlib bloat, transparent theorem counts, exact ETG/EMCP bounds, and explicit negative results.
+              <p class="path-attractor">
+                <strong>Your goal:</strong> Machine-checked proofs without Mathlib bloat, downloadable LaTeX and Markdown working papers, transparent counts, and explicit negative results.
               </p>
-              <p class="path-attractor" data-lang="cz">
-                <strong>Atraktor:</strong> 0 <code>sorry</code>, 0 Mathlib, reprodukovatelné důkazy, přesné ETG/EMCP meze a poctivě přiznané vyvrácené hranice.
-              </p>
+              
             </div>
             <div class="path-links">
-              <a class="path-chip" href="progress.html">
-                <span data-lang="en">Breakthroughs &amp; Progress</span>
-                <span data-lang="cz">Průlomy &amp; postup</span>
-              </a>
-              <a class="path-chip" href="research.html#manuscripts">
-                <span data-lang="en">Manuscripts #1 &amp; #2</span>
-                <span data-lang="cz">Rukopisy #1 &amp; #2</span>
-              </a>
-              <a class="path-chip" href="research.html#mt22">
-                <span data-lang="en">MT-22/23 ETG/EMCP</span>
-                <span data-lang="cz">MT-22/23 ETG/EMCP</span>
+              <a class="path-chip" href="research.html#papers">
+                <span>4 Open Papers (CC-BY-4.0)</span>
+                
               </a>
               <a class="path-chip" href="tools.html#m3-libs">
-                <span data-lang="en"><span data-metric="lean_m3_packages">5</span>× M3 Libraries</span>
-                <span data-lang="cz"><span data-metric="lean_m3_packages">5</span>× M3 knihovny</span>
+                <span>5 Lean 4 Libraries (MIT)</span>
+                
               </a>
               <a class="path-chip" href="research.html#boundaries">
-                <span data-lang="en">Honest Boundaries</span>
-                <span data-lang="cz">Hranice &amp; falsifikace</span>
+                <span>Falsified Boundaries</span>
+                
+              </a>
+              <a class="path-chip" href="progress.html">
+                <span>Progress &amp; Archive</span>
+                
               </a>
             </div>
           </article>
         </div>
+
+        <article class="card ai-path-card" id="ai-agents">
+          <div class="ai-path-copy">
+            <div class="badge-row">
+              <span class="badge badge-proven">PATH 4 · AI AGENTS &amp; MACHINE READERS</span>
+              
+              <span class="badge">llmstxt.org · JSON · XML</span>
+            </div>
+            <h3>
+              <span>For AI Agents &amp; Machine Readers</span>
+              
+            </h3>
+            <p>
+              Clean single-language HTML endpoints, structured plain-text Markdown guides, and machine-readable JSON feeds — ingest the complete public knowledge base in one request without HTML clutter or JavaScript execution.
+            </p>
+            
+          </div>
+          <div class="path-links">
+            <a class="path-chip" href="llms.txt">
+              <span>llms.txt (Index)</span>
+              
+            </a>
+            <a class="path-chip" href="llms-full.txt">
+              <span>llms-full.txt (Full Markdown)</span>
+              
+            </a>
+            <a class="path-chip" href="data/metrics.json">metrics.json</a>
+            <a class="path-chip" href="data/papers.json">papers.json</a>
+            <a class="path-chip" href="sitemap.xml">sitemap.xml</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -362,42 +334,36 @@
       <div class="container">
         <div class="section-head">
           <h2>
-            <span data-lang="en">Mission: Better Tools Through Deeper Foundations</span>
-            <span data-lang="cz">Naše mise: Lepší svět návratem k úplným základům</span>
+            <span>Mission: Better Tools Through Deeper Foundations</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Not by stacking more layers of opaque black boxes, but by returning to exact first principles with mathematical precision.
           </p>
-          <p data-lang="cz">
-            Nikoli přidáváním dalších vrstev složitých černých skříněk, ale návratem k úplným základům fungování s maximální matematickou přesností.
-          </p>
+          
         </div>
 
         <div class="grid-2">
           <div class="card">
             <h3>
-              <span data-lang="en">Why we choose precision over brute force</span>
-              <span data-lang="cz">Proč volíme přesnost místo hrubé síly</span>
+              <span>Why we choose precision over brute force</span>
+              
             </h3>
-            <p data-lang="en">
+            <p>
               Modern software and scientific pipelines predict vast phenomena, yet often rely on opaque approximations, floating-point drift, and massive energy budgets. Whenever a mechanism is not understood deeply enough, gaps are patched with bigger models or heavier compute.
             </p>
-            <p data-lang="cz">
-              Moderní věda i technologie umějí předpovídat obrovské množství jevů, ale často za cenu černých skříněk, skrytých zaokrouhlovacích chyb a masivní spotřeby výpočetní energie. Když něčemu nerozumíme do hloubky, máme tendenci zalepit mezeru pravděpodobností nebo větším datovým centrem.
-            </p>
+            
           </div>
 
           <div class="card">
             <h3>
-              <span data-lang="en">Compact science accessible beyond mega-clusters</span>
-              <span data-lang="cz">Kompaktní věda dostupná i bez miliardových center</span>
+              <span>Compact science accessible beyond mega-clusters</span>
+              
             </h3>
-            <p data-lang="en">
+            <p>
               We take the opposite route: the smallest possible set of axioms, exact integer arithmetic, and machine-checkable Lean 4 certificates. Running on an ordinary workstation keeps evolutionary pressure toward compact, fast, reproducible tools that laboratories, engineers, and small teams can run locally.
             </p>
-            <p data-lang="cz">
-              My jdeme opačnou cestou: co nejmenší počet základních principů, přesná celočíselná aritmetika a strojově ověřitelné certifikáty v Lean 4. Výzkum na běžném počítači vytváří přirozený tlak ke kompaktnosti — výsledkem jsou lehké a spolehlivé nástroje použitelné pro každého bez nutnosti clusteru.
-            </p>
+            
           </div>
         </div>
       </div>
@@ -407,19 +373,17 @@
       <div class="container">
         <div class="section-head">
           <div class="badge-row">
-            <span class="badge badge-hyp" data-lang="en">WORKING HYPOTHESIS — NOT DOGMA</span>
-            <span class="badge badge-hyp" data-lang="cz">PRACOVNÍ HYPOTÉZA — NIKOLI DOGMA</span>
+            <span class="badge badge-hyp">WORKING HYPOTHESIS — NOT DOGMA</span>
+            
           </div>
           <h2>
-            <span data-lang="en">A Single Micro-Architecture Across Nested Scales</span>
-            <span data-lang="cz">Jednoduchá architektura napříč vnořenými vrstvami</span>
+            <span>A Single Micro-Architecture Across Nested Scales</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Our compass hypothesis asks whether nature's recurring patterns — from space and crystals to cells, organisms, and adaptive networks — emerge when a simple conserved micro-layer encapsulates itself into nested higher-order envelopes.
           </p>
-          <p data-lang="cz">
-            Naše kompasová domněnka zkoumá, zda za opakujícími se vzorci napříč fyzikou, materiály, biologií i poznáváním stojí jednoduchá zachovaná mikro-architektura, která v nerovnováze vytváří vnořené zapouzdřené obálky dědící stejné zákony i omezení.
-          </p>
+          
         </div>
 
         <div class="table-wrap">
@@ -427,58 +391,50 @@
             <thead>
               <tr>
                 <th>
-                  <span data-lang="en">Proven in our formal model &amp; deterministic code</span>
-                  <span data-lang="cz">Strojově dokázáno v modelu &amp; ověřeno deterministickým kódem</span>
+                  <span>Proven in our formal model &amp; deterministic code</span>
+                  
                 </th>
                 <th>
-                  <span data-lang="en">Honestly open — where we are still at the beginning</span>
-                  <span data-lang="cz">Poctivě otevřeno — kde jsme stále na začátku</span>
+                  <span>Honestly open — where we are still at the beginning</span>
+                  
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
-                  <span class="badge badge-proven" data-lang="en">PROVEN IN MODEL</span>
-                  <span class="badge badge-proven" data-lang="cz">DOKÁZÁNO V MODELU</span>
-                  <p data-lang="en">
+                  <span class="badge badge-proven">PROVEN IN MODEL</span>
+                  
+                  <p>
                     From 5 parameter-free axioms with zero RNG, sharp dimensional laws follow: in 2D two-phase collisions lock into reflection, in 4D+ full cubic symmetry breaks — <strong>only 3D</strong> combines full cubic symmetry with switching, zero-waste optical memory, and 3D knots/chirality.
                   </p>
-                  <p data-lang="cz">
-                    Z čistých 5 axiomů bez parametrů a bez RNG nutně plynou ostré dimenzionální zákony: v 2D se 2-fázové srážky uzavírají do odrazu, ve 4D+ se rozpadá plná symetrie — <strong>jedině 3D</strong> spojuje kubickou symetrii s přepínáním, bezodpadovou pamětí a 3D uzly/chiralitou.
-                  </p>
+                  
                 </td>
                 <td>
-                  <span class="badge badge-limit" data-lang="en">OPEN FRONTIER</span>
-                  <span class="badge badge-limit" data-lang="cz">OTEVŘENÝ VÝZKUM</span>
-                  <p data-lang="en">
+                  <span class="badge badge-limit">OPEN FRONTIER</span>
+                  
+                  <p>
                     Many nested encapsulation layers may lie between bare micro-quanta and known elementary particles or long-range fields. We treat our current formal objects honestly as first steps, never as a finished "theory of everything".
                   </p>
-                  <p data-lang="cz">
-                    Mezi nejnižší vrstvou holých kvant a reálnými částicemi či dalekodosahovými poli známé fyziky může ležet mnoho vnořených vrstev. Dnešní formální objekty bereme poctivě jako první schodky, nikoli hotovou fyziku vesmíru.
-                  </p>
+                  
                 </td>
               </tr>
               <tr>
                 <td>
-                  <span class="badge badge-proven" data-lang="en">PROVEN &amp; VERIFIED</span>
-                  <span class="badge badge-proven" data-lang="cz">DOKÁZÁNO &amp; OVĚŘENO</span>
-                  <p data-lang="en">
+                  <span class="badge badge-proven">PROVEN &amp; VERIFIED</span>
+                  
+                  <p>
                     The same micro-rule produces hidden zero-flux identity swaps, 3D Hopf links, Borromean rings, a right-handed trefoil, reversible optical memory, and open-boundary adaptive structures that separate self-action from external disturbance.
                   </p>
-                  <p data-lang="cz">
-                    Z téhož mikro-pravidla vyrůstají skryté výměny identit při nulovém makroskopickém toku, 3D Hopfovy linky, Borromejské kruhy, pravotočivý trojlístek, bezodpadová optická paměť i adaptivní struktury s otevřenou hranicí rozlišující vlastní zásah od cizího rušení.
-                  </p>
+                  
                 </td>
                 <td>
-                  <span class="badge badge-limit" data-lang="en">OPEN FRONTIER</span>
-                  <span class="badge badge-limit" data-lang="cz">OTEVŘENÝ VÝZKUM</span>
-                  <p data-lang="en">
+                  <span class="badge badge-limit">OPEN FRONTIER</span>
+                  
+                  <p>
                     Spontaneous emergence of complex self-sustaining envelopes from completely unstructured initial states — and full bridges to gravity or quantum correlations — remain open research problems with zero artificial patches.
                   </p>
-                  <p data-lang="cz">
-                    Spontánní vznik komplexních životaschopných obálek z úplného dna bez ručního sestavení a plné přemostění k dálkové gravitaci či kvantovým korelacím zůstávají otevřeným úkolem, kde nelepíme umělé záplaty.
-                  </p>
+                  
                 </td>
               </tr>
             </tbody>
@@ -486,12 +442,10 @@
         </div>
 
         <div class="callout">
-          <p data-lang="en">
+          <p>
             <strong>General Principles of Stable Systems:</strong> Our research uncovered <span data-metric="principles_count">8</span> cross-domain thermodynamic principles — including <em>Motivation–Will–Intelligence</em> with a self-vs.-world comparator, the boundary between static and adaptive stability, open-boundary memory hygiene, constructive utility + retrosynthesis, mechanically coupled anti-drift layers, the selective sensory feedback membrane, and the thermodynamics of communication. <a href="principles.html">Explore all 8 principles &amp; the 5-sector map →</a>
           </p>
-          <p data-lang="cz">
-            <strong>Obecné principy stabilních systémů:</strong> Výzkum nás dovedl k <span data-metric="principles_count">8</span> mezioborovým termodynamickým principům — včetně trojice <em>Motivace–Vůle–Inteligence</em> s komparátorem sebe vs. světa, hranice statické a adaptivní stability, hygieny otevřené paměti, konstruktivního užitku + retrosyntézy, strojově provázaných vrstev bez driftu, selektivní membrány vstupů a termodynamiky komunikace. <a href="principles.html">Projít všech 8 principů a mapu 5 odvětví →</a>
-          </p>
+          
         </div>
       </div>
     </section>
@@ -500,126 +454,124 @@
       <div class="container">
         <div class="section-head">
           <h2>
-            <span data-lang="en">The Rulebook: 11 Non-Negotiable Standards</span>
-            <span data-lang="cz">Náš Rulebook: 11 pravidel, ze kterých neslevujeme</span>
+            <span>The Rulebook: 11 Non-Negotiable Standards</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Enthusiasm must never outrun verification. Every proof, simulation, tool, and public page obeys these eleven rules.
           </p>
-          <p data-lang="cz">
-            Aby nadšení nikdy nepřevážilo nad pravdou, řídí se každý důkaz, simulace, nástroj i veřejná stránka těmito jedenácti pravidly.
-          </p>
+          
         </div>
 
         <ol class="rule-list">
           <li class="rule-item">
             <span class="rule-num">#1 · DETERMINISM</span>
             <h3>
-              <span data-lang="en">Zero probabilistic crutches</span>
-              <span data-lang="cz">Žádné statistické berličky ani černé skříňky</span>
+              <span>Zero probabilistic crutches</span>
+              
             </h3>
-            <p data-lang="en">Probability and "noise" never paper over an unknown mechanism. Apparent noise signals unresolved deterministic structure inside the system or across its boundary.</p>
-            <p data-lang="cz">Pravděpodobnost a „šum“ u nás nezakrývají chybějící pochopení mechanismu. Zdánlivý šum chápeme jako dosud nezpracovanou deterministickou strukturu.</p>
+            <p>Probability and "noise" never paper over an unknown mechanism. Apparent noise signals unresolved deterministic structure inside the system or across its boundary.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#2 · MACHINE CHECK</span>
             <h3>
-              <span data-lang="en">Machine verification over "trust us"</span>
-              <span data-lang="cz">Strojová ověřitelnost místo „věřte nám“</span>
+              <span>Machine verification over "trust us"</span>
+              
             </h3>
-            <p data-lang="en">Core mathematical laws are checked by the Lean 4 kernel (<span data-metric="sorry_count">0</span> sorry, 0 custom axioms, 0 native bypasses) and exact integer arithmetic reproducible anywhere in seconds.</p>
-            <p data-lang="cz">Klíčové zákony prověřuje jádro Lean 4 (<span data-metric="sorry_count">0</span> sorry, 0 nestandardních axiomů, 0 obcházení) a bez-floatová aritmetika, kterou si kdokoli znovu ověří během sekund.</p>
+            <p>Core mathematical laws are checked by the Lean 4 kernel (<span data-metric="sorry_count">0</span> sorry, 0 custom axioms, 0 native bypasses) and exact integer arithmetic reproducible anywhere in seconds.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#3 · HUMILITY</span>
             <h3>
-              <span data-lang="en">Scale humility &amp; explicit certainty</span>
-              <span data-lang="cz">Měřítková pokora a poctivé značení jistoty</span>
+              <span>Scale humility &amp; explicit certainty</span>
+              
             </h3>
-            <p data-lang="en">Every claim carries an explicit epistemic label: Proven in Lean, Verified in Code, Working Hypothesis, or Falsified. Dead ends are published as boundary maps, never hidden.</p>
-            <p data-lang="cz">Každé tvrzení nese jasný štítek: Dokázáno strojem, Ověřeno kódem, Pracovní domněnka nebo Vyvráceno. Slepé uličky zveřejňujeme jako cennou mapu hranic.</p>
+            <p>Every claim carries an explicit epistemic label: Proven in Lean, Verified in Code, Working Hypothesis, or Falsified. Dead ends are published as boundary maps, never hidden.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#4 · FIRST PRINCIPLES</span>
             <h3>
-              <span data-lang="en">Audit hidden premises, learn from failure</span>
-              <span data-lang="cz">Cizí „to nejde“ pod lupou, chyba jako signál</span>
+              <span>Audit hidden premises, learn from failure</span>
+              
             </h3>
-            <p data-lang="en">When literature declares something impossible, we inspect its hidden assumptions first. When our own experiment jams or fails, we test whether we hit a conservation law or phase boundary.</p>
-            <p data-lang="cz">Když literatura tvrdí „to nejde“, rozebíráme skryté předpoklady. Když náš vlastní pokus zamrzne, ptáme se optikou fyziky na zákon zachování či fázovou hranici.</p>
+            <p>When literature declares something impossible, we inspect its hidden assumptions first. When our own experiment jams or fails, we test whether we hit a conservation law or phase boundary.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#5 · RETROSYNTHESIS</span>
             <h3>
-              <span data-lang="en">Constructive value today &amp; step back to origin</span>
-              <span data-lang="cz">Konstruktivní užitek už dnes &amp; krok zpět k původu</span>
+              <span>Constructive value today &amp; step back to origin</span>
+              
             </h3>
-            <p data-lang="en">A working structure obeying the core axioms is never discarded merely because its spontaneous origin is still unknown; retrosynthesis steps backward toward simpler precursors.</p>
-            <p data-lang="cz">Funkční konstrukci pod základními zákony nezahazujeme jen proto, že zatím neznáme její spontánní vznik — pomáhá už dnes a retrosyntézou od ní hledáme jednodušší prekurzory.</p>
+            <p>A working structure obeying the core axioms is never discarded merely because its spontaneous origin is still unknown; retrosynthesis steps backward toward simpler precursors.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#6 · CURRENT SOTA</span>
             <h3>
-              <span data-lang="en">Live verification against current state of the art</span>
-              <span data-lang="cz">Znalostní pokora a živé srovnání se špičkou</span>
+              <span>Live verification against current state of the art</span>
+              
             </h3>
-            <p data-lang="en">We never claim novelty or superiority from stale memory. External benchmarks, library gaps, and ecosystem facts are checked against current primary sources with explicit verification dates.</p>
-            <p data-lang="cz">Nikdy netvrdíme, že něco je „nové“ či „lepší“, bez čerstvého ověření proti primárním zdrojům a aktuální literatuře s uvedeným datem ověření.</p>
+            <p>We never claim novelty or superiority from stale memory. External benchmarks, library gaps, and ecosystem facts are checked against current primary sources with explicit verification dates.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#7 · GROUND TRUTH</span>
             <h3>
-              <span data-lang="en">Mandatory validation on human-confirmed data</span>
-              <span data-lang="cz">Povinný test proti lidmi potvrzeným datům</span>
+              <span>Mandatory validation on human-confirmed data</span>
+              
             </h3>
-            <p data-lang="en">Practical predictions do not stay in a drawer. Against public experimental ground-truth datasets we directly measure recall, honest FP/FN errors, and net added value over existing baselines.</p>
-            <p data-lang="cz">Praktické predikce nezůstávají jen na papíře. Nad veřejnými empirickými databázemi měříme záchyt, poctivé chyby (FP/FN) a přínos navíc oproti stávajícím metodám.</p>
+            <p>Practical predictions do not stay in a drawer. Against public experimental ground-truth datasets we directly measure recall, honest FP/FN errors, and net added value over existing baselines.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#8 · MEMORY HYGIENE</span>
             <h3>
-              <span data-lang="en">Compactness &amp; lossless archival hygiene</span>
-              <span data-lang="cz">Kompaktnost &amp; termodynamická hygiena paměti</span>
+              <span>Compactness &amp; lossless archival hygiene</span>
+              
             </h3>
-            <p data-lang="en">Working without clusters drives lean designs. Likewise, live project docs stay compact below overload thresholds while closed history moves into 100% lossless archives.</p>
-            <p data-lang="cz">Práce na běžném PC tlačí k úsporným návrhům. Živé dokumenty držíme komprimované pod prahem zahlcení a uzavřenou historii 100 % bezeztrátově archivujeme.</p>
+            <p>Working without clusters drives lean designs. Likewise, live project docs stay compact below overload thresholds while closed history moves into 100% lossless archives.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#9 · ANTI-DRIFT COUPLING</span>
             <h3>
-              <span data-lang="en">Efficient &amp; comprehensible — mechanically coupled</span>
-              <span data-lang="cz">Efektivní i srozumitelné — strojově provázané vrstvy</span>
+              <span>Efficient &amp; comprehensible — mechanically coupled</span>
+              
             </h3>
-            <p data-lang="en">We reject scattered AI outputs. Where machine efficiency and human readability pull apart, we separate both layers and bind them with automated anti-drift checks — just like this site's <code>metrics.json</code> gate.</p>
-            <p data-lang="cz">Odmítáme rozsypané AI výstupy. Kde strojová efektivita koliduje s čitelností, obě vrstvy oddělíme a strojově je provážeme proti tichému rozchodu — přesně jako <code>metrics.json</code> brána tohoto webu.</p>
+            <p>We reject scattered AI outputs. Where machine efficiency and human readability pull apart, we separate both layers and bind them with automated anti-drift checks — just like this site's <code>metrics.json</code> gate.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#10 · LOW COGNITIVE LOAD</span>
             <h3>
-              <span data-lang="en">Low cognitive load, selective membrane &amp; passive support</span>
-              <span data-lang="cz">Nízká kognitivní zátěž, selektivní membrána &amp; pasivní podpora</span>
+              <span>Low cognitive load, selective membrane &amp; passive support</span>
+              
             </h3>
-            <p data-lang="en">We apply our own overload law (<code>ρ &lt; 0.35</code>) to ourselves: one independent individual + AI agents, zero reactive products or SLAs, sustained primarily via passive voluntary donations/sponsorships with 3-layer filtered feedback.</p>
-            <p data-lang="cz">Vlastní práh zahlcení (<code>ρ &lt; 0,35</code>) uplatňujeme i na sebe: jeden nezávislý člověk + AI agenti, žádné reaktivní produkty ani SLA, udržitelnost primárně přes pasivní dobrovolné dary/sponzorství a 3-vrstvou filtraci zpětné vazby.</p>
+            <p>We apply our own overload threshold (roughly one third of capacity) to ourselves: one independent researcher assisted by AI agents, zero reactive products or SLAs, sustained primarily via passive voluntary support and filtered asynchronous feedback.</p>
+            
           </li>
 
           <li class="rule-item">
             <span class="rule-num">#11 · TAILORED COMMUNICATION</span>
             <h3>
-              <span data-lang="en">Respect specialization — zero manipulation</span>
-              <span data-lang="cz">Komunikace na míru, respekt ke specializaci &amp; žádná manipulace</span>
+              <span>Respect specialization — zero manipulation</span>
+              
             </h3>
-            <p data-lang="en">We lower comprehension barriers by stepping down to shared ground, pacing below overload, and framing around the listener's attractor — strictly for mutual understanding, never manipulation.</p>
-            <p data-lang="cz">Bariéry snižujeme sestupem na společné dno, dávkováním pod prahem zahlcení a respektem ke specializaci druhé strany — výhradně pro vzájemné porozumění, nikdy k manipulaci.</p>
+            <p>We lower comprehension barriers by stepping down to shared ground, pacing below overload, and framing around the reader's focus and background — strictly for mutual understanding, never manipulation.</p>
+            
           </li>
         </ol>
       </div>
@@ -629,96 +581,148 @@
       <div class="container">
         <div class="section-head">
           <h2>
-            <span data-lang="en">Utility for the World Today — Independent of Final Theory Proof</span>
-            <span data-lang="cz">Užitek pro svět už dnes — i bez 100 % potvrzení naší teorie</span>
+            <span>Utility for the World Today — Independent of Final Theory Proof</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Even if our physical hypothesis changes completely tomorrow, the exact integer algorithms and formally verified software produced along the way stand on independent mathematical ground.
           </p>
-          <p data-lang="cz">
-            I kdyby se naše fyzikální hypotéza jednou musela přepsat, přesné celočíselné algoritmy a formálně ověřené nástroje stojí na samostatné, nezávisle ověřitelné matematice.
-          </p>
+          
         </div>
 
         <div class="grid-2">
           <div class="card">
             <h3>
-              <span data-lang="en">1. Biomedicine &amp; Systems Biology</span>
-              <span data-lang="cz">1. Biomedicína &amp; systémová biologie</span>
+              <span>1. Biomedicine &amp; Systems Biology</span>
+              
             </h3>
             <ul>
-              <li data-lang="en"><strong>RAF-CRNT-Audit <code>v<span data-metric="k13_version">1.6.1</span></code>:</strong> Zero-float metabolic auditor across <span data-metric="bigg_models">108</span> BiGG models (<span data-metric="bigg_fba_blind_pools_en">45,081</span> FBA-blind 2-KO pools; human Recon3D in &lt;0.5 s) plus <code>44</code> enzymatic gene pairs on <code>Human-GEM v2.2.0</code>, <code>[F11]</code> paralog-AND filter &amp; <code>SynLethDB 3.0</code> validation.</li>
-              <li data-lang="cz"><strong>RAF-CRNT-Audit <code>v<span data-metric="k13_version">1.6.1</span></code>:</strong> Bez-floatový auditor nad <span data-metric="bigg_models">108</span> BiGG modely (<span data-metric="bigg_fba_blind_pools_cz">45 081</span> FBA-slepých 2-KO bazénů; lidský Recon3D pod 0,5 s) + <code>44</code> enzymatických genových párů na <code>Human-GEM v2.2.0</code>, filtr <code>[F11]</code> a validace nad <code>SynLethDB 3.0</code>.</li>
-              <li data-lang="en"><strong>ExactLink-Z:</strong> 100% integer (ℤ) linking and chirality certification for DNA &amp; knotted proteins with one-click &lt;1 s Lean 4 proof export.</li>
-              <li data-lang="cz"><strong>ExactLink-Z:</strong> 100 % celočíselná (ℤ) certifikace svázání a chirality DNA a uzlových proteinů s jednoklikovým &lt;1 s Lean 4 důkazem.</li>
+              <li><strong>RAF-CRNT-Audit <code>v<span data-metric="k13_version">1.6.1</span></code>:</strong> Exact integer and rational metabolic auditor across <span data-metric="bigg_models">108</span> BiGG models (<span data-metric="bigg_fba_blind_pools_en">45,081</span> FBA-blind double-knockout pools; human Recon3D in &lt;0.5 s) plus <code>44</code> enzymatic gene pairs on <code>Human-GEM v2.2.0</code>, monomeric enzyme curation filters, and <code>SynLethDB 3.0</code> verification.</li>
+              
+              <li><strong>ExactLink-Z:</strong> 100% integer (ℤ) linking and chirality certification for DNA &amp; knotted proteins with one-click &lt;1 s Lean 4 proof export.</li>
+              
             </ul>
           </div>
 
           <div class="card">
             <h3>
-              <span data-lang="en">2. Materials, Clean Energy &amp; NDT</span>
-              <span data-lang="cz">2. Materiály, čistá energie &amp; NDT</span>
+              <span>2. Materials, Clean Energy &amp; Diagnostics</span>
+              
             </h3>
             <ul>
-              <li data-lang="en"><strong>IonicLoop-XRay <code>v<span data-metric="k02_version">1.1.1</span></code>:</strong> Separates unproductive closed ionic loops and hidden swaps from true transport rivers in solid-state battery trajectories (VASP AIMD; 84.8× faster exact <code>Lk</code>).</li>
-              <li data-lang="cz"><strong>IonicLoop-XRay <code>v<span data-metric="k02_version">1.1.1</span></code>:</strong> Odděluje neproduktivní uzavřené iontové smyčky a skryté výměny od skutečných transportních řek v trajektoriích pevných elektrolytů (VASP AIMD; 84,8× rychlejší přesné <code>Lk</code>).</li>
-              <li data-lang="en"><strong>SLM-BitSlice3D &amp; FermatRegge-NDT:</strong> 3D micro-CT pore analysis without NVIDIA CUDA, and parameter-free 3D ultrasonic void auditing.</li>
-              <li data-lang="cz"><strong>SLM-BitSlice3D &amp; FermatRegge-NDT:</strong> 3D micro-CT analýza pórů bez NVIDIA CUDA a bezparametrový 3D geometrický audit ultrazvukových dutin.</li>
+              <li><strong>IonicLoop-XRay <code>v<span data-metric="k02_version">1.1.1</span></code>:</strong> Separates unproductive closed ionic loops and hidden swaps from true transport rivers in solid-state battery trajectories (VASP AIMD; 84.8× faster exact linking).</li>
+              
+              <li><strong>SLM-BitSlice3D &amp; FermatRegge-NDT:</strong> 3D micro-CT pore analysis without NVIDIA CUDA, and parameter-free 3D ultrasonic void auditing.</li>
+              
             </ul>
           </div>
 
           <div class="card">
             <h3>
-              <span data-lang="en">3. Verification, Security &amp; Finance</span>
-              <span data-lang="cz">3. Formální verifikace, bezpečnost &amp; finance</span>
+              <span>3. Verification, Security &amp; Finance</span>
+              
             </h3>
             <ul>
-              <li data-lang="en"><strong>LeanKernel-FastTrack + <span data-metric="lean_m3_packages">5</span> Zero-Mathlib Libraries:</strong> Eliminates Lean 4 exponential traps &amp; OOM while shipping fast <code>PURE</code> certificates (<span data-metric="theorems_m3_libs">405</span> public theorems, <span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span> forged checks rejected, &lt;2.5 s, &lt;300 MB RAM).</li>
-              <li data-lang="cz"><strong>LeanKernel-FastTrack + <span data-metric="lean_m3_packages">5</span> Zero-Mathlib knihoven:</strong> Odstraňuje exponenciální pasti a OOM v Lean 4 a dodává rychlé <code>PURE</code> certifikáty (<span data-metric="theorems_m3_libs">405</span> veřejných vět, <span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span> zamítnutých padělků, &lt;2,5 s, &lt;300 MB RAM).</li>
-              <li data-lang="en"><strong>HiddenState-Witness &amp; CycleLedger-Cert <code>v<span data-metric="k16_version">1.1.0</span></code>:</strong> Deterministic black-box isolation auditing and exact integer wash-flow detection with downloadable &lt;0.72 s Lean 4 <code>PURE []</code> proof certificates.</li>
-              <li data-lang="cz"><strong>HiddenState-Witness &amp; CycleLedger-Cert <code>v<span data-metric="k16_version">1.1.0</span></code>:</strong> Deterministický black-box audit skrytého stavu a celočíselná detekce kruhových toků se stažitelným &lt;0,72 s Lean 4 <code>PURE []</code> certifikátem.</li>
+              <li><strong>LeanKernel-FastTrack + <span data-metric="lean_m3_packages">5</span> Zero-Mathlib Libraries:</strong> Eliminates Lean 4 exponential traps &amp; OOM while shipping fast certificates (<span data-metric="theorems_m3_libs">405</span> publicly verifiable MIT theorems, <span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span> forged checks rejected, &lt;2 s, &lt;450 MB RAM).</li>
+              
+              <li><strong>HiddenState-Witness &amp; CycleLedger-Cert <code>v<span data-metric="k16_version">1.1.0</span></code>:</strong> Deterministic black-box isolation auditing and exact integer wash-flow detection with downloadable &lt;0.72 s Lean 4 proof certificates.</li>
+              
             </ul>
           </div>
 
           <div class="card">
             <div class="badge-row">
-              <span class="badge badge-ip" data-lang="en">PROTECTED RESEARCH IP · BENCHMARKS ONLY</span>
-              <span class="badge badge-ip" data-lang="cz">CHRÁNĚNÉ VÝZKUMNÉ IP · POUZE BENCHMARKY</span>
+              <span class="badge badge-ip">PROTECTED RESEARCH IP · BENCHMARKS ONLY</span>
+              
             </div>
             <h3>
-              <span data-lang="en">4. Early Frontier: Ultra-Low-Power Neuro-Signal Processing</span>
-              <span data-lang="cz">4. Raný výzkum: ultra-úsporné neuro-signální zpracování</span>
+              <span>4. Early Frontier: Ultra-Low-Power Neuro-Signal Processing</span>
+              
             </h3>
-            <p data-lang="en">
-              Our discrete, multiplier-free spiking architecture (zero floats, zero multiplications) achieves directly measured latencies of <strong data-metric="spike_latency_x86_en">49.1–58.9 µs</strong> on x86_64 and <strong data-metric="spike_latency_arm_en">29.8 µs</strong> on ARMv9.2 across <strong data-metric="spike_channels_en">1,024</strong> channels, outperforming classical integer adaptive filters on public sEMG data (PhysioNet GRABMyo) — a long-term direction toward low-power assistive interfaces.
+            <p>
+              Our discrete, multiplier-free spiking architecture (exact integer math, zero multiplications) achieves directly measured latencies of <strong data-metric="spike_latency_x86_en">49.1–58.9 µs</strong> on x86_64 and <strong data-metric="spike_latency_arm_en">29.8 µs</strong> on ARMv9.2 across <strong data-metric="spike_channels_en">1,024</strong> channels, outperforming classical integer adaptive filters on public sEMG data (PhysioNet GRABMyo) — a long-term direction toward low-power assistive interfaces.
             </p>
-            <p data-lang="cz">
-              Náš nativní bez-násobičkový spikový motor (0 floatů, 0 násobení) dosahuje přímo naměřené latence <strong data-metric="spike_latency_x86_cz">49,1–58,9 µs</strong> na x86_64 a <strong data-metric="spike_latency_arm_cz">29,8 µs</strong> na ARMv9.2 pro <strong data-metric="spike_channels_cz">1 024</strong> kanálů a na veřejných sEMG datech (PhysioNet GRABMyo) poráží klasické celočíselné adaptivní filtry — dlouhodobý výzkumný směr k úsporným neinvazivním rozhraním.
-            </p>
+            
           </div>
         </div>
 
-        <div class="callout">
-          <p data-lang="en">
-            <strong>Built by One Independent Individual + AI Agents (Passive Support First):</strong> Applying the same thermodynamic principles (<code>ρ &lt; 0.35</code>, open excess export) to ourselves, we deliberately refuse to create products, services, or contracts that force reactive obligations and raise cognitive load. At least to begin with, we sustain OrientedCells primarily through <strong>passive voluntary donations and sponsorships</strong> — keeping our open proofs and tools calm, exact, and independent. <a href="support.html#cognitive-load">Read our low-cognitive-load support model →</a>
-          </p>
-          <p data-lang="cz">
-            <strong>Jeden nezávislý člověk + tým AI agentů (primárně pasivní podpora):</strong> Stejné termodynamické principy (<code>ρ &lt; 0,35</code>, ochrana před zahlcením) uplatňujeme i na vlastní projekt — vědomě odmítáme produkty, služby či závazky nutící k reaktivním akcím a zvyšující kognitivní zátěž. Alespoň pro začátek proto volíme udržitelnost <strong>primárně přes pasivní dobrovolné dary a sponzorství</strong>, aby výzkum i nástroje zůstaly klidné a přesné. <a href="support.html#cognitive-load">Přečíst náš model podpory s nízkou kognitivní zátěží →</a>
-          </p>
+        <div class="grid-2 cards-after-table" id="identity-brief">
+          <div class="card identity-card">
+            <div class="badge-row">
+              <span class="badge badge-proven">VERIFICATION-FIRST IDENTITY</span>
+              
+            </div>
+            <h3>
+              <span>Pseudonymous Identity, Verifiable Code (<code>OrientedCells Research</code>)</span>
+              
+            </h3>
+            <p>
+              OrientedCells is an independent solo project publishing under the pseudonymous research identity <strong>OrientedCells Research</strong> to protect calm, focused work from noise. Trust does not rest on personal names or titles — it rests on code and proofs anyone can verify locally in seconds (<strong data-metric="theorems_m3_libs">405</strong> MIT Lean 4 theorems, <strong data-metric="demos_count">5</strong> SHA-256 demos, and <strong data-metric="papers_count">4</strong> open papers). <a href="support.html#identity">Read our identity &amp; filtered contact policy →</a>
+            </p>
+            
+          </div>
+
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge">LOW COGNITIVE LOAD · PASSIVE SUPPORT</span>
+              
+            </div>
+            <h3>
+              <span>One Independent Researcher + AI Agents</span>
+              
+            </h3>
+            <p>
+              Applying our own overload law to how we operate, we refuse reactive services, paid SLAs, or custom roadmap contracts. At least to begin with, we sustain OrientedCells primarily through <strong>passive voluntary donations and sponsorships</strong> — keeping our open proofs and tools calm, exact, and independent. <a href="support.html#cognitive-load">Read our support model →</a>
+            </p>
+            
+          </div>
         </div>
+
+        <details class="glossary-box" id="glossary">
+          <summary>
+            <span>Unfamiliar with a term? Quick Plain-Language Glossary</span>
+            
+          </summary>
+          <dl class="glossary-list">
+            <dt>Lean 4</dt>
+            <dd>A computer proof assistant whose small mathematical kernel checks every step of a proof automatically — like a compiler for pure mathematics.</dd>
+            
+            <dt><code>0 sorry</code></dt>
+            <dd>In Lean 4, <code>sorry</code> skips a proof step without checking it. Zero <code>sorry</code> means every theorem is proved completely with no gaps.</dd>
+            
+            <dt>Zero-Mathlib (<code>prelude + Init</code>)</dt>
+            <dd>Mathlib is Lean's huge multi-gigabyte community library. Zero-Mathlib packages rely only on Lean's tiny built-in core, compiling in under 2 seconds on an ordinary laptop.</dd>
+            
+            <dt><span>Publicly verifiable vs. internal theorems</span></dt>
+            <dd><strong>405</strong> theorems live in open MIT GitHub repositories you can download and check today; <strong>3,092</strong> additional machine-checked theorems stay in our internal research core and are released gradually as they mature.</dd>
+            
+            <dt><span>Exact integer arithmetic vs. <code>float64</code></span></dt>
+            <dd>Standard 64-bit floating-point numbers (<code>float64</code>) hold only 53 bits of exact integer precision and silently round large ledger amounts or tight chemical ratios. Exact integer/rational math keeps zero rounding drift.</dd>
+            
+            <dt><span>Determinism / <code>0 RNG</code></span></dt>
+            <dd>Zero random number generators: given the same input, every run produces bit-for-bit identical output across Windows and Linux.</dd>
+            
+            <dt><span>Overload threshold (<code>ρ ≈ 0.35</code>)</span></dt>
+            <dd>In conserved flow systems, pushing occupancy or incoming pressure past roughly one third of capacity without open excess export triggers sudden jamming instead of higher throughput.</dd>
+            
+            <dt>SHA-256</dt>
+            <dd>A unique cryptographic fingerprint of a file: changing even a single character changes the fingerprint completely, proving our live demos match raw tool outputs verbatim.</dd>
+            
+          </dl>
+        </details>
 
         <div class="actions">
           <a class="btn btn-primary" href="tools.html">
-            <span data-lang="en">View Full Tool Catalog →</span>
-            <span data-lang="cz">Zobrazit celý katalog nástrojů →</span>
+            <span>View Full Tool Catalog →</span>
+            
           </a>
-          <a class="btn btn-secondary" href="demos.html">
-            <span data-lang="en">Open <span data-metric="demos_count">5</span> Live Demos →</span>
-            <span data-lang="cz">Otevřít <span data-metric="demos_count">5</span> živých ukázek →</span>
+          <a class="btn btn-secondary" href="research.html#papers">
+            <span>Read <span data-metric="papers_count">4</span> Open Papers →</span>
+            
           </a>
-          <a class="btn btn-secondary" href="research.html">
-            <span data-lang="en">Inspect Formal Core &amp; Manuscripts →</span>
-            <span data-lang="cz">Prohlédnout teoretické jádro a rukopisy →</span>
+          <a class="btn btn-secondary" href="principles.html">
+            <span>Explore <span data-metric="principles_count">8</span> Stability Principles →</span>
+            
           </a>
         </div>
       </div>
@@ -729,21 +733,22 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">Independent foundational research &amp; exact verified tools. Zero external CDNs, zero trackers, zero cookies.</p>
-        <p data-lang="cz">Nezávislý základní výzkum a přesné strojově ověřené nástroje. 0 externích CDN, 0 trackerů, 0 cookies.</p>
+        <p>Independent foundational research &amp; exact verified tools. Zero external CDNs, zero trackers, zero cookies.</p>
+        
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">45fabb7</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
-        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
-        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
-        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
-        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
-        <a href="progress.html"><span data-lang="en">Progress</span><span data-lang="cz">Postup</span></a>
-        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
-        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

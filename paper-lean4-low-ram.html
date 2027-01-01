@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper 4: Machine-Checked Formal Libraries Below 450 MB RAM in Lean v4.38 — OrientedCells</title>
+  <meta name="description" content="Open Technical Report (CC-BY-4.0): Five standalone zero-Mathlib Lean 4 MIT libraries (405 publicly verifiable theorems, 52/52 forged rejected) and four directly measured Init-only low-RAM memory pitfalls in Lean v4.38.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-lean4-low-ram.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-lean4-low-ram.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-lean4-low-ram.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-lean4-low-ram.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="Paper 4: Machine-Checked Formal Libraries Below 450 MB RAM in Lean v4.38 — OrientedCells">
+  <meta property="og:description" content="Open Technical Report (CC-BY-4.0): Five standalone zero-Mathlib Lean 4 MIT libraries (405 publicly verifiable theorems, 52/52 forged rejected) and four directly measured Init-only low-RAM memory pitfalls in Lean v4.38.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/paper-lean4-low-ram.html">
+  <meta property="og:locale" content="en_US">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span>Skip to content</span>
+    
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html"><span>Overview</span></a>
+          <a href="principles.html"><span>Principles</span></a>
+          <a href="tools.html"><span>Tools</span></a>
+          <a href="demos.html"><span>Demos</span></a>
+          <a href="research.html" aria-current="page"><span>Research</span></a>
+          <a href="progress.html"><span>Progress</span></a>
+          <a href="support.html"><span>Support</span></a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="paper-lean4-low-ram.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/paper-lean4-low-ram.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="research.html#papers">
+            <span>&larr; Back to Open Papers</span>
+            
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-proven">PAPER 4 · ZONE 1–2 LEAN 4 ENGINEERING</span>
+          <span class="badge">CC-BY-4.0 · 405 Open MIT Theorems</span>
+          <span class="badge">OrientedCells Research · 2027-01-01</span>
+        </div>
+
+        <h1>
+          <span>Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (<span data-metric="theorems_m3_libs">405</span> Theorems) and Empirical Memory Pitfalls in Lean <code>v4.38</code></span>
+          
+        </h1>
+
+        <p class="demo-meta">
+          <strong>Status:</strong> Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned · <strong>Toolchain:</strong> <code>Lean v4.38.0-rc2</code> (<code>x86_64-unknown-linux-gnu</code>, 15.34 GiB RAM, <code>-j 1 -M 2500</code>)
+        </p>
+
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="papers/lean4-low-ram-2027.md" download="lean4-low-ram-2027.md">
+            <span>Download Markdown Paper (.md) ↓</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="demo-k04.html">
+            <span>Open Linter Demo (K-04) →</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/oriented-cells/lean-kernel-fasttrack" data-link-slot="repo:lean-kernel-fasttrack" data-live-only target="_blank" rel="noopener noreferrer">
+            <span>LeanKernel-FastTrack (MIT) ↗</span>
+            
+          </a>
+          <span class="demo-sha-pill">MD SHA-256: <code>46e79e91bcbd</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>
+            <span>Abstract &amp; Five Open Zero-Mathlib Libraries (MIT)</span>
+            
+          </h2>
+          <p>
+            We show that adversarially hardened Lean 4 proof libraries need neither Mathlib nor high-memory CI clusters: all <strong data-metric="lean_m3_packages">5</strong> of our standalone MIT libraries (<strong data-metric="theorems_m3_libs">405</strong> publicly verifiable theorems across <strong data-metric="modules_m3_libs">17</strong> modules, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> forged certificates rejected <code>rc=1</code>) build on <code>prelude + Init</code> in under 2 seconds and below 450 MiB peak RSS on a standard 16 GiB workstation.
+          </p>
+          
+        </div>
+
+        <div class="section-head cards-after-table">
+          <h2>
+            <span>Four Directly Measured <code>Init</code>-Only Pitfalls in Lean <code>v4.38.0-rc2</code></span>
+            
+          </h2>
+          <p>
+            Measured across 3 warm runs per variant against baseline <code>empty.lean</code> (<code>0.198 s</code> wall, <code>367.6 MiB</code> peak RSS; working RSS = <code>Peak − 367.6 MiB</code>).
+          </p>
+          
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span><code>Init</code>-Only Pattern (≤ 34 LOC)</span></th>
+                <th><span>Before (Wall / Peak RSS)</span></th>
+                <th><span>After Fix (Wall / Peak RSS)</span></th>
+                <th><span>Measured Gain</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Unused <code>deriving DecidableEq, Repr, BEq</code></strong> (24 structs)</td>
+                <td><code>2.481 s</code> / <code>428.1 MiB</code></td>
+                <td><code>0.447 s</code> / <code>395.0 MiB</code></td>
+                <td><strong><code>-82.0%</code> wall (<code>5.55×</code>), <code>-33.1 MiB</code> RSS</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2A. Nested <code>min</code> in <code>omega</code></strong> (1 thm, 7 stages)</td>
+                <td><code>0.648 s</code> / <code>414.9 MiB</code></td>
+                <td><code>0.324 s</code> / <code>387.3 MiB</code></td>
+                <td><strong><code>-50.0%</code> wall, <code>-27.6 MiB</code> RSS</strong> (<code>generalize</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>2B. <code>ac_rfl</code> on 16-term <code>Nat</code> sums</strong> (24 thms)</td>
+                <td><code>1.045 s</code> / <code>399.0 MiB</code></td>
+                <td><code>0.541 s</code> / <code>392.5 MiB</code></td>
+                <td><strong><code>65.9×</code> faster kernel check, <code>-6.5 MiB</code> RSS</strong></td>
+              </tr>
+              <tr>
+                <td><strong>3. Local nested <code>∃ ∧</code> <code>have</code> blocks</strong> (16 thms)</td>
+                <td><code>1.514 s</code> / <code>433.8 MiB</code></td>
+                <td><code>0.366 s</code> / <code>384.6 MiB</code></td>
+                <td><strong><code>-75.8%</code> wall (<code>4.14×</code>), <code>-49.2 MiB</code> RSS</strong></td>
+              </tr>
+              <tr>
+                <td><strong>4. Term-mode <code>fun h =&gt;</code> vs. <code>abbrev</code></strong> (24 thms)</td>
+                <td><code>0.867 s</code> / <code>412.9 MiB</code></td>
+                <td><code>0.519 s</code> / <code>392.4 MiB</code></td>
+                <td><strong><code>-40.1%</code> wall, <code>-64.6%</code> lint, <code>-20.5 MiB</code> RSS</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-limit cards-after-table">
+          <p>
+            <strong>Honest Empirical Boundary (#8):</strong> All memory and timing numbers were measured directly on <code>Lean v4.38.0-rc2</code> (<code>Linux x86_64</code>, 15.34 GiB RAM) and may evolve in future upstream Lean releases. Static linting via MIT <code>LeanKernel-FastTrack</code> (<code>LK01..LK13</code>) complements and never replaces Lean's own kernel typechecker.
+          </p>
+          
+        </div>
+
+        <div class="card cards-after-table" id="bibtex">
+          <h2>BibTeX</h2>
+          <pre class="bibtex-block"><code>@misc{orientedcells2027lean4ram,
+  title        = {Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38},
+  author       = {{OrientedCells Research}},
+  year         = {2027},
+  month        = {jan},
+  howpublished = {Open Technical Report (CC-BY-4.0), OrientedCells},
+  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        <p>Open technical report (CC-BY-4.0) — OrientedCells Research · SHA-256 verified in <code>data/papers.json</code>.</p>
+        
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

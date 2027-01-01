@@ -23,6 +23,27 @@
 /data/findings.json
   Cache-Control: public, max-age=300, must-revalidate
 
+/data/papers.json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/papers/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/llms.txt
+  Cache-Control: public, max-age=300, must-revalidate
+
+/llms-full.txt
+  Cache-Control: public, max-age=300, must-revalidate
+
+/cz/llms.txt
+  Cache-Control: public, max-age=300, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=300, must-revalidate
+
+/robots.txt
+  Cache-Control: public, max-age=300, must-revalidate
+
 /demos/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

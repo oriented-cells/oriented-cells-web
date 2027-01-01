@@ -1,19 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" data-active-lang="en" data-launch-mode="staging">
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live Demo Gallery — OrientedCells</title>
-  <meta name="description" content="Five real, reproducible HTML5/SVG demos comparing standard floating-point tools against exact OrientedCells integer &amp; Lean 4 certifiers — plus a downloadable < 0.72 s Lean 4 proof certificate.">
+  <meta name="description" content="Five real, reproducible HTML5/SVG demos comparing standard floating-point tools against exact OrientedCells integer &amp; Lean 4 certifiers — plus a downloadable &lt; 0.72 s Lean 4 proof certificate.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/demos.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/demos.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/demos.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="Live Demo Gallery — OrientedCells">
+  <meta property="og:description" content="Five real, reproducible HTML5/SVG demos comparing standard floating-point tools against exact OrientedCells integer &amp; Lean 4 certifiers — plus a downloadable &lt; 0.72 s Lean 4 proof certificate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/demos.html">
+  <meta property="og:locale" content="en_US">
 </head>
-<body data-title-en="Live Demo Gallery — OrientedCells" data-title-cz="Galerie reálných ukázek — OrientedCells">
+<body>
   <a class="skip-link" href="#main">
-    <span data-lang="en">Skip to content</span>
-    <span data-lang="cz">Přeskočit na obsah</span>
+    <span>Skip to content</span>
+    
   </a>
 
   <header class="site-header">
@@ -33,45 +45,45 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">
-            <span data-lang="en">Overview</span>
-            <span data-lang="cz">Úvod</span>
+            <span>Overview</span>
+            
           </a>
           <a href="principles.html">
-            <span data-lang="en">Principles</span>
-            <span data-lang="cz">Principy</span>
+            <span>Principles</span>
+            
           </a>
           <a href="tools.html">
-            <span data-lang="en">Tools</span>
-            <span data-lang="cz">Nástroje</span>
+            <span>Tools</span>
+            
           </a>
           <a href="demos.html" aria-current="page">
-            <span data-lang="en">Demos</span>
-            <span data-lang="cz">Ukázky</span>
+            <span>Demos</span>
+            
           </a>
           <a href="research.html">
-            <span data-lang="en">Research</span>
-            <span data-lang="cz">Výzkum</span>
+            <span>Research</span>
+            
           </a>
           <a href="progress.html">
-            <span data-lang="en">Progress</span>
-            <span data-lang="cz">Postup</span>
+            <span>Progress</span>
+            
           </a>
           <a href="support.html">
-            <span data-lang="en">Support</span>
-            <span data-lang="cz">Podpora</span>
+            <span>Support</span>
+            
           </a>
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
-            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
           </div>
 
-          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="demos.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/demos.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
           </div>
         </div>
       </div>
@@ -82,27 +94,22 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">
-          <span data-lang="en"><span data-metric="demos_count">5</span> Real Outputs · Zero Mockups · Zero Scripts · SHA-256 Verified</span>
-          <span data-lang="cz"><span data-metric="demos_count">5</span> reálných výstupů · 0 mockupů · 0 skriptů · SHA-256 ověřeno</span>
+          <span><span data-metric="demos_count">5</span> Real Outputs · Zero Mockups · Zero Scripts · SHA-256 Verified</span>
+          
         </span>
         <h1>
-          <span data-lang="en">Standard Tools vs. Exact OrientedCells Results</span>
-          <span data-lang="cz">Běžné nástroje vs. Naše výsledky: galerie reálných ukázek</span>
+          <span>Standard Tools vs. Exact OrientedCells Results</span>
+          
         </h1>
-        <p class="lead" data-lang="en">
+        <p class="lead">
           Every report below is a genuine, cross-OS deterministic HTML5/SVG artifact generated directly by our tools (~70 KB total, zero JavaScript, zero external CDNs, verified bit-for-bit via SHA-256 in <code>data/demos.json</code>). Open any live report directly in your browser — and download a standalone Lean 4 proof certificate verifiable locally in <code>&lt; 0.72 s</code>.
-        </p>
-        <p class="lead" data-lang="cz">
-          Každý report níže je skutečný, napříč OS deterministický HTML5/SVG výstup vygenerovaný přímo našimi nástroji (celkem ~70 KB, 0 JavaScriptu, 0 externích CDN, ověřeno bit-za-bitem přes SHA-256 v <code>data/demos.json</code>). Otevřete živý report přímo v prohlížeči — nebo si stáhněte samostatný Lean 4 důkazní certifikát ověřitelný lokálně za <code>&lt; 0,72 s</code>.
         </p>
 
         <div class="callout callout-ip">
-          <p data-lang="en">
+          <p>
             <strong>Proof Without Source-Code Exposure (Zone-1/2 Public Outputs):</strong> Open-source MIT tools (<code>K-13</code>, <code>K-04</code>, <code>K-07</code>) publish full code and reports, while dual-license / commercial packages (<code>K-02</code>, <code>K-16</code>) showcase real HTML5/SVG audit reports and independently machine-checkable Lean 4 proof certificates — letting anyone verify every single claim without exposing protected Zone-4 source internals. <a href="progress.html#verified-findings">Browse 7 Verified Findings &amp; Database Curation →</a>
           </p>
-          <p data-lang="cz">
-            <strong>Ověřitelný důkaz bez úniku zdrojového kódu (Zóna 1–2):</strong> Otevřené MIT nástroje (<code>K-13</code>, <code>K-04</code>, <code>K-07</code>) publikují plný kód i reporty; u Dual-License / komerčních balíků (<code>K-02</code>, <code>K-16</code>) zveřejňujeme skutečné HTML5/SVG reporty a nezávisle strojově ověřitelné Lean 4 certifikáty — kdokoli si ověří samotný výsledek bez odhalení chráněného zdrojového kódu Zóny 4. <a href="progress.html#verified-findings">Prohlédnout 7 ověřených nálezů &amp; kuraci dat →</a>
-          </p>
+          
         </div>
       </div>
     </section>
@@ -111,290 +118,306 @@
       <div class="container">
         <div class="demo-stack">
 
-          <!-- DEMO 1: K-02 -->
           <article class="card demo-card" id="demo-k02">
             <div class="badge-row">
               <span class="badge badge-hyp">K-02 · IonicLoop-XRay v<span data-metric="k02_version">1.1.1</span></span>
               <span class="badge">Solid-State Batteries · AIMD</span>
-              <span class="badge badge-ip" data-lang="en">Public Report Only (No Zone-4 Source)</span>
-              <span class="badge badge-ip" data-lang="cz">Veřejný report (bez zdrojáku Zóny 4)</span>
+              <span class="badge badge-ip">Public Report Only (No Zone-4 Source)</span>
+              
             </div>
             <h2>
-              <span data-lang="en">1. Solid-State Battery Electrolyte Transport &amp; Hidden-Swap X-Ray</span>
-              <span data-lang="cz">1. Transport iontů v pevných bateriových elektrolytech &amp; skryté výměny</span>
+              <span>1. Solid-State Battery Electrolyte Transport &amp; Hidden-Swap X-Ray</span>
+              
             </h2>
-            <p class="demo-meta" data-lang="en">
+            <p class="demo-meta">
               <strong>Public dataset &amp; DOI:</strong> Morgan 2021 Argyrodite Li<sub>6</sub>PS<sub>5</sub>X AIMD (70 ps, 500 K) + Kuhn 2013 Tetragonal LGPS benchmark · <code>DOI: 10.1021/acs.chemmater.0c03738</code> · <code>DOI: 10.1039/c3ee41728j</code>
-            </p>
-            <p class="demo-meta" data-lang="cz">
-              <strong>Veřejný dataset &amp; DOI:</strong> Morgan 2021 Argyrodite Li<sub>6</sub>PS<sub>5</sub>X AIMD (70 ps, 500 K) + Kuhn 2013 Tetragonal LGPS benchmark · <code>DOI: 10.1021/acs.chemmater.0c03738</code> · <code>DOI: 10.1039/c3ee41728j</code>
             </p>
 
             <div class="demo-compare">
               <div class="demo-col demo-col-std">
-                <h3 data-lang="en">What standard tools see (short-lag MSD / D*)</h3>
-                <h3 data-lang="cz">Co vidí běžné nástroje (short-lag MSD / D*)</h3>
-                <p data-lang="en">Short-lag tracer MSD / <code>D*</code> blends intracage rattling, closed 48h cage loops, and true DC charge transport — on ordered Li<sub>6</sub>PS<sub>5</sub>Cl (0% disorder), 2 ps <code>D*</code> even looks <strong>higher</strong> than superionic 50% disordered Li<sub>6</sub>PS<sub>5</sub>Cl despite 23.6× lower DC conductivity.</p>
-                <p data-lang="cz">Krátkočasé <code>MSD</code> / <code>D*</code> smíchává kmitání uvnitř klece, uzavřené 48h smyčky a skutečný DC transport náboje — na uspořádaném Li<sub>6</sub>PS<sub>5</sub>Cl (0 % neuspořádanosti) vypadá 2 ps <code>D*</code> dokonce <strong>vyšší</strong> než na superionickém 50 % neuspořádaném vzorku přesto, že má 23,6× nižší DC vodivost.</p>
+                <h3>What standard tools see (short-lag MSD / D*)</h3>
+                
+                <p>Short-lag tracer MSD / <code>D*</code> blends intracage rattling, closed 48h cage loops, and true DC charge transport — on ordered Li<sub>6</sub>PS<sub>5</sub>Cl (0% disorder), 2 ps <code>D*</code> even looks <strong>higher</strong> than superionic 50% disordered Li<sub>6</sub>PS<sub>5</sub>Cl despite 23.6× lower DC conductivity.</p>
+                
               </div>
               <div class="demo-col demo-col-ours">
-                <h3 data-lang="en">What OrientedCells detects extra (0-float exact)</h3>
-                <h3 data-lang="cz">Co navíc a bez zaokrouhlování odhalíme my</h3>
-                <p data-lang="en">Exact per-edge continuity (<code>flux == wl_out − wl_in</code>, <code>0</code> error), <strong>39 hidden (1,1) <code>flux == 0</code> swaps</strong>, <code>O(T)</code> loop-erasure peeling 55–62% Voronoi rattling + 91–96% caged loops, 3-axis anisotropic Haven ratio (<code>H_R(z) = 0.6082</code>, <code>D_σ(z) = 1.4792</code>), and <strong>84.8× faster</strong> exact integer <code>ℤ</code> Gauss linking <code>Lk</code> + Fox <code>R_3</code> with <code>H2 UNLINKED_HIDDEN_SWAP</code> guard.</p>
-                <p data-lang="cz">Přesná kontinuita na každé hraně (<code>flux == wl_out − wl_in</code>, chyba <code>0</code>), <strong>39 skrytých (1,1) výměn při <code>flux == 0</code></strong>, <code>O(T)</code> loupání smyček oddělující 55–62 % Voronoi chvění + 91–96 % uzavřených klecových smyček, 3-osý anizotropní Havenův poměr (<code>H_R(z) = 0,6082</code>, <code>D_σ(z) = 1,4792</code>) a <strong>84,8× rychlejší</strong> celočíselné <code>ℤ</code> svázání <code>Lk</code> + Fox <code>R_3</code> s pojistkou <code>H2 UNLINKED_HIDDEN_SWAP</code>.</p>
+                <h3>What OrientedCells detects extra (exact integer)</h3>
+                
+                <p>Exact per-edge continuity (<code>flux == wl_out − wl_in</code>, <code>0</code> error), <strong>39 hidden (1,1) <code>flux == 0</code> swaps</strong>, <code>O(T)</code> loop-erasure peeling 55–62% Voronoi rattling + 91–96% caged loops, 3-axis anisotropic Haven ratio (<code>H_R(z) = 0.6082</code>, <code>D_σ(z) = 1.4792</code>), and <strong>84.8× faster</strong> exact integer <code>ℤ</code> Gauss linking <code>Lk</code> + Fox <code>R_3</code> with <code>H2 UNLINKED_HIDDEN_SWAP</code> guard.</p>
+                
               </div>
             </div>
 
             <div class="demo-limit">
-              <p data-lang="en"><strong>Honest limit (#8):</strong> Single-run collective <code>D_σ</code> carries 10–15% statistical SE on 70 ps AIMD windows and does not replace &gt; 1 ns PFG-NMR/EIS; Voronoi hysteresis does not suppress thermal oscillations exceeding the chosen margin; hidden (1,1) swaps do not imply <code>Lk ≠ 0</code>.</p>
-              <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Jednorázové kolektivní <code>D_σ</code> nese v 70 ps AIMD okně 10–15 % statistickou odchylku a nenahrazuje &gt; 1 ns PFG-NMR/EIS; Voronoi hystereze nepotlačí tepelné kmity nad zvolenou mez; skryté (1,1) výměny samy o sobě neznamenají <code>Lk ≠ 0</code>.</p>
+              <p><strong>Honest limit (#8):</strong> Single-run collective <code>D_σ</code> carries 10–15% statistical SE on 70 ps AIMD windows and does not replace &gt; 1 ns PFG-NMR/EIS; Voronoi hysteresis does not suppress thermal oscillations exceeding the chosen margin; hidden (1,1) swaps do not imply <code>Lk ≠ 0</code>.</p>
+              
             </div>
 
             <div class="demo-actions">
               <a class="btn btn-primary" href="demo-k02.html">
-                <span data-lang="en">Open Live Report (K-02)</span>
-                <span data-lang="cz">Otevřít živý report (K-02)</span>
+                <span>Open Live Report (K-02)</span>
+                
+              </a>
+              <a class="btn btn-secondary" href="paper-toric-electrolytes.html">
+                <span>Technical Paper →</span>
+                
               </a>
               <a class="btn btn-secondary" href="tools.html#k02">
-                <span data-lang="en">Tool Details (K-02)</span>
-                <span data-lang="cz">Detail nástroje (K-02)</span>
+                <span>Tool Details (K-02)</span>
+                
               </a>
               <a class="btn btn-secondary" href="demos/k02_argyrodite_demo.html" target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Raw SHA-256 Artifact (6.8 KB) ↗</span>
-                <span data-lang="cz">Surový SHA-256 artefakt (6,8 KB) ↗</span>
+                <span>Raw SHA-256 Artifact (6.8 KB) ↗</span>
+                
               </a>
             </div>
           </article>
 
-          <!-- DEMO 2: K-13 -->
           <article class="card demo-card" id="demo-k13">
             <div class="badge-row">
               <span class="badge badge-proven">K-13 · RAF-CRNT-Audit v<span data-metric="k13_version">1.6.1</span></span>
               <span class="badge">MIT Open Source · Systems Biology</span>
+              <span class="badge badge-limit">NOT MEDICAL ADVICE</span>
+              
             </div>
             <h2>
-              <span data-lang="en">2. Exact 0-Float Metabolic CRNT, RAF &amp; 2-KO Synthetic-Lethality Audit</span>
-              <span data-lang="cz">2. Bez-floatový audit lidského metabolismu (CRNT, RAF &amp; 2-KO syntetická letalita)</span>
+              <span>2. Exact Integer Metabolic CRNT, RAF &amp; 2-KO Synthetic-Lethality Audit</span>
+              
             </h2>
-            <p class="demo-meta" data-lang="en">
+            <p class="demo-meta">
               <strong>Public dataset &amp; DOI:</strong> SysBioChalmers Human-GEM v2.2.0 &amp; BiGG <code>e_coli_core</code> / <code>iJO1366</code> + Ito et al. 2021 CRISPR dKO + SynLethDB 3.0 · <code>DOI: 10.1126/scisignal.aaz1482</code> · <code>DOI: 10.1038/s41588-021-00967-z</code>
-            </p>
-            <p class="demo-meta" data-lang="cz">
-              <strong>Veřejný dataset &amp; DOI:</strong> SysBioChalmers Human-GEM v2.2.0 &amp; BiGG <code>e_coli_core</code> / <code>iJO1366</code> + Ito et al. 2021 CRISPR dKO + SynLethDB 3.0 · <code>DOI: 10.1126/scisignal.aaz1482</code> · <code>DOI: 10.1038/s41588-021-00967-z</code>
             </p>
 
             <div class="demo-compare">
               <div class="demo-col demo-col-std">
-                <h3 data-lang="en">What standard tools see (COBRApy / MEMOTE float64 LP)</h3>
-                <h3 data-lang="cz">Co vidí běžné nástroje (COBRApy / MEMOTE float64 LP)</h3>
-                <p data-lang="en"><code>float64</code> LP FBA solvers optimize biomass flux with numerical tolerances that hide floating-point stoichiometry drift (<code>10^7–10^21</code>), miss biomass-blind parasitic conservation traps, and take curated monomeric-paralog <code>AND</code> rules at face value.</p>
-                <p data-lang="cz"><code>float64</code> LP FBA řešiče optimalizují tok biomasy s numerickými tolerancemi, které skrývají zaokrouhlovací drift stechiometrie (<code>10^7–10^21</code>), přehlížejí na biomasu slepé kofaktorové pasti a slepě věří ručně zadaným monomerním paralogovým <code>AND</code> pravidlům.</p>
+                <h3>What standard tools see (COBRApy / MEMOTE float64 LP)</h3>
+                
+                <p><code>float64</code> LP FBA solvers optimize biomass flux with numerical tolerances that hide floating-point stoichiometry drift (<code>10^7–10^21</code>), miss biomass-blind parasitic conservation traps, and take curated monomeric-paralog <code>AND</code> rules at face value.</p>
+                
               </div>
               <div class="demo-col demo-col-ours">
-                <h3 data-lang="en">What OrientedCells detects extra (exact ℚ/ℤ)</h3>
-                <h3 data-lang="cz">Co navíc a bez zaokrouhlování odhalíme my (exaktní ℚ/ℤ)</h3>
-                <p data-lang="en">Exact 0-float <code>ℚ/ℤ</code> RREF cofactor pools (<code>rk = 26</code>, Feinberg deficiency <code>δ = 2</code>, <code>5</code> conserved pools), Hordijk–Steel <code>maxRAF</code> vs. <code>maxCAF</code>, exact <code>E^T</code> 2-KO cascade collapse (<code>44</code> enzymatic gene pairs on Human-GEM v2.2.0: <code>FASN+OXSM [ACP]</code>, <code>ECI2+EHHADH [F5]</code>), <code>[F11]</code> monomeric paralog-AND curation alerts (<code>PIK3C2A/B</code>, <code>CYP4F2/3</code> with <code>0 FP</code> on <code>HADHA/B</code>), and separated transport pairs.</p>
-                <p data-lang="cz">Exaktní 0-float <code>ℚ/ℤ</code> RREF kofaktorové bazény (<code>rk = 26</code>, Feinbergova deficience <code>δ = 2</code>, <code>5</code> bazénů zachování), Hordijk–Steel <code>maxRAF</code> vs. <code>maxCAF</code>, přesný <code>E^T</code> 2-KO kaskádový kolaps (<code>44</code> enzymatických genových párů na Human-GEM v2.2.0: <code>FASN+OXSM [ACP]</code>, <code>ECI2+EHHADH [F5]</code>), <code>[F11]</code> upozornění na monomerní paralog-AND kuraci (<code>PIK3C2A/B</code>, <code>CYP4F2/3</code> s <code>0 FP</code> na <code>HADHA/B</code>) a oddělené transportní páry.</p>
+                <h3>What OrientedCells detects extra (exact ℚ/ℤ)</h3>
+                
+                <p>Exact zero-float <code>ℚ/ℤ</code> RREF cofactor pools (<code>rk = 26</code>, Feinberg deficiency <code>δ = 2</code>, <code>5</code> conserved pools), Hordijk–Steel <code>maxRAF</code> vs. <code>maxCAF</code>, exact <code>E^T</code> 2-KO cascade collapse (<code>44</code> enzymatic gene pairs on Human-GEM v2.2.0: <code>FASN+OXSM [ACP]</code>, <code>ECI2+EHHADH [F5]</code>), <code>[F11]</code> monomeric paralog-AND curation alerts (<code>PIK3C2A/B</code>, <code>CYP4F2/3</code> with <code>0 FP</code> on <code>HADHA/B</code>), and separated transport pairs.</p>
+                
               </div>
             </div>
 
             <div class="demo-limit">
-              <p data-lang="en"><strong>Honest limit (#8):</strong> Static <code>T0/V0</code> stoichiometric/Boolean graph certifier — does not solve dynamic kinetic ODEs, thermodynamics (<code>ΔG</code>), or tissue expression; every predicted 2-gene SL candidate requires empirical DepMap / CRISPR dKO ground-truth validation.</p>
-              <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Statický <code>T0/V0</code> stechiometricko-booleovský certifikátor — neřeší dynamické kinetické ODE, termodynamiku (<code>ΔG</code>) ani tkáňovou expresi; každý predikovaný 2-genový SL kandidát vyžaduje empirické ověření (DepMap / CRISPR dKO).</p>
+              <p><strong>Honest limit (#8 — NOT MEDICAL ADVICE):</strong> Static <code>T0/V0</code> stoichiometric/Boolean graph certifier — does not solve dynamic kinetic ODEs, thermodynamics (<code>ΔG</code>), or tissue expression; every predicted 2-gene SL candidate requires empirical DepMap / CRISPR dKO ground-truth validation.</p>
+              
             </div>
 
             <div class="demo-actions">
               <a class="btn btn-primary" href="demo-k13.html">
-                <span data-lang="en">Open Live Report (K-13)</span>
-                <span data-lang="cz">Otevřít živý report (K-13)</span>
+                <span>Open Live Report (K-13)</span>
+                
+              </a>
+              <a class="btn btn-secondary" href="paper-metabolic-topology.html">
+                <span>Technical Paper →</span>
+                
               </a>
               <a class="btn btn-secondary" href="tools.html#k13">
-                <span data-lang="en">Tool Details &amp; MIT Repo (K-13)</span>
-                <span data-lang="cz">Detail &amp; MIT repo (K-13)</span>
+                <span>Tool Details &amp; MIT Repo (K-13)</span>
+                
               </a>
               <a class="btn btn-secondary" href="demos/k13_metabolic_sl_demo.html" target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Raw SHA-256 Artifact (13.4 KB) ↗</span>
-                <span data-lang="cz">Surový SHA-256 artefakt (13,4 KB) ↗</span>
+                <span>Raw SHA-256 Artifact (13.4 KB) ↗</span>
+                
               </a>
             </div>
           </article>
 
-          <!-- DEMO 3: K-16 + LEAN CERT -->
           <article class="card demo-card demo-card-highlight" id="demo-k16">
             <div class="badge-row">
               <span class="badge badge-proven">K-16 · CycleLedger-Cert v<span data-metric="k16_version">1.1.0</span></span>
-              <span class="badge badge-proven" data-lang="en">Downloadable Lean 4 PURE Cert (&lt; 0.72 s)</span>
-              <span class="badge badge-proven" data-lang="cz">Stažitelný Lean 4 PURE certifikát (&lt; 0,72 s)</span>
-              <span class="badge badge-ip" data-lang="en">Proof Output Only (No Zone-4 Source)</span>
-              <span class="badge badge-ip" data-lang="cz">Pouze výstup a důkaz (bez zdrojáku Zóny 4)</span>
+              <span class="badge badge-proven">Downloadable Lean 4 PURE Cert (&lt; 0.72 s)</span>
+              
+              <span class="badge badge-ip">Proof Output Only (No Zone-4 Source)</span>
+              
             </div>
             <h2>
-              <span data-lang="en">3. Exact <code>uint256</code> On-Chain Wash-Trading Audit &amp; Standalone Lean 4 Proof Certificate</span>
-              <span data-lang="cz">3. Exaktní <code>uint256</code> audit wash-tradingu na Ethereum DEX &amp; stažitelný Lean 4 certifikát</span>
+              <span>3. Exact <code>uint256</code> On-Chain Wash-Trading Audit &amp; Standalone Lean 4 Proof Certificate</span>
+              
             </h2>
-            <p class="demo-meta" data-lang="en">
+            <p class="demo-meta">
               <strong>Public dataset &amp; DOI:</strong> Victor &amp; Weintraud WWW '21 Ethereum DEX (EtherDelta / IDEX) + AMLNet v2.0 H1 boundary · <code>DOI: 10.5281/zenodo.4540223</code> · <code>DOI: 10.5281/zenodo.16736515</code>
-            </p>
-            <p class="demo-meta" data-lang="cz">
-              <strong>Veřejný dataset &amp; DOI:</strong> Victor &amp; Weintraud WWW '21 Ethereum DEX (EtherDelta / IDEX) + AMLNet v2.0 hranice H1 · <code>DOI: 10.5281/zenodo.4540223</code> · <code>DOI: 10.5281/zenodo.16736515</code>
             </p>
 
             <div class="demo-compare">
               <div class="demo-col demo-col-std">
-                <h3 data-lang="en">What standard tools see (float64 pandas / GreedyDFS)</h3>
-                <h3 data-lang="cz">Co vidí běžné nástroje (float64 pandas / GreedyDFS)</h3>
-                <p data-lang="en"><code>float64</code> pipelines silently round <strong>26.9%</strong> of ERC-20 <code>uint256</code> wei trades (up to <code>8.68×10^9</code> wei drift; <code>9</code> lossy transactions in this demo alone), GreedyDFS cycle peeling varies by up to <strong>25%</strong> with edge order, and raw cycle membership mislabels honest two-way market makers (<code>42.7%</code> precision).</p>
-                <p data-lang="cz"><code>float64</code> nástroje tiše zaokrouhlí <strong>26,9 %</strong> ERC-20 <code>uint256</code> wei obchodů (drift až <code>8,68×10^9</code> wei; jen v tomto demu <code>9</code> ztrátových transakcí), GreedyDFS loupání cyklů kolísá až o <strong>25 %</strong> dle pořadí hran a prostá přítomnost v cyklu křivě označuje poctivé market-makery (přesnost jen <code>42,7 %</code>).</p>
+                <h3>What standard tools see (float64 pandas / GreedyDFS)</h3>
+                
+                <p><code>float64</code> pipelines silently round <strong>26.9%</strong> of ERC-20 <code>uint256</code> wei trades (up to <code>8.68×10^9</code> wei drift; <code>9</code> lossy transactions in this demo alone), GreedyDFS cycle peeling varies by up to <strong>25%</strong> with edge order, and raw cycle membership mislabels honest two-way market makers (<code>42.7%</code> precision).</p>
+                
               </div>
               <div class="demo-col demo-col-ours">
-                <h3 data-lang="en">What OrientedCells detects &amp; proves (exact ℤ + Lean 4)</h3>
-                <h3 data-lang="cz">Co navíc odhalíme a strojově dokážeme my (exaktní ℤ + Lean 4)</h3>
-                <p data-lang="en">Exact 0-float <code>ℤ</code> <code>uint256</code> conservation + order-invariant min-cost flow circulation (<code>49.05%</code> wash volume across <code>4</code> causal cycles), account circularity filtering lifting EtherDelta/IDEX precision from <code>42.7% → 93.6%</code> (IDEX <code>100% / 0 FP</code>), plus a <strong>264-line standalone <code>prelude + Init</code> Lean 4 <code>PURE []</code> proof certificate</strong> you can verify yourself locally in <code>&lt; 0.72 s</code> with <code>lean k16_public_demo_cert.lean</code>.</p>
-                <p data-lang="cz">Přesné 0-float <code>ℤ</code> zachování v <code>uint256</code> + na pořadí nezávislý min-cost tok (<code>49,05 %</code> wash objemu napříč <code>4</code> kauzálními cykly), filtr cirkularity účtů zvedající přesnost na EtherDelta/IDEX z <code>42,7 % → 93,6 %</code> (IDEX <code>100 % / 0 FP</code>), a <strong>264řádkový samostatný <code>prelude + Init</code> Lean 4 <code>PURE []</code> certifikát</strong>, který si kdokoli sám ověří příkazem <code>lean k16_public_demo_cert.lean</code> pod <code>0,72 s</code>.</p>
+                <h3>What OrientedCells detects &amp; proves (exact ℤ + Lean 4)</h3>
+                
+                <p>Exact zero-float <code>ℤ</code> <code>uint256</code> conservation + order-invariant min-cost flow circulation (<code>49.05%</code> wash volume across <code>4</code> causal cycles), account circularity filtering lifting EtherDelta/IDEX precision from <code>42.7% → 93.6%</code> (IDEX <code>100% / 0 FP</code>), plus a <strong>264-line standalone <code>prelude + Init</code> Lean 4 <code>PURE []</code> proof certificate</strong> you can verify yourself locally in <code>&lt; 0.72 s</code> with <code>lean k16_public_demo_cert.lean</code>.</p>
+                
               </div>
             </div>
 
             <div class="callout">
-              <p data-lang="en">
+              <p>
                 <strong>Why download the <code>.lean</code> certificate?</strong> You never have to trust our report — the 12.2 KB <code>k16_public_demo_cert.lean</code> file uses zero Mathlib and zero custom axioms, proving directly in Lean 4's kernel that every reported wash cycle conserves balances, fits inside observed gross edges, and is temporally causal — <em>while revealing zero lines of proprietary Zone-4 detection code</em>.
               </p>
-              <p data-lang="cz">
-                <strong>Proč si stáhnout <code>.lean</code> certifikát?</strong> Reportu nemusíte věřit na slovo — 12,2 KB soubor <code>k16_public_demo_cert.lean</code> bez Mathlib a bez nestandardních axiomů přímo v jádru Lean 4 dokazuje, že každý nahlášený wash cyklus zachovává bilance, nepřekračuje pozorované hrany a je časově kauzální — <em>aniž by odkryl jediný řádek chráněného zdrojového kódu Zóny 4</em>.
-              </p>
+              
             </div>
 
             <div class="demo-limit">
-              <p data-lang="en"><strong>Honest limit (#8):</strong> Strictly detects cyclic / circular wash volume (self-trades &amp; closed rings) — does not catch acyclic money-laundering structuring/layering chains (verified <code>0/6</code> on AMLNet v2.0 H1 boundary) or off-chain Sybil wallet attribution.</p>
-              <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Odhaluje přísně cyklický / kruhový wash objem (self-trades a uzavřené kruhy) — nezachytí acyklické řetězce praní peněz / vrstvení (ověřeno <code>0/6</code> na hranici H1 AMLNet v2.0) ani off-chain přiřazení Sybil peněženek.</p>
+              <p><strong>Honest limit (#8):</strong> Strictly detects cyclic / circular wash volume (self-trades &amp; closed rings) — does not catch acyclic money-laundering structuring/layering chains (verified <code>0/6</code> on AMLNet v2.0 H1 boundary) or off-chain Sybil wallet attribution.</p>
+              
             </div>
 
             <div class="demo-actions">
               <a class="btn btn-primary" href="demo-k16.html">
-                <span data-lang="en">Open Live Report (K-16)</span>
-                <span data-lang="cz">Otevřít živý report (K-16)</span>
+                <span>Open Live Report (K-16)</span>
+                
               </a>
               <a class="btn btn-secondary" href="demos/k16_public_demo_cert.lean" download="k16_public_demo_cert.lean">
-                <span data-lang="en">Download Lean 4 Certificate (&lt; 0.72 s, 12.2 KB) ↓</span>
-                <span data-lang="cz">Stáhnout Lean 4 důkazní certifikát (&lt; 0,72 s, 12,2 KB) ↓</span>
+                <span>Download Lean 4 Certificate (&lt; 0.72 s, 12.2 KB) ↓</span>
+                
               </a>
               <a class="btn btn-secondary" href="tools.html#k16">
-                <span data-lang="en">Tool Details (K-16)</span>
-                <span data-lang="cz">Detail nástroje (K-16)</span>
+                <span>Tool Details (K-16)</span>
+                
               </a>
               <a class="btn btn-secondary" href="demos/k16_wash_trading_demo.html" target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Raw SHA-256 Artifact (6.5 KB) ↗</span>
-                <span data-lang="cz">Surový SHA-256 artefakt (6,5 KB) ↗</span>
+                <span>Raw SHA-256 Artifact (6.5 KB) ↗</span>
+                
               </a>
             </div>
           </article>
 
-          <!-- DEMO 4: K-04 -->
           <article class="card demo-card" id="demo-k04">
             <div class="badge-row">
               <span class="badge badge-proven">K-04 · LeanKernel-FastTrack v1.2.1</span>
               <span class="badge">MIT Open Source · Lean 4 CI</span>
             </div>
             <h2>
-              <span data-lang="en">4. Lean 4 Pure-Kernel Performance &amp; Axiom-Purity Linter</span>
-              <span data-lang="cz">4. Statický linter výkonnostních pastí a čistoty axiomů jádra Lean 4</span>
+              <span>4. Lean 4 Pure-Kernel Performance &amp; Axiom-Purity Linter</span>
+              
             </h2>
-            <p class="demo-meta" data-lang="en">
+            <p class="demo-meta">
               <strong>Public dataset &amp; DOI:</strong> Standalone 4-register ARX state-machine benchmark (<code>bench_naive.lean</code> vs. <code>bench_fasttrack.lean</code>) · <code>DOI: 10.1007/978-3-030-79876-5_37</code>
-            </p>
-            <p class="demo-meta" data-lang="cz">
-              <strong>Veřejný dataset &amp; DOI:</strong> Samostatný 4-registrový ARX benchmark (<code>bench_naive.lean</code> vs. <code>bench_fasttrack.lean</code>) · <code>DOI: 10.1007/978-3-030-79876-5_37</code>
             </p>
 
             <div class="demo-compare">
               <div class="demo-col demo-col-std">
-                <h3 data-lang="en">What standard tools see (bare <code>lake build</code>)</h3>
-                <h3 data-lang="cz">Co vidí běžné nástroje (holý <code>lake build</code>)</h3>
-                <p data-lang="en">Bare <code>lake build</code> silently accepts naive <code>deriving DecidableEq</code>, multi-use <code>let</code> zeta-duplication, operand-reversed <code>Nat.add _ 65537</code>, and bare <code>:= rfl</code> until CI crashes with <code>maxHeartbeats</code>, <code>maxRecDepth</code>, or multi-GB kernel RAM OOM.</p>
-                <p data-lang="cz">Holý <code>lake build</code> tiše kompiluje naivní <code>deriving DecidableEq</code>, vícenásobnou zeta-duplikaci <code>let</code>, obrácené <code>Nat.add _ 65537</code> i holé <code>:= rfl</code>, dokud CI nespadne na <code>maxHeartbeats</code>, <code>maxRecDepth</code> nebo mnohagigabajtový OOM jádra.</p>
+                <h3>What standard tools see (bare <code>lake build</code>)</h3>
+                
+                <p>Bare <code>lake build</code> silently accepts naive <code>deriving DecidableEq</code>, multi-use <code>let</code> zeta-duplication, operand-reversed <code>Nat.add _ 65537</code>, and bare <code>:= rfl</code> until CI crashes with <code>maxHeartbeats</code>, <code>maxRecDepth</code>, or multi-GB kernel RAM OOM.</p>
+                
               </div>
               <div class="demo-col demo-col-ours">
-                <h3 data-lang="en">What OrientedCells detects extra (13 static rules)</h3>
-                <h3 data-lang="cz">Co navíc odhalíme my (13 deterministických pravidel)</h3>
-                <p data-lang="en">13 deterministic static rules (<code>LK01..LK13</code>, <code>0</code> false positives across our production Lean 4 modules) catch all <strong>11 findings across 5 trap classes</strong> (<code>LK03</code>, <code>LK04</code>, <code>LK05</code>, <code>LK06</code>, <code>LK09</code>) on <code>bench_naive.lean</code> vs. <strong>0 findings</strong> on <code>bench_fasttrack.lean</code>, plus lock-free <code>--init-only</code> axiom-purity checks (<code>PURE []</code>) in <code>&lt; 0.2 s</code> and GitHub SARIF output.</p>
-                <p data-lang="cz">13 deterministických statických pravidel (<code>LK01..LK13</code>, <code>0</code> falešných poplachů napříč našimi produkčními moduly Lean 4) ihned zachytí všech <strong>11 nálezů v 5 třídách pastí</strong> (<code>LK03</code>, <code>LK04</code>, <code>LK05</code>, <code>LK06</code>, <code>LK09</code>) v <code>bench_naive.lean</code> oproti <strong>0 nálezům</strong> v <code>bench_fasttrack.lean</code>, plus bez-zámkové <code>--init-only</code> ověření čistoty axiomů (<code>PURE []</code>) pod <code>0,2 s</code> a GitHub SARIF výstup.</p>
+                <h3>What OrientedCells detects extra (13 static rules)</h3>
+                
+                <p>13 deterministic static rules (<code>LK01..LK13</code>, <code>0</code> false positives across our production Lean 4 modules) catch all <strong>11 findings across 5 trap classes</strong> (<code>LK03</code>, <code>LK04</code>, <code>LK05</code>, <code>LK06</code>, <code>LK09</code>) on <code>bench_naive.lean</code> vs. <strong>0 findings</strong> on <code>bench_fasttrack.lean</code>, plus lock-free <code>--init-only</code> axiom-purity checks (<code>PURE []</code>) in <code>&lt; 0.2 s</code> and GitHub SARIF output.</p>
+                
               </div>
             </div>
 
             <div class="demo-limit">
-              <p data-lang="en"><strong>Honest limit (#8):</strong> Static lexical/structural linter for known pure-kernel reduction traps (<code>LK01..LK13</code>) — does not replace Lean's kernel typechecker or profile arbitrary custom tactic metaprograms.</p>
-              <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Statický lexikálně-strukturální linter známých pastí redukce jádra (<code>LK01..LK13</code>) — nenahrazuje typový kontrolér jádra Lean ani neprofiluje libovolné vlastní taktické metaprogramy.</p>
+              <p><strong>Honest limit (#8):</strong> Static lexical/structural linter for known pure-kernel reduction traps (<code>LK01..LK13</code>) — does not replace Lean's kernel typechecker or profile arbitrary custom tactic metaprograms.</p>
+              
             </div>
 
             <div class="demo-actions">
               <a class="btn btn-primary" href="demo-k04.html">
-                <span data-lang="en">Open Live Report (K-04)</span>
-                <span data-lang="cz">Otevřít živý report (K-04)</span>
+                <span>Open Live Report (K-04)</span>
+                
+              </a>
+              <a class="btn btn-secondary" href="paper-lean4-low-ram.html">
+                <span>Low-RAM Paper →</span>
+                
               </a>
               <a class="btn btn-secondary" href="tools.html#k04">
-                <span data-lang="en">Tool Details &amp; MIT Repo (K-04)</span>
-                <span data-lang="cz">Detail &amp; MIT repo (K-04)</span>
+                <span>Tool Details &amp; MIT Repo (K-04)</span>
+                
               </a>
               <a class="btn btn-secondary" href="demos/k04_lean_fasttrack_demo.html" target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Raw SHA-256 Artifact (7.8 KB) ↗</span>
-                <span data-lang="cz">Surový SHA-256 artefakt (7,8 KB) ↗</span>
+                <span>Raw SHA-256 Artifact (7.8 KB) ↗</span>
+                
               </a>
             </div>
           </article>
 
-          <!-- DEMO 5: K-07 -->
           <article class="card demo-card" id="demo-k07">
             <div class="badge-row">
               <span class="badge badge-proven">K-07 · SLM-BitSlice3D v1.3.1</span>
               <span class="badge">MIT Open Source · 3D Micro-CT</span>
             </div>
             <h2>
-              <span data-lang="en">5. 64-Threshold × 3-Axis Micro-CT Porosity, Percolation &amp; Geodesic Tortuosity</span>
-              <span data-lang="cz">5. 64-prahový × 3-osý sweep 3D micro-CT porozity, perkolace a geodetické tortuozity</span>
+              <span>5. 64-Threshold × 3-Axis Micro-CT Porosity, Percolation &amp; Geodesic Tortuosity</span>
+              
             </h2>
-            <p class="demo-meta" data-lang="en">
+            <p class="demo-meta">
               <strong>Public dataset &amp; DOI:</strong> Berea Sandstone Micro-CT &amp; PoreSpy 3D benchmark (deterministic anisotropic 24<sup>3</sup> demo) · <code>DOI: 10.17612/P72089</code> · <code>DOI: 10.21105/joss.01296</code>
-            </p>
-            <p class="demo-meta" data-lang="cz">
-              <strong>Veřejný dataset &amp; DOI:</strong> Berea Sandstone Micro-CT &amp; PoreSpy 3D benchmark (deterministické anizotropní 24<sup>3</sup> demo) · <code>DOI: 10.17612/P72089</code> · <code>DOI: 10.21105/joss.01296</code>
             </p>
 
             <div class="demo-compare">
               <div class="demo-col demo-col-std">
-                <h3 data-lang="en">What standard tools see (1-threshold Otsu / PoreSpy / ImageJ)</h3>
-                <h3 data-lang="cz">Co vidí běžné nástroje (1-práh Otsu / PoreSpy / ImageJ)</h3>
-                <p data-lang="en">Single-threshold Otsu segmentation evaluates <strong>1 threshold at a time on a single axis</strong>, hiding threshold-sensitivity cliffs (<code>T_c</code>), dead-end vs. effective pore splits, and directional anisotropy unless rerun 192× sequentially.</p>
-                <p data-lang="cz">Jednoprahová Otsu segmentace vyhodnocuje <strong>1 práh v jediné ose</strong>, čímž skrývá prahové útesy perkolace (<code>T_c</code>), rozpad na slepé vs. průchozí póry i směrovou anizotropii, pokud ji ručně nespustíte 192× za sebou.</p>
+                <h3>What standard tools see (1-threshold Otsu / PoreSpy / ImageJ)</h3>
+                
+                <p>Single-threshold Otsu segmentation evaluates <strong>1 threshold at a time on a single axis</strong>, hiding threshold-sensitivity cliffs (<code>T_c</code>), dead-end vs. effective pore splits, and directional anisotropy unless rerun 192× sequentially.</p>
+                
               </div>
               <div class="demo-col demo-col-ours">
-                <h3 data-lang="en">What OrientedCells detects extra (192-volume bit-sliced sweep)</h3>
-                <h3 data-lang="cz">Co navíc odhalíme my (192 objemů najednou přes bit-slicing)</h3>
-                <p data-lang="en">Bit-sliced <strong>64-threshold × 3-axis (192-volume) simultaneous sweep</strong> with 0 CUDA / 0 runtime dependencies (plus 100% bit-exact C99 / Intel Arc OpenCL acceleration up to 256<sup>3</sup>), resolving per-axis percolation cliffs (<code>T_c(X) = 102.38</code>, <code>T_c(Y) = 126.51</code>, dominant fast axis <code>T_c(Z) = 36.03</code>), separating <code>φ_tot = φ_eff + φ_dead + φ_iso</code>, and computing exact 3-axis geodesic tortuosity (mean anisotropy <code>1.6943</code>).</p>
-                <p data-lang="cz">Bit-sliced <strong>64-prahový × 3-osý (192-objemový) současný průchod</strong> bez CUDA a bez runtime závislostí (plus 100 % bit-exact C99 / Intel Arc OpenCL zrychlení až do 256<sup>3</sup>), odhalující prahové útesy po osách (<code>T_c(X) = 102,38</code>, <code>T_c(Y) = 126,51</code>, dominantní rychlá osa <code>T_c(Z) = 36,03</code>), rozpad <code>φ_tot = φ_eff + φ_dead + φ_iso</code> a přesnou 3-osou geodetickou tortuozitu (průměrná anizotropie <code>1,6943</code>).</p>
+                <h3>What OrientedCells detects extra (192-volume bit-sliced sweep)</h3>
+                
+                <p>Bit-sliced <strong>64-threshold × 3-axis (192-volume) simultaneous sweep</strong> with 0 CUDA / 0 runtime dependencies (plus 100% bit-exact C99 / Intel Arc OpenCL acceleration up to 256<sup>3</sup>), resolving per-axis percolation cliffs (<code>T_c(X) = 102.38</code>, <code>T_c(Y) = 126.51</code>, dominant fast axis <code>T_c(Z) = 36.03</code>), separating <code>φ_tot = φ_eff + φ_dead + φ_iso</code>, and computing exact 3-axis geodesic tortuosity (mean anisotropy <code>1.6943</code>).</p>
+                
               </div>
             </div>
 
             <div class="demo-limit">
-              <p data-lang="en"><strong>Honest limit (#8):</strong> Computes shortest-path geodesic tortuosity (<code>l1</code> / Euclidean <code>sws_579_11</code> with zero diagonal wall tunneling) and connected pore fractions — does not solve diffusive Laplace tortuosity (TauFactor) or viscous Navier–Stokes permeability.</p>
-              <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Počítá nejkratší geodetickou tortuozitu (<code>l1</code> / euklidovskou <code>sws_579_11</code> bez tunelování stěnami přes diagonálu) a podíly propojených pórů — neřeší difuzní Laplaceovu tortuozitu (TauFactor) ani viskózní Navier–Stokesovu permeabilitu.</p>
+              <p><strong>Honest limit (#8):</strong> Computes shortest-path geodesic tortuosity (<code>l1</code> / Euclidean <code>sws_579_11</code> with zero diagonal wall tunneling) and connected pore fractions — does not solve diffusive Laplace tortuosity (TauFactor) or viscous Navier–Stokes permeability.</p>
+              
             </div>
 
             <div class="demo-actions">
               <a class="btn btn-primary" href="demo-k07.html">
-                <span data-lang="en">Open Live Report (K-07)</span>
-                <span data-lang="cz">Otevřít živý report (K-07)</span>
+                <span>Open Live Report (K-07)</span>
+                
               </a>
               <a class="btn btn-secondary" href="tools.html#k07">
-                <span data-lang="en">Tool Details &amp; MIT Repo (K-07)</span>
-                <span data-lang="cz">Detail &amp; MIT repo (K-07)</span>
+                <span>Tool Details &amp; MIT Repo (K-07)</span>
+                
               </a>
               <a class="btn btn-secondary" href="demos/k07_microct_anisotropy_demo.html" target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Raw SHA-256 Artifact (13.4 KB) ↗</span>
-                <span data-lang="cz">Surový SHA-256 artefakt (13,4 KB) ↗</span>
+                <span>Raw SHA-256 Artifact (13.4 KB) ↗</span>
+                
               </a>
             </div>
           </article>
 
         </div>
+
+        <details class="glossary-box" id="glossary">
+          <summary>
+            <span>Unfamiliar with a term? Quick Plain-Language Glossary</span>
+            
+          </summary>
+          <dl class="glossary-list">
+            <dt>SHA-256</dt>
+            <dd>Cryptographic hash of each raw HTML/Lean output file listed in <code>data/demos.json</code>, allowing anyone to confirm 1:1 integrity against the original tool run.</dd>
+            
+            <dt><span>Closed zero-net-flux loop (<code>flux = 0</code>)</span></dt>
+            <dd>Particles or transactions cycling in a closed loop contribute zero net macroscopic transport across a boundary while still appearing active in short-lag averages.</dd>
+            
+            <dt><code>AIMD</code> &amp; <code>MSD</code></dt>
+            <dd>Ab-Initio Molecular Dynamics simulates atomic motion in battery materials; Mean-Squared Displacement (<code>MSD</code>) measures average squared distance moved over time.</dd>
+            
+            <dt><code>PURE []</code> Lean 4 Certificate</dt>
+            <dd>A standalone Lean 4 proof whose <code>#print axioms</code> output is completely empty (<code>[]</code>) — using zero custom axioms, zero classical shortcuts, and zero Mathlib.</dd>
+            
+            <dt><span>Percolation threshold (<code>T_c</code>) &amp; Tortuosity</span></dt>
+            <dd><code>T_c</code> is the image threshold where pores first connect from one face of a 3D sample to the opposite face; geodesic tortuosity measures how winding the shortest path is compared to a straight line.</dd>
+            
+          </dl>
+        </details>
       </div>
     </section>
   </main>
@@ -403,21 +426,22 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">Real cross-OS reproducible demo outputs — zero mockups, zero scripts, verified via SHA-256 in <code>data/demos.json</code>.</p>
-        <p data-lang="cz">Reálné cross-OS reprodukovatelné ukázky — 0 mockupů, 0 skriptů, ověřeno přes SHA-256 v <code>data/demos.json</code>.</p>
+        <p>Real cross-OS reproducible demo outputs — zero mockups, zero scripts, verified via SHA-256 in <code>data/demos.json</code>.</p>
+        
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">45fabb7</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
-        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
-        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
-        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
-        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
-        <a href="progress.html"><span data-lang="en">Progress</span><span data-lang="cz">Postup</span></a>
-        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
-        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

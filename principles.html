@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-active-lang="en" data-launch-mode="staging">
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +11,21 @@
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/principles.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/principles.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/principles.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/principles.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="Principles of Stable Systems — OrientedCells">
+  <meta property="og:description" content="Eight general thermodynamic principles of stable, adaptive, efficient, comprehensible, selectively open, and low-friction communicating systems across five domains.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/principles.html">
+  <meta property="og:locale" content="en_US">
 </head>
-<body data-title-en="Principles of Stable Systems — OrientedCells" data-title-cz="Principy stabilních systémů — OrientedCells">
+<body>
   <a class="skip-link" href="#main">
-    <span data-lang="en">Skip to content</span>
-    <span data-lang="cz">Přeskočit na obsah</span>
+    <span>Skip to content</span>
+    
   </a>
 
   <header class="site-header">
@@ -33,45 +45,45 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">
-            <span data-lang="en">Overview</span>
-            <span data-lang="cz">Úvod</span>
+            <span>Overview</span>
+            
           </a>
           <a href="principles.html" aria-current="page">
-            <span data-lang="en">Principles</span>
-            <span data-lang="cz">Principy</span>
+            <span>Principles</span>
+            
           </a>
           <a href="tools.html">
-            <span data-lang="en">Tools</span>
-            <span data-lang="cz">Nástroje</span>
+            <span>Tools</span>
+            
           </a>
           <a href="demos.html">
-            <span data-lang="en">Demos</span>
-            <span data-lang="cz">Ukázky</span>
+            <span>Demos</span>
+            
           </a>
           <a href="research.html">
-            <span data-lang="en">Research</span>
-            <span data-lang="cz">Výzkum</span>
+            <span>Research</span>
+            
           </a>
           <a href="progress.html">
-            <span data-lang="en">Progress</span>
-            <span data-lang="cz">Postup</span>
+            <span>Progress</span>
+            
           </a>
           <a href="support.html">
-            <span data-lang="en">Support</span>
-            <span data-lang="cz">Podpora</span>
+            <span>Support</span>
+            
           </a>
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
-            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
           </div>
 
-          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="principles.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/principles.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
           </div>
         </div>
       </div>
@@ -82,19 +94,17 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">
-          <span data-lang="en">Public Field Guide · <span data-metric="principles_count">8</span> General Principles</span>
-          <span data-lang="cz">Veřejný průvodce · <span data-metric="principles_count">8</span> obecných principů</span>
+          <span>Public Field Guide · <span data-metric="principles_count">8</span> General Principles</span>
+          
         </span>
         <h1>
-          <span data-lang="en">Thermodynamic Principles of Functional &amp; Stable Systems</span>
-          <span data-lang="cz">Obecné termodynamické principy funkčních a stabilních systémů</span>
+          <span>Thermodynamic Principles of Functional &amp; Stable Systems</span>
+          
         </h1>
-        <p class="lead" data-lang="en">
-          Eight sober, domain-general laws distilled from our deterministic conserved-flow research (<strong data-metric="theorems_total_en">3,437</strong> verified Lean 4 theorems across <strong data-metric="modules_total">107</strong> modules, <strong data-metric="rng_count">0</strong> RNG) — strictly separating proven model theorems from broader analogies and known failure boundaries.
+        <p class="lead">
+          Eight sober, domain-general laws distilled from our deterministic conserved-flow research (<strong data-metric="theorems_m3_libs">405</strong> openly verifiable MIT + <strong data-metric="theorems_research_en">3,092</strong> internal = <strong data-metric="theorems_total_en">3,497</strong> machine-verified Lean 4 theorems across <strong data-metric="modules_total">109</strong> modules, <strong data-metric="rng_count">0</strong> RNG) — strictly separating proven model theorems from broader analogies and known failure boundaries.
         </p>
-        <p class="lead" data-lang="cz">
-          Osm střízlivých, mezioborových zákonitostí vycházejících z našeho deterministického výzkumu zachovaných toků (<strong data-metric="theorems_total_cz">3 437</strong> ověřených vět v Lean 4 napříč <strong data-metric="modules_total">107</strong> moduly, <strong data-metric="rng_count">0</strong> RNG) — s přísným oddělením dokázaného od pracovních analogií a hranic platnosti.
-        </p>
+        
       </div>
     </section>
 
@@ -102,25 +112,23 @@
       <div class="container">
         <div class="section-head">
           <div class="badge-row">
-            <span class="badge badge-proven" data-lang="en">MECHANISMS PROVEN IN MODEL</span>
-            <span class="badge badge-proven" data-lang="cz">MECHANISMY OVĚŘENY V MODELU</span>
-            <span class="badge badge-hyp" data-lang="en">GENERAL FRAMEWORK</span>
-            <span class="badge badge-hyp" data-lang="cz">OBECNÝ RÁMEC</span>
+            <span class="badge badge-proven">MECHANISMS PROVEN IN MODEL</span>
+            
+            <span class="badge badge-hyp">GENERAL FRAMEWORK</span>
+            
           </div>
           <h2>
-            <span data-lang="en">Principle 1 — Motivation, Comparator, Will &amp; Intelligence</span>
-            <span data-lang="cz">Princip 1 — Termodynamická trojice Motivace – Vůle – Inteligence</span>
+            <span>Principle 1 — Motivation, Comparator, Will &amp; Intelligence</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             In open conserved systems (ΔM = 0 with an open boundary sink), purposeful adaptation splits into four physically measurable stages — where blind action without a comparator wastes more energy than inaction (<code>NO-COMPARATOR &lt; NO-WILL</code>).
           </p>
-          <p data-lang="cz">
-            V otevřených zachovaných systémech (ΔM = 0 s otevřeným odvodem přebytků) lze smysluplné jednání rozložit do čtyř fyzikálně měřitelných vrstev — přičemž slepá aktivita bez komparátoru pálí více energie než nečinnost (<code>NO-COMPARATOR &lt; NO-WILL</code>).
-          </p>
+          
         </div>
 
         <div class="diagram-frame">
-          <svg class="diagram-svg" data-lang="en" viewBox="0 0 920 265" role="img" aria-label="Thermodynamic loop: Motivation to Self-vs-World Comparator to Will to Intelligence, feeding back to lower future load">
+          <svg class="diagram-svg" viewBox="0 0 920 265" role="img" aria-label="Thermodynamic loop: Motivation to Self-vs-World Comparator to Will to Intelligence, feeding back to lower future load">
             <defs>
               <marker id="arrow-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"></path>
@@ -169,86 +177,34 @@
             <text x="460" y="218" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0e7490">Reduces future error &amp; load while exporting excess (ρ &lt; 0.35)</text>
           </svg>
 
-          <svg class="diagram-svg" data-lang="cz" viewBox="0 0 920 265" role="img" aria-label="Termodynamická smyčka: Motivace přes Komparátor sebe vs. světa k Vůli a Inteligenci s dlouhodobou zpětnou vazbou">
-            <defs>
-              <marker id="arrow-cz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"></path>
-              </marker>
-              <marker id="arrow-fb-cz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7490"></path>
-              </marker>
-            </defs>
-
-            <rect x="16" y="28" width="198" height="128" rx="10" fill="#e6f0fa" stroke="#0f4c81" stroke-width="1.8"></rect>
-            <text x="115" y="54" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f4c81">1. MOTIVACE</text>
-            <text x="115" y="78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#102a43">Nakloněná krajina</text>
-            <text x="115" y="100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Globální atraktory (↑)</text>
-            <text x="115" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">a repulzory (↓)</text>
-            <text x="115" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f4c81">zlomení symetrie = směr</text>
-
-            <line x1="214" y1="92" x2="244" y2="92" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow-cz)"></line>
-
-            <rect x="248" y="28" width="206" height="128" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.8"></rect>
-            <text x="351" y="54" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0e7490">2. KOMPARÁTOR</text>
-            <text x="351" y="78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#102a43">Sebe vs. světa</text>
-            <text x="351" y="100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Odděluje vnější signál,</text>
-            <text x="351" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">vnitřní stav a vlastní akci</text>
-            <text x="351" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#9f1239">NO-COMPARATOR &lt; NO-WILL</text>
-
-            <line x1="454" y1="92" x2="484" y2="92" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow-cz)"></line>
-
-            <rect x="488" y="28" width="188" height="128" rx="10" fill="#ffffff" stroke="#0f4c81" stroke-width="1.8"></rect>
-            <text x="582" y="54" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f4c81">3. VŮLE</text>
-            <text x="582" y="78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#102a43">Směřovaný zásah</text>
-            <text x="582" y="100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Cílené přizpůsobení</text>
-            <text x="582" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">pod zpětnou vazbou</text>
-            <text x="582" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f4c81">ověřeno přes efference copy</text>
-
-            <line x1="676" y1="92" x2="706" y2="92" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow-cz)"></line>
-
-            <rect x="710" y="28" width="194" height="128" rx="10" fill="#ecfdf5" stroke="#065f46" stroke-width="1.8"></rect>
-            <text x="807" y="54" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#065f46">4. INTELIGENCE</text>
-            <text x="807" y="78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#102a43">Výnosná investice</text>
-            <text x="807" y="100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Investuje omezenou energii</text>
-            <text x="807" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">po nakloněné krajině</text>
-            <text x="807" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#065f46">ΔE_net(T) &gt; 0 nad T*</text>
-
-            <path d="M 807 156 L 807 214 L 115 214 L 115 162" fill="none" stroke="#0e7490" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-fb-cz)"></path>
-            <rect x="260" y="198" width="400" height="32" rx="16" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.4"></rect>
-            <text x="460" y="218" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0e7490">Snižuje budoucí chybu a zátěž při odvodu přebytku (ρ &lt; 0,35)</text>
-          </svg>
-          <p class="diagram-caption" data-lang="en">
+          <p class="diagram-caption">
             Boundary note: this thermodynamic model describes adaptive action in conserved networks; it does not claim to exhaust human consciousness, emotion, or social psychology.
           </p>
-          <p class="diagram-caption" data-lang="cz">
-            Poctivá hranice: tento termodynamický model popisuje adaptivní jednání v zachovaných sítích — netvrdí, že vyčerpává lidské vědomí, emoce či společenskou psychologii.
-          </p>
+          
         </div>
 
         <div class="card" id="ieff-metric">
           <div class="badge-row">
-            <span class="badge badge-hyp" data-lang="en">UNIVERSAL METRIC · I_eff</span>
-            <span class="badge badge-hyp" data-lang="cz">UNIVERZÁLNÍ MĚŘÍTKO · I_eff</span>
-            <span class="badge badge-limit" data-lang="en">3 HARD SAFEGUARDS</span>
-            <span class="badge badge-limit" data-lang="cz">3 TVRDÉ POJISTKY</span>
+            <span class="badge badge-hyp">UNIVERSAL METRIC · I_eff</span>
+            
+            <span class="badge badge-limit">3 HARD SAFEGUARDS</span>
+            
           </div>
           <h3>
-            <span data-lang="en">Thermodynamic Intelligence Efficiency: <code>I_eff(Ω) = H_eff / (E_in + λ · Q_waste)</code></span>
-            <span data-lang="cz">Termodynamická účinnost inteligence: <code>I_eff(Ω) = H_eff / (E_in + λ · Q_waste)</code></span>
+            <span>Thermodynamic Intelligence Efficiency: <code>I_eff(Ω) = H_eff / (E_in + λ · Q_waste)</code></span>
+            
           </h3>
-          <p data-lang="en">
+          <p>
             Across scales, intelligence is measured by <strong>how far ahead a system reliably predicts and handles non-trivial evolution (<code>H_eff</code>) per unit of invested energy (<code>E_in</code>) and exported waste pressure (<code>Q_waste</code>)</strong>. Three strict safeguards prevent gaming or unverified dogma:
           </p>
-          <p data-lang="cz">
-            Napříč měřítky měříme inteligenci tím, <strong>jak daleko dopředu dokáže systém spolehlivě předpovědět a zvládnout netriviální vývoj (<code>H_eff</code>) s minimem vložené energie (<code>E_in</code>) a co nejmenším vyprodukovaným odpadním tlakem (<code>Q_waste</code>)</strong>. Proti obcházení i neověřenému dogmatu platí 3 pojistky:
-          </p>
+          
           <ul>
-            <li data-lang="en"><strong>1. Anti-"dead-rock" safeguard (<code>ΔErr &gt; 0</code>):</strong> An inert stone in empty space spends near-zero energy, yet beats no naive static baseline (<code>ΔErr = 0 ⇒ H_eff = 0</code>, never ∞); pure unstructured noise likewise yields <code>H_eff = 0</code>.</li>
-            <li data-lang="cz"><strong>1. Pojistka proti „mrtvému kameni“ (<code>ΔErr &gt; 0</code>):</strong> Pasivní kámen v prázdnu má téměř nulovou spotřebu, ale oproti naivnímu statickému baseline nepřináší žádnou úsporu chyby (<code>ΔErr = 0 ⇒ H_eff = 0</code>, nikoli ∞); v nestrukturovaném šumu platí totéž.</li>
-            <li data-lang="en"><strong>2. Passive vs. active intelligence under overload (<code>ρ &lt; 0.35</code>):</strong> Operation must stay below jamming. <em>Passive predictive intelligence</em> scores model compression; <em>active intelligence</em> (organisms, adaptive networks, agents) additionally requires a self-vs.-world comparator and net-positive return <code>ΔE_net &gt; 0</code>.</li>
-            <li data-lang="cz"><strong>2. Pasivní vs. aktivní inteligence pod prahem zahlcení (<code>ρ &lt; 0,35</code>):</strong> Systém nesmí zamrznout v zácpě. <em>Pasivní (prediktivní) inteligence</em> měří sílu modelu; <em>aktivní inteligence</em> (organismy, adaptivní sítě, agenti) navíc vyžaduje komparátor sebe vs. světa a kladnou bilanci <code>ΔE_net &gt; 0</code>.</li>
-            <li data-lang="en"><strong>3. Honest conditional boundary for the universe (Laws 7 &amp; 8 — zero dogma):</strong> A strictly closed totality with no exterior has <code>I_active = 0</code> (Law 7). Whether our observable 3D universe (<code>Ω_obs</code>) is the outermost closed shell or an open envelope inside a higher layer remains an <strong>open hypothesis</strong> — by Law 8 (<code>InverseUnpack</code>), without observable boundary flux or echo, neither claim can be proven nor disproven from inside.</li>
-            <li data-lang="cz"><strong>3. Poctivá podmíněná hranice pro vesmír (Zákony 7 a 8 — bez dogmatu):</strong> Absolutně uzavřený celek bez vnějšku má <code>I_active = 0</code> (Zákon 7). Zda je náš pozorovatelný 3D vesmír (<code>Ω_obs</code>) poslední slupkou, nebo otevřenou obálkou v nadřazené vrstvě, je <strong>otevřená domněnka</strong> — podle Zákona 8 (<code>InverseUnpack</code>) ji bez pozorovatelného toku či echa na hranici nelze zevnitř prokázat ani vyvrátit.</li>
+            <li><strong>1. Anti-"dead-rock" safeguard (<code>ΔErr &gt; 0</code>):</strong> An inert stone in empty space spends near-zero energy, yet beats no naive static baseline (<code>ΔErr = 0 ⇒ H_eff = 0</code>, never ∞); pure unstructured noise likewise yields <code>H_eff = 0</code>.</li>
+            
+            <li><strong>2. Passive vs. active intelligence under overload (<code>ρ &lt; 0.35</code>):</strong> Operation must stay below jamming. <em>Passive predictive intelligence</em> scores model compression; <em>active intelligence</em> (organisms, adaptive networks, agents) additionally requires a self-vs.-world comparator and net-positive return <code>ΔE_net &gt; 0</code>.</li>
+            
+            <li><strong>3. Honest conditional boundary for the universe (Laws 7 &amp; 8 — zero dogma):</strong> A strictly closed totality with no exterior has <code>I_active = 0</code> (Law 7). Whether our observable 3D universe (<code>Ω_obs</code>) is the outermost closed shell or an open envelope inside a higher layer remains an <strong>open hypothesis</strong> — by Law 8 (<code>InverseUnpack</code>), without observable boundary flux or echo, neither claim can be proven nor disproven from inside.</li>
+            
           </ul>
         </div>
       </div>
@@ -258,53 +214,51 @@
       <div class="container">
         <div class="section-head">
           <h2>
-            <span data-lang="en">Principle 2 — Two Regimes of Stability &amp; Their Exact Boundary</span>
-            <span data-lang="cz">Princip 2 — Dva režimy stability a vymezení jejich hranice</span>
+            <span>Principle 2 — Two Regimes of Stability &amp; Their Exact Boundary</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Externally static does not mean internally dead: we formally proved that zero net boundary flux (<code>flux = 0</code>) can still host continuous internal loops and 3D-knotted identity swaps. Strong architectures combine both regimes cleanly.
           </p>
-          <p data-lang="cz">
-            Zvenku nehybné neznamená uvnitř mrtvé: strojově jsme dokázali, že i struktury s nulovým čistým tokem přes hranici (<code>flux = 0</code>) mohou uvnitř nést trvalý pohyb a 3D topologicky svázané skryté výměny. Dobrý návrh kombinuje oba režimy.
-          </p>
+          
         </div>
 
         <div class="grid-2">
           <div class="card">
             <div class="badge-row">
-              <span class="badge badge-proven" data-lang="en">REGIME I · EXTERNALLY STATIC</span>
-              <span class="badge badge-proven" data-lang="cz">REŽIM I · ZVENKU STATICKÝ</span>
+              <span class="badge badge-proven">REGIME I · EXTERNALLY STATIC</span>
+              
             </div>
             <h3>
-              <span data-lang="en">Low-Maintenance Structural Stability</span>
-              <span data-lang="cz">Nízkoúdržbová strukturální stabilita</span>
+              <span>Low-Maintenance Structural Stability</span>
+              
             </h3>
             <ul>
-              <li data-lang="en"><strong>Idle cost:</strong> Minimal to zero — requires no constant external energy throughput for rebuilding.</li>
-              <li data-lang="cz"><strong>Cena v klidu:</strong> Minimální až nulová — nepotřebuje stálý externí průtok na přestavbu.</li>
-              <li data-lang="en"><strong>Where it wins:</strong> Calm, well-specified environments — crystals, rigid building blocks, exact deterministic certifiers and mathematical algorithms.</li>
-              <li data-lang="cz"><strong>Kde vyhrává:</strong> Klidné, pevně vymezené prostředí — krystaly, pevné stavební cihly, deterministické <code>T0/V0</code> certifikátory a algoritmy.</li>
-              <li data-lang="en"><strong>Failure boundary:</strong> Brittle under drift or overload; cannot evade new disturbances and breaks abruptly past its threshold.</li>
-              <li data-lang="cz"><strong>Hranice selhání:</strong> Křehkost při změně podmínek a překročení prahu; neumí se přeladit a za mezí nastává náhlý zlom.</li>
+              <li><strong>Idle cost:</strong> Minimal to zero — requires no constant external energy throughput for rebuilding.</li>
+              
+              <li><strong>Where it wins:</strong> Calm, well-specified environments — crystals, rigid building blocks, exact deterministic certifiers and mathematical algorithms.</li>
+              
+              <li><strong>Failure boundary:</strong> Brittle under drift or overload; cannot evade new disturbances and breaks abruptly past its threshold.</li>
+              
             </ul>
           </div>
 
           <div class="card">
             <div class="badge-row">
-              <span class="badge badge-hyp" data-lang="en">REGIME II · NON-EQUILIBRIUM ADAPTIVE</span>
-              <span class="badge badge-hyp" data-lang="cz">REŽIM II · OTEVŘENĚ ADAPTIVNÍ</span>
+              <span class="badge badge-hyp">REGIME II · NON-EQUILIBRIUM ADAPTIVE</span>
+              
             </div>
             <h3>
-              <span data-lang="en">Open Non-Equilibrium Adaptive Stability</span>
-              <span data-lang="cz">Otevřená nerovnovážná adaptivní stabilita</span>
+              <span>Open Non-Equilibrium Adaptive Stability</span>
+              
             </h3>
             <ul>
-              <li data-lang="en"><strong>Operating tax:</strong> Continuous energy inflow plus open excess export below the jamming threshold (<code>ρ &lt; 0.35</code>).</li>
-              <li data-lang="cz"><strong>Provozní daň:</strong> Průběžný příjem energie a otevřený odvod přebytků pod prahem zahlcení (<code>ρ &lt; 0,35</code>).</li>
-              <li data-lang="en"><strong>Where it wins:</strong> Open, shifting, disturbed environments — living organisms, closed-loop controllers, adaptive neural/sensor networks.</li>
-              <li data-lang="cz"><strong>Kde vyhrává:</strong> Otevřené, proměnlivé a rušené prostředí — živé organismy, zpětnovazební regulátory, adaptivní sítě.</li>
-              <li data-lang="en"><strong>Failure boundary:</strong> Wasteful overhead where rules never change — and immediate jamming whenever the exhaust sink closes (<code>CLOSED-SINK</code>).</li>
-              <li data-lang="cz"><strong>Hranice selhání:</strong> Zbytečná režie tam, kde se nic nemění — a okamžité zamrznutí, jakmile se uzavře odvod přebytků (<code>CLOSED-SINK</code>).</li>
+              <li><strong>Operating tax:</strong> Continuous energy inflow plus open excess export below the jamming threshold (<code>ρ &lt; 0.35</code>).</li>
+              
+              <li><strong>Where it wins:</strong> Open, shifting, disturbed environments — living organisms, closed-loop controllers, adaptive neural/sensor networks.</li>
+              
+              <li><strong>Failure boundary:</strong> Wasteful overhead where rules never change — and immediate jamming whenever the exhaust sink closes (<code>CLOSED-SINK</code>).</li>
+              
             </ul>
           </div>
         </div>
@@ -316,48 +270,40 @@
         <div class="grid-2">
           <div class="card">
             <div class="badge-row">
-              <span class="badge badge-proven" data-lang="en">PRINCIPLE 3 · OPEN BOUNDARY &amp; MEMORY</span>
-              <span class="badge badge-proven" data-lang="cz">PRINCIP 3 · OTEVŘENÁ HRANICE &amp; PAMĚŤ</span>
+              <span class="badge badge-proven">PRINCIPLE 3 · OPEN BOUNDARY &amp; MEMORY</span>
+              
             </div>
             <h2>
-              <span data-lang="en">Excess Export, WAKE → SLEEP &amp; Memory Hygiene</span>
-              <span data-lang="cz">Odvod přebytku, WAKE → SLEEP &amp; hygiena paměti</span>
+              <span>Excess Export, WAKE → SLEEP &amp; Memory Hygiene</span>
+              
             </h2>
-            <p data-lang="en">
+            <p>
               A strictly closed conserved system cannot permanently learn or reset: rewriting memory requires exporting excess state across an open boundary. In multi-layer hierarchies, deeper layers accumulate combined load and require periodic input dampening and consolidation (<code>WAKE → SLEEP</code>).
             </p>
-            <p data-lang="cz">
-              Uzavřený zachovaný systém se nemůže trvale učit ani resetovat — každé přepsání vyžaduje odvod přebytku přes otevřenou hranici. Hlubší vrstvy hierarchie potřebují střídání zátěže a komprese (<code>WAKE → SLEEP</code>).
-            </p>
-            <p data-lang="en">
+            
+            <p>
               In software and research teams, we go one step further than biology: keep <strong>lean live working memory</strong> below overload thresholds while moving closed history into a <strong>100% lossless archive</strong> for full forensic traceability.
             </p>
-            <p data-lang="cz">
-              V softwaru a výzkumu máme oproti biologii výhodu: udržujeme <strong>štíhlou živou paměť</strong> pod prahem zahlcení a uzavřenou historii přesouváme do <strong>100 % bezeztrátového archivu</strong> pro zpětnou forenzní dohledatelnost.
-            </p>
+            
           </div>
 
           <div class="card">
             <div class="badge-row">
-              <span class="badge badge-proven" data-lang="en">PRINCIPLE 4 · CONSTRUCTIVE VALUE</span>
-              <span class="badge badge-proven" data-lang="cz">PRINCIP 4 · KONSTRUKTIVNÍ UŽITEK</span>
+              <span class="badge badge-proven">PRINCIPLE 4 · CONSTRUCTIVE VALUE</span>
+              
             </div>
             <h2>
-              <span data-lang="en">Value Today &amp; Stepwise Retrosynthesis</span>
-              <span data-lang="cz">Konstruktivní užitek už dnes &amp; retrosyntéza</span>
+              <span>Value Today &amp; Stepwise Retrosynthesis</span>
+              
             </h2>
-            <p data-lang="en">
+            <p>
               Emergence from simple axioms is deeply non-intuitive. We can often construct and formally verify a working structure long before we know its complete spontaneous emergence path from raw unstructured initial conditions.
             </p>
-            <p data-lang="cz">
-              Emergence z jednoduchých pravidel je hluboce neintuitivní. Často dokážeme přesně sestrojit a ověřit fungující strukturu mnohem dříve, než známe celou cestu jejího spontánního vzniku z neuspořádaného prostředí.
-            </p>
-            <p data-lang="en">
+            
+            <p>
               Therefore, <strong>a working axiom-compliant structure is never thrown away</strong>. It delivers practical value today as a verified building block, while <strong>stepwise retrosynthesis</strong> works one or two steps backward to uncover simpler precursors and catalysts.
             </p>
-            <p data-lang="cz">
-              <strong>Funkční konstrukce v souladu s axiomy se proto nikdy nezahazuje.</strong> Přináší užitek už dnes jako ověřený stavební kámen a zpětnou <strong>retrosyntézou</strong> od ní krok za krokem hledáme jednodušší prekurzory a katalyzátory.
-            </p>
+            
           </div>
         </div>
       </div>
@@ -367,75 +313,73 @@
       <div class="container">
         <div class="section-head">
           <div class="badge-row">
-            <span class="badge badge-proven" data-lang="en">PRINCIPLE 6 · ANTI-DRIFT ARCHITECTURE</span>
-            <span class="badge badge-proven" data-lang="cz">PRINCIP 6 · PROTI „ROZSYPANÝM AI VÝSTUPŮM“</span>
+            <span class="badge badge-proven">PRINCIPLE 6 · ANTI-DRIFT ARCHITECTURE</span>
+            
           </div>
           <h2>
-            <span data-lang="en">Thermodynamic Efficiency, Human Clarity &amp; Mechanically Coupled Layers</span>
-            <span data-lang="cz">Efektivita, lidská srozumitelnost a strojově provázané vrstvy</span>
+            <span>Thermodynamic Efficiency, Human Clarity &amp; Mechanically Coupled Layers</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             AI systems and fast-moving teams easily leave behind sprawling, uncompressed outputs nobody can navigate — violating net-positive intelligence (ΔE_net &gt; 0). Clarity must never degrade speed, and speed must never drift away from the human explanation.
           </p>
-          <p data-lang="cz">
-            AI systémy i spěchající týmy bez disciplíny snadno zanechají nezkomprimované, rozházené výstupy — v přímém rozporu s kladnou energetickou bilancí inteligence. Čitelnost nesmí brzdit výkon a efektivní jádro se nikdy nesmí tiše rozejít s lidským výkladem.
-          </p>
+          
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th><span data-lang="en">Domain</span><span data-lang="cz">Doména</span></th>
-                <th><span data-lang="en">Efficient Machine Layer</span><span data-lang="cz">Efektivní strojová vrstva</span></th>
-                <th><span data-lang="en">Comprehensible Human Layer</span><span data-lang="cz">Srozumitelná lidská vrstva</span></th>
-                <th><span data-lang="en">Mechanical Anti-Drift Comparator</span><span data-lang="cz">Strojový anti-drift komparátor</span></th>
+                <th><span>Domain</span></th>
+                <th><span>Efficient Machine Layer</span></th>
+                <th><span>Comprehensible Human Layer</span></th>
+                <th><span>Mechanical Anti-Drift Comparator</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Lean 4 Proofs</strong></td>
                 <td>
-                  <span data-lang="en">Bit-packed / <code>Eq.refl</code> fast certificates (&lt;2 s, &lt;300 MB RAM)</span>
-                  <span data-lang="cz">Rychlé bit-packed / <code>Eq.refl</code> certifikáty (&lt;2 s, &lt;300 MB RAM)</span>
+                  <span>Bit-packed / <code>Eq.refl</code> fast certificates (&lt;2 s, &lt;300 MB RAM)</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en">Clean, readable mathematical specification (<code>Spec</code>)</span>
-                  <span data-lang="cz">Čistá, čitelně pojmenovaná matematická specifikace (<code>Spec</code>)</span>
+                  <span>Clean, readable mathematical specification (<code>Spec</code>)</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en">Formal equivalence theorem (<code>fast_eq_spec</code>, <code>checkFast_sound</code>) + <code>#print axioms</code></span>
-                  <span data-lang="cz">Formální věta ekvivalence (<code>fast_eq_spec</code>, <code>checkFast_sound</code>) + <code>#print axioms</code></span>
-                </td>
-              </tr>
-              <tr>
-                <td><strong><span data-lang="en">Algorithms &amp; Native Kernels</span><span data-lang="cz">Algoritmy &amp; nativní jádra</span></strong></td>
-                <td>
-                  <span data-lang="en">Exact zero-float, multiplier-free hot-path kernels</span>
-                  <span data-lang="cz">Optimalizované bez-floatové a bez-násobičkové jádro</span>
-                </td>
-                <td>
-                  <span data-lang="en">Readable reference specification &amp; boundary tests</span>
-                  <span data-lang="cz">Čitelná referenční specifikace a testy hranic</span>
-                </td>
-                <td>
-                  <span data-lang="en">Automated bit-exact parity (0 diffs) + AST audit + unified verification</span>
-                  <span data-lang="cz">Automatická bit-exact parita (0 rozdílů) + AST audit + <code>verify-all</code></span>
+                  <span>Formal equivalence theorem (<code>fast_eq_spec</code>, <code>checkFast_sound</code>) + <code>#print axioms</code></span>
+                  
                 </td>
               </tr>
               <tr>
-                <td><strong><span data-lang="en">Public Web &amp; Papers</span><span data-lang="cz">Články &amp; tento web</span></strong></td>
+                <td><strong><span>Algorithms &amp; Native Kernels</span></strong></td>
                 <td>
-                  <span data-lang="en">Single data source (<code>data/metrics.json</code>) + static zero-CDN assets</span>
-                  <span data-lang="cz">Jediný zdroj dat (<code>data/metrics.json</code>) + lehký statický web bez CDN</span>
+                  <span>Exact zero-float, multiplier-free hot-path kernels</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en">Clear EN/CZ narrative pages, tables &amp; diagrams</span>
-                  <span data-lang="cz">Srozumitelné EN/CZ stránky, tabulky a diagramy</span>
+                  <span>Readable reference specification &amp; boundary tests</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en"><code>scripts/check_site.py</code> verifies 0 drift between HTML &amp; <code>metrics.json</code>, HTTP 200 &amp; <code>IP_LEAKS = 0</code></span>
-                  <span data-lang="cz"><code>scripts/check_site.py</code> ověřuje 0 rozchodu HTML ↔ <code>metrics.json</code>, HTTP 200 a <code>IP_LEAKS = 0</code></span>
+                  <span>Automated bit-exact parity (0 diffs) + AST audit + unified verification</span>
+                  
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span>Public Web &amp; Papers</span></strong></td>
+                <td>
+                  <span>Single data source (<code>data/metrics.json</code>) + static zero-CDN assets</span>
+                  
+                </td>
+                <td>
+                  <span>Clear EN/CZ narrative pages, tables &amp; diagrams</span>
+                  
+                </td>
+                <td>
+                  <span><code>scripts/check_site.py</code> verifies 0 drift between HTML &amp; <code>metrics.json</code>, HTTP 200 &amp; <code>IP_LEAKS = 0</code></span>
+                  
                 </td>
               </tr>
             </tbody>
@@ -448,101 +392,99 @@
       <div class="container">
         <div class="section-head">
           <h2>
-            <span data-lang="en">Principle 5 — One Common Thread Across Five Sectors</span>
-            <span data-lang="cz">Princip 5 — Jedna společná nit napříč pěti odvětvími</span>
+            <span>Principle 5 — One Common Thread Across Five Sectors</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Every row separates directly verified facts from working analogies and explicit boundaries of validity.
           </p>
-          <p data-lang="cz">
-            Každý řádek přísně odděluje přímo ověřená fakta od pracovních analogií a poctivě pojmenovaných hranic.
-          </p>
+          
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th><span data-lang="en">Sector</span><span data-lang="cz">Odvětví</span></th>
-                <th><span data-lang="en">Shared Pattern</span><span data-lang="cz">Společný vzorec</span></th>
-                <th><span data-lang="en">Directly Verified in Project</span><span data-lang="cz">Přímo ověřeno v projektu</span></th>
-                <th><span data-lang="en">Honest Boundary</span><span data-lang="cz">Poctivá hranice</span></th>
+                <th><span>Sector</span></th>
+                <th><span>Shared Pattern</span></th>
+                <th><span>Directly Verified in Project</span></th>
+                <th><span>Honest Boundary</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong><span data-lang="en">(a) Physics &amp; Space</span><span data-lang="cz">(a) Fyzika a vesmír</span></strong></td>
+                <td><strong><span>(a) Physics &amp; Space</span></strong></td>
                 <td>
-                  <span data-lang="en">Conserved flows, symmetry breaking, hidden zero-flux cycles, 3D topology &amp; jamming threshold.</span>
-                  <span data-lang="cz">Zachované toky, zlomení symetrie, skryté cykly při <code>flux = 0</code>, 3D topologie a práh zácpy.</span>
+                  <span>Conserved flows, symmetry breaking, hidden zero-flux cycles, 3D topology &amp; jamming threshold.</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en"><strong data-metric="theorems_core_en">1,360</strong> <code>PURE</code> internal core theorems (<strong data-metric="modules_core">44</strong> modules, gradual Zone 3 release): unique 3D intersection, Hopf/Borromeo/trefoil swaps, formal zero-waste retrosynthesis &amp; open-sink law.</span>
-                  <span data-lang="cz"><strong data-metric="theorems_core_cz">1 360</strong> <code>PURE</code> vět interního jádra (<strong data-metric="modules_core">44</strong> modulů, postupné uvolňování Zóny 3): unikátní 3D průnik, Hopf/Borromeo/trojlístek, formální bezodpadová retrosyntéza a zákon otevřeného odvodu.</span>
+                  <span><strong data-metric="theorems_core_en">1,360</strong> <code>PURE</code> internal core theorems (<strong data-metric="modules_core">44</strong> modules, gradual Zone 3 release): unique 3D intersection, Hopf/Borromeo/trefoil swaps, formal zero-waste retrosynthesis &amp; open-sink law.</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en">Multiple nested layers may sit between bare quanta and Standard Model physics; no ad-hoc patches.</span>
-                  <span data-lang="cz">Mezi holými kvanty a známou fyzikou částic mohou ležet další vrstvy; nelepíme umělé záplaty.</span>
-                </td>
-              </tr>
-              <tr>
-                <td><strong><span data-lang="en">(b) Materials &amp; Energy</span><span data-lang="cz">(b) Materiály a energetika</span></strong></td>
-                <td>
-                  <span data-lang="en">Static lattice vs. closed unproductive loops vs. open transport rivers; structural stability limits.</span>
-                  <span data-lang="cz">Statická mřížka vs. uzavřené smyčky vs. otevřené transportní řeky; meze strukturální stability.</span>
-                </td>
-                <td>
-                  <span data-lang="en"><code>IonicLoop-XRay</code> (VASP AIMD solid electrolytes), <code>SLM-BitSlice3D</code> (GPU-light 3D pores), <code>FermatRegge-NDT</code> (3D void geometry).</span>
-                  <span data-lang="cz"><code>IonicLoop-XRay</code> (VASP AIMD pevné elektrolyty), <code>SLM-BitSlice3D</code> (3D póry bez CUDA), <code>FermatRegge-NDT</code> (3D audit dutin).</span>
-                </td>
-                <td>
-                  <span data-lang="en">Short-wavelength ray limit in NDT; statistical variance on short AIMD trajectories; geodesic vs. diffusive tortuosity.</span>
-                  <span data-lang="cz">Krátkovlnný limit u NDT, rozptyl u krátkých AIMD trajektorií, geodetická vs. difuzní tortuozita.</span>
+                  <span>Multiple nested layers may sit between bare quanta and Standard Model physics; no ad-hoc patches.</span>
+                  
                 </td>
               </tr>
               <tr>
-                <td><strong><span data-lang="en">(c) Biology &amp; Life</span><span data-lang="cz">(c) Biologie a živé systémy</span></strong></td>
+                <td><strong><span>(b) Materials &amp; Energy</span></strong></td>
                 <td>
-                  <span data-lang="en">Open autocatalysis (CAF ⊊ RAF), conserved cofactor pools, selective membranes, biochemical signal compression, curriculum &amp; sleep consolidation.</span>
-                  <span data-lang="cz">Otevřená autokatalýza (CAF ⊊ RAF), kofaktorové bazény zachování, selektivní membrány, biochemická komprese signálů, kurikulum a spánková komprese.</span>
+                  <span>Static lattice vs. closed unproductive loops vs. open transport rivers; structural stability limits.</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en"><code>RAF-CRNT-Audit</code> across <strong data-metric="bigg_models">108</strong> BiGG models (<strong data-metric="bigg_fba_blind_pools_en">45,081</strong> FBA-blind 2-KO pools; <strong data-metric="bigg_sl_candidates">129</strong> SL candidates) &amp; <code>ExactLink-Z</code>.</span>
-                  <span data-lang="cz"><code>RAF-CRNT-Audit</code> nad <strong data-metric="bigg_models">108</strong> BiGG modely (<strong data-metric="bigg_fba_blind_pools_cz">45 081</strong> FBA-slepých 2-KO bazénů; <strong data-metric="bigg_sl_candidates">129</strong> SL kandidátů) &amp; <code>ExactLink-Z</code>.</span>
+                  <span><code>IonicLoop-XRay</code> (VASP AIMD solid electrolytes), <code>SLM-BitSlice3D</code> (GPU-light 3D pores), <code>FermatRegge-NDT</code> (3D void geometry).</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en">Topological-stoichiometric audit omits kinetics/ΔG; SL candidates require empirical wet-lab ground-truth validation.</span>
-                  <span data-lang="cz">Topologicko-stechiometrický audit nepočítá kinetiku ani ΔG; kandidáti SL vyžadují ověření proti wet-lab datům.</span>
-                </td>
-              </tr>
-              <tr>
-                <td><strong><span data-lang="en">(d) Lean Adaptive Tech &amp; AI</span><span data-lang="cz">(d) Úsporné technologie &amp; AI</span></strong></td>
-                <td>
-                  <span data-lang="en">Self-vs.-world comparator, multiplier-free discrete dynamics, excess export, coupled anti-drift layers, and black-box decoding (<code>InverseUnpack</code>).</span>
-                  <span data-lang="cz">Komparátor sebe vs. světa, bez-násobičková diskrétní dynamika, odvod přebytku, strojově provázané vrstvy a dekódování cizích obálek (<code>InverseUnpack</code>).</span>
-                </td>
-                <td>
-                  <span data-lang="en"><code>NO-COMPARATOR &lt; NO-WILL</code>, multiplier-free sEMG latency <strong data-metric="spike_latency_x86_en">49.1–58.9 µs</strong> (x86_64) / <strong data-metric="spike_latency_arm_en">29.8 µs</strong> (ARMv9.2) for <strong data-metric="spike_channels_en">1,024</strong> ch, <code>HiddenState-Witness</code> (K-03), verified <code>Spec ↔ Fast</code> bridges.</span>
-                  <span data-lang="cz"><code>NO-COMPARATOR &lt; NO-WILL</code>, bez-násobičková sEMG latence <strong data-metric="spike_latency_x86_cz">49,1–58,9 µs</strong> (x86_64) / <strong data-metric="spike_latency_arm_cz">29,8 µs</strong> (ARMv9.2) pro <strong data-metric="spike_channels_cz">1 024</strong> ch, <code>HiddenState-Witness</code> (K-03), ověřené mosty <code>Spec ↔ Fast</code>.</span>
-                </td>
-                <td>
-                  <span data-lang="en">Electronic ADC sensors are not micro-quanta; fails under hard analog clipping and passive open-loop EEG.</span>
-                  <span data-lang="cz">Elektronické ADC senzory nejsou základní kvanta; selhání při tvrdém analogovém ořezu a pasivním otevřeném EEG.</span>
+                  <span>Short-wavelength ray limit in NDT; statistical variance on short AIMD trajectories; geodesic vs. diffusive tortuosity.</span>
+                  
                 </td>
               </tr>
               <tr>
-                <td><strong><span data-lang="en">(e) Engineering &amp; Research Ops</span><span data-lang="cz">(e) Organizace výzkumu &amp; IT</span></strong></td>
+                <td><strong><span>(c) Biology &amp; Life</span></strong></td>
                 <td>
-                  <span data-lang="en">Role attractors/repulsors, measurable feedback, lean live memory + lossless archive, machine-checked docs, selective membrane, and tailored 4-boundary communication.</span>
-                  <span data-lang="cz">Atraktory/repulzory rolí, měřitelná zpětná vazba, štíhlá živá paměť + bezeztrátový archiv, strojově provázaný web, selektivní membrána a komunikace na míru se 4 hranicemi.</span>
+                  <span>Open autocatalysis (CAF ⊊ RAF), conserved cofactor pools, selective membranes, biochemical signal compression, curriculum &amp; sleep consolidation.</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en">Deployed daily in our multi-agent repo (0 write collisions, 100% lossless compression, <code>check_site.py</code> gate, 3-layer feedback filter, 3 adaptive web entry paths).</span>
-                  <span data-lang="cz">Denně nasazeno v našem multi-agentním repozitáři (0 kolizí zápisu, 100 % bezeztrátová komprese, brána <code>check_site.py</code>, 3-vrstvá filtrace a 3 adaptivní vstupní cesty na webu).</span>
+                  <span><code>RAF-CRNT-Audit</code> across <strong data-metric="bigg_models">108</strong> BiGG models (<strong data-metric="bigg_fba_blind_pools_en">45,081</strong> FBA-blind 2-KO pools; <strong data-metric="bigg_sl_candidates">129</strong> SL candidates) &amp; <code>ExactLink-Z</code>.</span>
+                  
                 </td>
                 <td>
-                  <span data-lang="en">Discipline never replaces domain expertise or human judgment; dynamic partner models must never be used for manipulation and stay subject to empirical correction.</span>
-                  <span data-lang="cz">Disciplína nenahrazuje lidský úsudek; modely druhých nesmějí sloužit k manipulaci a vždy podléhají revizi realitou.</span>
+                  <span>Topological-stoichiometric audit omits kinetics/ΔG; SL candidates require empirical wet-lab ground-truth validation.</span>
+                  
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span>(d) Lean Adaptive Tech &amp; AI</span></strong></td>
+                <td>
+                  <span>Self-vs.-world comparator, multiplier-free discrete dynamics, excess export, coupled anti-drift layers, and black-box decoding (<code>InverseUnpack</code>).</span>
+                  
+                </td>
+                <td>
+                  <span><code>NO-COMPARATOR &lt; NO-WILL</code>, multiplier-free sEMG latency <strong data-metric="spike_latency_x86_en">49.1–58.9 µs</strong> (x86_64) / <strong data-metric="spike_latency_arm_en">29.8 µs</strong> (ARMv9.2) for <strong data-metric="spike_channels_en">1,024</strong> ch, <code>HiddenState-Witness</code> (K-03), verified <code>Spec ↔ Fast</code> bridges.</span>
+                  
+                </td>
+                <td>
+                  <span>Electronic ADC sensors are not micro-quanta; fails under hard analog clipping and passive open-loop EEG.</span>
+                  
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span>(e) Engineering &amp; Research Ops</span></strong></td>
+                <td>
+                  <span>Role attractors/repulsors, measurable feedback, lean live memory + lossless archive, machine-checked docs, selective membrane, and tailored 4-boundary communication.</span>
+                  
+                </td>
+                <td>
+                  <span>Deployed daily in our multi-agent repo (0 write collisions, 100% lossless compression, <code>check_site.py</code> gate, 3-layer feedback filter, 3 adaptive web entry paths).</span>
+                  
+                </td>
+                <td>
+                  <span>Discipline never replaces domain expertise or human judgment; dynamic partner models must never be used for manipulation and stay subject to empirical correction.</span>
+                  
                 </td>
               </tr>
             </tbody>
@@ -555,19 +497,17 @@
       <div class="container">
         <div class="section-head">
           <div class="badge-row">
-            <span class="badge badge-proven" data-lang="en">PRINCIPLE 7 · SELECTIVE MEMBRANE</span>
-            <span class="badge badge-proven" data-lang="cz">PRINCIP 7 · SELEKTIVNÍ MEMBRÁNA</span>
+            <span class="badge badge-proven">PRINCIPLE 7 · SELECTIVE MEMBRANE</span>
+            
           </div>
           <h2>
-            <span data-lang="en">Principle 7 — Selective Membrane &amp; 3-Layer Sensory Input Filtering</span>
-            <span data-lang="cz">Princip 7 — Selektivní membrána a 3-vrstvá senzorická filtrace vstupů</span>
+            <span>Principle 7 — Selective Membrane &amp; 3-Layer Sensory Input Filtering</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             A healthy system stays open to constructive reality checks without letting raw noise or external pressure flood its core past the jamming threshold (<code>ρ &lt; 0.35</code>). Just as biological sensory layers resolve routine inputs at the edge, we protect low-pressure independence (<code>AS-IS</code>, zero SLA) through three structured layers.
           </p>
-          <p data-lang="cz">
-            Zdravý systém zůstává otevřený konstruktivní zpětné vazbě ze světa, ale nepouští syrový šum a vnější tlak přímo do řídicího jádra nad práh zácpy (<code>ρ &lt; 0,35</code>). Stejně jako vstupní senzory organismu řeší rutinu na okraji, chráníme nízko-tlakovou stabilitu (<code>AS-IS</code>, 0 SLA) třemi jasnými vrstvami.
-          </p>
+          
         </div>
 
         <div class="grid-3">
@@ -576,11 +516,11 @@
               <span class="badge">LAYER 0 · MEMBRANE</span>
             </div>
             <h3>
-              <span data-lang="en">Self-Serve Documentation &amp; Templates</span>
-              <span data-lang="cz">Membrána &amp; samoobsluha</span>
+              <span>Self-Serve Documentation &amp; Templates</span>
+              
             </h3>
-            <p data-lang="en">Clear docs, explicit failure boundaries, a transparent <code>AS-IS</code> policy, and structured issue forms (<code>bug</code>, <code>empirical</code>, <code>license</code>) answer routine questions up front.</p>
-            <p data-lang="cz">Jasná dokumentace, přiznané meze, férová politika <code>AS-IS</code> a strukturované formuláře hlášení (<code>bug</code>, <code>empirical</code>, <code>license</code>) vyřeší rutinu hned na vstupu.</p>
+            <p>Clear docs, explicit failure boundaries, a transparent <code>AS-IS</code> policy, and structured issue forms (<code>bug</code>, <code>empirical</code>, <code>license</code>) answer routine questions up front.</p>
+            
           </div>
 
           <div class="card">
@@ -588,11 +528,11 @@
               <span class="badge badge-hyp">LAYER 1 · EDGE AI FILTER</span>
             </div>
             <h3>
-              <span data-lang="en">Edge Sensory Triage</span>
-              <span data-lang="cz">Okrajová AI filtrace</span>
+              <span>Edge Sensory Triage</span>
+              
             </h3>
-            <p data-lang="en">Deterministically classifies incoming signals: resolves routine or duplicate items at the edge and politely stops spam or pressure for custom contracts/SLAs before they reach the core.</p>
-            <p data-lang="cz">Deterministicky třídí vstupy: rutinu a duplicity řeší lokálně na okraji a zdvořile zastaví spam i tlak na zakázkový vývoj či SLA dříve, než zatíží jádro.</p>
+            <p>Deterministically classifies incoming signals: resolves routine or duplicate items at the edge and politely stops spam or pressure for custom contracts/SLAs before they reach the core.</p>
+            
           </div>
 
           <div class="card">
@@ -600,11 +540,11 @@
               <span class="badge badge-proven">LAYER 2 · CORE &amp; ARCHITECT</span>
             </div>
             <h3>
-              <span data-lang="en">Compressed High-Signal Input</span>
-              <span data-lang="cz">Komprimovaný konstruktivní signál</span>
+              <span>Compressed High-Signal Input</span>
+              
             </h3>
-            <p data-lang="en">Only verified, reproducible bug/soundness reports, public ground-truth datasets, and rigorous scientific critiques escalate — feeding straight back into better proofs and tools.</p>
-            <p data-lang="cz">K architektovi a do výzkumného jádra projdou výhradně ověřené reprodukovatelné chyby, veřejná ground-truth data a věcné vědecké připomínky.</p>
+            <p>Only verified, reproducible bug/soundness reports, public ground-truth datasets, and rigorous scientific critiques escalate — feeding straight back into better proofs and tools.</p>
+            
           </div>
         </div>
       </div>
@@ -614,25 +554,23 @@
       <div class="container">
         <div class="section-head">
           <div class="badge-row">
-            <span class="badge badge-proven" data-lang="en">PRINCIPLE 8 · THERMODYNAMICS OF COMMUNICATION</span>
-            <span class="badge badge-proven" data-lang="cz">PRINCIP 8 · TERMODYNAMIKA KOMUNIKACE</span>
-            <span class="badge badge-hyp" data-lang="en">WORKING PRINCIPLE + FORMAL OBSERVABILITY LIMITS</span>
-            <span class="badge badge-hyp" data-lang="cz">PRACOVNÍ PRINCIP + FORMÁLNÍ MEZE POZOROVATELNOSTI</span>
+            <span class="badge badge-proven">PRINCIPLE 8 · THERMODYNAMICS OF COMMUNICATION</span>
+            
+            <span class="badge badge-hyp">WORKING PRINCIPLE + FORMAL OBSERVABILITY LIMITS</span>
+            
           </div>
           <h2>
-            <span data-lang="en">Principle 8 — Words as Compression, Tailored Curriculum &amp; 4 Transfer Boundaries</span>
-            <span data-lang="cz">Princip 8 — Termodynamika komunikace: slova jako komprese, kurikulum na míru a 4 hranice přenosu</span>
+            <span>Principle 8 — Words as Compression, Tailored Curriculum &amp; 4 Transfer Boundaries</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Closing the loop with Principle 7 (the selective membrane): precise words are encapsulated compression nodes (<code>M_Ω</code>) that save energy only when sender and receiver share a <strong>common decoding ground stripped of accidental domain jargon</strong>. Transfer across two specialized open envelopes obeys four physical boundaries.
           </p>
-          <p data-lang="cz">
-            Uzavírá okruh s Principem 7 (selektivní membrána): přesné pojmy jsou zapouzdřené kompresní uzly (<code>M_Ω</code>), které šetří energii jen tehdy, když obě strany sdílejí <strong>společné dekódovací dno očištěné od náhodného doménového šumu</strong>. Přenos mezi dvěma specializovanými obálkami podléhá čtyřem fyzikálním hranicím.
-          </p>
+          
         </div>
 
         <div class="diagram-frame">
-          <svg class="diagram-svg" data-lang="en" viewBox="0 0 920 308" role="img" aria-label="Thermodynamics of communication diagram: Envelope A to Shared Ground and 4 Transfer Boundaries to Envelope B with observable InverseUnpack feedback loop">
+          <svg class="diagram-svg" viewBox="0 0 920 308" role="img" aria-label="Thermodynamics of communication diagram: Envelope A to Shared Ground and 4 Transfer Boundaries to Envelope B with observable InverseUnpack feedback loop">
             <defs>
               <marker id="arrow-p8-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"></path>
@@ -680,59 +618,10 @@
             <text x="460" y="272" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#486581">refine from observable reactions → lower friction (ΔE_net &gt; 0) · ZERO manipulation</text>
           </svg>
 
-          <svg class="diagram-svg" data-lang="cz" viewBox="0 0 920 308" role="img" aria-label="Diagram termodynamiky komunikace: Obálka A přes společné dno a 4 hranice přenosu k Obálce B se zpětnou vazbou InverseUnpack bez manipulace">
-            <defs>
-              <marker id="arrow-p8-cz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"></path>
-              </marker>
-              <marker id="arrow-p8-fb-cz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7490"></path>
-              </marker>
-            </defs>
-
-            <rect x="16" y="24" width="206" height="162" rx="10" fill="#e6f0fa" stroke="#0f4c81" stroke-width="1.8"></rect>
-            <text x="119" y="50" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f4c81">OBÁLKA A (M_Ω1)</text>
-            <text x="119" y="74" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#102a43">Odesílatel &amp; komprese</text>
-            <text x="119" y="98" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Slova = kompresní uzly</text>
-            <text x="119" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Odstraňuje oborový šum</text>
-            <text x="119" y="138" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Volí kurikulum na míru</text>
-            <text x="119" y="166" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f4c81">dynamický model B</text>
-
-            <line x1="222" y1="105" x2="252" y2="105" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow-p8-cz)"></line>
-
-            <rect x="256" y="18" width="408" height="174" rx="12" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"></rect>
-            <text x="460" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0e7490">SPOLEČNÉ DNO · 3 HRANICE KANÁLU</text>
-
-            <rect x="272" y="54" width="376" height="36" rx="6" fill="#f0f4f8" stroke="#bcccdc" stroke-width="1"></rect>
-            <text x="460" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#102a43"><tspan font-weight="700" fill="#0f4c81">1. Aktivační bariéra:</tspan> sestup na společné dno, nikdy silou</text>
-
-            <rect x="272" y="98" width="376" height="36" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1"></rect>
-            <text x="460" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#78350f"><tspan font-weight="700">2. Přetlak (ρ ≥ 0,35):</tspan> dávkování, struktura &amp; WAKE → SLEEP</text>
-
-            <rect x="272" y="142" width="376" height="36" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"></rect>
-            <text x="460" y="164" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#065f46"><tspan font-weight="700">3. Specializace (↑ / ↓):</tspan> sladit s atraktorem, ctít repulzor</text>
-
-            <line x1="664" y1="105" x2="694" y2="105" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow-p8-cz)"></line>
-
-            <rect x="698" y="24" width="206" height="162" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.8"></rect>
-            <text x="801" y="50" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0e7490">OBÁLKA B (M_Ω2)</text>
-            <text x="801" y="74" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#102a43">Příjemce (černá skříňka)</text>
-            <text x="801" y="98" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Selektivní membrána ∂Ω₂</text>
-            <text x="801" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Vlastní Atraktor (↑) / Repulzor (↓)</text>
-            <text x="801" y="138" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#486581">Vnitřek není nikdy zcela vidět</text>
-            <text x="801" y="166" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#9f1239">hranice InverseUnpack</text>
-
-            <path d="M 801 186 L 801 258 L 119 258 L 119 192" fill="none" stroke="#0e7490" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-p8-fb-cz)"></path>
-            <rect x="180" y="238" width="560" height="40" rx="20" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"></rect>
-            <text x="460" y="256" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0e7490">4. Dynamický model cizí obálky (princip InverseUnpack / K-03)</text>
-            <text x="460" y="272" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#486581">zpřesňování z pozorovatelných reakcí → nižší tření (ΔE_net &gt; 0) · 0 manipulace</text>
-          </svg>
-          <p class="diagram-caption" data-lang="en">
+          <p class="diagram-caption">
             Communication between two specialized envelopes succeeds by lowering activation barriers, pacing below jamming, respecting specialization, and updating revocable black-box models purely from observable feedback.
           </p>
-          <p class="diagram-caption" data-lang="cz">
-            Komunikace mezi dvěma specializovanými obálkami funguje snížením aktivační bariéry, dávkováním pod prahem zácpy, respektem ke specializaci a revidovatelným modelem cizí obálky čistě z pozorovatelných reakcí.
-          </p>
+          
         </div>
 
         <div class="grid-2">
@@ -741,14 +630,14 @@
               <span class="badge badge-hyp">BOUNDARIES 1 &amp; 2</span>
             </div>
             <h3>
-              <span data-lang="en">Activation Barrier &amp; Channel Jamming</span>
-              <span data-lang="cz">Aktivační bariéra &amp; informační přetlak</span>
+              <span>Activation Barrier &amp; Channel Jamming</span>
+              
             </h3>
             <ul>
-              <li data-lang="en"><strong>1. Incompatible base:</strong> Unanchored complexity is naturally rejected as noise by the receiver's selective membrane. You never break the barrier with force — you step down to shared ground and build stepwise.</li>
-              <li data-lang="cz"><strong>1. Neslučitelné dno:</strong> Neukotvenou složitost cizí membrána přirozeně odmítne jako šum. Bariéru nelze prorazit silou — jen sestupem na společnou úroveň a postupnými kroky.</li>
-              <li data-lang="en"><strong>2. Overload (<code>ρ ≥ 0.35</code>):</strong> Even accurate signal jams an overloaded receiver without pacing and consolidation pauses (<code>WAKE → SLEEP</code>).</li>
-              <li data-lang="cz"><strong>2. Zahlcení (<code>ρ ≥ 0,35</code>):</strong> Přehlcený příjemce nevstřebá ani pravdivý signál bez dávkování a pauzy na odvod přetlaku (<code>WAKE → SLEEP</code>).</li>
+              <li><strong>1. Incompatible base:</strong> Unanchored complexity is naturally rejected as noise by the receiver's selective membrane. You never break the barrier with force — you step down to shared ground and build stepwise.</li>
+              
+              <li><strong>2. Overload (<code>ρ ≥ 0.35</code>):</strong> Even accurate signal jams an overloaded receiver without pacing and consolidation pauses (<code>WAKE → SLEEP</code>).</li>
+              
             </ul>
           </div>
 
@@ -757,25 +646,23 @@
               <span class="badge badge-proven">BOUNDARIES 3 &amp; 4</span>
             </div>
             <h3>
-              <span data-lang="en">Specialization &amp; Dynamic Partner Models</span>
-              <span data-lang="cz">Specializace &amp; dynamické modely ostatních obálek</span>
+              <span>Specialization &amp; Dynamic Partner Models</span>
+              
             </h3>
             <ul>
-              <li data-lang="en"><strong>3. Attractor (↑) vs. Repulsor (↓):</strong> Messages colliding with a listener's repulsor burn energy on both sides. Even uncomfortable truth transfers cleanly when framed respectfully without attacking specialization.</li>
-              <li data-lang="cz"><strong>3. Atraktor (↑) vs. Repulzor (↓):</strong> Sdělení proti repulzoru pálí zbytečnou energii na obou stranách. I nepohodlnou pravdu lze předat formou, která neútočí na specializaci příjemce.</li>
-              <li data-lang="en"><strong>4. Black-box decoding (<code>InverseUnpack</code> / <code>K-03</code>):</strong> Mature systems maintain dynamic, revisable internal models of specific tools and partners from observable outputs and gentle probes, lowering future friction (<code>ΔE_net &gt; 0</code>).</li>
-              <li data-lang="cz"><strong>4. Dekódování černé skříňky (<code>InverseUnpack</code> / <code>K-03</code>):</strong> Vyspělý systém si udržuje dynamické modely konkrétních nástrojů a partnerů z pozorovatelných akcí a šetrných sond, čímž snižuje budoucí tření (<code>ΔE_net &gt; 0</code>).</li>
+              <li><strong>3. Attractor (↑) vs. Repulsor (↓):</strong> Messages colliding with a listener's repulsor burn energy on both sides. Even uncomfortable truth transfers cleanly when framed respectfully without attacking specialization.</li>
+              
+              <li><strong>4. Black-box decoding (<code>InverseUnpack</code> / <code>K-03</code>):</strong> Mature systems maintain dynamic, revisable internal models of specific tools and partners from observable outputs and gentle probes, lowering future friction (<code>ΔE_net &gt; 0</code>).</li>
+              
             </ul>
           </div>
         </div>
 
         <div class="callout callout-limit">
-          <p data-lang="en">
+          <p>
             <strong>Formal &amp; Ethical Boundary:</strong> Our Lean 4 core proves (<code>InverseUnpack.lean</code>) that a causally closed interior can never be fully observed from outside — every model of another person or agent remains a humble working approximation. Ethically, Principle 8 exists <strong>strictly to reduce friction and build mutual understanding — never to manipulate or bypass another's boundaries</strong>.
           </p>
-          <p data-lang="cz">
-            <strong>Povinná formální &amp; etická hranice:</strong> Naše jádro v Lean 4 dokazuje (<code>InverseUnpack.lean</code>), že uzavřený vnitřek jiné obálky nelze nikdy pozorovat úplně — každý model druhého je jen pokornou pracovní aproximací. Eticky slouží Princip 8 <strong>výhradně ke snížení tření a vzájemnému porozumění — nikdy k manipulaci či obcházení hranic druhého</strong>.
-          </p>
+          
         </div>
       </div>
     </section>
@@ -784,30 +671,26 @@
       <div class="container">
         <div class="section-head">
           <div class="badge-row">
-            <span class="badge badge-proven" data-lang="en">EMPIRICAL CHECK ON PUBLIC HUMAN ARCHIVES (CK-22)</span>
-            <span class="badge badge-proven" data-lang="cz">EMPIRICKÝ TEST NA VEŘEJNÝCH LIDSKÝCH DATECH (CK-22)</span>
-            <span class="badge badge-limit" data-lang="en">[BOUNDARY — NOT MEDICAL ADVICE]</span>
-            <span class="badge badge-limit" data-lang="cz">[HRANICE — NENÍ LÉKAŘSKÁ RADA]</span>
+            <span class="badge badge-proven">EMPIRICAL CHECK ON PUBLIC HUMAN ARCHIVES (CK-22)</span>
+            
+            <span class="badge badge-limit">[BOUNDARY — NOT MEDICAL ADVICE]</span>
+            
           </div>
           <h2>
-            <span data-lang="en">Learning, Internal Pressure &amp; Sleep Through Thermodynamics</span>
-            <span data-lang="cz">Učení, vnitřní tlak a spánek očima termodynamiky</span>
+            <span>Learning, Internal Pressure &amp; Sleep Through Thermodynamics</span>
+            
           </h2>
-          <p data-lang="en">
+          <p>
             Principle 3 predicts that deep multi-layer learning needs uninterrupted consolidation windows above a minimum horizon and spaced input below overload (<code>WAKE → SLEEP</code>). We tested these exact qualitative predictions deterministically (<code>0</code> RNG) against open human polysomnography and memory archives.
           </p>
-          <p data-lang="cz">
-            Princip 3 předpovídá, že hluboké vícevrstvé učení potřebuje nerušená konsolidační okna nad minimálním časovým horizontem a rozložené dávkování pod prahem zahlcení (<code>WAKE → SLEEP</code>). Tyto principy jsme deterministicky (<code>0</code> RNG) prověřili nad veřejnými lidskými polysomnografickými a paměťovými archivy.
-          </p>
+          
         </div>
 
         <div class="callout callout-limit">
-          <p data-lang="en">
+          <p>
             <strong>[BOUNDARY — NOT MEDICAL ADVICE]:</strong> The empirical benchmarks below test general thermodynamic horizon and pacing hypotheses on public human archives. They are <strong>not medical, clinical, diagnostic, or therapeutic advice</strong> and never substitute for sleep medicine, neurophysiology, or professional healthcare.
           </p>
-          <p data-lang="cz">
-            <strong>[HRANICE — NENÍ LÉKAŘSKÁ RADA]:</strong> Níže uvedené empirické testy prověřují obecné termodynamické hypotézy časového horizontu a dávkování nad veřejnými lidskými archivy. <strong>Nejde o lékařskou, klinickou, diagnostickou ani terapeutickou radu</strong> a nikdy nenahrazují spánkovou medicínu, neurofyziologii ani péči lékaře.
-          </p>
+          
         </div>
 
         <div class="grid-2">
@@ -817,15 +700,13 @@
               <span class="badge">DOI: 10.13026/C2X676</span>
             </div>
             <h3>
-              <span data-lang="en">Uninterrupted Sleep Horizon: <code>30.45×</code> More Deep <code>SWS</code></span>
-              <span data-lang="cz">Souvislý horizont spánku: <code>30,45×</code> častější hluboký <code>SWS</code></span>
+              <span>Uninterrupted Sleep Horizon: <code>30.45×</code> More Deep <code>SWS</code></span>
+              
             </h3>
-            <p data-lang="en">
+            <p>
               Across <strong>197 human nights</strong> (<code>153</code> healthy <code>SC*</code> nights yielding <strong>3,542</strong> uninterrupted sleep blocks + <code>44</code> paired <code>ST*</code> nights), continuous blocks of <strong><code>≥ 30 min</code></strong> reach deep restorative slow-wave sleep <code>SWS (N3/N4)</code> <strong><code>30.45×</code> more often</strong> than fragmented blocks <strong><code>&lt; 15 min</code></strong> (<strong>54.7%</strong> vs. <strong>1.8%</strong>, exact <code>p = 3.29 × 10⁻²³⁷</code>; directly measured median SWS entry horizon <code>17.5 min</code>).
             </p>
-            <p data-lang="cz">
-              Napříč <strong>197 lidskými nocemi</strong> (<code>153</code> zdravých <code>SC*</code> nocí s <strong>3 542</strong> nepřerušenými spánkovými bloky + <code>44</code> párových <code>ST*</code> nocí) dosahují souvislé nerušené bloky <strong><code>≥ 30 min</code></strong> hlubokého regeneračního spánku <code>SWS (N3/N4)</code> <strong><code>30,45×</code> častěji</strong> než roztříštěné bloky <strong><code>&lt; 15 min</code></strong> (<strong>54,7 %</strong> vs. <strong>1,8 %</strong>, exaktní <code>p = 3,29 × 10⁻²³⁷</code>; změřený mediánový práh vstupu do SWS je <code>17,5 min</code>).
-            </p>
+            
           </article>
 
           <article class="card">
@@ -834,30 +715,55 @@
               <span class="badge">586,437 Human Tests</span>
             </div>
             <h3>
-              <span data-lang="en">Spaced Repetition Without Overload: <code>+10.08 pp</code> Long-Term Recall</span>
-              <span data-lang="cz">Rozložené učení bez zahlcení: <code>+10,08 pp</code> vyšší výbavnost</span>
+              <span>Spaced Repetition Without Overload: <code>+10.08 pp</code> Long-Term Recall</span>
+              
             </h3>
-            <p data-lang="en">
+            <p>
               Across <strong>586,437 human memory tests</strong> (<code>144,384</code> randomized tests in <code>OSF pn2bh</code> with zero selection bias + <code>442,053</code> real-world reviews in Duolingo HLR <code>DOI: 10.7910/DVN/N8XJME</code>), spaced repetition without cramming achieves <strong><code>+10.08 pp</code></strong> higher net long-term recognition discrimination (<code>Hit − False Alarm</code>: <code>43.11%</code> vs. <code>33.03%</code>, <code>p = 5.85 × 10⁻⁴⁸</code>) than massed overload — corroborated by delayed 2-step Duolingo retention (<code>RI ≥ 24 h</code>: <code>+5.19 pp</code> at 1–7 d spacing, with an inverted-U drop beyond 7 d).
             </p>
-            <p data-lang="cz">
-              Napříč <strong>586 437 lidskými paměťovými testy</strong> (<code>144 384</code> randomizovaných testů v <code>OSF pn2bh</code> bez selection biasu + <code>442 053</code> terénních záznamů Duolingo HLR <code>DOI: 10.7910/DVN/N8XJME</code>) přináší rozložené opakování bez zahlcení o <strong><code>+10,08 pp</code></strong> vyšší čistou dlouhodobou diskriminaci (<code>Hit − False Alarm</code>: <code>43,11 %</code> vs. <code>33,03 %</code>, <code>p = 5,85 × 10⁻⁴⁸</code>) než nárazové přehlcení — potvrzeno i 2-krokovým odloženým testem Duolingo (<code>RI ≥ 24 h</code>: <code>+5,19 pp</code> při rozestupu 1–7 dní a obrácené U nad 7 dní).
-            </p>
+            
           </article>
         </div>
 
         <div class="card card-muted cards-after-table">
           <h3>
-            <span data-lang="en">Explicit Model Limits (What Our Simple Thermodynamic Model Does NOT Explain)</span>
-            <span data-lang="cz">Poctivě přiznané limity (co jednoduchý termodynamický model NEVYSVĚTLUJE)</span>
+            <span>Explicit Model Limits (What Our Simple Thermodynamic Model Does NOT Explain)</span>
+            
           </h3>
           <ul>
-            <li data-lang="en"><strong>REM phase &amp; circadian Process C:</strong> Human REM sleep enters with a much shorter median block latency (<code>8.0 min</code>) as part of two-stage ultradian <code>~90 min</code> NREM–REM cycles governed by circadian biology — completely absent from a bare single-horizon thermodynamic model.</li>
-            <li data-lang="cz"><strong>REM fáze a cirkadiánní proces C:</strong> Lidská REM fáze nastupuje s výrazně kratší mediánovou latencí (<code>8,0 min</code>) v rámci dvoufázových ultradiánních ~90minutových NREM–REM cyklů řízených cirkadiánní biologií — to v jednoduchém termodynamickém modelu vůbec neexistuje.</li>
-            <li data-lang="en"><strong>Pharmacology &amp; neurobiology:</strong> Paired Sleep-EDF <code>ST*</code> data show benzodiazepines (temazepam) reduce awakenings while shifting sleep toward light <code>N2</code> (<code>48.7% → 55.4%</code>) at the expense of <code>REM</code> (<code>-3.0 pp</code>), and randomized memory tests exhibit list-strength interference on weak items — demonstrating rich biological layers far beyond simple flow conservation.</li>
-            <li data-lang="cz"><strong>Farmakologie a neurobiologie:</strong> Párová data Sleep-EDF <code>ST*</code> ukazují, že benzodiazepin (temazepam) sice snižuje probuzení, ale posouvá spánek do lehkého <code>N2</code> (<code>48,7 % → 55,4 %</code>) na úkor <code>REM</code> (<code>-3,0 pp</code>), a randomizované testy vykazují list-strength interferenci u slabých položek — jasný důkaz neurochemických vrstev mimo prostý model zachování toků.</li>
+            <li><strong>REM phase &amp; circadian Process C:</strong> Human REM sleep enters with a much shorter median block latency (<code>8.0 min</code>) as part of two-stage ultradian <code>~90 min</code> NREM–REM cycles governed by circadian biology — completely absent from a bare single-horizon thermodynamic model.</li>
+            
+            <li><strong>Pharmacology &amp; neurobiology:</strong> Paired Sleep-EDF <code>ST*</code> data show benzodiazepines (temazepam) reduce awakenings while shifting sleep toward light <code>N2</code> (<code>48.7% → 55.4%</code>) at the expense of <code>REM</code> (<code>-3.0 pp</code>), and randomized memory tests exhibit list-strength interference on weak items — demonstrating rich biological layers far beyond simple flow conservation.</li>
+            
           </ul>
         </div>
+
+        <details class="glossary-box" id="glossary">
+          <summary>
+            <span>Unfamiliar with a term? Quick Plain-Language Glossary</span>
+            
+          </summary>
+          <dl class="glossary-list">
+            <dt><span>Attractor (↑) &amp; Repulsor (↓)</span></dt>
+            <dd>In dynamical systems, an <em>attractor</em> is a target region a system naturally moves toward (lowering internal tension), while a <em>repulsor</em> is a boundary condition it actively avoids (such as overload or collapse).</dd>
+            
+            <dt><span>Overload threshold (<code>ρ &lt; 0.35</code>)</span></dt>
+            <dd>Critical occupancy (~35% of capacity) above which conserved flow networks without sufficient open export jam abruptly rather than processing more load.</dd>
+            
+            <dt><span>Comparator (<em>efference copy</em>)</span></dt>
+            <dd>A copy of a system's own outgoing action compared against incoming feedback so it can tell its own effect apart from outside disturbance.</dd>
+            
+            <dt><code>WAKE → SLEEP</code></dt>
+            <dd>Alternating between active intake and quieter consolidation windows that compress accumulated state and export excess load before jamming occurs.</dd>
+            
+            <dt><code>flux = 0</code></dt>
+            <dd>Zero net flow across a system's outer boundary — which can still conceal continuous internal loops and identity exchanges.</dd>
+            
+            <dt><code>I_eff</code></dt>
+            <dd>Thermodynamic prediction efficiency: how far ahead a system reliably predicts and handles non-trivial change per unit of energy spent and waste pressure exported.</dd>
+            
+          </dl>
+        </details>
       </div>
     </section>
   </main>
@@ -866,21 +772,22 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">General thermodynamic principles — openly shared under our IP Firewall.</p>
-        <p data-lang="cz">Obecné termodynamické principy — otevřeně sdílené v souladu s IP Firewallem.</p>
+        <p>General thermodynamic principles — openly shared under our IP Firewall.</p>
+        
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">45fabb7</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
-        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
-        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
-        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
-        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
-        <a href="progress.html"><span data-lang="en">Progress</span><span data-lang="cz">Postup</span></a>
-        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
-        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

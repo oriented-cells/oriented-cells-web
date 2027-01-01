@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-active-lang="en" data-launch-mode="staging">
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +11,21 @@
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k13.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k13.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k13.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k13.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="K-13 Live Demo: Metabolic CRNT, RAF &amp; 2-KO Synthetic Lethality — OrientedCells">
+  <meta property="og:description" content="Native OrientedCells web view of the K-13 RAF-CRNT-Audit exact 0-float Q/Z metabolic conservation, maxRAF, and 2-KO synthetic-lethality report.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/demo-k13.html">
+  <meta property="og:locale" content="en_US">
 </head>
-<body data-title-en="K-13 Live Demo: Metabolic CRNT, RAF &amp; 2-KO Synthetic Lethality — OrientedCells" data-title-cz="Ukázka K-13: Audit lidského metabolismu (CRNT, RAF &amp; 2-KO syntetická letalita) — OrientedCells">
+<body>
   <a class="skip-link" href="#main">
-    <span data-lang="en">Skip to content</span>
-    <span data-lang="cz">Přeskočit na obsah</span>
+    <span>Skip to content</span>
+    
   </a>
 
   <header class="site-header">
@@ -33,45 +45,45 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">
-            <span data-lang="en">Overview</span>
-            <span data-lang="cz">Úvod</span>
+            <span>Overview</span>
+            
           </a>
           <a href="principles.html">
-            <span data-lang="en">Principles</span>
-            <span data-lang="cz">Principy</span>
+            <span>Principles</span>
+            
           </a>
           <a href="tools.html">
-            <span data-lang="en">Tools</span>
-            <span data-lang="cz">Nástroje</span>
+            <span>Tools</span>
+            
           </a>
           <a href="demos.html" aria-current="page">
-            <span data-lang="en">Demos</span>
-            <span data-lang="cz">Ukázky</span>
+            <span>Demos</span>
+            
           </a>
           <a href="research.html">
-            <span data-lang="en">Research</span>
-            <span data-lang="cz">Výzkum</span>
+            <span>Research</span>
+            
           </a>
           <a href="progress.html">
-            <span data-lang="en">Progress</span>
-            <span data-lang="cz">Postup</span>
+            <span>Progress</span>
+            
           </a>
           <a href="support.html">
-            <span data-lang="en">Support</span>
-            <span data-lang="cz">Podpora</span>
+            <span>Support</span>
+            
           </a>
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
-            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
           </div>
 
-          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="demo-k13.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/demo-k13.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
           </div>
         </div>
       </div>
@@ -83,54 +95,50 @@
       <div class="container">
         <div class="demo-breadcrumb">
           <a class="demo-back-link" href="demos.html">
-            <span data-lang="en">&larr; Back to Demo Gallery</span>
-            <span data-lang="cz">&larr; Zpět na galerii ukázek</span>
+            <span>&larr; Back to Demo Gallery</span>
+            
           </a>
         </div>
 
         <div class="badge-row">
           <span class="eyebrow demo-hero-eyebrow">
-            <span data-lang="en">K-13 · RAF-CRNT-Audit v<span data-metric="k13_version">1.6.1</span></span>
-            <span data-lang="cz">K-13 · RAF-CRNT-Audit v<span data-metric="k13_version">1.6.1</span></span>
+            <span>K-13 · RAF-CRNT-Audit v<span data-metric="k13_version">1.6.1</span></span>
+            
           </span>
           <span class="badge">
-            <span data-lang="en">Human-GEM v2.2.0 · SBML3-FBC</span>
-            <span data-lang="cz">Human-GEM v2.2.0 · SBML3-FBC</span>
+            <span>Human-GEM v2.2.0 · SBML3-FBC</span>
+            
           </span>
           <span class="badge badge-proven">
-            <span data-lang="en">MIT Open Source · Systems Biology</span>
-            <span data-lang="cz">MIT Open Source · Systémová biologie</span>
+            <span>MIT Open Source · Systems Biology</span>
+            
           </span>
         </div>
 
         <h1>
-          <span data-lang="en">Exact 0-Float Metabolic CRNT, RAF &amp; 2-KO Synthetic-Lethality Audit</span>
-          <span data-lang="cz">Bez-floatový audit lidského metabolismu (CRNT, RAF &amp; 2-KO syntetická letalita)</span>
+          <span>Exact Integer Metabolic CRNT, RAF &amp; 2-KO Synthetic-Lethality Audit</span>
+          
         </h1>
 
-        <p class="demo-meta" data-lang="en">
+        <p class="demo-meta">
           <strong>Public dataset &amp; DOI:</strong> SysBioChalmers Human-GEM v2.2.0 &amp; BiGG e_coli_core / iJO1366 + Ito et al. 2021 CRISPR dKO &middot; <code>DOI: 10.1126/scisignal.aaz1482</code> &middot; <code>DOI: 10.1038/s41588-021-00967-z</code>
         </p>
-        <p class="demo-meta" data-lang="cz">
-          <strong>Veřejný dataset &amp; DOI:</strong> SysBioChalmers Human-GEM v2.2.0 &amp; BiGG e_coli_core / iJO1366 + Ito et al. 2021 CRISPR dKO &middot; <code>DOI: 10.1126/scisignal.aaz1482</code> &middot; <code>DOI: 10.1038/s41588-021-00967-z</code>
-        </p>
 
-        <p class="lead" data-lang="en">Exact 0-float Q/Z RREF cofactor pools (rk = 26, Feinberg deficiency delta = 2, 5 conserved pools), Hordijk–Steel maxRAF vs. maxCAF, exact E^T 2-KO cascade collapse, [F11] monomeric paralog-AND curation alerts, and separated transport pairs.</p>
-        <p class="lead" data-lang="cz">Exaktní 0-float Q/Z RREF kofaktorové bazény (rk = 26, Feinbergova deficience delta = 2, 5 bazénů zachování), Hordijk–Steel maxRAF vs. maxCAF, přesný E^T 2-KO kaskádový kolaps, [F11] upozornění na monomerní paralog-AND kuraci a oddělené transportní páry.</p>
+        <p class="lead">Exact integer/rational Q/Z RREF cofactor pools (rk = 26, Feinberg deficiency delta = 2, 5 conserved pools), Hordijk–Steel maxRAF vs. maxCAF, exact E^T 2-KO cascade collapse, [F11] monomeric paralog-AND curation alerts, and separated transport pairs.</p>
 
         <div class="demo-limit">
-          <p data-lang="en"><strong>Honest limit (#8):</strong> Static T0/V0 stoichiometric/Boolean graph certifier — does not solve dynamic kinetic ODEs, thermodynamics (Delta G), or tissue expression; every predicted 2-gene SL candidate requires empirical DepMap / CRISPR dKO validation.</p>
-          <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Statický T0/V0 stechiometricko-booleovský certifikátor — neřeší dynamické kinetické ODE, termodynamiku (Delta G) ani tkáňovou expresi; každý predikovaný 2-genový SL kandidát vyžaduje empirické ověření (DepMap / CRISPR dKO).</p>
+          <p><strong>Honest limit (#8):</strong> Static T0/V0 stoichiometric/Boolean graph certifier — does not solve dynamic kinetic ODEs, thermodynamics (Delta G), or tissue expression; every predicted 2-gene SL candidate requires empirical DepMap / CRISPR dKO validation.</p>
+          
         </div>
 
         <div class="demo-actions">
           <a class="btn btn-secondary" href="tools.html#k13">
-            <span data-lang="en">Tool Details &amp; MIT Repo (K-13)</span>
-            <span data-lang="cz">Detail &amp; MIT repo (K-13)</span>
+            <span>Tool Details &amp; MIT Repo (K-13)</span>
+            
           </a>
           <a class="btn btn-secondary" href="demos/k13_metabolic_sl_demo.html" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Raw SHA-256 Artifact (13.4 KB) &#x2197;</span>
-            <span data-lang="cz">Surový SHA-256 artefakt (13,4 KB) &#x2197;</span>
+            <span>Raw SHA-256 Artifact (13.4 KB) &#x2197;</span>
+            
           </a>
           <span class="demo-sha-pill">SHA-256: <code>3d4eecabd553</code></span>
         </div>
@@ -139,9 +147,6 @@
 
     <section class="section" id="live-report">
       <div class="container">
-        <div class="status-banner demo-fidelity-note" data-lang="cz">
-          <strong>Poznámka k věrnosti výstupu:</strong> Samotná strojová tabulka a graf níže zachovávají originální anglické tokeny z výstupu nástroje pro 1:1 shodu se surovým SHA-256 artefaktem (<code>3d4eecabd553</code>).
-        </div>
 
         <article class="card demo-report-body demo-theme-blue">
           <div class="hdr"><div><h2 class="demo-report-title">RAF-CRNT-Audit Metabolic SBML Report</h2><div class="demo-subtitle">Model: <strong>k13_public_metabolic_sl_demo</strong> · Source: <code>human_gem_patterns_demo.xml</code> · <code>raf-crnt-audit v1.6.1</code> (0-float Q/Z)</div></div><span class="badge">CRNT delta=2</span></div><div class="kpis"><div class="kpi"><span>Species |S| / Rxns |R|</span><b>31 / 33</b></div><div class="kpi"><span>Exact Rank rk(S)</span><b>26</b></div><div class="kpi"><span>CRNT Deficiency δ</span><b>2</b></div><div class="kpi"><span>dim ker(S^T) / Pools</span><b>5 / 5</b></div><div class="kpi"><span>maxCAF / maxRAF</span><b>30 / 30</b></div><div class="kpi"><span>Exact Q/Z RREF</span><b>0.00 ms</b></div></div><h3>1. Conserved Cofactor Pools &amp; Exact Conservation Laws</h3><ol><li><code>M_atp_c, M_adp_c</code></li><li><code>M_nad_c, M_nadh_c</code></li><li><code>M_acp_c, M_mal_acp_c, M_dec_acp_c, M_pal_acp_c</code></li><li><code>M_accoa_r, M_coa_r</code></li><li><code>M_crn_r, M_acrn_mid_r, M_acrn_r</code></li></ol><details><summary>Exact Integer Basis of ker(S^T) (5 vectors)</summary><ul><li><code>+M_atp_c +M_adp_c = const</code></li><li><code>+M_nad_c +M_nadh_c = const</code></li><li><code>+M_acp_c +M_mal_acp_c +M_dec_acp_c +M_pal_acp_c = const</code></li><li><code>+M_accoa_r +M_coa_r = const</code></li><li><code>+M_crn_r +M_acrn_mid_r +M_acrn_r = const</code></li></ul></details><h3>2. Hordijk-Steel Autocatalytic Bootstrap (maxCAF vs. maxRAF)</h3><div class="table-scroll"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Catalysis Mode</td><td><code>cofactor_metabolic</code> (<code>allow_uncatalyzed_in_raf=True</code>)</td></tr><tr><td>Food / Seed Set |F|</td><td>1</td></tr><tr><td>maxCAF (Passive Cascade)</td><td><strong>30</strong> reactions (18 species)</td></tr><tr><td>maxRAF (Self-Sustaining)</td><td><strong>30</strong> reactions (18 species)</td></tr><tr><td>Autocatalytic Bootstrap Gap (CAF ⊂ RAF)</td><td><strong>No</strong></td></tr></tbody></table></div><h3>3. Mixed Catalyzed / Uncatalyzed &amp; FBC GPR Catalysis Audit (AF-23)</h3><p>FBC GPR catalysis: <strong>True</strong> (23 SBML reactions with GPR, 18 directed CRS reactions GPR-catalyzed) · Uncatalyzed directed reactions: <strong>12</strong> · Excluded from strict RAF: <strong>0</strong></p><div class="alert warn">MIXED_CATALYZED_UNCATALYZED_RELAXED: admitted 12/12 uncatalyzed reaction(s) into maxRAF under mode='cofactor_metabolic' (allow_uncatalyzed_in_raf=True); pass allow_uncatalyzed_in_raf=False to enforce strict catalysis on every reaction.</div><h3>5. Exact Batch E^T Pullback 2-KO Screening (CF-13 [F1..F6])</h3><p>Screened <strong>6</strong> coupling classes in <strong>0.0 ms</strong> (0-float Q/Z, <strong>21/21</strong> 100% orthogonally verified) → <strong>6</strong> unique biological pathways (Class I: 2, Class II: 3, Class III: 1; Class IV rejected artifacts: 8).</p><div class="table-scroll"><table><thead><tr><th>Class</th><th>2-KO Pair</th><th>|supp|</th><th>Reason</th><th>Exact Invariant</th></tr></thead><tbody><tr><td><code>CLASS_I_TRUE_COFACTOR_CYCLE_TRAP</code></td><td><code>R_ACP_ELONG2</code>, <code>R_ACP_REL</code></td><td>3</td><td><code>core_cofactor</code></td><td><code>+M_acp_c +M_mal_acp_c +M_dec_acp_c</code></td></tr><tr><td><code>CLASS_I_TRUE_COFACTOR_CYCLE_TRAP</code></td><td><code>R_FEED_ACCOA_C</code>, <code>R_SHUT_ISO_R</code></td><td>3</td><td><code>core_cofactor</code></td><td><code>+M_accoa_c +M_accoa_r +M_acrn_mid_r</code></td></tr><tr><td><code>CLASS_II_PATHWAY_INTERMEDIATE_ISOLATION</code></td><td><code>R_BETA_IN</code>, <code>R_BETA_OUT</code></td><td>3</td><td><code>metabolic_pathway_pool</code></td><td><code>+M_enoyl1_c +M_enoyl2_c +M_enoyl3_c</code></td></tr><tr><td><code>CLASS_II_PATHWAY_INTERMEDIATE_ISOLATION</code></td><td><code>R_HADH_1</code>, <code>R_HADH_4</code></td><td>3</td><td><code>metabolic_pathway_pool</code></td><td><code>+M_vlfa1_c +M_vlfa2_c +M_vlfa3_c</code></td></tr><tr><td><code>CLASS_II_PATHWAY_INTERMEDIATE_ISOLATION</code></td><td><code>R_PI3K_1</code>, <code>R_PI3K_4</code></td><td>3</td><td><code>metabolic_pathway_pool</code></td><td><code>+M_pi1_c +M_pi2_c +M_pi3_c</code></td></tr><tr><td><code>CLASS_III_COMPARTMENT_TRANSPORT_BOTTLENECK</code></td><td><code>R_TR_NUC_CM</code>, <code>R_TR_NUC_PC</code></td><td>2</td><td><code>dual_transport_gate</code></td><td><code>+M_nuc_m +M_nuc_p</code></td></tr></tbody></table></div><h3>6. Exact RAF ∩ 2-KO Cascade &amp; Strict Boolean GPR Synthetic-Lethality Candidates (CF-15 + CF-16 [F7..F11])</h3><p>Screened <strong>6</strong> unique biological 2-KO pathways (baseline <code>maxRAF=46</code>, <code>biomass=True</code>, <code>0.0 ms</code>): <strong>4</strong> <code>RAF_CASCADE_COLLAPSE</code>, <strong>2</strong> <code>DIRECT_ONLY</code>, <strong>0</strong> <code>CRNT_ONLY</code> · [F7] dummy-filtered: <strong>0</strong>, MALFORMED_GPR: <strong>0</strong>, [F11] paralog-AND flagged: <strong>1</strong>, Transport separated: <strong>1</strong> (raw Class III: 1) → [F8] <strong>4</strong> primary enzymatic gene pairs (<strong>3</strong> DUAL-RAF; [F9] <code>TIER_P=3</code> vs <code>TIER_S=1</code>) from 4 reaction pairs.</p><div class="alert warn">F11_MONOMERIC_PARALOG_AND_CAUTION: 1 enzymatic gene pair(s) carry a suspect monomeric paralog AND-clause (verify whether isozymes were mistakenly annotated with AND instead of OR; CF-21).</div><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" role="img" aria-label="RAF intersect 2-KO, Tier-P/S and 6-class Boolean GPR distribution" class="demo-report-svg"><text x="12" y="18" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Exact 0-Float RAF ∩ 2-KO, Tier-P/S [F9] &amp; 6-Class Boolean GPR Breakdown</text><text x="12" y="39" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">RAF_CASCADE</text><rect x="128" y="29" width="560" height="13" rx="2" fill="#b91c1c"/><text x="694" y="39" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">4</text><text x="12" y="58" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">DIRECT_ONLY</text><rect x="128" y="48" width="280" height="13" rx="2" fill="#d97706"/><text x="414" y="58" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">2</text><text x="12" y="77" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">CRNT_ONLY</text><rect x="128" y="67" width="0" height="13" rx="2" fill="#64748b"/><text x="134" y="77" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">0</text><text x="12" y="96" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">TIER_P_UNIQ</text><rect x="128" y="86" width="420" height="13" rx="2" fill="#0f766e"/><text x="554" y="96" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">3</text><text x="12" y="115" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">TIER_S_UNIQ</text><rect x="128" y="105" width="140" height="13" rx="2" fill="#0284c7"/><text x="274" y="115" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">1</text><text x="12" y="134" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">2g_COUPLED</text><rect x="128" y="124" width="280" height="13" rx="2" fill="#0d9488"/><text x="414" y="134" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">2</text><text x="12" y="153" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">2g_PURE</text><rect x="128" y="143" width="280" height="13" rx="2" fill="#0369a1"/><text x="414" y="153" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">2</text><text x="12" y="172" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">2g_AND</text><rect x="128" y="162" width="140" height="13" rx="2" fill="#38bdf8"/><text x="274" y="172" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">1</text><text x="12" y="191" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">1g_PLEIO</text><rect x="128" y="181" width="0" height="13" rx="2" fill="#7c3aed"/><text x="134" y="191" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">0</text><text x="12" y="210" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">OR_BUF_3+</text><rect x="128" y="200" width="0" height="13" rx="2" fill="#15803d"/><text x="134" y="210" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">0</text><text x="12" y="229" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#334155">NO_GPR</text><rect x="128" y="219" width="140" height="13" rx="2" fill="#94a3b8"/><text x="274" y="229" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f172a">1</text></svg></div><h4>Primary Enzymatic Wet-Lab Shortlist (CLASS_I + CLASS_II)</h4><div class="table-scroll"><table><thead><tr><th>Tier [F9]</th><th>Class</th><th>RAF Status</th><th>GPR Class</th><th>Unique Gene Pair [F8]</th><th>Rxn Pairs</th><th>ΔmaxRAF</th><th>Species Lost</th><th>Curator Flags [F10..F11]</th></tr></thead><tbody><tr><td><code>TIER_P_PARALLEL_OR_COFACTOR</code></td><td><code>CLASS_II_PATHWAY_INTERMEDIATE_ISOLATION</code></td><td><strong>DUAL-RAF</strong></td><td><code>2_GENE_COUPLED_OR_SHARED</code></td><td><code>G_ECI2(ECI2) + G_EHHADH(EHHADH)</code></td><td>1× (<code>R_BETA_IN</code>, <code>R_BETA_OUT</code>)</td><td>-4</td><td>3</td><td><code>none</code></td></tr><tr><td><code>TIER_P_PARALLEL_OR_COFACTOR</code></td><td><code>CLASS_II_PATHWAY_INTERMEDIATE_ISOLATION</code></td><td><strong>DUAL-RAF</strong></td><td><code>2_GENE_COUPLED_OR_SHARED</code></td><td><code>G_PIK3C2A(PIK3C2A) + G_PIK3C2G(PIK3C2G)</code></td><td>1× (<code>R_PI3K_1</code>, <code>R_PI3K_4</code>)</td><td>-4</td><td>3</td><td><code>MONOMERIC_PARALOG_AND_CAUTION</code></td></tr><tr><td><code>TIER_P_PARALLEL_OR_COFACTOR</code></td><td><code>CLASS_I_TRUE_COFACTOR_CYCLE_TRAP</code></td><td><strong>DIRECT_ONLY</strong></td><td><code>2_GENE_PURE_DISJOINT</code></td><td><code>G_CORE(CORE) + G_OXSM(OXSM)</code></td><td>1× (<code>R_ACP_ELONG2</code>, <code>R_ACP_REL</code>)</td><td>-2</td><td>0</td><td><code>none</code></td></tr><tr><td><code>TIER_S_SERIAL_LINEAR</code></td><td><code>CLASS_II_PATHWAY_INTERMEDIATE_ISOLATION</code></td><td><strong>DUAL-RAF</strong></td><td><code>2_GENE_DISJOINT_WITH_AND</code></td><td><code>G_ACADVL(ACADVL) + G_HADHA(HADHA)</code></td><td>1× (<code>R_HADH_1</code>, <code>R_HADH_4</code>)</td><td>-4</td><td>3</td><td><code>SERIAL_PATHWAY_EPISTASIS_CAUTION</code></td></tr></tbody></table></div><h4>Separated Transport Pairs (Outside Primary Enzymatic Shortlist — CLASS_III &amp; Dual-Transport Shuttles)</h4><div class="table-scroll"><table><thead><tr><th>Category</th><th>Class</th><th>RAF Status</th><th>Gene Pair</th><th>Rxn Pair</th><th>ΔmaxRAF</th><th>Species Lost</th><th>Flags</th></tr></thead><tbody><tr><td><code>CLASS_III_TRANSPORT_BOTTLENECK</code></td><td><code>CLASS_III_COMPARTMENT_TRANSPORT_BOTTLENECK</code></td><td><code>RAF_CASCADE_COLLAPSE</code></td><td><code>G_SLC25A36(SLC25A36) + G_SLC29A1(SLC29A1)</code></td><td>(<code>R_TR_NUC_CM</code>, <code>R_TR_NUC_PC</code>)</td><td>-6</td><td>2</td><td><code>SHARED_PARALOG_COMPARTMENTATION, NON_CATALYTIC_OR_SPONTANEOUS_TRANSFER</code></td></tr></tbody></table></div><p class="demo-footnote"><strong>Scope &amp; Stability-Regime Boundary (H1):</strong> Deterministic T0/V0 structural pre-flight certifier over a fixed stoichiometric/topological graph (0-float, 0-RNG, maximal precision without drift). It is NOT a dynamic kinetic/regulatory ODE model or wet-lab proof, and complements COBRApy, MEMOTE, gMCSpy, and empirical DepMap/CRISPR ground-truth validation.</p>
@@ -154,21 +159,22 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
-        <p data-lang="cz">Nativní webové zobrazení deterministického SHA-256 reportu — 0 skriptů v surovém artefaktu, přísná CSP, světlý i tmavý motiv.</p>
+        <p>Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
+        
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">45fabb7</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
-        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
-        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
-        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
-        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
-        <a href="progress.html"><span data-lang="en">Progress</span><span data-lang="cz">Postup</span></a>
-        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
-        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

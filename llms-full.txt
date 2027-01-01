@@ -1,0 +1,119 @@
+# OrientedCells — Complete Public Knowledge Base (Zone 1–2, Single-File Markdown)
+
+- **Canonical Site (EN):** https://oriented-cells-site.oriented-cells.workers.dev/
+- **Czech Edition (CZ):** https://oriented-cells-site.oriented-cells.workers.dev/cz/
+- **Author / Identity:** OrientedCells Research (pseudonymous, verification-first solo independent research assisted by AI agents)
+- **Sync:** `4ad6d2b` · `2027-01-01` · `0` RNG · `0` sorry · `0` cookies · `0` third-party CDNs
+
+---
+
+## 1. Mission, Hypothesis & Verified Theorem Accounting
+
+OrientedCells investigates whether recurring patterns across physics, crystals, biology, and adaptive systems emerge from a simple, deterministic, energy-conserving local micro-architecture — while delivering standalone, exact-integer tools and machine-checked Lean 4 proof libraries useful today regardless of any grand theory.
+
+### Strict Terminology & Theorem Breakdown
+- **Publicly verifiable open Lean 4 theorems (MIT, downloadable & checkable today):** `405` theorems across `5` zero-Mathlib libraries (`17` modules, `< 2 s` build, `< 450 MB` RAM, `52/52` adversarially forged certificates rejected `rc=1`):
+  - `ExactRankCert v0.1.0`: `83` theorems (https://github.com/oriented-cells/exact-rank-cert)
+  - `ExactKnotZ v0.1.0`: `112` theorems (https://github.com/oriented-cells/exact-knot-z)
+  - `CubicalDEC v0.2.0`: `135` theorems incl. 4D Hodge star `Hodge4D.lean` (https://github.com/oriented-cells/cubical-dec)
+  - `PeriodSchurZ v0.1.0`: `39` theorems (https://github.com/oriented-cells/period-schur-z)
+  - `ToricLoopCert v0.1.0`: `36` theorems, `11/11` forged rejected (https://github.com/oriented-cells/toric-loop-cert)
+- **Internal early-stage research core (Zone 3, gradual release):** `3,092` additional machine-verified theorems (`1,360` core in `44` modules + `1,374` math probes in `29` modules + `358` physics probes in `19` modules).
+- **Combined total:** `3,497` machine-verified Lean 4 theorems across `109` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+
+---
+
+## 2. Eight General Principles of Stable Systems (`/principles.html`)
+
+1. **Motivation–Comparator–Will–Intelligence & `I_eff`:** Motivation is a tilted energy landscape (attractors vs. repulsors); a self-vs.-world comparator (*efference copy*) separates own intervention from outside disturbance (`NO-COMPARATOR < NO-WILL`); intelligence is measured by prediction efficiency `I_eff = H_eff / (E_in + lambda * Q_waste)` with three strict anti-gaming safeguards.
+2. **Two Stability Regimes:** Externally static blocks (which may still host hidden zero-flux internal loops) win on cost in calm fixed regimes; open non-equilibrium adaptive envelopes win in changing environments at the cost of continuous inflow and open excess export.
+3. **Open Boundary, Jamming (`rho < 0.35`) & `WAKE -> SLEEP`:** Rewriting conserved state requires exporting excess; closing the exhaust jams past `rho >= 0.35`. Software teams pair lean working memory with 100% lossless archives.
+4. **Constructive Value Today & Retrosynthesis:** Verified axiom-compliant structures deliver value immediately while retrosynthesis steps backward toward simpler precursors.
+5. **One Common Thread Across Five Sectors:** Physics, materials/energy, biology, lean adaptive tech, and research operations — each row separating verified facts from working analogies and explicit failure limits.
+6. **Mechanically Coupled Anti-Drift Layers:** Fast machine layers (`Fast`, `metrics.json`) and human-readable layers (`Spec`, web prose) are bound by automated equivalence theorems and `check_site.py`.
+7. **Selective Membrane (3-Layer Feedback Filtering):** Self-serve docs & forms (Layer 0) -> edge triage (Layer 1) -> compressed high-signal findings to core (Layer 2), protecting low cognitive load (`AS-IS`, zero SLA).
+8. **Thermodynamics of Communication:** Words are compression nodes requiring shared ground without jargon, pacing below jamming, respect for specialization, and zero manipulation (`InverseUnpack` observability limits).
+
+Empirical ground-truth check on public human archives (**NOT MEDICAL ADVICE**): across 197 Sleep-EDF nights (`DOI: 10.13026/C2X676`), uninterrupted blocks `>= 30 min` reach deep `SWS` `30.45x` more often than blocks `< 15 min`; across 586,437 memory tests (`OSF pn2bh` + Duolingo HLR), spaced repetition without overload improves long-term recall by `+10.08 pp` (randomized) and `+5.19 pp` (2-step delayed field logs).
+
+---
+
+## 3. Exact Tools Portfolio (`/tools.html`) & 5 Live Demos (`/demos.html`)
+
+- **9 Live Open-Source MIT Repositories on GitHub:** 5 Lean 4 libraries above + 4 zero-dependency Python tools (`lean-kernel-fasttrack v1.2.1`, `exactlink-z v1.2.2`, `slm-bitslice3d v1.3.1`, `raf-crnt-audit v1.6.1`).
+- **1 MIT Python Tool in Pre-Release:** `ETG-PortAudit v1.0.0` (`K-12`, paired with `ExactRankCert`).
+- **4 Dual-License / On-Premises Python Packages (`AS-IS`):** `IonicLoop-XRay v1.1.1` (`K-02`), `HiddenState-Witness v1.0.0` (`K-03`), `FermatRegge-NDT v1.0.1` (`K-05`), `CycleLedger-Cert v1.1.0` (`K-16`, `< 0.72 s` Lean 4 proof certificate).
+- **Protected Research Core (Benchmarks Only):** `NeuroEdge-SpikeIP` (`49.1-58.9 us` x86_64 / `29.8 us` ARMv9.2 for `1,024` channels on public PhysioNet GRABMyo sEMG).
+
+### Five SHA-256 Verified Live Public-Data Demos
+- **Solid-State Battery Electrolyte Transport & Hidden-Swap X-Ray (K-02)** (https://oriented-cells-site.oriented-cells.workers.dev/demo-k02.html): Exact per-edge continuity (flux == wl_out - wl_in, 0 err), hidden (1,1) flux==0 swaps, O(T) loop-erasure peeling 55-62 % Voronoi rattling + 91-96 % caged loops, 3-axis anisotropic Haven ratio H_R(x,y,z), and exact 0-float Z Gauss linking Lk + Fox R_3 with H2 UNLINKED_HIDDEN_SWAP guard. *Limit:* Single-run collective D_sigma carries 10-15 % statistical SE on 70 ps AIMD windows and does not replace > 1 ns PFG-NMR/EIS; Voronoi hysteresis does not suppress thermal oscillations exceeding the chosen margin; hidden (1,1) swaps do NOT imply Lk != 0.
+- **Exact 0-Float Metabolic CRNT, RAF & 2-KO Synthetic-Lethality Pre-Flight Audit (K-13)** (https://oriented-cells-site.oriented-cells.workers.dev/demo-k13.html): Exact 0-float Q/Z RREF cofactor pools, Feinberg CRNT deficiency, Hordijk-Steel maxRAF vs. maxCAF, exact E^T 2-KO cascade collapse (FASN+OXSM [ACP], ECI2+EHHADH [F5]), [F11] monomeric paralog-AND curation alerts (PIK3C2A/B, CYP4F2/3 with 0 FP on HADHA/B), and separated transport pairs. *Limit:* Static T0/V0 stoichiometric/Boolean graph certifier — does NOT solve dynamic kinetic ODEs, thermodynamics (Delta G), or tissue expression; every predicted 2-gene SL candidate requires empirical DepMap / CRISPR dKO ground-truth validation.
+- **Exact uint256 On-Chain Wash-Trading Audit & Standalone Lean 4 Proof Certificate (K-16)** (https://oriented-cells-site.oriented-cells.workers.dev/demo-k16.html): Exact 0-float Z uint256 conservation + order-invariant min-cost flow circulation, account circularity filtering (lifting EtherDelta/IDEX precision 42.7 % -> 93.6 %, IDEX 100 % / 0 FP), plus a standalone downloadable prelude+Init Lean 4 PURE proof certificate verifiable in < 1.5 s. *Limit:* Strictly detects cyclic / circular wash volume (self-trades & closed rings) — does NOT catch acyclic money-laundering structuring/layering chains (verified 0/6 on AMLNet v2.0 H1 boundary) or off-chain Sybil wallet attribution.
+- **Lean 4 Pure-Kernel Performance & Axiom-Purity Linter (K-04)** (https://oriented-cells-site.oriented-cells.workers.dev/demo-k04.html): 13 deterministic static rules (`LK01..LK13`, 0 false positives across 93 production Lean 4 modules) pinpointing exact kernel traps before compilation, plus lock-free `--init-only` axiom-purity verification (`0 sorry`, `0 native_decide`, `PURE []`) in < 0.2 s and GitHub Marketplace SARIF output. *Limit:* Static lexical/structural linter for known pure-kernel reduction traps (`LK01..LK13`) — does not replace Lean's kernel typechecker or profile arbitrary custom tactic metaprograms.
+- **64-Threshold 3-Axis Micro-CT Porosity, Percolation & Geodesic Tortuosity Sweep (K-07)** (https://oriented-cells-site.oriented-cells.workers.dev/demo-k07.html): Bit-sliced 64-threshold x 3-axis (192-volume) simultaneous sweep with 0 CUDA / 0 runtime dependencies (and 100 % bit-exact C99 / Intel Arc OpenCL acceleration up to 256^3), separating phi_tot = phi_eff + phi_dead + phi_iso and computing exact 3-axis geodesic tortuosity tau(X,Y,Z). *Limit:* Computes shortest-path geodesic tortuosity (l1 / Euclidean sws_579_11 with zero diagonal wall tunneling) and connected pore fractions — does NOT solve diffusive Laplace tortuosity (TauFactor) or viscous Navier-Stokes permeability.
+
+---
+
+## 4. Four Open Working Papers & Technical Reports (`/research.html#papers`, CC-BY-4.0)
+
+### Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[ε] Degenerations, and Zero-Mathlib Lean 4 Verification
+- **URL:** https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html · **Author:** OrientedCells Research · **Date:** 2027-01-01 · **License:** CC-BY-4.0
+- **Status:** Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned
+- **Summary:** Standalone pure-mathematics preprint separating Eto's transpose-symmetric tensor W'_2 (trapped below Yu's binary UDCP ceiling < 1.4800634) from unimodular U_* attaining the full ternary EMCP capacity log_2 3 ≈ 1.5849625, with finite-N milestones N = 28/34/50/62, degree-2/4 degenerations, and asymmetric non-monomial obstructions.
+- **Boundary:** Self-contained pure mathematics and formal Lean 4 verification — zero physical claims; unscaled diagonally asymmetric non-monomial degenerations of degree d >= 2 at N >= 2 remain an explicitly open algebraic frontier.
+- **Download:** https://oriented-cells-site.oriented-cells.workers.dev/papers/etg-emcp-separation-2026.tex (`88398` B, SHA-256 `7207328da9cf`)
+- **Download:** https://oriented-cells-site.oriented-cells.workers.dev/papers/etg-emcp-separation-2026.md (`6578` B, SHA-256 `02ce31388bcf`)
+
+### Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology & Zero-Mathlib Lean 4 Certificates
+- **URL:** https://oriented-cells-site.oriented-cells.workers.dev/paper-toric-electrolytes.html · **Author:** OrientedCells Research · **Date:** 2027-01-01 · **License:** CC-BY-4.0
+- **Status:** Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned
+- **Summary:** Technical report showing how 95.9% closed zero-net-flux loops in Li6PS5Cl 0% invert short-window tracer MSD against superionic 50% (23.6x collective conductivity), paired with open MIT ToricLoopCert v0.1.0 (36 publicly verifiable Lean 4 theorems, 11/11 forged rejected).
+- **Boundary:** Zone 1–2 open Lean 4 library (ToricLoopCert v0.1.0) and public benchmark output only (no proprietary solver internals); 70 ps AIMD windows carry 10–15% statistical SE and do not replace > 1 ns PFG-NMR/EIS.
+- **Download:** https://oriented-cells-site.oriented-cells.workers.dev/papers/toric-electrolytes-2027.md (`6146` B, SHA-256 `1d63ff964bcc`)
+
+### Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0
+- **URL:** https://oriented-cells-site.oriented-cells.workers.dev/paper-metabolic-topology.html · **Author:** OrientedCells Research · **Date:** 2027-01-01 · **License:** CC-BY-4.0
+- **Status:** Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned
+- **Summary:** Open technical report over MIT RAF-CRNT-Audit v1.6.1 documenting 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% (39/44) non-paralog enzymatic 2-KO pairs in Human-GEM v2.2.0 (31.82x STRING enrichment), 4 Human-GEM curation fixes, and 985 truncated PMIDs in SynLethDB 3.0.
+- **Boundary:** [COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Static stoichiometric/Boolean graph auditing excludes kinetics, thermodynamics, and tissue expression; every predicted gene pair requires independent wet-lab CRISPR dKO validation.
+- **Download:** https://oriented-cells-site.oriented-cells.workers.dev/papers/metabolic-topology-2027.md (`6153` B, SHA-256 `a1e6e1974e04`)
+
+### Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38
+- **URL:** https://oriented-cells-site.oriented-cells.workers.dev/paper-lean4-low-ram.html · **Author:** OrientedCells Research · **Date:** 2027-01-01 · **License:** CC-BY-4.0
+- **Status:** Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned
+- **Summary:** Practical engineering paper summarizing five standalone zero-Mathlib MIT Lean 4 libraries (405 publicly verifiable theorems, 52/52 forged rejected, < 2 s build), MIT static linter LeanKernel-FastTrack, and four Init-only low-RAM A/B pitfalls directly measured on Lean v4.38.0-rc2.
+- **Boundary:** Empirical profiling on Lean v4.38.0-rc2 (Linux x86_64, 15.34 GiB RAM); exact elaboration and kernel RSS footprints may change across future Lean 4 releases; LeanKernel-FastTrack complements and never replaces Lean's kernel typechecker.
+- **Download:** https://oriented-cells-site.oriented-cells.workers.dev/papers/lean4-low-ram-2027.md (`6669` B, SHA-256 `46e79e91bcbd`)
+
+---
+
+## 5. Seven Double-Gated Verified Findings & Curation (`/progress.html#verified-findings`)
+
+- **Human-GEM v2.2.0 Data Curation (4 Reproducible Issues):** 4 curated items: GBGT1 pseudogene (R_MAR08198, PMID:23255552), monomeric Class II PI3K AND-clauses across 5 reactions (PIK3C2A and PIK3C2B, PMID:34857952), monomeric CYP4F2 and CYP4F3 in R_MAR05427, and max_den = 25,000,000 in R_MAR12140. — [DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a polite, self-contained MRE package for SysBioChalmers/Human-GEM maintainers (reviewed by a human before submission).
+- **SynLethDB 3.0 Citation & Label Curation (985 Rows):** 985 Decipher rows in Human.SL.detailed.tsv (Zenodo 22843223) store truncated pubmed_id = 3965078 (an unrelated 1985 Cancer article) instead of PMID:24150940 (PMC3965078), alongside 38.8% (14,708 / 37,943) non-experimental predictions. — [DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a reproducible citation-hygiene MRE for SynLethDB 3.0 maintainers (zero clinical claims; human-reviewed before submission).
+- **Non-Paralog Metabolic 2-KO Blind Spot:** 88.6% (39/44) of enzymatic 2-KO candidates in Human-GEM v2.2.0 are non-paralogs (0% sequence identity) missed by both FBA and paralog CRISPR libraries, yet show 31.82× enrichment in STRING >= 0.4 (p = 4.34e-20). — [COMPUTATIONAL HYPOTHESIS — NOT MEDICAL ADVICE] Static T0/V0 stoichiometric predictions exclude kinetics, thermodynamics, and tissue expression; every candidate requires independent wet-lab CRISPR dKO validation.
+- **Short-Window MSD Pitfall in Solid-State Electrolytes:** 95.9% closed caged loops (flux = 0) in Li6PS5Cl 0% make short-window tracer MSD rank poorly conductive 0% ahead of superionic 50% (23.6× lower collective conductivity) — certifiable via open MIT ToricLoopCert v0.1.0 (36 publicly verifiable theorems). — [PUBLIC HOMOLOGY BOUNDARY — NO ZONE-4 SOURCE] Open MIT Lean 4 theorem certificates (ToricLoopCert v0.1.0) and public HTML5/SVG benchmark output only; 70 ps AIMD windows carry 10–15% statistical SE and do not replace > 1 ns PFG-NMR/EIS.
+- **Lossy float64 Rounding of uint256 Ledger Values:** 26.9% (1,623 / 6,038) of historical EtherDelta + IDEX uint256 wei trades lose exact precision when cast to 53-bit IEEE-754 float64 — backed by a public SHA-256 report and < 0.72 s downloadable Lean 4 PURE [] proof. — [ARITHMETIC AUDIT ONLY — NOT INVESTMENT ADVICE] Pure precision measurement on archived public datasets (no Zone-4 solver internals, zero market-manipulation guidance); cyclic checks do not detect acyclic AML layering (0/6 on AMLNet v2.0).
+- **Low-RAM Kernel Memory Pitfalls in Lean v4.38:** Directly measured RAM spikes under a 15 GB workstation cap: ac_rfl (+12.6 MB), unused deriving (+10.4 MB), local nested existential-conjunction have blocks (+14.3–18.1 MB), and multi-use let zeta-duplication O(2^6). — [EMPIRICAL PROFILING NOTE — LEAN v4.38.0-rc2] Directly measured on local 15 GB RAM hardware; exact elaboration overhead can change across future upstream Lean 4 releases.
+- **Spaced-Learning & Sleep Consolidation Confounds:** 1-step delta_t in field logs (Duolingo, 147k rows) inverts spacing due to working memory & scheduler bias (2-step RI >= 24 h restores +5.19 pp, matching randomized OSF pn2bh +10.08 pp); across 197 Sleep-EDF nights, blocks >= 30 min reach SWS 30.45× more often than < 15 min. — [NOT MEDICAL ADVICE] Observational and randomized public cognitive/sleep benchmark analysis only — excludes REM ultradian cycles, circadian Process C, and pharmacology; never replaces medical guidance.
+
+---
+
+## 6. Recent Milestones & Lossless Archive (`/progress.html`)
+
+- **`2027-01-01` [RECENT] 3,497 Machine-Verified Theorems (109 Modules), Four Open Zone 1–2 Papers & Single-Language AI-Ready Web:** 405 openly verifiable MIT + 3,092 internal theorems (3,497 / 109 modules) · 4 open CC-BY-4.0 papers · 29 math, 22 physics & 25 complexity probes · 4/4 maintainer MREs
+- **`2026-12-31` [RECENT] Public GitHub Organization, Zero-CDN Website & Five Native Live Public-Data Demos:** 9 public GitHub repos live · 5/5 MIT M3 libraries (405 publicly verifiable theorems) · 5 native HTML5/SVG demos + < 0.72 s Lean 4 cert
+- **`2026-12-31` [RECENT] Empirical Ground-Truth Benchmarks & Honest Boundary Mapping:** 108 BiGG models · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0 & UAV-FD
+- **`2026-12-30` [RECENT] Standalone Zero-Mathlib Lean 4 Libraries (M3) & Nine Deterministic Science Tools (A3):** 5/5 M3 Lean 4 packages (52/52 forged rejected) · 9 validated Python A3 tools (exact integer, 0 RNG)
+- **`2026-12-29` [ARCHIVED] 3D Knot Topology (Hopf Link), CPT Palindromes & First Deterministic Science Tools:** Exact integer 3D Hopf link & chirality · CPT palindromes · first exact integer BiGG/A3 science tools
+- **`2026-12-28` [ARCHIVED] Hidden Zero-Flux Exchanges, Reversible Memory & Open Registry of Proven Limits:** Hidden (1,1) swaps at flux = 0 · reversible memory · core kernel optimization & limits registry
+- **`2026-12-27` [ARCHIVED] Parameter-Free Axioms (A1–A5), Dead-End Exclusions & D = 3 Selection:** A1–A5 bijectivity & conservation · 3D O(24) cube classification · D = 3 uniqueness selected
+
+---
+
+## 7. Pseudonymous Verification-First Identity, Low Cognitive Load & Filtered Contact (`/support.html`)
+
+- **Identity:** Published under `OrientedCells Research` by a single independent researcher assisted by AI agents to shield deep work from inbound noise. Trust rests strictly on locally verifiable proofs, code, and SHA-256 artifacts.
+- **Sustainability:** Zero reactive products, zero SLAs, zero paid support or bespoke roadmap contracts; sustained primarily through passive voluntary donations/sponsorships (activating next) and optional later self-serve `AS-IS` licenses.
+- **Filtered Contact:** Asynchronous GitHub Issue Forms (`bug.yml`, `empirical.yml`, `license.yml`) and the official project contact channel listed in `/data/links.json`.
+- **Mandatory Disclaimers:** All biological/metabolic and sleep/learning analyses are **COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE**. All ledger analyses are **ARITHMETIC AUDITS ONLY — NOT INVESTMENT ADVICE**.

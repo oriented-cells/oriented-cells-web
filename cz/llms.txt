@@ -1,0 +1,46 @@
+# OrientedCells — Český průvodce pro AI agenty
+
+> Nezávislý základní výzkum (OrientedCells Research, stav 2027-01-01, commit `4ad6d2b`) zaměřený na přesnou celočíselnou matematiku, zero-Mathlib knihovny v Lean 4 a deterministické vědecké nástroje — 0 RNG, 0 sorry, 0 cookies.
+
+## Přesné účetnictví ověření (bez záměny interního a otevřeného kódu)
+
+- **Veřejně ověřitelné otevřené věty v Lean 4 (MIT dnes):** `405` vět v `5` samostatných knihovnách bez Mathlib (`17` modulů, build `< 2 s`, `< 450 MB` RAM, `52/52` zamítnutých padělků).
+- **Interní výzkumné jádro (postupné uvolňování Zóny 3):** `3 092` dalších strojově ověřených vět (`1 360` jádro ve `44` modulech + `1 374` matematika ve `29` modulech + `358` fyzika v `19` modulech) — celkem `3 497` strojově ověřených vět napříč `109` moduly.
+- **Živé MIT repozitáře na GitHubu:** `9` (`5` Lean 4 knihoven + `4` Python nástrojů bez závislostí; dále `1` Python nástroj v přípravě, `4` pokročilé balíky, `5` živých ukázek se SHA-256 a `4` otevřené studie).
+- **Identita a kontakt:** Pseudonymní důkazová identita (`OrientedCells Research`) chránící soustředění před šumem; důvěra stojí na lokálně ověřitelném kódu, důkazech a filtrovaném asynchronním kontaktu přes GitHub formuláře.
+
+## České stránky webu (`/cz/`)
+
+- [Úvod (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/): Mise, ověřené metriky, 4 vstupní cesty, 11-bodový Rulebook a stručný slovníček
+- [8 principů stabilních systémů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/principles.html): Motivace–Vůle–Inteligence, I_eff, dva režimy stability, WAKE->SLEEP, komunikace a data spánku/učení
+- [Katalog nástrojů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html): Přesná aritmetika 9 živých MIT repozitářů a výzkumných balíků
+- [Galerie 5 živých ukázek (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html): 5 reprodukovatelných výstupů se SHA-256 + stažitelný `< 0,72 s` Lean 4 důkaz
+- [Výzkum a 4 otevřené studie (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/research.html): 4 vědecké práce Zóny 1–2 (CC-BY-4.0), 4-zónová politika, rozpad vět a vyvrácené hranice
+- [Průlomy, postup a 7 ověřených nálezů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/progress.html): Kompaktní milníky, bezeztrátový archiv a 7 dvojitě prověřených nálezů
+- [Podpora, identita a kontakt (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/support.html): Pseudonymní identita, pasivní podpora bez SLA a 3-vrstvá filtrace zpětné vazby
+
+## Čtyři otevřené vědecké studie Zóny 1–2 (CC-BY-4.0)
+
+- [Asymptotická separace 4-bodových ETG tenzorů: přesná korespondence UDCP vs. Erasure-Mask Code Pairs (EMCP), nemonomické Z[ε] degenerace a Zero-Mathlib verifikace v Lean 4](https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-etg-emcp.html): Samostatný matematický preprint ostře oddělující Etoův transpozičně symetrický tenzor W'_2 (uzamčený pod Yuovou mezí binárních UDCP < 1,4800634) od unimodulárního U_* dosahujícího plné ternární kapacity EMCP log_2 3 ≈ 1,5849625, s konečnými milníky N = 28/34/50/62, degeneracemi stupně 2/4 a asymetrickými překážkami. ([etg-emcp-separation-2026.tex](https://oriented-cells-site.oriented-cells.workers.dev/papers/etg-emcp-separation-2026.tex), [etg-emcp-separation-2026.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/etg-emcp-separation-2026.md))
+- [Odstranění zkreslení klecových smyček s nulovým tokem v pevných bateriových elektrolytech pomocí diskrétní torické homologie a Zero-Mathlib certifikátů v Lean 4](https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-toric-electrolytes.html): Technická zpráva ukazující, jak 95,9 % uzavřených klecových smyček s nulovým tokem v Li6PS5Cl 0 % převrací krátkočasové MSD proti superionické fázi 50 % (23,6× vyšší kolektivní vodivost), podložená otevřenou MIT knihovnou ToricLoopCert v0.1.0 (36 veřejně ověřitelných vět v Lean 4, 11/11 zamítnutých padělků). ([toric-electrolytes-2027.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/toric-electrolytes-2027.md))
+- [Přesný celočíselný audit topologie metabolismu: 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG a ne-paralogová konvergence v Human-GEM v2.2.0](https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-metabolic-topology.html): Otevřená technická zpráva nad MIT nástrojem RAF-CRNT-Audit v1.6.1 dokumentující 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG, 88,6 % (39/44) ne-paralogových enzymatických 2-KO párů v Human-GEM v2.2.0 (31,82× obohacení v STRING), 4 kurátorské nálezy v Human-GEM a 985 uříznutých PMID v SynLethDB 3.0. ([metabolic-topology-2027.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/metabolic-topology-2027.md))
+- [Strojově ověřené formální knihovny pod 450 MB RAM: pět Zero-Mathlib balíků v Lean 4 (405 vět) a empirické paměťové pasti v Lean v4.38](https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-lean4-low-ram.html): Praktický inženýrský článek pro Lean 4 komunitu shrnující pět samostatných zero-Mathlib MIT knihoven (405 veřejně ověřitelných vět, 52/52 zamítnutých padělků, build pod 2 s), statický linter LeanKernel-FastTrack a čtyři obecné Init-only paměťové pasti přímo změřené na Lean v4.38.0-rc2. ([lean4-low-ram-2027.md](https://oriented-cells-site.oriented-cells.workers.dev/papers/lean4-low-ram-2027.md))
+
+## 5 živých ukázek (CZ stránky)
+
+- [Solid-State Battery Electrolyte Transport & Hidden-Swap X-Ray (K-02)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k02.html)
+- [Exact 0-Float Metabolic CRNT, RAF & 2-KO Synthetic-Lethality Pre-Flight Audit (K-13)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k13.html)
+- [Exact uint256 On-Chain Wash-Trading Audit & Standalone Lean 4 Proof Certificate (K-16)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k16.html)
+- [Lean 4 Pure-Kernel Performance & Axiom-Purity Linter (K-04)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k04.html)
+- [64-Threshold 3-Axis Micro-CT Porosity, Percolation & Geodesic Tortuosity Sweep (K-07)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k07.html)
+
+## Hlavní anglický přehled & strojové zdroje
+
+- [Hlavní AI průvodce (EN llms.txt)](https://oriented-cells-site.oriented-cells.workers.dev/llms.txt)
+- [Kompletní jedno-souborový Markdown přehled (llms-full.txt)](https://oriented-cells-site.oriented-cells.workers.dev/llms-full.txt)
+- [data/metrics.json](https://oriented-cells-site.oriented-cells.workers.dev/data/metrics.json) · [data/papers.json](https://oriented-cells-site.oriented-cells.workers.dev/data/papers.json) · [data/demos.json](https://oriented-cells-site.oriented-cells.workers.dev/data/demos.json) · [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json) · [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json) · [sitemap.xml](https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml)
+
+## Povinné hranice bezpečnosti a interpretace
+
+- **Není lékařská rada:** Veškeré metabolické audity (`RAF-CRNT-Audit`, `Human-GEM`, `SynLethDB 3.0`) i analýzy spánku a učení jsou výhradně výpočetní výzkum a kurace dat; každý biologický kandidát vyžaduje nezávislé laboratorní ověření.
+- **Není investiční rada:** Audity účetních knih (`CycleLedger-Cert`) měří přesnost aritmetiky a cyklické toky; nezachytí acyklické praní peněz.

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-active-lang="en" data-launch-mode="staging">
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +11,21 @@
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k04.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k04.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/demo-k04.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/demo-k04.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="K-04 Live Demo: Lean 4 Pure-Kernel Linter (LK01..LK13) — OrientedCells">
+  <meta property="og:description" content="Native OrientedCells web view of the K-04 LeanKernel-FastTrack static audit comparing bench_naive.lean (11 findings) vs. bench_fasttrack.lean (0 findings).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/demo-k04.html">
+  <meta property="og:locale" content="en_US">
 </head>
-<body data-title-en="K-04 Live Demo: Lean 4 Pure-Kernel Linter (LK01..LK13) — OrientedCells" data-title-cz="Ukázka K-04: Linter výkonnostních pastí jádra Lean 4 (LK01..LK13) — OrientedCells">
+<body>
   <a class="skip-link" href="#main">
-    <span data-lang="en">Skip to content</span>
-    <span data-lang="cz">Přeskočit na obsah</span>
+    <span>Skip to content</span>
+    
   </a>
 
   <header class="site-header">
@@ -33,45 +45,45 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">
-            <span data-lang="en">Overview</span>
-            <span data-lang="cz">Úvod</span>
+            <span>Overview</span>
+            
           </a>
           <a href="principles.html">
-            <span data-lang="en">Principles</span>
-            <span data-lang="cz">Principy</span>
+            <span>Principles</span>
+            
           </a>
           <a href="tools.html">
-            <span data-lang="en">Tools</span>
-            <span data-lang="cz">Nástroje</span>
+            <span>Tools</span>
+            
           </a>
           <a href="demos.html" aria-current="page">
-            <span data-lang="en">Demos</span>
-            <span data-lang="cz">Ukázky</span>
+            <span>Demos</span>
+            
           </a>
           <a href="research.html">
-            <span data-lang="en">Research</span>
-            <span data-lang="cz">Výzkum</span>
+            <span>Research</span>
+            
           </a>
           <a href="progress.html">
-            <span data-lang="en">Progress</span>
-            <span data-lang="cz">Postup</span>
+            <span>Progress</span>
+            
           </a>
           <a href="support.html">
-            <span data-lang="en">Support</span>
-            <span data-lang="cz">Podpora</span>
+            <span>Support</span>
+            
           </a>
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switch" data-aria-en="Theme switch" data-aria-cz="Přepínač motivu">
-            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" data-title-en="System theme (Auto)" data-title-cz="Systémový motiv (Auto)" aria-label="System theme (Auto)" data-aria-en="System theme (Auto)" data-aria-cz="Systémový motiv (Auto)">Auto</button>
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" data-title-en="Light theme" data-title-cz="Světlý motiv" aria-label="Light theme" data-aria-en="Light theme" data-aria-cz="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" data-title-en="Dark theme" data-title-cz="Tmavý motiv" aria-label="Dark theme" data-aria-en="Dark theme" data-aria-cz="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
           </div>
 
-          <div class="lang-switch" role="group" aria-label="Language switch" data-aria-en="Language switch" data-aria-cz="Přepínač jazyka">
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-set-lang="cz" aria-pressed="false">CZ</button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="demo-k04.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/demo-k04.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
           </div>
         </div>
       </div>
@@ -83,54 +95,50 @@
       <div class="container">
         <div class="demo-breadcrumb">
           <a class="demo-back-link" href="demos.html">
-            <span data-lang="en">&larr; Back to Demo Gallery</span>
-            <span data-lang="cz">&larr; Zpět na galerii ukázek</span>
+            <span>&larr; Back to Demo Gallery</span>
+            
           </a>
         </div>
 
         <div class="badge-row">
           <span class="eyebrow demo-hero-eyebrow">
-            <span data-lang="en">K-04 · LeanKernel-FastTrack v1.2.1</span>
-            <span data-lang="cz">K-04 · LeanKernel-FastTrack v1.2.1</span>
+            <span>K-04 · LeanKernel-FastTrack v1.2.1</span>
+            
           </span>
           <span class="badge">
-            <span data-lang="en">13 Static Rules · LK01..LK13</span>
-            <span data-lang="cz">13 statických pravidel · LK01..LK13</span>
+            <span>13 Static Rules · LK01..LK13</span>
+            
           </span>
           <span class="badge badge-proven">
-            <span data-lang="en">MIT Open Source · Lean 4 CI</span>
-            <span data-lang="cz">MIT Open Source · Lean 4 CI</span>
+            <span>MIT Open Source · Lean 4 CI</span>
+            
           </span>
         </div>
 
         <h1>
-          <span data-lang="en">Lean 4 Pure-Kernel Performance &amp; Axiom-Purity Linter</span>
-          <span data-lang="cz">Statický linter výkonnostních pastí a čistoty axiomů jádra Lean 4</span>
+          <span>Lean 4 Pure-Kernel Performance &amp; Axiom-Purity Linter</span>
+          
         </h1>
 
-        <p class="demo-meta" data-lang="en">
+        <p class="demo-meta">
           <strong>Public dataset &amp; DOI:</strong> Standalone 4-register ARX state-machine benchmark (bench_naive.lean vs bench_fasttrack.lean) &middot; <code>DOI: 10.1007/978-3-030-79876-5_37</code>
         </p>
-        <p class="demo-meta" data-lang="cz">
-          <strong>Veřejný dataset &amp; DOI:</strong> Standalone 4-register ARX state-machine benchmark (bench_naive.lean vs bench_fasttrack.lean) &middot; <code>DOI: 10.1007/978-3-030-79876-5_37</code>
-        </p>
 
-        <p class="lead" data-lang="en">13 deterministic static rules (LK01..LK13, 0 false positives across production Lean 4 modules) catch all 11 findings across 5 kernel-reduction trap classes (LK03, LK04, LK05, LK06, LK09) on bench_naive.lean vs. 0 findings on bench_fasttrack.lean.</p>
-        <p class="lead" data-lang="cz">13 deterministických statických pravidel (LK01..LK13, 0 falešných poplachů napříč produkčními moduly Lean 4) okamžitě zachytí všech 11 nálezů v 5 třídách pastí redukce jádra (LK03, LK04, LK05, LK06, LK09) v bench_naive.lean oproti 0 nálezům v bench_fasttrack.lean.</p>
+        <p class="lead">13 deterministic static rules (LK01..LK13, 0 false positives across production Lean 4 modules) catch all 11 findings across 5 kernel-reduction trap classes (LK03, LK04, LK05, LK06, LK09) on bench_naive.lean vs. 0 findings on bench_fasttrack.lean.</p>
 
         <div class="demo-limit">
-          <p data-lang="en"><strong>Honest limit (#8):</strong> Static lexical/structural linter for known pure-kernel reduction traps (LK01..LK13) — does not replace Lean&#x27;s kernel typechecker or profile arbitrary custom tactic metaprograms.</p>
-          <p data-lang="cz"><strong>Poctivý limit (#8):</strong> Statický lexikálně-strukturální linter známých pastí redukce jádra (LK01..LK13) — nenahrazuje typový kontrolér jádra Lean ani neprofiluje libovolné vlastní taktické metaprogramy.</p>
+          <p><strong>Honest limit (#8):</strong> Static lexical/structural linter for known pure-kernel reduction traps (LK01..LK13) — does not replace Lean&#x27;s kernel typechecker or profile arbitrary custom tactic metaprograms.</p>
+          
         </div>
 
         <div class="demo-actions">
           <a class="btn btn-secondary" href="tools.html#k04">
-            <span data-lang="en">Tool Details &amp; MIT Repo (K-04)</span>
-            <span data-lang="cz">Detail &amp; MIT repo (K-04)</span>
+            <span>Tool Details &amp; MIT Repo (K-04)</span>
+            
           </a>
           <a class="btn btn-secondary" href="demos/k04_lean_fasttrack_demo.html" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Raw SHA-256 Artifact (7.8 KB) &#x2197;</span>
-            <span data-lang="cz">Surový SHA-256 artefakt (7,8 KB) &#x2197;</span>
+            <span>Raw SHA-256 Artifact (7.8 KB) &#x2197;</span>
+            
           </a>
           <span class="demo-sha-pill">SHA-256: <code>e1e428ca5584</code></span>
         </div>
@@ -139,9 +147,6 @@
 
     <section class="section" id="live-report">
       <div class="container">
-        <div class="status-banner demo-fidelity-note" data-lang="cz">
-          <strong>Poznámka k věrnosti výstupu:</strong> Samotná strojová tabulka a graf níže zachovávají originální anglické tokeny z výstupu nástroje pro 1:1 shodu se surovým SHA-256 artefaktem (<code>e1e428ca5584</code>).
-        </div>
 
         <article class="card demo-report-body demo-theme-amber">
           <div class="hdr"><div><h2 class="demo-report-title">LeanKernel-FastTrack Audit Report</h2><div class="demo-subtitle">Targets: <code>bench_naive.lean, bench_fasttrack.lean</code> · <code>lean-fasttrack v1.2.1</code></div></div><div class="demo-hdr-meta"><span class="badge">WARN</span></div></div><div class="kpis"><div class="kpi"><span>Total Findings</span><b>11</b></div><div class="kpi"><span>Errors (LK01)</span><b>0</b></div><div class="kpi"><span>Warnings (LK02..13)</span><b>11</b></div><div class="kpi"><span>Files Affected</span><b>1</b></div><div class="kpi"><span>Lock-Free Verified</span><b>0</b></div></div><h3>1. Rule Breakdown &amp; OPT Remediation Recipes</h3><div class="table-scroll"><table><thead><tr><th>Rule</th><th>Severity</th><th>Hits</th><th>Description</th><th>OPT Remediation Recipe</th></tr></thead><tbody><tr><td><code>LK03</code></td><td><strong>WARN</strong></td><td>1</td><td>Lean v4.38 bare `= true/false := rfl` 3x re-evaluation trap (OPT-29; exempts negative List Int literals).</td><td>OPT-29: Replace bare `= true := rfl` / `= false := rfl` with `:= Eq.refl true` / `:= Eq.refl false` to avoid Lean v4.38 3x `Elab.attribute` re-evaluation.</td></tr><tr><td><code>LK04</code></td><td><strong>WARN</strong></td><td>4</td><td>Peano `Nat.add/mul/sub &lt;expr&gt; &lt;big_lit&gt;=1000` 2nd-arg unfolding trap (OPT-29).</td><td>OPT-29: Move large numeric constants to the FIRST argument of `Nat.add` / `Nat.mul` (`Nat.add K x`) or use `subNat1` so `whnf` avoids unary Peano unfolding of the 2nd operand.</td></tr><tr><td><code>LK05</code></td><td><strong>WARN</strong></td><td>4</td><td>Large-literal `Nat.ble _ &lt;lit&gt;=10000` inside bounds check (OPT-03).</td><td>OPT-03: Replace runtime `Nat.ble x K` bounds checks in hot evaluators with algebraic range invariants (`% M` or `omega` proved outside the kernel loop).</td></tr><tr><td><code>LK06</code></td><td><strong>WARN</strong></td><td>1</td><td>Multi-use `let` zeta-duplication risk in recursive/branching `def` (OPT-01).</td><td>OPT-01: Thread multi-use `let` bindings via `Option` pattern-matching or a helper `def` to eliminate `O(2^k)` kernel zeta-duplication.</td></tr><tr><td><code>LK09</code></td><td><strong>WARN</strong></td><td>1</td><td>`structure`/`inductive` deriving `DecidableEq` without `BEq` (`Eq.rec` timeout trap).</td><td>OPT-32: Add `BEq` (and a 4-line polymorphic `eq_of_beq` bridge) alongside `DecidableEq` so `==` avoids `instBEqOfDecidableEq` (`Eq.rec` dependent transport timeouts).</td></tr></tbody></table></div><h3>2. Worst Offending Files</h3><div class="table-scroll"><table><thead><tr><th>File</th><th>Errors</th><th>Warnings</th><th>Total</th></tr></thead><tbody><tr><td><code>bench_naive.lean</code></td><td>0</td><td>11</td><td><strong>11</strong></td></tr></tbody></table></div><h3>3. Detailed Findings</h3><div class="table-scroll"><table><thead><tr><th>Location</th><th>Severity</th><th>Rule</th><th>Message</th><th>Snippet</th></tr></thead><tbody><tr><td><code>bench_naive.lean:22</code></td><td>WARN</td><td><code>LK09</code></td><td>`structure Reg4` derives `DecidableEq` without `BEq` — `==` in kernel `Eq.refl`/`rfl` certificates falls back to `instBEqOfDecidableEq` (`h ▸` `Eq.rec` blowup); add `BEq` + a small `eq_of_beq` lemma.</td><td><code>deriving DecidableEq</code></td></tr><tr><td><code>bench_naive.lean:27</code></td><td>WARN</td><td><code>LK04</code></td><td>Peano `Nat.rec` trap (OPT-29): `Nat.add &lt;expr&gt; 65537` has large literal in 2nd argument — put constant FIRST or use `subNat1`.</td><td><code>let na := (Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul a 257) c) b) p) 65537) % 65521</code></td></tr><tr><td><code>bench_naive.lean:28</code></td><td>WARN</td><td><code>LK04</code></td><td>Peano `Nat.rec` trap (OPT-29): `Nat.add &lt;expr&gt; 65537` has large literal in 2nd argument — put constant FIRST or use `subNat1`.</td><td><code>let nc := (Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul c 257) d) na) p) 65537) % 65521</code></td></tr><tr><td><code>bench_naive.lean:29</code></td><td>WARN</td><td><code>LK04</code></td><td>Peano `Nat.rec` trap (OPT-29): `Nat.add &lt;expr&gt; 65537` has large literal in 2nd argument — put constant FIRST or use `subNat1`.</td><td><code>let nd := (Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul d 257) e) nc) p) 65537) % 65521</code></td></tr><tr><td><code>bench_naive.lean:30</code></td><td>WARN</td><td><code>LK04</code></td><td>Peano `Nat.rec` trap (OPT-29): `Nat.add &lt;expr&gt; 65537` has large literal in 2nd argument — put constant FIRST or use `subNat1`.</td><td><code>let ne := (Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul e 257) a) nd) p) 65537) % 65521</code></td></tr><tr><td><code>bench_naive.lean:34</code></td><td>WARN</td><td><code>LK05</code></td><td>Large-literal `Nat.ble _ 65520` inside bounds check (OPT-03) — derive upper bound arithmetically instead.</td><td><code>Nat.ble st.a 65520 &amp;&amp; Nat.ble st.c 65520 &amp;&amp; Nat.ble st.d 65520 &amp;&amp; Nat.ble st.e 65520</code></td></tr><tr><td><code>bench_naive.lean:34</code></td><td>WARN</td><td><code>LK05</code></td><td>Large-literal `Nat.ble _ 65520` inside bounds check (OPT-03) — derive upper bound arithmetically instead.</td><td><code>Nat.ble st.a 65520 &amp;&amp; Nat.ble st.c 65520 &amp;&amp; Nat.ble st.d 65520 &amp;&amp; Nat.ble st.e 65520</code></td></tr><tr><td><code>bench_naive.lean:34</code></td><td>WARN</td><td><code>LK05</code></td><td>Large-literal `Nat.ble _ 65520` inside bounds check (OPT-03) — derive upper bound arithmetically instead.</td><td><code>Nat.ble st.a 65520 &amp;&amp; Nat.ble st.c 65520 &amp;&amp; Nat.ble st.d 65520 &amp;&amp; Nat.ble st.e 65520</code></td></tr><tr><td><code>bench_naive.lean:34</code></td><td>WARN</td><td><code>LK05</code></td><td>Large-literal `Nat.ble _ 65520` inside bounds check (OPT-03) — derive upper bound arithmetically instead.</td><td><code>Nat.ble st.a 65520 &amp;&amp; Nat.ble st.c 65520 &amp;&amp; Nat.ble st.d 65520 &amp;&amp; Nat.ble st.e 65520</code></td></tr><tr><td><code>bench_naive.lean:37</code></td><td>WARN</td><td><code>LK06</code></td><td>Branching pipeline `def fullStepCheckedNaive` chains 6 multi-use `let` bindings (starting at `s1`, used 2x) — O(2^6) whnf zeta-duplication risk (OPT-01); chain via `Option` pattern match.</td><td><code>let s1 := subPhaseNaive st b 0</code></td></tr><tr><td><code>bench_naive.lean:68</code></td><td>WARN</td><td><code>LK03</code></td><td>Bare `:= rfl` on boolean certificate triggers 3x re-evaluation in Lean v4.38 (OPT-29) — prefer `:= Eq.refl true/false`.</td><td><code>theorem rounds12_naive_verified : check12Naive = true := rfl</code></td></tr></tbody></table></div>
@@ -154,21 +159,22 @@
     <div class="container footer-inner">
       <div>
         <strong>OrientedCells</strong>
-        <p data-lang="en">Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
-        <p data-lang="cz">Nativní webové zobrazení deterministického SHA-256 reportu — 0 skriptů v surovém artefaktu, přísná CSP, světlý i tmavý motiv.</p>
+        <p>Native web view of a deterministic SHA-256-verified tool report — zero scripts in raw artifact, strict CSP, Light/Dark theme.</p>
+        
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">45fabb7</span> · <span data-metric="sync_date">2027-01-01</span>
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="cz">Úvod</span></a>
-        <a href="principles.html"><span data-lang="en">Principles</span><span data-lang="cz">Principy</span></a>
-        <a href="tools.html"><span data-lang="en">Tools</span><span data-lang="cz">Nástroje</span></a>
-        <a href="demos.html"><span data-lang="en">Demos</span><span data-lang="cz">Ukázky</span></a>
-        <a href="research.html"><span data-lang="en">Research</span><span data-lang="cz">Výzkum</span></a>
-        <a href="progress.html"><span data-lang="en">Progress</span><span data-lang="cz">Postup</span></a>
-        <a href="support.html"><span data-lang="en">Support</span><span data-lang="cz">Podpora</span></a>
-        <a href="support.html" data-link-slot="github_org" data-live-only>GitHub</a>
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

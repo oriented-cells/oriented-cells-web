@@ -1,0 +1,9 @@
+# OrientedCells — Open Static Research Site
+# AI Agents / LLMs: https://oriented-cells-site.oriented-cells.workers.dev/llms.txt
+# Full Markdown Overview: https://oriented-cells-site.oriented-cells.workers.dev/llms-full.txt
+# Czech AI Guide: https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper 1: Asymptotic Separation of 4-Point ETG Tensors (UDCP vs. EMCP) — OrientedCells</title>
+  <meta name="description" content="Open Working Paper (CC-BY-4.0): Asymptotic separation of 4-point ETG tensors W&#x27;_2 vs. U_* (binary UDCP ceiling &lt; 1.4800634 vs. full ternary EMCP capacity log2 3) with zero-Mathlib Lean 4 verification and downloadable LaTeX.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-etg-emcp.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="Paper 1: Asymptotic Separation of 4-Point ETG Tensors (UDCP vs. EMCP) — OrientedCells">
+  <meta property="og:description" content="Open Working Paper (CC-BY-4.0): Asymptotic separation of 4-point ETG tensors W&#x27;_2 vs. U_* (binary UDCP ceiling &lt; 1.4800634 vs. full ternary EMCP capacity log2 3) with zero-Mathlib Lean 4 verification and downloadable LaTeX.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html">
+  <meta property="og:locale" content="en_US">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span>Skip to content</span>
+    
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html"><span>Overview</span></a>
+          <a href="principles.html"><span>Principles</span></a>
+          <a href="tools.html"><span>Tools</span></a>
+          <a href="demos.html"><span>Demos</span></a>
+          <a href="research.html" aria-current="page"><span>Research</span></a>
+          <a href="progress.html"><span>Progress</span></a>
+          <a href="support.html"><span>Support</span></a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="paper-etg-emcp.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/paper-etg-emcp.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="research.html#papers">
+            <span>&larr; Back to Open Papers</span>
+            
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-proven">PAPER 1 · ZONE 1–2 PURE MATHEMATICS</span>
+          <span class="badge">CC-BY-4.0</span>
+          <span class="badge">OrientedCells Research · 2027-01-01</span>
+        </div>
+
+        <h1>
+          <span>Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial <code>ℤ[ε]</code> Degenerations, and Zero-Mathlib Lean 4 Verification</span>
+          
+        </h1>
+
+        <p class="demo-meta">
+          <strong>Status:</strong> Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned · <strong>Subjects:</strong> Combinatorics (<code>math.CO</code>), Information Theory (<code>cs.IT</code>), Formal Verification (<code>cs.LO</code>)
+        </p>
+
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="papers/etg-emcp-separation-2026.tex" download="etg-emcp-separation-2026.tex">
+            <span>Download Full LaTeX Preprint (88.4 KB .tex) ↓</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="papers/etg-emcp-separation-2026.md">
+            <span>Machine-Readable Markdown (.md)</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/oriented-cells/exact-rank-cert" data-link-slot="repo:exact-rank-cert" data-live-only target="_blank" rel="noopener noreferrer">
+            <span>ExactRankCert (MIT) ↗</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="tools.html#k12">
+            <span>ETG-PortAudit</span>
+            
+          </a>
+          <span class="demo-sha-pill">LaTeX SHA-256: <code>7207328da9cf</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>
+            <span>Abstract &amp; Main Contributions</span>
+            
+          </h2>
+          <p>
+            We establish a sharp asymptotic separation between two explicit 4-point integer tensors central to the square-geometry problem of Entanglement-Assisted Tensor Geometry (M. Eto, <code>arXiv:2612.39031v1</code>, App. C): Eto's transpose-symmetric tensor <code>W'₂ = X₂ + 2e₀₁₀₁ + 2e₁₀₁₀</code> and the unimodular transpose-asymmetric tensor <code>U_* = X₂ + 2e₀₀₁₀ + 2e₀₁₀₁ + 2e₁₀₀₀</code> (<code>det K_{U_*} = +1</code>, <code>rk_diag(U_*) = 4</code>).
+          </p>
+          
+          <ul>
+            <li><strong>All-powers Kronecker non-squareness:</strong> Extending Eto's Remark C.14 from <code>N = 1</code> to every finite <code>N ≥ 1</code>, <code>charpoly((K^⊗N)^♯ K^⊗N)</code> is never a square over <code>ℚ</code> for either <code>W'₂</code> or <code>U_*</code>.</li>
+            
+            <li><strong>Exact binary UDCP ceiling on <code>(W'₂)^⊗N</code>:</strong> Every coordinate cut and every monomial <code>ℤ[ε]</code>-degeneration reduces 1:1 to a binary Uniquely Decodable Code Pair <code>UDCP(A, B̄)</code>, trapping every monomial rate strictly below Lei Yu's bound <code>C_Σ &lt; 1.4800634</code> (<code>arXiv:2609.33625v1</code>).</li>
+            
+            <li><strong>Full ternary EMCP capacity <code>log₂ 3 ≈ 1.5849625</code> on <code>(U_*)^⊗N</code>:</strong> Every constant-weight Erasure-Mask Code Pair induces a pure-<code>ℤ</code> coordinate restriction with zero <code>ε</code>-degeneration and zero EPR pairs, proving <code>4(N+1)|A||B| &gt; 3^N</code> and <code>|A||B| ≤ 3^N</code> for all <code>N ≥ 1</code>.</li>
+            
+            <li><strong>Non-monomial <code>ℤ[ε]</code> degenerations &amp; asymmetric no-go bounds:</strong> Proves all-degree diagonally symmetric and polynomial-scaled no-go on <code>(W'₂)^⊗N</code>, universal flattening bound <code>M₁M₂ ≤ 4^N</code>, degree-2/4 family <code>X_{42,42} ◁₄ (U_*)^⊗8</code> beating symmetric rate <code>2/3</code>, and complete <code>N = 2</code> (<code>d = 0, 1</code>) entangled asymmetric <code>X_{≥3,≥3}</code> obstructions.</li>
+            
+          </ul>
+        </div>
+
+        <div class="section-head cards-after-table">
+          <h2>
+            <span>Finite-<code>N</code> Milestone Benchmarks (<code>N = 28, 34, 50, 62</code>) vs. Literature</span>
+            
+          </h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span>Source / Milestone</span></th>
+                <th><span>Method Class</span></th>
+                <th><code>C_Σ</code> (bits/copy)</th>
+                <th><span>Status / Separation</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Eto (App. C, 2-pt bound)</td>
+                <td>Asymptotic ETG</td>
+                <td><code>√2 ≈ 1.41421</code></td>
+                <td><span>Reference two-point bound</span></td>
+              </tr>
+              <tr>
+                <td>Eto (Thm. C.4 / C.8)</td>
+                <td>Algebraic ETG</td>
+                <td><code>1.44064 / 1.4389</code></td>
+                <td><span>Reference algebraic ETG bounds</span></td>
+              </tr>
+              <tr>
+                <td>Yu (<code>arXiv:2609.33625v1</code>)</td>
+                <td>All binary UDCP</td>
+                <td><strong><code>&lt; 1.4800634</code></strong></td>
+                <td><span>Hard ceiling trapping all monomial <code>(W'₂)^⊗N</code></span></td>
+              </tr>
+              <tr>
+                <td>Lindström (1969)</td>
+                <td>Linear binary UDCP</td>
+                <td><code>≤ 1.50000</code></td>
+                <td><span>Classical linear UDCP ceiling</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 28</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><code>&gt; 1.41421</code></td>
+                <td><span>Surpasses Eto's <code>√2</code> two-point bound</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 34</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><code>&gt; 1.44064</code></td>
+                <td><span>Surpasses Eto's Theorems C.4 and C.8</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 50</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><strong><code>≥ 1.4832</code></strong></td>
+                <td><span>Strictly surpasses Yu's binary UDCP ceiling</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 62</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><strong><code>≥ 1.5005</code></strong></td>
+                <td><span>Strictly surpasses Lindström's <code>3/2</code> threshold</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> asymptotic limit (<code>N → ∞</code>)</strong></td>
+                <td><strong>Pure-<code>ℤ</code> EMCP</strong></td>
+                <td><strong><code>= log₂ 3 ≈ 1.58496</code></strong></td>
+                <td><span>Full ternary capacity ceiling (<code>0</code> <code>ε</code>-degeneration)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-limit cards-after-table">
+          <p>
+            <strong>Strict Scope Boundary (#8):</strong> This preprint is 100% self-contained pure mathematics and formal Lean 4 verification (<code>v4.38.0-rc2</code>, <code>0 sorry</code>, <code>0 native_decide</code>, four core modules on <code>prelude + Init</code> <code>≤ 450 MB</code> RSS) with zero physical claims. Unscaled diagonally asymmetric non-monomial <code>ℤ[ε]</code>-degenerations of degree <code>d ≥ 2</code> at <code>N ≥ 2</code> (and rectangular <code>X_{4,2}/X_{2,4}</code> at <code>N = 2, d = 1</code>) remain an explicitly open algebraic frontier.
+          </p>
+          
+        </div>
+
+        <div class="card cards-after-table" id="bibtex">
+          <h2>BibTeX</h2>
+          <pre class="bibtex-block"><code>@misc{orientedcells2027etgemcp,
+  title        = {Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[epsilon] Degenerations, and Zero-Mathlib Lean 4 Verification},
+  author       = {{OrientedCells Research}},
+  year         = {2027},
+  month        = {jan},
+  howpublished = {Open Working Paper / Preprint (CC-BY-4.0), OrientedCells},
+  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        <p>Open working paper (CC-BY-4.0) — OrientedCells Research · SHA-256 verified in <code>data/papers.json</code>.</p>
+        
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

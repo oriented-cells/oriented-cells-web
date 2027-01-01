@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+
+<html lang="cs" data-base-path=".." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studie 1: Asymptotická separace 4-bodových ETG tenzorů (UDCP vs. EMCP) — OrientedCells</title>
+  <meta name="description" content="Otevřený preprint (CC-BY-4.0): Asymptotická separace 4-bodových ETG tenzorů W&#x27;_2 vs. U_* (binární UDCP strop &lt; 1,4800634 vs. plná ternární kapacita EMCP log2 3) se Zero-Mathlib ověřením v Lean 4 a stažitelným LaTeXem.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script src="../assets/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-etg-emcp.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-etg-emcp.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-etg-emcp.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt" title="Průvodce pro AI agenty (CZ)">
+  <meta property="og:title" content="Studie 1: Asymptotická separace 4-bodových ETG tenzorů (UDCP vs. EMCP) — OrientedCells">
+  <meta property="og:description" content="Otevřený preprint (CC-BY-4.0): Asymptotická separace 4-bodových ETG tenzorů W&#x27;_2 vs. U_* (binární UDCP strop &lt; 1,4800634 vs. plná ternární kapacita EMCP log2 3) se Zero-Mathlib ověřením v Lean 4 a stažitelným LaTeXem.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-etg-emcp.html">
+  <meta property="og:locale" content="cs_CZ">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    
+    <span>Přeskočit na obsah</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <a href="index.html"><span>Úvod</span></a>
+          <a href="principles.html"><span>Principy</span></a>
+          <a href="tools.html"><span>Nástroje</span></a>
+          <a href="demos.html"><span>Ukázky</span></a>
+          <a href="research.html" aria-current="page"><span>Výzkum</span></a>
+          <a href="progress.html"><span>Postup</span></a>
+          <a href="support.html"><span>Podpora</span></a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Přepínač motivu">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="Systémový motiv (Auto)" aria-label="Systémový motiv (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Světlý motiv" aria-label="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Tmavý motiv" aria-label="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Přepínač jazyka">
+            <a class="lang-btn" href="../paper-etg-emcp.html" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+            <a class="lang-btn lang-btn-active" href="paper-etg-emcp.html" lang="cs" hreflang="cs" aria-current="true" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="research.html#papers">
+            
+            <span>&larr; Zpět na otevřené studie</span>
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-proven">PAPER 1 · ZONE 1–2 PURE MATHEMATICS</span>
+          <span class="badge">CC-BY-4.0</span>
+          <span class="badge">OrientedCells Research · 2027-01-01</span>
+        </div>
+
+        <h1>
+          
+          <span>Asymptotická separace 4-bodových ETG tenzorů: přesná korespondence UDCP vs. Erasure-Mask Code Pairs (EMCP), nemonomické <code>ℤ[ε]</code> degenerace a Zero-Mathlib verifikace v Lean 4</span>
+        </h1>
+
+        <p class="demo-meta">
+          <strong>Stav:</strong> Otevřený preprint / pracovní studie (CC-BY-4.0) · Trvalá archivace Zenodo DOI v plánu · <strong>Obory:</strong> Kombinatorika (<code>math.CO</code>), teorie informace (<code>cs.IT</code>), formální verifikace (<code>cs.LO</code>)
+        </p>
+
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="../papers/etg-emcp-separation-2026.tex" download="etg-emcp-separation-2026.tex">
+            
+            <span>Stáhnout plný LaTeX preprint (88,4 KB .tex) ↓</span>
+          </a>
+          <a class="btn btn-secondary" href="../papers/etg-emcp-separation-2026.md">
+            
+            <span>Strojově čitelný Markdown (.md)</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/oriented-cells/exact-rank-cert" data-link-slot="repo:exact-rank-cert" data-live-only target="_blank" rel="noopener noreferrer">
+            
+            <span>ExactRankCert (MIT) ↗</span>
+          </a>
+          <a class="btn btn-secondary" href="tools.html#k12">
+            
+            <span>ETG-PortAudit</span>
+          </a>
+          <span class="demo-sha-pill">LaTeX SHA-256: <code>7207328da9cf</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>
+            
+            <span>Abstrakt a hlavní přínosy</span>
+          </h2>
+          
+          <p>
+            Dokazujeme ostrou asymptotickou separaci mezi dvěma explicitními 4-bodovými celočíselnými tenzory klíčovými pro problém čtvercové geometrie v Entanglement-Assisted Tensor Geometry (M. Eto, <code>arXiv:2612.39031v1</code>, App. C): Etoovým transpozičně symetrickým tenzorem <code>W'₂ = X₂ + 2e₀₁₀₁ + 2e₁₀₁₀</code> a unimodulárním transpozičně asymetrickým tenzorem <code>U_* = X₂ + 2e₀₀₁₀ + 2e₀₁₀₁ + 2e₁₀₀₀</code> (<code>det K_{U_*} = +1</code>, <code>rk_diag(U_*) = 4</code>).
+          </p>
+          <ul>
+            
+            <li><strong>Nekvadratickost Kroneckerových mocnin pro všechna <code>N ≥ 1</code>:</strong> Rozšířením Etoovy poznámky C.14 dokazujeme, že charakteristický polynom operátoru <code>(K^⊗N)^♯ K^⊗N</code> není nikdy čtvercem nad <code>ℚ</code> ani pro <code>W'₂</code>, ani pro <code>U_*</code>.</li>
+            
+            <li><strong>Přesný binární strop UDCP pro <code>(W'₂)^⊗N</code>:</strong> Každý souřadnicový řez i každá monomická <code>ℤ[ε]</code>-degenerace se 1:1 redukuje na binární <code>UDCP(A, B̄)</code> a uzamyká všechny monomické rychlosti ostře pod Yuovou mezí <code>C_Σ &lt; 1,4800634</code> (<code>arXiv:2609.33625v1</code>).</li>
+            
+            <li><strong>Plná ternární kapacita EMCP <code>log₂ 3 ≈ 1,5849625</code> pro <code>(U_*)^⊗N</code>:</strong> Každý konstantně vážený pár <code>EMCP</code> dává čistě celočíselnou restrikci bez <code>ε</code>-degenerace a bez pomocných EPR párů; elementárním dvojitým počítáním platí <code>4(N+1)|A||B| &gt; 3^N</code> a <code>|A||B| ≤ 3^N</code> pro všechna <code>N ≥ 1</code>.</li>
+            
+            <li><strong>Nemonomické <code>ℤ[ε]</code>-degenerace a asymetrické překážky:</strong> Dokazuje zákaz diagonálně symetrických i polynomiálně škálovaných degenerací pro všechny stupně <code>d</code> na <code>(W'₂)^⊗N</code>, univerzální mez <code>M₁M₂ ≤ 4^N</code>, rodinu stupně 2/4 <code>X_{42,42} ◁₄ (U_*)^⊗8</code> překonávající symetrickou rychlost <code>2/3</code> a úplný zákaz provázaných asymetrických <code>X_{≥3,≥3}</code> pro <code>N = 2</code> (<code>d = 0, 1</code>).</li>
+          </ul>
+        </div>
+
+        <div class="section-head cards-after-table">
+          <h2>
+            
+            <span>Konečné milníky <code>N = 28, 34, 50, 62</code> ve srovnání s literaturou</span>
+          </h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span>Zdroj / milník</span></th>
+                <th><span>Třída metody</span></th>
+                <th><code>C_Σ</code> (bits/copy)</th>
+                <th><span>Význam / separace</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Eto (App. C, 2-pt bound)</td>
+                <td>Asymptotic ETG</td>
+                <td><code>√2 ≈ 1.41421</code></td>
+                <td><span>Referenční dvoubodová mez</span></td>
+              </tr>
+              <tr>
+                <td>Eto (Thm. C.4 / C.8)</td>
+                <td>Algebraic ETG</td>
+                <td><code>1.44064 / 1.4389</code></td>
+                <td><span>Referenční algebraické meze</span></td>
+              </tr>
+              <tr>
+                <td>Yu (<code>arXiv:2609.33625v1</code>)</td>
+                <td>All binary UDCP</td>
+                <td><strong><code>&lt; 1.4800634</code></strong></td>
+                <td><span>Tvrdý strop všech monomických <code>(W'₂)^⊗N</code></span></td>
+              </tr>
+              <tr>
+                <td>Lindström (1969)</td>
+                <td>Linear binary UDCP</td>
+                <td><code>≤ 1.50000</code></td>
+                <td><span>Klasická mez lineárních UDCP</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 28</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><code>&gt; 1.41421</code></td>
+                <td><span>Překonává Etoovu dvoubodovou mez <code>√2</code></span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 34</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><code>&gt; 1.44064</code></td>
+                <td><span>Překonává Etoovy věty C.4 a C.8</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 50</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><strong><code>≥ 1.4832</code></strong></td>
+                <td><span>Ostře překonává Yuův strop binárních UDCP</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> pure-<code>ℤ</code> EMCP (<code>N = 62</code>)</strong></td>
+                <td>Pure-<code>ℤ</code> coordinate cut</td>
+                <td><strong><code>≥ 1.5005</code></strong></td>
+                <td><span>Ostře překonává Lindströmovu mez <code>3/2</code></span></td>
+              </tr>
+              <tr>
+                <td><strong><code>U_*</code> asymptotic limit (<code>N → ∞</code>)</strong></td>
+                <td><strong>Pure-<code>ℤ</code> EMCP</strong></td>
+                <td><strong><code>= log₂ 3 ≈ 1.58496</code></strong></td>
+                <td><span>Plná ternární kapacita (<code>0</code> <code>ε</code>-degenerace)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-limit cards-after-table">
+          
+          <p>
+            <strong>Přísná hranice platnosti (#8):</strong> Tento preprint je 100 % soběstačná čistá matematika a strojová verifikace v Lean 4 (<code>v4.38.0-rc2</code>, <code>0 sorry</code>, <code>0 native_decide</code>, čtyři jádrové moduly na <code>prelude + Init</code> <code>≤ 450 MB</code> RSS) bez fyzikálních tvrzení. Neškálované diagonálně asymetrické nemonomické <code>ℤ[ε]</code>-degenerace stupně <code>d ≥ 2</code> pro <code>N ≥ 2</code> zůstávají poctivě otevřenou algebraickou otázkou.
+          </p>
+        </div>
+
+        <div class="card cards-after-table" id="bibtex">
+          <h2>BibTeX</h2>
+          <pre class="bibtex-block"><code>@misc{orientedcells2027etgemcp,
+  title        = {Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[epsilon] Degenerations, and Zero-Mathlib Lean 4 Verification},
+  author       = {{OrientedCells Research}},
+  year         = {2027},
+  month        = {jan},
+  howpublished = {Open Working Paper / Preprint (CC-BY-4.0), OrientedCells},
+  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        
+        <p>Otevřený preprint (CC-BY-4.0) — OrientedCells Research · SHA-256 ověřeno v <code>data/papers.json</code>.</p>
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">4ad6d2b</span> · <span data-metric="sync_date">2027-01-01</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Úvod</span></a>
+        <a href="principles.html"><span>Principy</span></a>
+        <a href="tools.html"><span>Nástroje</span></a>
+        <a href="demos.html"><span>Ukázky</span></a>
+        <a href="research.html"><span>Výzkum</span></a>
+        <a href="progress.html"><span>Postup</span></a>
+        <a href="support.html"><span>Podpora</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
