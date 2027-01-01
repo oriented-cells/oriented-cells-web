@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "launch_mode": "live",
   "site_url": "https://oriented-cells-site.oriented-cells.workers.dev",
   "github_org_url": "https://github.com/oriented-cells",
@@ -28,13 +28,6 @@
       "provider": "GitHub Sponsors",
       "min_hint_en": "from $2/mo or custom (0% individual fee)",
       "min_hint_cz": "od ~50 Kč/měs. nebo vlastní částka (0 % u jednotlivců)",
-      "url": ""
-    },
-    "polar_sponsorship": {
-      "enabled": false,
-      "provider": "Polar.sh (Merchant of Record)",
-      "min_hint_en": "Pay-what-you-want, subscriptions & MoR corporate invoices",
-      "min_hint_cz": "Libovolná částka, předplatné & MoR faktury pro firmy",
       "url": ""
     },
     "major_sponsor_contact": {

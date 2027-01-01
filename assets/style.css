@@ -1566,6 +1566,9 @@ html:not([data-launch-mode="live"]) [data-live-only] {
 }
 
 .progress-spotlight-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
   flex-shrink: 0;
 }
 
@@ -1680,6 +1683,54 @@ html:not([data-launch-mode="live"]) [data-live-only] {
   color: var(--ink-body);
 }
 
+/* Verified Findings & Data Curation (#verified-findings) */
+.findings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.35rem;
+}
+
+.finding-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-top: 3px solid var(--accent);
+}
+
+.finding-card-curation {
+  border-top-color: var(--badge-proven-fg);
+}
+
+.finding-card-bench {
+  border-top-color: var(--callout-warn-bd);
+}
+
+.finding-fact {
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.65rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.finding-boundary {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--callout-limit-fg);
+  background: var(--badge-limit-bg);
+  border-left: 3px solid var(--callout-limit-bd);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.55rem 0.75rem;
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
 /* 404 center card */
 .center-box {
   max-width: 560px;
@@ -1745,7 +1796,8 @@ html:not([data-launch-mode="live"]) [data-live-only] {
   .svg-scroll {
     padding: 0.5rem;
   }
-  .progress-grid {
+  .progress-grid,
+  .findings-grid {
     grid-template-columns: 1fr;
   }
   .progress-spotlight {

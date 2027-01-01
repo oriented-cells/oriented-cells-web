@@ -291,7 +291,7 @@
     }
 
     var channels = (payload && payload.channels) || {};
-    var donationKeys = ["micro_donation", "github_sponsors", "polar_sponsorship"];
+    var donationKeys = ["micro_donation", "github_sponsors"];
     var hasActiveDonationChannel = false;
     for (var d = 0; d < donationKeys.length; d += 1) {
       var dCh = channels[donationKeys[d]];

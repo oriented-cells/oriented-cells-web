@@ -65,6 +65,7 @@ REQUIRED_HTTP_PATHS = (
         "/data/links.json",
         "/data/demos.json",
         "/data/progress.json",
+        "/data/findings.json",
         "/assets/style.css",
         "/assets/app.js",
         "/assets/theme-init.js",
@@ -108,6 +109,7 @@ TEXT_SUFFIXES = {
     ".jsonc",
     ".yml",
     ".yaml",
+    ".cff",
     ".txt",
     ".py",
     ".lean",
@@ -207,13 +209,61 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
         ("z3_bl_51", "b-" + "51"),
         ("z3_bl_48", "b-" + "48"),
         ("z3_bl_50", "b-" + "50"),
+        ("z3_salt3", "salt_" + "3"),
     ]
 
 
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
-    """Regex guards for internal wave task IDs constructed from fragments."""
+    """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|180)\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-2])\b", re.IGNORECASE)),
+        ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[124])\b", re.IGNORECASE)),
+    ]
+
+
+def _build_anti_stale_rules() -> List[Tuple[str, Tuple[str, ...], str, str]]:
+    """Construct anti-stale / deprecated-provider checks from fragments so this script stays self-clean."""
+    deprecated_mor_url = "polar" + ".sh"
+    deprecated_ch_key = "polar_" + "sponsorship"
+    deprecated_monthly = "polar " + "monthly"
+    deprecated_funding = "polar" + ":"
+    donation_files = (
+        "web:support.html",
+        "web:data/links.json",
+        "web:assets/app.js",
+        "pub:templates/org-dot-github/FUNDING.yml",
+        "pub:templates/org-dot-github/profile/README.md",
+        "pub:vize-teze-uvod.md",
+    )
+    return [
+        ("stale_deprecated_donation_mor_url", donation_files, deprecated_mor_url, "deprecated voluntary-donation provider URL"),
+        ("stale_deprecated_donation_key", donation_files, deprecated_ch_key, "deprecated voluntary-donation channel key"),
+        ("stale_deprecated_donation_tier", ("web:support.html",), deprecated_monthly, "deprecated voluntary-donation monthly tier"),
+        ("stale_deprecated_funding_key", ("pub:templates/org-dot-github/FUNDING.yml",), deprecated_funding, "deprecated FUNDING.yml provider key"),
+        (
+            "stale_prelaunch_repos_en",
+            ("web:support.html",),
+            "finalizing our " + "open-source repositories",
+            "pre-launch repositories banner on live support page",
+        ),
+        (
+            "stale_prelaunch_repos_cz",
+            ("web:support.html",),
+            "nejprve dotahujeme " + "veřejné open-source repozitáře",
+            "pre-launch Czech repositories banner on live support page",
+        ),
+        (
+            "stale_prelaunch_tools_meta",
+            ("web:tools.html",),
+            "prepared for " + "release",
+            "pre-launch 'prepared for release' phrasing on live tools page",
+        ),
+        (
+            "stale_future_principles_doc",
+            ("pub:principy-stabilnich-systemu.md",),
+            "pro budoucí " + "sekci /principles",
+            "pre-launch 'future /principles' phrasing in principles guide",
+        ),
     ]
 
 
@@ -546,13 +596,15 @@ def check_links_json(web_root: Path, errors: List[str]) -> Tuple[str, str]:
     required_channels = (
         "micro_donation",
         "github_sponsors",
-        "polar_sponsorship",
         "major_sponsor_contact",
     )
-    handle_channels = {"micro_donation", "github_sponsors", "polar_sponsorship"}
+    handle_channels = {"micro_donation", "github_sponsors"}
+    deprecated_ch = "polar_" + "sponsorship"
     if not isinstance(channels, dict):
         errors.append("data/links.json 'channels' must be an object")
         return launch_mode or "invalid", ""
+    if deprecated_ch in channels:
+        errors.append(f"data/links.json must not include deprecated donation channel '{deprecated_ch}'")
 
     live_mode = launch_mode == "live"
 
@@ -801,6 +853,8 @@ def check_deploy_configs(web_root: Path, errors: List[str]) -> None:
             "Referrer-Policy:",
             "/data/links.json",
             "/data/demos.json",
+            "/data/progress.json",
+            "/data/findings.json",
             "/demos/*",
             "! Content-Security-Policy",
         ):
@@ -1056,6 +1110,128 @@ def check_progress_json(
     return {"tracks": len(tracks), "milestones": len(milestones)}
 
 
+def check_findings_json(
+    web_root: Path,
+    metrics_data: Dict[str, object],
+    errors: List[str],
+) -> Dict[str, int]:
+    """Validate data/findings.json schema, double-gate safety disclaimers, and 1:1 HTML parity."""
+    findings_path = web_root / "data" / "findings.json"
+    if not findings_path.is_file():
+        errors.append("Missing data/findings.json")
+        return {"findings": 0}
+
+    try:
+        fdata = json.loads(findings_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"Invalid JSON in data/findings.json: {exc}")
+        return {"findings": 0}
+
+    if not isinstance(fdata, dict):
+        errors.append("data/findings.json root must be a JSON object")
+        return {"findings": 0}
+
+    for field in (
+        "schema_version",
+        "project_name",
+        "disclosure_zone",
+        "safety_policy",
+        "sync_commit",
+        "sync_date",
+        "findings_count",
+        "findings",
+    ):
+        if field not in fdata:
+            errors.append(f"data/findings.json missing required top-level field '{field}'")
+
+    if fdata.get("disclosure_zone") != "ZONE_1_2_PUBLIC_ONLY":
+        errors.append(
+            f"data/findings.json disclosure_zone must be 'ZONE_1_2_PUBLIC_ONLY', got '{fdata.get('disclosure_zone')}'"
+        )
+    if fdata.get("safety_policy") != "RESPONSIBLE_DISCLOSURE_ZERO_HARM":
+        errors.append(
+            f"data/findings.json safety_policy must be 'RESPONSIBLE_DISCLOSURE_ZERO_HARM', got '{fdata.get('safety_policy')}'"
+        )
+    if fdata.get("sync_commit") != metrics_data.get("sync_commit"):
+        errors.append(
+            f"data/findings.json sync_commit '{fdata.get('sync_commit')}' != metrics.json '{metrics_data.get('sync_commit')}'"
+        )
+    if fdata.get("sync_date") != metrics_data.get("sync_date"):
+        errors.append(
+            f"data/findings.json sync_date '{fdata.get('sync_date')}' != metrics.json '{metrics_data.get('sync_date')}'"
+        )
+
+    items = fdata.get("findings")
+    if not isinstance(items, list) or len(items) != 7 or fdata.get("findings_count") != len(items):
+        errors.append(
+            f"data/findings.json expected 7 findings matching findings_count, got {len(items) if isinstance(items, list) else type(items).__name__}"
+        )
+        items = []
+
+    research_html = (web_root / "research.html").read_text(encoding="utf-8")
+    demos_html = (web_root / "demos.html").read_text(encoding="utf-8")
+    index_html = (web_root / "index.html").read_text(encoding="utf-8")
+
+    sec_match = re.search(
+        r'<section\s+class="section section-alt"\s+id="verified-findings">.*?</section>',
+        research_html,
+        re.DOTALL,
+    )
+    sec_html = sec_match.group(0) if sec_match else ""
+    if not sec_html:
+        errors.append("research.html missing <section class=\"section section-alt\" id=\"verified-findings\">")
+    else:
+        for req_tok in (
+            'id="responsible-disclosure-policy"',
+            "NOT MEDICAL ADVICE",
+            "NEN\u00cd L\u00c9KA\u0158SK\u00c1 RADA",
+            "COMPUTATIONAL HYPOTHESIS \u2014 NOT MEDICAL ADVICE",
+            "V\u00ddPO\u010cETN\u00cd HYPOT\u00c9ZA \u2014 NEN\u00cd L\u00c9KA\u0158SK\u00c1 RADA",
+        ):
+            if req_tok not in sec_html:
+                errors.append(f"research.html#verified-findings missing mandatory safety token '{req_tok}'")
+
+        for item in items:
+            if not isinstance(item, dict):
+                errors.append("data/findings.json item must be an object")
+                continue
+            fid = str(item.get("id", ""))
+            for req_k in (
+                "id",
+                "status_badge",
+                "zone",
+                "title_en",
+                "title_cz",
+                "fact_en",
+                "fact_cz",
+                "summary_en",
+                "summary_cz",
+                "safety_boundary_en",
+                "safety_boundary_cz",
+            ):
+                if not item.get(req_k):
+                    errors.append(f"data/findings.json item '{fid or '?'}' missing '{req_k}'")
+            if fid and f'data-finding-id="{fid}"' not in sec_html:
+                errors.append(f"research.html#verified-findings missing card data-finding-id='{fid}'")
+            if fid in {"non-paralog-metabolic-2ko", "spaced-learning-sleep-confounds"}:
+                if "NOT MEDICAL ADVICE" not in str(item.get("safety_boundary_en", "")):
+                    errors.append(f"data/findings.json '{fid}' missing NOT MEDICAL ADVICE in safety_boundary_en")
+                if "NEN\u00cd L\u00c9KA\u0158SK\u00c1 RADA" not in str(item.get("safety_boundary_cz", "")):
+                    errors.append(f"data/findings.json '{fid}' missing NENÍ LÉKAŘSKÁ RADA in safety_boundary_cz")
+            if fid == "non-paralog-metabolic-2ko":
+                if "COMPUTATIONAL HYPOTHESIS \u2014 NOT MEDICAL ADVICE" not in str(item.get("safety_boundary_en", "")):
+                    errors.append("data/findings.json 'non-paralog-metabolic-2ko' missing COMPUTATIONAL HYPOTHESIS disclaimer")
+                if "V\u00ddPO\u010cETN\u00cd HYPOT\u00c9ZA \u2014 NEN\u00cd L\u00c9KA\u0158SK\u00c1 RADA" not in str(item.get("safety_boundary_cz", "")):
+                    errors.append("data/findings.json 'non-paralog-metabolic-2ko' missing Czech COMPUTATIONAL HYPOTHESIS disclaimer")
+
+    if 'href="research.html#verified-findings"' not in demos_html:
+        errors.append("demos.html missing link href='research.html#verified-findings'")
+    if 'href="research.html#verified-findings"' not in index_html:
+        errors.append("index.html missing link href='research.html#verified-findings'")
+
+    return {"findings": len(items)}
+
+
 def check_demos_gallery(
     web_root: Path,
     audit_root: Path,
@@ -1202,7 +1378,7 @@ def _collect_public_targets(audit_root: Path, web_root: Path, is_monorepo: bool)
             cand = audit_root / rel_name
             if cand.is_file():
                 public_targets.append(cand)
-        for sub_name in ("templates", "kampane"):
+        for sub_name in ("templates", "kampane", "reporty-" + "spravcum"):
             sub_dir = audit_root / sub_name
             if sub_dir.is_dir():
                 for path in sorted(sub_dir.rglob("*")):
@@ -1459,9 +1635,9 @@ def check_content_anti_drift(
     support_html = (web_root / "support.html").read_text(encoding="utf-8")
     if p_count != 8:
         fail(f"metrics.json counts.principles_count expected 8, got {p_count}")
-    if tot_thms != 3361 or tot_mods != 105 or m3_thms != 405 or res_thms != 2956:
+    if tot_thms != 3394 or tot_mods != 106 or m3_thms != 405 or res_thms != 2989:
         fail(
-            f"metrics.json expected 3361 (405+2956) theorems / 105 modules (756d898), "
+            f"metrics.json expected 3394 (405+2989) theorems / 106 modules (78a2633), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
     if 'id="principle-8"' not in principles_html or "Principle 8" not in principles_html or "Princip 8" not in principles_html:
@@ -1502,7 +1678,7 @@ def check_content_anti_drift(
         fail("index.html expected 3 adaptive entry path cards")
     if "#11 \u00b7 TAILORED COMMUNICATION" not in index_html:
         fail("index.html missing Rulebook #11")
-    for req_slot in ("micro_donation", "github_sponsors", "polar_sponsorship", "major_sponsor_contact", "github_org"):
+    for req_slot in ("micro_donation", "github_sponsors", "major_sponsor_contact", "github_org"):
         if f'data-link-slot="{req_slot}"' not in support_html:
             fail(f"support.html missing required Live Switch slot data-link-slot='{req_slot}'")
     if support_html.count("tier-card") < 3:
@@ -1551,6 +1727,7 @@ def check_content_anti_drift(
             or "52/52" not in org_md
             or "demos.html" not in org_md
             or "research.html#research-progress" not in org_md
+            or "research.html#verified-findings" not in org_md
             or f"CubicalDEC `v{cubical_ver}`" not in org_md
             or f"ToricLoopCert `v{toric_ver}`" not in org_md
             or "Hodge4D.lean" not in org_md
@@ -1563,6 +1740,39 @@ def check_content_anti_drift(
             )
 
     return {"content_checks": checks, "content_drift": drift}
+
+
+def check_anti_stale(
+    web_root: Path,
+    audit_root: Path,
+    is_monorepo: bool,
+    errors: List[str],
+    text_cache: Dict[Path, str] | None = None,
+) -> Dict[str, int]:
+    """Block deprecated voluntary-donation providers and stale pre-launch copy in live & monorepo modes."""
+    rules = _build_anti_stale_rules()
+    checked = 0
+    stale_errors = 0
+
+    for label, target_specs, needle, reason in rules:
+        needle_low = needle.lower()
+        for spec in target_specs:
+            scope, rel = spec.split(":", 1)
+            if scope == "pub":
+                if not is_monorepo:
+                    continue
+                path = audit_root / rel
+            else:
+                path = web_root / rel
+            if not path.is_file():
+                continue
+            checked += 1
+            text_low = _read_text_cached(path, text_cache).lower()
+            if needle_low in text_low:
+                stale_errors += 1
+                errors.append(f"ANTI_STALE [{label}] ({reason}) in {path.relative_to(audit_root)}")
+
+    return {"stale_checked": checked, "stale_errors": stale_errors}
 
 
 class _QuietStaticHandler(http.server.SimpleHTTPRequestHandler):
@@ -1612,9 +1822,11 @@ def main() -> int:
     metrics_data, metric_values = check_metrics_json(web_root, errors)
     links_mode, allowed_live_email = check_links_json(web_root, errors)
     progress_stats = check_progress_json(web_root, metrics_data, errors)
+    findings_stats = check_findings_json(web_root, metrics_data, errors)
     demo_stats = check_demos_gallery(web_root, audit_root, is_monorepo, errors)
     html_stats = check_html_and_assets(web_root, metric_values, errors)
     content_stats = check_content_anti_drift(web_root, audit_root, is_monorepo, metrics_data, errors)
+    stale_stats = check_anti_stale(web_root, audit_root, is_monorepo, errors, text_cache=text_cache)
     check_deploy_configs(web_root, errors)
     md_stats = check_markdown_links(audit_root, errors, text_cache=text_cache)
     public_targets = _collect_public_targets(audit_root, web_root, is_monorepo)
@@ -1633,10 +1845,12 @@ def main() -> int:
         f"LINKS_MODE={links_mode} | "
         f"PAGES={len(REQUIRED_HTML_PAGES)} | "
         f"PROGRESS={progress_stats['tracks']}t/{progress_stats['milestones']}m | "
+        f"FINDINGS={findings_stats['findings']} | "
         f"DEMOS={demo_stats['demos_verified']} ({demo_stats['demo_files_verified']} files SHA256) | "
         f"HTTP_200={http_ok}/{len(REQUIRED_HTTP_PATHS)} | "
         f"METRIC_SLOTS={html_stats['metric_slots']} (DRIFT={html_stats['metric_drift']}) | "
         f"CONTENT_CHECKS={content_stats['content_checks']} (CONTENT_DRIFT={content_stats['content_drift']}) | "
+        f"STALE_ERRORS={stale_stats['stale_errors']} | "
         f"HTML_LINKS={html_stats['html_links']} | "
         f"MD_FILES={md_stats['md_files']} | "
         f"MD_LINKS={md_stats['md_links']} | "
