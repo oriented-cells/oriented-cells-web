@@ -13,6 +13,7 @@ import functools
 import hashlib
 import http.server
 import json
+import os
 import re
 import subprocess
 import sys
@@ -63,6 +64,7 @@ REQUIRED_HTTP_PATHS = (
         "/data/metrics.json",
         "/data/links.json",
         "/data/demos.json",
+        "/data/progress.json",
         "/assets/style.css",
         "/assets/app.js",
         "/assets/theme-init.js",
@@ -161,8 +163,8 @@ def _build_forbidden_privacy_literals() -> List[Tuple[str, str]]:
         ("tax_adv26_cp", "91" + "62"),
         ("priv_kp_ascii", "komunikacni" + "-profily"),
         ("priv_kp_diac", "komunika\u010dn\u00ed" + "-profily"),
-        ("priv_kp_id", "KP-" + "0"),
-        ("priv_kp17", "KP-" + "17"),
+        ("priv_kp_id", "KP" + "-0"),
+        ("priv_kp17", "KP" + "-17"),
         ("priv_runbook", "launch-day-" + "runbook"),
         ("priv_ai_credits", "ai-kredity-" + "a-tokeny"),
     ]
@@ -178,7 +180,7 @@ def _build_standalone_internal_literals() -> List[Tuple[str, str]]:
 
 
 def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
-    """Internal Zone-3 construction recipes & private module names forbidden on public pages (AGENTS.md §9.4)."""
+    """Internal Zone-3/4 construction recipes & private module/tool names forbidden on public pages (AGENTS.md §9.4)."""
     return [
         ("z3_opt_mod", "Optical" + "V4Common"),
         ("z3_rt_mod", "RetroTrace" + "Bridges"),
@@ -195,7 +197,40 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
         ("z3_exhaust_eq", "Q_waste \u2265 " + "3|Q_prod|"),
         ("z3_env2_en", "2-layer adaptive " + "envelopes"),
         ("z3_env2_cz", "2-vrstv\u00e9 adaptivn\u00ed " + "ob\u00e1lky"),
+        ("z3_ir_us", "oc_" + "tir"),
+        ("z3_ir_hy", "oc-" + "tir"),
+        ("z3_hw_probe", "silicon_body" + "_probe"),
+        ("z3_twire", "thermo" + "wire"),
+        ("z3_sched", "hw_" + "board"),
+        ("z3_prof", "hw_" + "xray"),
+        ("z3_prof_hid", "_hw_" + "xray_hidden"),
+        ("z3_bl_51", "b-" + "51"),
+        ("z3_bl_48", "b-" + "48"),
+        ("z3_bl_50", "b-" + "50"),
     ]
+
+
+def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
+    """Regex guards for internal wave task IDs constructed from fragments."""
+    return [
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|180)\b", re.IGNORECASE)),
+    ]
+
+
+def _build_forbidden_privacy_regexes() -> List[Tuple[str, re.Pattern[str]]]:
+    """Regex guards for internal profile IDs constructed from fragments."""
+    return [
+        ("priv_kp_prefix", re.compile(r"\b" + "kp" + r"-\w*", re.IGNORECASE)),
+    ]
+
+
+def _read_text_cached(path: Path, text_cache: Dict[Path, str] | None) -> str:
+    if text_cache is not None and path in text_cache:
+        return text_cache[path]
+    content = path.read_text(encoding="utf-8")
+    if text_cache is not None:
+        text_cache[path] = content
+    return content
 
 
 class SiteHTMLInspector(HTMLParser):
@@ -284,18 +319,6 @@ class SiteHTMLInspector(HTMLParser):
                 buf.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "style":
-            self.csp_violations.append("inline <style> tag")
-
-        if tag == "meta" and attr_map.get("name", "").lower() == "viewport":
-            if "width=device-width" in attr_map.get("content", "").lower():
-                self.has_viewport = True
-
-        if tag == "link" and attr_map.get("rel", "").lower() == "stylesheet":
-            href_val = attr_map.get("href", "").strip()
-            if href_val:
-                self.stylesheets.add(href_val)
-
         if tag == "script":
             self._in_script_no_src = False
         while self._metric_stack and self._metric_stack[-1][0] == self._depth:
@@ -697,7 +720,9 @@ def check_html_and_assets(web_root: Path, metric_values: Dict[str, str], errors:
                     f"for both en & cz, found {inspector.svg_lang_counts}"
                 )
 
-    # Verify every internal link and anchor target across all parsed pages
+    # Verify every internal link and anchor target across all parsed pages (cached per unique target)
+    web_root_str = str(web_root)
+    target_is_file_cache: Dict[str, bool] = {}
     for page, inspector in inspectors.items():
         for ref_attr, raw_target in inspector.links:
             total_html_links += 1
@@ -706,8 +731,11 @@ def check_html_and_assets(web_root: Path, metric_values: Dict[str, str], errors:
                 if frag and frag not in inspector.ids:
                     errors.append(f"{page}: broken same-page anchor '#{frag}'")
                 continue
-            resolved = (web_root / target_file).resolve()
-            if not resolved.is_file():
+            exists_ok = target_is_file_cache.get(target_file)
+            if exists_ok is None:
+                exists_ok = os.path.isfile(os.path.normpath(os.path.join(web_root_str, target_file)))
+                target_is_file_cache[target_file] = exists_ok
+            if not exists_ok:
                 errors.append(f"{page}: broken relative {ref_attr}='{raw_target}'")
                 continue
             if frag and target_file in inspectors and frag not in inspectors[target_file].ids:
@@ -811,19 +839,25 @@ def check_deploy_configs(web_root: Path, errors: List[str]) -> None:
             )
 
 
-def check_markdown_links(audit_root: Path, errors: List[str]) -> Dict[str, int]:
+def check_markdown_links(
+    audit_root: Path,
+    errors: List[str],
+    text_cache: Dict[Path, str] | None = None,
+) -> Dict[str, int]:
     md_files = sorted(audit_root.rglob("*.md"))
     link_re = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
     file_uri_token = "file" + "://"
     total_links = 0
     file_hrefs = 0
+    exists_cache: Dict[str, bool] = {}
 
     for md_path in md_files:
-        text = md_path.read_text(encoding="utf-8")
+        text = _read_text_cached(md_path, text_cache)
         if file_uri_token in text.lower():
             file_hrefs += 1
             errors.append(f"{md_path.relative_to(audit_root)}: contains forbidden local file URI")
 
+        parent_str = str(md_path.parent)
         in_fence = False
         for line_no, line in enumerate(text.splitlines(), start=1):
             if line.lstrip().startswith("```"):
@@ -842,13 +876,184 @@ def check_markdown_links(audit_root: Path, errors: List[str]) -> Dict[str, int]:
                 rel_part = target.split("#", 1)[0]
                 if not rel_part:
                     continue
-                resolved = (md_path.parent / rel_part).resolve()
-                if not resolved.exists():
+                norm_key = os.path.normpath(os.path.join(parent_str, rel_part))
+                exists_ok = exists_cache.get(norm_key)
+                if exists_ok is None:
+                    exists_ok = os.path.exists(norm_key)
+                    exists_cache[norm_key] = exists_ok
+                if not exists_ok:
                     errors.append(
                         f"{md_path.relative_to(audit_root)}:{line_no}: broken relative MD link '{target}'"
                     )
 
     return {"md_files": len(md_files), "md_links": total_links, "file_hrefs": file_hrefs}
+
+
+def check_progress_json(
+    web_root: Path,
+    metrics_data: Dict[str, object],
+    errors: List[str],
+) -> Dict[str, int]:
+    """Validate data/progress.json schema and 1:1 parity with metrics.json & research.html#research-progress."""
+    progress_path = web_root / "data" / "progress.json"
+    if not progress_path.is_file():
+        errors.append("Missing data/progress.json")
+        return {"tracks": 0, "milestones": 0}
+
+    try:
+        pdata = json.loads(progress_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"Invalid JSON in data/progress.json: {exc}")
+        return {"tracks": 0, "milestones": 0}
+
+    if not isinstance(pdata, dict):
+        errors.append("data/progress.json root must be a JSON object")
+        return {"tracks": 0, "milestones": 0}
+
+    for field in (
+        "schema_version",
+        "project_name",
+        "disclosure_zone",
+        "sync_commit",
+        "sync_date",
+        "summary",
+        "tracks",
+        "milestones",
+    ):
+        if field not in pdata:
+            errors.append(f"data/progress.json missing required top-level field '{field}'")
+
+    if pdata.get("disclosure_zone") != "ZONE_1_2_PUBLIC_ONLY":
+        errors.append(f"data/progress.json disclosure_zone must be 'ZONE_1_2_PUBLIC_ONLY', got '{pdata.get('disclosure_zone')}'")
+
+    if pdata.get("sync_commit") != metrics_data.get("sync_commit"):
+        errors.append(
+            f"data/progress.json sync_commit '{pdata.get('sync_commit')}' != metrics.json '{metrics_data.get('sync_commit')}'"
+        )
+    if pdata.get("sync_date") != metrics_data.get("sync_date"):
+        errors.append(
+            f"data/progress.json sync_date '{pdata.get('sync_date')}' != metrics.json '{metrics_data.get('sync_date')}'"
+        )
+
+    summary = pdata.get("summary")
+    counts = metrics_data.get("counts", {})
+    shared_keys = (
+        "theorems_total",
+        "theorems_research",
+        "theorems_core",
+        "theorems_math_probes",
+        "theorems_physics",
+        "theorems_m3_libs",
+        "modules_total",
+        "modules_core",
+        "modules_math_probes",
+        "modules_m3_libs",
+        "modules_physics",
+        "m3_tamper_rejected",
+        "python_a3_packages",
+        "lean_m3_packages",
+        "mit_export_ready_packages",
+        "demos_count",
+        "physics_probes",
+        "complexity_probes",
+        "rng_count",
+        "sorry_count",
+    )
+    if not isinstance(summary, dict) or not isinstance(counts, dict):
+        errors.append("data/progress.json 'summary' must be an object matching metrics.json counts")
+    else:
+        for key in shared_keys:
+            if summary.get(key) != counts.get(key):
+                errors.append(
+                    f"data/progress.json summary.{key}={summary.get(key)} != metrics.json counts.{key}={counts.get(key)}"
+                )
+
+    tracks = pdata.get("tracks")
+    milestones = pdata.get("milestones")
+    if not isinstance(tracks, list) or not (5 <= len(tracks) <= 8):
+        errors.append(f"data/progress.json expected 5..8 tracks, got {len(tracks) if isinstance(tracks, list) else type(tracks).__name__}")
+        tracks = []
+    if not isinstance(milestones, list) or not (6 <= len(milestones) <= 10):
+        errors.append(f"data/progress.json expected 6..10 milestones, got {len(milestones) if isinstance(milestones, list) else type(milestones).__name__}")
+        milestones = []
+
+    research_html = (web_root / "research.html").read_text(encoding="utf-8")
+    index_html = (web_root / "index.html").read_text(encoding="utf-8")
+
+    sec_match = re.search(
+        r'<section\s+class="section"\s+id="research-progress">.*?</section>',
+        research_html,
+        re.DOTALL,
+    )
+    sec_html = sec_match.group(0) if sec_match else ""
+    if not sec_html:
+        errors.append("research.html missing <section class=\"section\" id=\"research-progress\">")
+    else:
+        if 'id="open-vs-protected"' not in sec_html:
+            errors.append("research.html#research-progress missing #open-vs-protected callout")
+
+        if isinstance(summary, dict):
+            required_tokens = [
+                str(pdata.get("sync_commit", "")),
+                str(pdata.get("sync_date", "")),
+                _format_en(int(summary.get("theorems_total", 0))),
+                _format_cz(int(summary.get("theorems_total", 0))),
+                _format_en(int(summary.get("theorems_research", 0))),
+                _format_cz(int(summary.get("theorems_research", 0))),
+                _format_en(int(summary.get("theorems_core", 0))),
+                _format_cz(int(summary.get("theorems_core", 0))),
+                _format_en(int(summary.get("theorems_math_probes", 0))),
+                _format_cz(int(summary.get("theorems_math_probes", 0))),
+                str(int(summary.get("theorems_physics", 0))),
+                str(int(summary.get("theorems_m3_libs", 0))),
+                str(int(summary.get("modules_total", 0))),
+                str(int(summary.get("modules_core", 0))),
+                str(int(summary.get("modules_math_probes", 0))),
+                str(int(summary.get("modules_physics", 0))),
+                str(int(summary.get("physics_probes", 0))),
+                str(int(summary.get("complexity_probes", 0))),
+                str(int(summary.get("m3_tamper_rejected", 0))),
+            ]
+            for tok in required_tokens:
+                if tok and tok not in sec_html:
+                    errors.append(f"research.html#research-progress missing synced metric token '{tok}' from progress.json")
+
+        for tr in tracks:
+            if not isinstance(tr, dict):
+                errors.append("data/progress.json track entry must be an object")
+                continue
+            for req_k in ("id", "status_badge", "zone", "title_en", "title_cz", "summary_en", "summary_cz", "metrics"):
+                if not tr.get(req_k):
+                    errors.append(f"data/progress.json track '{tr.get('id', '?')}' missing '{req_k}'")
+            tid = str(tr.get("id", ""))
+            if tid and f'data-track-id="{tid}"' not in sec_html:
+                errors.append(f"research.html#research-progress missing track card data-track-id='{tid}'")
+            t_metrics = tr.get("metrics")
+            if isinstance(t_metrics, dict) and isinstance(counts, dict):
+                for mk, mv in t_metrics.items():
+                    if mk in counts and counts[mk] != mv:
+                        errors.append(
+                            f"data/progress.json track '{tid}' metrics.{mk}={mv} != metrics.json counts.{mk}={counts[mk]}"
+                        )
+
+        for ms in milestones:
+            if not isinstance(ms, dict):
+                errors.append("data/progress.json milestone entry must be an object")
+                continue
+            for req_k in ("id", "date", "zone_badge", "title_en", "title_cz", "fact_en", "fact_cz", "summary_en", "summary_cz"):
+                if not ms.get(req_k):
+                    errors.append(f"data/progress.json milestone '{ms.get('id', '?')}' missing '{req_k}'")
+            mid = str(ms.get("id", ""))
+            mdate = str(ms.get("date", ""))
+            if mid and f'data-milestone-id="{mid}"' not in sec_html:
+                errors.append(f"research.html#research-progress missing milestone data-milestone-id='{mid}'")
+            if mdate and mdate not in sec_html:
+                errors.append(f"research.html#research-progress missing milestone date '{mdate}'")
+
+    if 'href="research.html#research-progress"' not in index_html:
+        errors.append("index.html missing link href='research.html#research-progress'")
+
+    return {"tracks": len(tracks), "milestones": len(milestones)}
 
 
 def check_demos_gallery(
@@ -938,6 +1143,7 @@ def check_ip_firewall(
     is_monorepo: bool,
     allowed_live_email: str,
     errors: List[str],
+    text_cache: Dict[Path, str] | None = None,
 ) -> Dict[str, int]:
     forbidden = _build_forbidden_literals()
     # Boundary-aware struct-size regex constructed from fragments (avoids #64748b / SHA-256 hex false positives)
@@ -957,7 +1163,7 @@ def check_ip_firewall(
             continue
         scanned += 1
         rel = path.relative_to(audit_root)
-        text = path.read_text(encoding="utf-8")
+        text = _read_text_cached(path, text_cache)
         text_low = text.lower()
 
         for label, needle in forbidden:
@@ -1005,40 +1211,66 @@ def _collect_public_targets(audit_root: Path, web_root: Path, is_monorepo: bool)
     return sorted(set(public_targets))
 
 
-def check_privacy_firewall(audit_root: Path, web_root: Path, is_monorepo: bool, errors: List[str]) -> Dict[str, int]:
+def check_privacy_firewall(
+    audit_root: Path,
+    web_root: Path,
+    is_monorepo: bool,
+    errors: List[str],
+    public_targets: List[Path] | None = None,
+    text_cache: Dict[Path, str] | None = None,
+) -> Dict[str, int]:
     """Ensure personal Czech tax/legal status and internal runbooks never leak into public files."""
     forbidden = _build_forbidden_privacy_literals()
+    forbidden_res = _build_forbidden_privacy_regexes()
     if not is_monorepo:
         forbidden.extend(_build_standalone_internal_literals())
-    public_targets = _collect_public_targets(audit_root, web_root, is_monorepo)
+    targets = public_targets if public_targets is not None else _collect_public_targets(audit_root, web_root, is_monorepo)
 
     scanned = 0
     leaks = 0
-    for path in public_targets:
+    for path in targets:
         scanned += 1
         rel = path.relative_to(audit_root)
-        text_low = path.read_text(encoding="utf-8").lower()
+        text = _read_text_cached(path, text_cache)
+        text_low = text.lower()
         for label, needle in forbidden:
             if needle.lower() in text_low:
+                leaks += 1
+                errors.append(f"PRIVACY_LEAK [{label}] in {rel}")
+        for label, pattern in forbidden_res:
+            if pattern.search(text):
                 leaks += 1
                 errors.append(f"PRIVACY_LEAK [{label}] in {rel}")
 
     return {"privacy_scanned": scanned, "privacy_leaks": leaks}
 
 
-def check_zone3_firewall(audit_root: Path, web_root: Path, is_monorepo: bool, errors: List[str]) -> Dict[str, int]:
-    """Ensure Zone-3 internal construction recipes and private core filenames stay out of public files."""
+def check_zone3_firewall(
+    audit_root: Path,
+    web_root: Path,
+    is_monorepo: bool,
+    errors: List[str],
+    public_targets: List[Path] | None = None,
+    text_cache: Dict[Path, str] | None = None,
+) -> Dict[str, int]:
+    """Ensure Zone-3/4 internal construction recipes and private core/tool names stay out of public files."""
     forbidden = _build_forbidden_zone3_literals()
-    public_targets = _collect_public_targets(audit_root, web_root, is_monorepo)
+    forbidden_res = _build_forbidden_zone3_regexes()
+    targets = public_targets if public_targets is not None else _collect_public_targets(audit_root, web_root, is_monorepo)
 
     scanned = 0
     leaks = 0
-    for path in public_targets:
+    for path in targets:
         scanned += 1
         rel = path.relative_to(audit_root)
-        text_low = path.read_text(encoding="utf-8").lower()
+        text = _read_text_cached(path, text_cache)
+        text_low = text.lower()
         for label, needle in forbidden:
             if needle.lower() in text_low:
+                leaks += 1
+                errors.append(f"ZONE3_LEAK [{label}] in {rel}")
+        for label, pattern in forbidden_res:
+            if pattern.search(text):
                 leaks += 1
                 errors.append(f"ZONE3_LEAK [{label}] in {rel}")
 
@@ -1214,7 +1446,7 @@ def check_content_anti_drift(
             if tot_cz not in pub_readme or mod_tot not in pub_readme:
                 fail(f"monorepo README.md missing theorem/module total '{tot_cz}' / '{mod_tot}' matching metrics.json")
 
-    # (c) Principles (8), B-43 sleep/learning + disclaimer, 4-pillar Zone 1-2 theory, #physical-transfer, 3309/103
+    # (c) Principles (8), B-43 sleep/learning + disclaimer, 4-pillar Zone 1-2 theory, #physical-transfer, 3361/105
     checks += 1
     counts = metrics_data.get("counts", {})
     p_count = counts.get("principles_count") if isinstance(counts, dict) else None
@@ -1227,9 +1459,9 @@ def check_content_anti_drift(
     support_html = (web_root / "support.html").read_text(encoding="utf-8")
     if p_count != 8:
         fail(f"metrics.json counts.principles_count expected 8, got {p_count}")
-    if tot_thms != 3309 or tot_mods != 103 or m3_thms != 405 or res_thms != 2904:
+    if tot_thms != 3361 or tot_mods != 105 or m3_thms != 405 or res_thms != 2956:
         fail(
-            f"metrics.json expected 3309 (405+2904) theorems / 103 modules (62d92c2), "
+            f"metrics.json expected 3361 (405+2956) theorems / 105 modules (756d898), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
     if 'id="principle-8"' not in principles_html or "Principle 8" not in principles_html or "Princip 8" not in principles_html:
@@ -1309,7 +1541,7 @@ def check_content_anti_drift(
             or "interním jádru" not in v_md
         ):
             fail(
-                "vize-teze-uvod.md out of sync with 3 309 / 103 / 405 vs. internal split / physical-transfer / passive support"
+                f"vize-teze-uvod.md out of sync with {tot_cz} / {tot_mods} / 405 vs. internal split / physical-transfer / passive support"
             )
         if (
             tot_en not in org_md
@@ -1318,6 +1550,7 @@ def check_content_anti_drift(
             or "405" not in org_md
             or "52/52" not in org_md
             or "demos.html" not in org_md
+            or "research.html#research-progress" not in org_md
             or f"CubicalDEC `v{cubical_ver}`" not in org_md
             or f"ToricLoopCert `v{toric_ver}`" not in org_md
             or "Hodge4D.lean" not in org_md
@@ -1326,7 +1559,7 @@ def check_content_anti_drift(
             or "4-Zone Gradual Release" not in org_md
         ):
             fail(
-                "org-dot-github/profile/README.md out of sync with 3,309 / 103 / 405 / 52/52 / demos.html / ToricLoopCert / CubicalDEC v0.2.0"
+                f"org-dot-github/profile/README.md out of sync with {tot_en} / {tot_mods} / 405 / 52/52 / demos.html / research-progress / ToricLoopCert / CubicalDEC v0.2.0"
             )
 
     return {"content_checks": checks, "content_drift": drift}
@@ -1374,17 +1607,24 @@ def main() -> int:
     audit_root = web_root.parent if is_monorepo else web_root
 
     errors: List[str] = []
+    text_cache: Dict[Path, str] = {}
 
     metrics_data, metric_values = check_metrics_json(web_root, errors)
     links_mode, allowed_live_email = check_links_json(web_root, errors)
+    progress_stats = check_progress_json(web_root, metrics_data, errors)
     demo_stats = check_demos_gallery(web_root, audit_root, is_monorepo, errors)
     html_stats = check_html_and_assets(web_root, metric_values, errors)
     content_stats = check_content_anti_drift(web_root, audit_root, is_monorepo, metrics_data, errors)
     check_deploy_configs(web_root, errors)
-    md_stats = check_markdown_links(audit_root, errors)
-    ip_stats = check_ip_firewall(audit_root, web_root, is_monorepo, allowed_live_email, errors)
-    privacy_stats = check_privacy_firewall(audit_root, web_root, is_monorepo, errors)
-    zone3_stats = check_zone3_firewall(audit_root, web_root, is_monorepo, errors)
+    md_stats = check_markdown_links(audit_root, errors, text_cache=text_cache)
+    public_targets = _collect_public_targets(audit_root, web_root, is_monorepo)
+    ip_stats = check_ip_firewall(audit_root, web_root, is_monorepo, allowed_live_email, errors, text_cache=text_cache)
+    privacy_stats = check_privacy_firewall(
+        audit_root, web_root, is_monorepo, errors, public_targets=public_targets, text_cache=text_cache
+    )
+    zone3_stats = check_zone3_firewall(
+        audit_root, web_root, is_monorepo, errors, public_targets=public_targets, text_cache=text_cache
+    )
     http_ok = check_local_http(web_root, errors)
 
     summary = (
@@ -1392,6 +1632,7 @@ def main() -> int:
         f"MODE={'monorepo' if is_monorepo else 'standalone'} | "
         f"LINKS_MODE={links_mode} | "
         f"PAGES={len(REQUIRED_HTML_PAGES)} | "
+        f"PROGRESS={progress_stats['tracks']}t/{progress_stats['milestones']}m | "
         f"DEMOS={demo_stats['demos_verified']} ({demo_stats['demo_files_verified']} files SHA256) | "
         f"HTTP_200={http_ok}/{len(REQUIRED_HTTP_PATHS)} | "
         f"METRIC_SLOTS={html_stats['metric_slots']} (DRIFT={html_stats['metric_drift']}) | "

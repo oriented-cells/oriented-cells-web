@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "project_name": "OrientedCells",
+  "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
+  "sync_commit": "756d898",
+  "sync_date": "2027-01-01",
+  "summary": {
+    "theorems_total": 3361,
+    "theorems_research": 2956,
+    "theorems_core": 1360,
+    "theorems_math_probes": 1254,
+    "theorems_physics": 342,
+    "theorems_m3_libs": 405,
+    "modules_total": 105,
+    "modules_core": 44,
+    "modules_math_probes": 26,
+    "modules_m3_libs": 17,
+    "modules_physics": 18,
+    "m3_tamper_rejected": 52,
+    "python_a3_packages": 9,
+    "lean_m3_packages": 5,
+    "mit_export_ready_packages": 10,
+    "live_github_repos": 9,
+    "demos_count": 5,
+    "physics_probes": 21,
+    "complexity_probes": 24,
+    "rng_count": 0,
+    "sorry_count": 0
+  },
+  "tracks": [
+    {
+      "id": "formal-core",
+      "status_badge": "INTERNAL RESEARCH CORE · GRADUAL RELEASE",
+      "badge_variant": "ip",
+      "zone": "ZONE_3_GRADUAL",
+      "title_en": "Formal Core & Verification",
+      "title_cz": "Formální jádro a verifikace",
+      "stat_en": "44 core modules · 1,360 PURE theorems · 0 sorry",
+      "stat_cz": "44 modulů jádra · 1 360 PURE vět · 0 sorry",
+      "summary_en": "Five parameter-free axioms (A1–A5), D = 3 uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, and formal zero-waste retrosynthesis with zero RNG and standard Lean 4 axioms only.",
+      "summary_cz": "Pět bezparametrových axiomů (A1–A5), jedinečnost D = 3, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť a formální bezodpadová retrosyntéza s nulovým RNG a čistými standardními axiomy Lean 4.",
+      "link_href": "research.html#theorems",
+      "metrics": {
+        "modules_core": 44,
+        "theorems_core": 1360,
+        "sorry_count": 0
+      }
+    },
+    {
+      "id": "m3-libraries",
+      "status_badge": "OPEN / MIT",
+      "badge_variant": "proven",
+      "zone": "ZONE_2_OPEN",
+      "title_en": "Standalone Zero-Mathlib Lean 4 Libraries (M3)",
+      "title_cz": "Samostatné 0-Mathlib knihovny Lean 4 (M3)",
+      "stat_en": "5/5 MIT libraries · 405 public theorems · 52/52 forged rejected · 26 math probes (1,254 theorems)",
+      "stat_cz": "5/5 MIT knihoven · 405 veřejných vět · 52/52 padělků zamítnuto · 26 matematických sond (1 254 vět)",
+      "summary_en": "Self-contained MIT packages live on GitHub (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) building in under 2 seconds with direct core imports, backed by 26 isolated mathematical probes.",
+      "summary_cz": "Samostatné MIT knihovny živě na GitHubu (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0) s buildem pod 2 sekundy a přímými importy jader, opřené o 26 izolovaných matematických sond.",
+      "link_href": "tools.html#m3-libs",
+      "metrics": {
+        "lean_m3_packages": 5,
+        "modules_m3_libs": 17,
+        "theorems_m3_libs": 405,
+        "m3_tamper_rejected": 52,
+        "modules_math_probes": 26,
+        "theorems_math_probes": 1254
+      }
+    },
+    {
+      "id": "a3-tools-demos",
+      "status_badge": "OPEN / MIT + PUBLIC DEMOS",
+      "badge_variant": "proven",
+      "zone": "ZONE_2_OPEN",
+      "title_en": "Deterministic Science Tools (A3) & Public Demos",
+      "title_cz": "Deterministické vědecké nástroje (A3) a veřejné ukázky",
+      "stat_en": "9 validated tools · 5 MIT OSS repos · 5 SHA-256 demos + < 0.72 s Lean proof",
+      "stat_cz": "9 ověřených nástrojů · 5 MIT OSS repozitářů · 5 SHA-256 ukázek + < 0,72 s Lean důkaz",
+      "summary_en": "Zero-float, zero-RNG Python packages spanning biology, batteries, 3D micro-CT, Lean CI, and ledgers — paired with 5 native reproducible public-data reports and a downloadable standalone Lean 4 proof certificate.",
+      "summary_cz": "Bez-floatové Python balíky s nulovým RNG pro biologii, baterie, 3D micro-CT, Lean CI a účetní knihy — doplněné o 5 nativních reprodukovatelných reportů nad veřejnými daty a stažitelný samostatný Lean 4 certifikát.",
+      "link_href": "demos.html",
+      "metrics": {
+        "python_a3_packages": 9,
+        "mit_export_ready_packages": 10,
+        "live_github_repos": 9,
+        "demos_count": 5
+      }
+    },
+    {
+      "id": "physics-scaling",
+      "status_badge": "PUBLIC BOUNDARIES · INTERNAL MODEL",
+      "badge_variant": "hyp",
+      "zone": "ZONE_1_BOUNDARIES",
+      "title_en": "Deterministic Physics & Scale Boundaries",
+      "title_cz": "Deterministická fyzika a měřítkové hranice",
+      "stat_en": "21 probes · 18 zero-Mathlib Lean 4 modules · 342 theorems",
+      "stat_cz": "21 sond · 18 zero-Mathlib modulů Lean 4 · 342 vět",
+      "summary_en": "Isolated lock-free Lean 4 proofs and deterministic scaling tests mapping conservation laws, open-sink bounds, unified discrete 3D 1PN regimes, and physical memory/energy hierarchy limits without ad-hoc continuum patches.",
+      "summary_cz": "Izolované bez-zámkové důkazy v Lean 4 a deterministické měřítkové testy mapující zákony zachování, meze otevřeného odvodu, sjednocené diskrétní 3D 1PN režimy a limity paměťově-energetické hierarchie bez umělých záplat.",
+      "link_href": "research.html#boundaries",
+      "metrics": {
+        "physics_probes": 21,
+        "modules_physics": 18,
+        "theorems_physics": 342
+      }
+    },
+    {
+      "id": "complex-ground-truth",
+      "status_badge": "EMPIRICAL BENCHMARKS · BOUNDARY #8",
+      "badge_variant": "hyp",
+      "zone": "ZONE_1_BENCHMARKS",
+      "title_en": "Complex Systems & Empirical Ground-Truth Validation",
+      "title_cz": "Komplexní systémy a empirické ověření nad reálnými daty",
+      "stat_en": "24 probes · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0 & UAV-FD",
+      "stat_cz": "24 sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0 & UAV-FD",
+      "summary_en": "Direct falsification and benchmarking against public human-confirmed datasets: sleep consolidation and spaced-learning horizons, metabolic synthetic-lethality curation (SynLethDB 3.0), and real flight fault tests (UAV-FD) with explicit failure limits.",
+      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality (SynLethDB 3.0) a testy z reálných letů (UAV-FD) s poctivě přiznanými limity.",
+      "link_href": "principles.html#human-learning-sleep",
+      "metrics": {
+        "complexity_probes": 24
+      }
+    },
+    {
+      "id": "hardware-efficiency",
+      "status_badge": "INTERNAL R&D — ZONE 3/4 PROTECTED",
+      "badge_variant": "ip",
+      "zone": "ZONE_3_4_PROTECTED",
+      "title_en": "Hardware-Aware Thermodynamic Efficiency R&D",
+      "title_cz": "Hardwarově uvědomělý výzkum termodynamické efektivity",
+      "stat_en": "Phase 0 completed · formal bit-sliced equivalence · zero-float, zero-RNG",
+      "stat_cz": "Fáze 0 dokončena · formální bit-sliced ekvivalence · 0 float, 0 RNG",
+      "summary_en": "Research into multiplier-free, branchless, memory-efficient computation with formally verified equivalence on everyday consumer hardware. Phase 0 established formal bit-sliced equivalence and empirical silicon memory-hierarchy boundaries; low-level internals stay protected in Zones 3–4.",
+      "summary_cz": "Výzkum bez-násobičkových, bezvětvových a paměťově úsporných výpočtů s formálně ověřenou ekvivalencí na běžném spotřebitelském hardwaru. Fáze 0 uzavřela formální bit-sliced ekvivalenci a empirické hranice paměťové hierarchie křemíku; nízkoúrovňová jádra zůstávají chráněna v Zónách 3–4.",
+      "link_href": "research.html#public-framework",
+      "metrics": {
+        "phase_completed": 0,
+        "rng_count": 0
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms-01-core-axioms",
+      "date": "2026-Q3",
+      "zone_badge": "INTERNAL R&D",
+      "badge_variant": "ip",
+      "title_en": "Parameter-Free Axioms (A1–A5) & D = 3 Formal Core Founded",
+      "title_cz": "Založení bezparametrového jádra (A1–A5) a důkaz jedinečnosti D = 3",
+      "fact_en": "44 core Lean 4 modules · 1,360 PURE theorems · 0 sorry · 0 RNG",
+      "fact_cz": "44 modulů jádra Lean 4 · 1 360 PURE vět · 0 sorry · 0 RNG",
+      "summary_en": "Established the machine-checked formal core ruling out dead-end lattice geometries and proving why D = 3 uniquely supports full cubic symmetry, switching, hidden zero-flux exchanges, 3D knots, and reversible memory.",
+      "summary_cz": "Vybudováno strojově ověřené jádro vylučující slepé geometrie mřížek a dokazující, proč jedině D = 3 spojuje plnou kubickou symetrii, přepínání, skryté výměny při nulovém toku, 3D uzly a vratnou paměť."
+    },
+    {
+      "id": "ms-02-m3-libraries",
+      "date": "2026-Q4",
+      "zone_badge": "OPEN / MIT",
+      "badge_variant": "proven",
+      "title_en": "Five Zero-Mathlib Lean 4 Libraries (M3) Hardened",
+      "title_cz": "Zpevnění pěti samostatných 0-Mathlib knihoven Lean 4 (M3)",
+      "fact_en": "5/5 MIT packages · 17 modules · 405 public PURE theorems · 52/52 forged rejected",
+      "fact_cz": "5/5 MIT knihoven · 17 modulů · 405 veřejných PURE vět · 52/52 padělků zamítnuto",
+      "summary_en": "Packaged ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 (including 4D Hodge star Hodge4D.lean), PeriodSchurZ, and ToricLoopCert v0.1.0 with sub-2-second builds, direct core imports, and adversarial tamper rejection.",
+      "summary_cz": "Zabaleny samostatné knihovny ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 (včetně 4D Hodgeovy hvězdy Hodge4D.lean), PeriodSchurZ a ToricLoopCert v0.1.0 s buildem pod 2 sekundy, přímými importy jader a zamítnutím všech padělků."
+    },
+    {
+      "id": "ms-03-a3-tools",
+      "date": "2026-Q4",
+      "zone_badge": "OPEN / MIT",
+      "badge_variant": "proven",
+      "title_en": "Nine Zero-Dependency Deterministic Science Tools (A3)",
+      "title_cz": "Devět deterministických vědeckých nástrojů bez závislostí (A3)",
+      "fact_en": "9 validated Python packages · 10 MIT export-ready (5 Python + 5 Lean 4)",
+      "fact_cz": "9 ověřených Python balíků · 10 MIT export-ready (5 Python + 5 Lean 4)",
+      "summary_en": "Translated proven exact-integer algorithms into standalone tools across systems biology (RAF-CRNT-Audit v1.6.1), DNA/materials (ExactLink-Z, SLM-BitSlice3D), Lean CI (LeanKernel-FastTrack), batteries (IonicLoop-XRay v1.1.1), and ledgers (CycleLedger-Cert v1.1.0).",
+      "summary_cz": "Ověřené celočíselné algoritmy převedeny do samostatných nástrojů pro systémovou biologii (RAF-CRNT-Audit v1.6.1), DNA/materiály (ExactLink-Z, SLM-BitSlice3D), Lean CI (LeanKernel-FastTrack), baterie (IonicLoop-XRay v1.1.1) a účetní knihy (CycleLedger-Cert v1.1.0)."
+    },
+    {
+      "id": "ms-04-ground-truth",
+      "date": "2026-12",
+      "zone_badge": "PUBLIC BENCHMARK",
+      "badge_variant": "hyp",
+      "title_en": "Empirical Ground-Truth Benchmarks & Honest Boundary Mapping",
+      "title_cz": "Empirické benchmarky nad veřejnými daty a mapa poctivých hranic",
+      "fact_en": "108 BiGG models · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0 & UAV-FD",
+      "fact_cz": "108 BiGG modelů · 197 spánkových nocí · 586 437 paměťových testů · SynLethDB 3.0 & UAV-FD",
+      "summary_en": "Benchmarked predictions against human-confirmed public datasets and published explicit failure boundaries (AMLNet v2.0 acyclic layering, closed-sink jamming, analog EEG clipping, and non-medical scope of sleep horizons).",
+      "summary_cz": "Predikce ověřeny proti lidmi potvrzeným veřejným datasetům včetně otevřeného zveřejnění hranic selhání (acyklické praní peněz na AMLNet v2.0, zácpa při uzavřeném výfuku, analogový ořez EEG a nelékařský rámec spánkových horizontů)."
+    },
+    {
+      "id": "ms-05-github-web-launch",
+      "date": "2026-12",
+      "zone_badge": "OPEN / MIT",
+      "badge_variant": "proven",
+      "title_en": "Public GitHub Organization & Zero-CDN Bilingual Website Live",
+      "title_cz": "Spuštění veřejné GitHub organizace a dvojjazyčného webu bez CDN",
+      "fact_en": "9 public GitHub repositories live · 8 stability principles · 4-zone disclosure policy",
+      "fact_cz": "9 veřejných repozitářů na GitHubu · 8 principů stability · 4-zónová politika zveřejňování",
+      "summary_en": "Published the oriented-cells GitHub organization with 5 MIT Lean 4 libraries and 4 MIT Python repositories alongside a strict-CSP, zero-cookie bilingual website (EN/CZ, Auto/Light/Dark) with automated anti-drift and IP firewalls.",
+      "summary_cz": "Zveřejněna GitHub organizace oriented-cells s 5 MIT knihovnami Lean 4 a 4 MIT Python repozitáři spolu s dvojjazyčným statickým webem (EN/CZ, Auto/Light/Dark, přísná CSP, 0 cookies) a automatickou anti-drift a IP kontrolou."
+    },
+    {
+      "id": "ms-06-native-demos",
+      "date": "2026-12-31",
+      "zone_badge": "PUBLIC DEMO",
+      "badge_variant": "proven",
+      "title_en": "Five Native Live Public-Data Demos & Downloadable Lean 4 Proof",
+      "title_cz": "Pět nativních živých ukázek nad veřejnými daty a stažitelný Lean 4 důkaz",
+      "fact_en": "5 native HTML5/SVG demo pages · 6 immutable SHA-256 artifacts · < 0.72 s PURE [] cert",
+      "fact_cz": "5 nativních HTML5/SVG stránek ukázek · 6 neměnných SHA-256 artefaktů · < 0,72 s PURE [] cert",
+      "summary_en": "Shipped native Light/Dark/mobile web views for all 5 real public-data tool reports (K-02, K-13, K-16, K-04, K-07), preserving 1:1 SHA-256 integrity with raw outputs and a locally verifiable Lean 4 wash-trading certificate.",
+      "summary_cz": "Nasazeny nativní světlé/tmavé/mobilní stránky pro všech 5 reálných reportů nad veřejnými daty (K-02, K-13, K-16, K-04, K-07) při 1:1 zachování SHA-256 surových výstupů a lokálně ověřitelného Lean 4 certifikátu."
+    },
+    {
+      "id": "ms-07-3361-hw-phase0",
+      "date": "2027-01-01",
+      "zone_badge": "INTERNAL R&D",
+      "badge_variant": "ip",
+      "title_en": "3,361 Verified Theorems Across 105 Modules & Hardware Efficiency Phase 0",
+      "title_cz": "3 361 ověřených vět ve 105 modulech a dokončená Fáze 0 hardwarové efektivity",
+      "fact_en": "3,361 PURE theorems / 105 modules · 21 physics & 24 complexity probes · Phase 0 bit-sliced equivalence",
+      "fact_cz": "3 361 PURE vět / 105 modulů · 21 fyzikálních & 24 komplexitních sond · Fáze 0 bit-sliced ekvivalence",
+      "summary_en": "Expanded formal verification to 26 math probes (1,254 theorems) and 18 zero-Mathlib physics modules (342 theorems across 21 probes, including unified discrete 3D 1PN boundaries), reached 24 complexity probes, and completed Phase 0 of hardware-aware thermodynamic efficiency R&D (formal bit-sliced equivalence and silicon memory-hierarchy limits; zero-float, zero-RNG).",
+      "summary_cz": "Formální základna rozšířena na 26 matematických sond (1 254 vět) a 18 zero-Mathlib fyzikálních modulů (342 vět napříč 21 sondami vč. sjednocených diskrétních 3D 1PN hranic), dosaženo 24 komplexitních sond a uzavřena Fáze 0 hardwarově uvědomělého výzkumu efektivity (formální bit-sliced ekvivalence a hranice paměťové hierarchie křemíku; 0 float, 0 RNG)."
+    }
+  ]
+}

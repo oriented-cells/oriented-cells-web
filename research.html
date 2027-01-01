@@ -94,6 +94,347 @@
       </div>
     </section>
 
+    <section class="section" id="research-progress">
+      <div class="container">
+        <div class="section-head">
+          <div class="badge-row">
+            <span class="badge badge-proven" data-lang="en">LIVE PROGRESS · ZONE 1–2 PUBLIC</span>
+            <span class="badge badge-proven" data-lang="cz">ŽIVÝ POSTUP · VEŘEJNÁ ZÓNA 1–2</span>
+            <span class="badge">sync <span data-metric="sync_commit">756d898</span> · <span data-metric="sync_date">2027-01-01</span></span>
+          </div>
+          <h2>
+            <span data-lang="en">Research &amp; Tool Progress</span>
+            <span data-lang="cz">Postup výzkumu a nástrojů</span>
+          </h2>
+          <p data-lang="en">
+            A structured, continuously updated map of our six active tracks (<strong data-metric="theorems_total_en">3,361</strong> machine-checked <code>PURE</code> theorems across <strong data-metric="modules_total">105</strong> modules, <strong data-metric="lean_m3_packages">5</strong> MIT Lean 4 libraries, <strong data-metric="demos_count">5</strong> live public-data demos) backed by <code>data/progress.json</code> and mechanically checked 1:1 against <code>data/metrics.json</code>.
+          </p>
+          <p data-lang="cz">
+            Strukturovaný, průběžně aktualizovaný přehled našich šesti aktivních pilířů (<strong data-metric="theorems_total_cz">3 361</strong> strojově ověřených <code>PURE</code> vět napříč <strong data-metric="modules_total">105</strong> moduly, <strong data-metric="lean_m3_packages">5</strong> MIT knihoven Lean 4, <strong data-metric="demos_count">5</strong> živých ukázek nad veřejnými daty) ukotvený v <code>data/progress.json</code> a strojově hlídaný 1:1 proti <code>data/metrics.json</code>.
+          </p>
+        </div>
+
+        <div class="progress-grid">
+          <article class="card progress-card progress-card-protected" data-track-id="formal-core">
+            <div class="badge-row">
+              <span class="badge badge-ip">INTERNAL RESEARCH CORE · GRADUAL RELEASE</span>
+            </div>
+            <h3>
+              <span data-lang="en">1. Formal Core &amp; Verification</span>
+              <span data-lang="cz">1. Formální jádro a verifikace</span>
+            </h3>
+            <p class="progress-card-stat">
+              <span data-lang="en"><span data-metric="modules_core">44</span> core modules · <span data-metric="theorems_core_en">1,360</span> PURE theorems · <span data-metric="sorry_count">0</span> sorry</span>
+              <span data-lang="cz"><span data-metric="modules_core">44</span> modulů jádra · <span data-metric="theorems_core_cz">1 360</span> PURE vět · <span data-metric="sorry_count">0</span> sorry</span>
+            </p>
+            <p data-lang="en">
+              Five parameter-free axioms (<code>A1–A5</code>), <code>D = 3</code> uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, and formal zero-waste retrosynthesis with zero RNG and standard Lean 4 axioms only.
+            </p>
+            <p data-lang="cz">
+              Pět bezparametrových axiomů (<code>A1–A5</code>), jedinečnost <code>D = 3</code>, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť a formální bezodpadová retrosyntéza s nulovým RNG a čistými standardními axiomy Lean 4.
+            </p>
+            <div class="card-actions">
+              <a class="path-chip" href="#theorems">
+                <span data-lang="en">Theorem Accounting ↓</span>
+                <span data-lang="cz">Rozpad vět ↓</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card progress-card progress-card-open" data-track-id="m3-libraries">
+            <div class="badge-row">
+              <span class="badge badge-proven">OPEN / MIT</span>
+            </div>
+            <h3>
+              <span data-lang="en">2. Standalone Zero-Mathlib Lean 4 Libraries (M3)</span>
+              <span data-lang="cz">2. Samostatné 0-Mathlib knihovny Lean 4 (M3)</span>
+            </h3>
+            <p class="progress-card-stat">
+              <span data-lang="en"><span data-metric="lean_m3_packages">5</span>/<span data-metric="lean_m3_packages">5</span> MIT libs · <span data-metric="theorems_m3_libs">405</span> public theorems · <span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span> forged rejected · <span data-metric="modules_math_probes">26</span> math probes (<span data-metric="theorems_math_probes_en">1,254</span> theorems)</span>
+              <span data-lang="cz"><span data-metric="lean_m3_packages">5</span>/<span data-metric="lean_m3_packages">5</span> MIT knihoven · <span data-metric="theorems_m3_libs">405</span> veřejných vět · <span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span> padělků zamítnuto · <span data-metric="modules_math_probes">26</span> matematických sond (<span data-metric="theorems_math_probes_cz">1 254</span> vět)</span>
+            </p>
+            <p data-lang="en">
+              Self-contained MIT packages live on GitHub (<code>ExactRankCert</code>, <code>ExactKnotZ</code>, <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> with <code>Hodge4D</code>, <code>PeriodSchurZ</code>, <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code>) building in <code>&lt; 2 s</code> with direct core imports, backed by <span data-metric="modules_math_probes">26</span> isolated mathematical probes.
+            </p>
+            <p data-lang="cz">
+              Samostatné MIT knihovny živě na GitHubu (<code>ExactRankCert</code>, <code>ExactKnotZ</code>, <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> s <code>Hodge4D</code>, <code>PeriodSchurZ</code>, <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code>) s buildem pod <code>2 s</code> a přímými importy jader, opřené o <span data-metric="modules_math_probes">26</span> izolovaných matematických sond.
+            </p>
+            <div class="card-actions">
+              <a class="path-chip" href="tools.html#m3-libs">
+                <span data-lang="en">Inspect M3 Libraries →</span>
+                <span data-lang="cz">Prohlédnout M3 knihovny →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card progress-card progress-card-open" data-track-id="a3-tools-demos">
+            <div class="badge-row">
+              <span class="badge badge-proven">OPEN / MIT + PUBLIC DEMOS</span>
+            </div>
+            <h3>
+              <span data-lang="en">3. Deterministic Science Tools (A3) &amp; Public Demos</span>
+              <span data-lang="cz">3. Deterministické vědecké nástroje (A3) a veřejné ukázky</span>
+            </h3>
+            <p class="progress-card-stat">
+              <span data-lang="en"><span data-metric="python_a3_packages">9</span> validated tools · 5 MIT OSS repos · <span data-metric="demos_count">5</span> SHA-256 demos + &lt; 0.72 s Lean proof</span>
+              <span data-lang="cz"><span data-metric="python_a3_packages">9</span> ověřených nástrojů · 5 MIT OSS repozitářů · <span data-metric="demos_count">5</span> SHA-256 ukázek + &lt; 0,72 s Lean důkaz</span>
+            </p>
+            <p data-lang="en">
+              Zero-float, zero-RNG Python packages spanning biology, batteries, 3D micro-CT, Lean CI, and ledgers — paired with <span data-metric="demos_count">5</span> native reproducible public-data reports and a downloadable standalone Lean 4 proof certificate.
+            </p>
+            <p data-lang="cz">
+              Bez-floatové Python balíky s nulovým RNG pro biologii, baterie, 3D micro-CT, Lean CI a účetní knihy — doplněné o <span data-metric="demos_count">5</span> nativních reprodukovatelných reportů nad veřejnými daty a stažitelný samostatný Lean 4 certifikát.
+            </p>
+            <div class="card-actions">
+              <a class="path-chip" href="demos.html">
+                <span data-lang="en">Open 5 Live Demos →</span>
+                <span data-lang="cz">Otevřít 5 ukázek →</span>
+              </a>
+              <a class="path-chip" href="tools.html">
+                <span data-lang="en">Tools Catalog →</span>
+                <span data-lang="cz">Katalog nástrojů →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card progress-card progress-card-bench" data-track-id="physics-scaling">
+            <div class="badge-row">
+              <span class="badge badge-hyp">PUBLIC BOUNDARIES · INTERNAL MODEL</span>
+            </div>
+            <h3>
+              <span data-lang="en">4. Deterministic Physics &amp; Scale Boundaries</span>
+              <span data-lang="cz">4. Deterministická fyzika a měřítkové hranice</span>
+            </h3>
+            <p class="progress-card-stat">
+              <span data-lang="en"><span data-metric="physics_probes">21</span> probes · <span data-metric="modules_physics">18</span> zero-Mathlib Lean 4 modules · <span data-metric="theorems_physics">342</span> theorems</span>
+              <span data-lang="cz"><span data-metric="physics_probes">21</span> sond · <span data-metric="modules_physics">18</span> zero-Mathlib modulů Lean 4 · <span data-metric="theorems_physics">342</span> vět</span>
+            </p>
+            <p data-lang="en">
+              Isolated lock-free Lean 4 proofs and deterministic scaling tests mapping conservation laws, open-sink bounds, unified discrete 3D 1PN regimes, and physical memory/energy hierarchy limits without ad-hoc continuum patches.
+            </p>
+            <p data-lang="cz">
+              Izolované bez-zámkové důkazy v Lean 4 a deterministické měřítkové testy mapující zákony zachování, meze otevřeného odvodu, sjednocené diskrétní 3D 1PN režimy a limity paměťově-energetické hierarchie bez umělých záplat.
+            </p>
+            <div class="card-actions">
+              <a class="path-chip" href="#boundaries">
+                <span data-lang="en">Known Boundaries ↓</span>
+                <span data-lang="cz">Známé hranice ↓</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card progress-card progress-card-bench" data-track-id="complex-ground-truth">
+            <div class="badge-row">
+              <span class="badge badge-hyp">EMPIRICAL BENCHMARKS · BOUNDARY #8</span>
+            </div>
+            <h3>
+              <span data-lang="en">5. Complex Systems &amp; Empirical Ground-Truth Validation</span>
+              <span data-lang="cz">5. Komplexní systémy a empirické ověření nad reálnými daty</span>
+            </h3>
+            <p class="progress-card-stat">
+              <span data-lang="en"><span data-metric="complexity_probes">24</span> probes · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0 &amp; UAV-FD</span>
+              <span data-lang="cz"><span data-metric="complexity_probes">24</span> sond · 197 spánkových nocí · 586 437 testů učení · SynLethDB 3.0 &amp; UAV-FD</span>
+            </p>
+            <p data-lang="en">
+              Direct falsification and benchmarking against public human-confirmed datasets: sleep consolidation and spaced-learning horizons, metabolic synthetic-lethality curation (<code>SynLethDB 3.0</code>), and real flight fault tests (<code>UAV-FD</code>) with explicit failure limits.
+            </p>
+            <p data-lang="cz">
+              Přímá falsifikace a měření nad veřejnými lidmi potvrzenými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace syntetické letality (<code>SynLethDB 3.0</code>) a testy z reálných letů (<code>UAV-FD</code>) s poctivě přiznanými limity.
+            </p>
+            <div class="card-actions">
+              <a class="path-chip" href="principles.html#human-learning-sleep">
+                <span data-lang="en">Sleep &amp; Learning Data →</span>
+                <span data-lang="cz">Data spánku a učení →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card progress-card progress-card-protected" data-track-id="hardware-efficiency">
+            <div class="badge-row">
+              <span class="badge badge-ip">INTERNAL R&amp;D — ZONE 3/4 PROTECTED</span>
+            </div>
+            <h3>
+              <span data-lang="en">6. Hardware-Aware Thermodynamic Efficiency R&amp;D</span>
+              <span data-lang="cz">6. Hardwarově uvědomělý výzkum termodynamické efektivity</span>
+            </h3>
+            <p class="progress-card-stat">
+              <span data-lang="en">Phase 0 completed · formal bit-sliced equivalence · zero-float, zero-RNG</span>
+              <span data-lang="cz">Fáze 0 dokončena · formální bit-sliced ekvivalence · 0 float, 0 RNG</span>
+            </p>
+            <p data-lang="en">
+              Research into multiplier-free, branchless, memory-efficient computation with formally verified equivalence on everyday consumer hardware. Phase 0 established formal bit-sliced equivalence and empirical silicon memory-hierarchy boundaries; low-level internals stay protected in Zones 3–4.
+            </p>
+            <p data-lang="cz">
+              Výzkum bez-násobičkových, bezvětvových a paměťově úsporných výpočtů s formálně ověřenou ekvivalencí na běžném spotřebitelském hardwaru. Fáze 0 uzavřela formální bit-sliced ekvivalenci a empirické hranice paměťové hierarchie křemíku; nízkoúrovňová jádra zůstávají chráněna v Zónách 3–4.
+            </p>
+            <div class="card-actions">
+              <a class="path-chip" href="#public-framework">
+                <span data-lang="en">4-Zone Policy ↓</span>
+                <span data-lang="cz">4-zónová politika ↓</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head cards-after-table" id="milestones">
+          <h3>
+            <span data-lang="en">Chronological Milestones</span>
+            <span data-lang="cz">Chronologická časová osa milníků</span>
+          </h3>
+          <p data-lang="en">
+            Key verifiable checkpoints from our initial parameter-free core to today's <strong data-metric="theorems_total_en">3,361</strong>-theorem formal base — each marked transparently by its public disclosure zone.
+          </p>
+          <p data-lang="cz">
+            Klíčové ověřitelné milníky od založení bezparametrového jádra až po dnešních <strong data-metric="theorems_total_cz">3 361</strong> strojově ověřených vět — každý s jasným štítkem zóny zveřejnění.
+          </p>
+        </div>
+
+        <ol class="progress-timeline">
+          <li class="timeline-item" data-milestone-id="ms-01-core-axioms">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026-Q3</span>
+                <span class="badge badge-ip">INTERNAL R&amp;D</span>
+              </div>
+              <h4>
+                <span data-lang="en">Parameter-Free Axioms (A1–A5) &amp; D = 3 Formal Core Founded</span>
+                <span data-lang="cz">Založení bezparametrového jádra (A1–A5) a důkaz jedinečnosti D = 3</span>
+              </h4>
+              <p class="timeline-fact">
+                <span data-lang="en">44 core Lean 4 modules · 1,360 PURE theorems · 0 sorry · 0 RNG</span>
+                <span data-lang="cz">44 modulů jádra Lean 4 · 1 360 PURE vět · 0 sorry · 0 RNG</span>
+              </p>
+              <p data-lang="en">Established the machine-checked formal core ruling out dead-end lattice geometries and proving why <code>D = 3</code> uniquely supports full cubic symmetry, switching, hidden zero-flux exchanges, 3D knots, and reversible memory.</p>
+              <p data-lang="cz">Vybudováno strojově ověřené jádro vylučující slepé geometrie mřížek a dokazující, proč jedině <code>D = 3</code> spojuje plnou kubickou symetrii, přepínání, skryté výměny při nulovém toku, 3D uzly a vratnou paměť.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-milestone-id="ms-02-m3-libraries">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026-Q4</span>
+                <span class="badge badge-proven">OPEN / MIT</span>
+              </div>
+              <h4>
+                <span data-lang="en">Five Zero-Mathlib Lean 4 Libraries (M3) Hardened</span>
+                <span data-lang="cz">Zpevnění pěti samostatných 0-Mathlib knihoven Lean 4 (M3)</span>
+              </h4>
+              <p class="timeline-fact">
+                <span data-lang="en">5/5 MIT packages · 17 modules · 405 public PURE theorems · 52/52 forged rejected</span>
+                <span data-lang="cz">5/5 MIT knihoven · 17 modulů · 405 veřejných PURE vět · 52/52 padělků zamítnuto</span>
+              </p>
+              <p data-lang="en">Packaged <code>ExactRankCert</code>, <code>ExactKnotZ</code>, <code>CubicalDEC v0.2.0</code> (including 4D Hodge star <code>Hodge4D.lean</code>), <code>PeriodSchurZ</code>, and <code>ToricLoopCert v0.1.0</code> with sub-2-second builds, direct core imports, and adversarial tamper rejection.</p>
+              <p data-lang="cz">Zabaleny samostatné knihovny <code>ExactRankCert</code>, <code>ExactKnotZ</code>, <code>CubicalDEC v0.2.0</code> (včetně 4D Hodgeovy hvězdy <code>Hodge4D.lean</code>), <code>PeriodSchurZ</code> a <code>ToricLoopCert v0.1.0</code> s buildem pod 2 sekundy, přímými importy jader a zamítnutím všech padělků.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-milestone-id="ms-03-a3-tools">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026-Q4</span>
+                <span class="badge badge-proven">OPEN / MIT</span>
+              </div>
+              <h4>
+                <span data-lang="en">Nine Zero-Dependency Deterministic Science Tools (A3)</span>
+                <span data-lang="cz">Devět deterministických vědeckých nástrojů bez závislostí (A3)</span>
+              </h4>
+              <p class="timeline-fact">
+                <span data-lang="en">9 validated Python packages · 10 MIT export-ready (5 Python + 5 Lean 4)</span>
+                <span data-lang="cz">9 ověřených Python balíků · 10 MIT export-ready (5 Python + 5 Lean 4)</span>
+              </p>
+              <p data-lang="en">Translated proven exact-integer algorithms into standalone tools across systems biology (<code>RAF-CRNT-Audit v1.6.1</code>), DNA/materials (<code>ExactLink-Z</code>, <code>SLM-BitSlice3D</code>), Lean CI (<code>LeanKernel-FastTrack</code>), batteries (<code>IonicLoop-XRay v1.1.1</code>), and ledgers (<code>CycleLedger-Cert v1.1.0</code>).</p>
+              <p data-lang="cz">Ověřené celočíselné algoritmy převedeny do samostatných nástrojů pro systémovou biologii (<code>RAF-CRNT-Audit v1.6.1</code>), DNA/materiály (<code>ExactLink-Z</code>, <code>SLM-BitSlice3D</code>), Lean CI (<code>LeanKernel-FastTrack</code>), baterie (<code>IonicLoop-XRay v1.1.1</code>) a účetní knihy (<code>CycleLedger-Cert v1.1.0</code>).</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-milestone-id="ms-04-ground-truth">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026-12</span>
+                <span class="badge badge-hyp">PUBLIC BENCHMARK</span>
+              </div>
+              <h4>
+                <span data-lang="en">Empirical Ground-Truth Benchmarks &amp; Honest Boundary Mapping</span>
+                <span data-lang="cz">Empirické benchmarky nad veřejnými daty a mapa poctivých hranic</span>
+              </h4>
+              <p class="timeline-fact">
+                <span data-lang="en">108 BiGG models · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0 &amp; UAV-FD</span>
+                <span data-lang="cz">108 BiGG modelů · 197 spánkových nocí · 586 437 paměťových testů · SynLethDB 3.0 &amp; UAV-FD</span>
+              </p>
+              <p data-lang="en">Benchmarked predictions against human-confirmed public datasets and published explicit failure boundaries (<code>AMLNet v2.0</code> acyclic layering, closed-sink jamming, analog EEG clipping, and non-medical scope of sleep horizons).</p>
+              <p data-lang="cz">Predikce ověřeny proti lidmi potvrzeným veřejným datasetům včetně otevřeného zveřejnění hranic selhání (acyklické praní peněz na <code>AMLNet v2.0</code>, zácpa při uzavřeném výfuku, analogový ořez EEG a nelékařský rámec spánkových horizontů).</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-milestone-id="ms-05-github-web-launch">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026-12</span>
+                <span class="badge badge-proven">OPEN / MIT</span>
+              </div>
+              <h4>
+                <span data-lang="en">Public GitHub Organization &amp; Zero-CDN Bilingual Website Live</span>
+                <span data-lang="cz">Spuštění veřejné GitHub organizace a dvojjazyčného webu bez CDN</span>
+              </h4>
+              <p class="timeline-fact">
+                <span data-lang="en">9 public GitHub repositories live · 8 stability principles · 4-zone disclosure policy</span>
+                <span data-lang="cz">9 veřejných repozitářů na GitHubu · 8 principů stability · 4-zónová politika zveřejňování</span>
+              </p>
+              <p data-lang="en">Published the <code>oriented-cells</code> GitHub organization with 5 MIT Lean 4 libraries and 4 MIT Python repositories alongside a strict-CSP, zero-cookie bilingual website (<code>EN/CZ</code>, <code>Auto/Light/Dark</code>) with automated anti-drift and IP firewalls.</p>
+              <p data-lang="cz">Zveřejněna GitHub organizace <code>oriented-cells</code> s 5 MIT knihovnami Lean 4 a 4 MIT Python repozitáři spolu s dvojjazyčným statickým webem (<code>EN/CZ</code>, <code>Auto/Light/Dark</code>, přísná CSP, 0 cookies) a automatickou anti-drift a IP kontrolou.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-milestone-id="ms-06-native-demos">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026-12-31</span>
+                <span class="badge badge-proven">PUBLIC DEMO</span>
+              </div>
+              <h4>
+                <span data-lang="en">Five Native Live Public-Data Demos &amp; Downloadable Lean 4 Proof</span>
+                <span data-lang="cz">Pět nativních živých ukázek nad veřejnými daty a stažitelný Lean 4 důkaz</span>
+              </h4>
+              <p class="timeline-fact">
+                <span data-lang="en">5 native HTML5/SVG demo pages · 6 immutable SHA-256 artifacts · &lt; 0.72 s PURE [] cert</span>
+                <span data-lang="cz">5 nativních HTML5/SVG stránek ukázek · 6 neměnných SHA-256 artefaktů · &lt; 0,72 s PURE [] cert</span>
+              </p>
+              <p data-lang="en">Shipped native Light/Dark/mobile web views for all 5 real public-data tool reports (<code>K-02</code>, <code>K-13</code>, <code>K-16</code>, <code>K-04</code>, <code>K-07</code>), preserving 1:1 <code>SHA-256</code> integrity with raw outputs and a locally verifiable Lean 4 wash-trading certificate.</p>
+              <p data-lang="cz">Nasazeny nativní světlé/tmavé/mobilní stránky pro všech 5 reálných reportů nad veřejnými daty (<code>K-02</code>, <code>K-13</code>, <code>K-16</code>, <code>K-04</code>, <code>K-07</code>) při 1:1 zachování <code>SHA-256</code> surových výstupů a lokálně ověřitelného Lean 4 certifikátu.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-milestone-id="ms-07-3361-hw-phase0">
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2027-01-01</span>
+                <span class="badge badge-ip">INTERNAL R&amp;D</span>
+              </div>
+              <h4>
+                <span data-lang="en">3,361 Verified Theorems Across 105 Modules &amp; Hardware Efficiency Phase 0</span>
+                <span data-lang="cz">3 361 ověřených vět ve 105 modulech a dokončená Fáze 0 hardwarové efektivity</span>
+              </h4>
+              <p class="timeline-fact">
+                <span data-lang="en"><span data-metric="theorems_total_en">3,361</span> PURE theorems / <span data-metric="modules_total">105</span> modules · <span data-metric="physics_probes">21</span> physics &amp; <span data-metric="complexity_probes">24</span> complexity probes · Phase 0 bit-sliced equivalence</span>
+                <span data-lang="cz"><span data-metric="theorems_total_cz">3 361</span> PURE vět / <span data-metric="modules_total">105</span> modulů · <span data-metric="physics_probes">21</span> fyzikálních &amp; <span data-metric="complexity_probes">24</span> komplexitních sond · Fáze 0 bit-sliced ekvivalence</span>
+              </p>
+              <p data-lang="en">Expanded formal verification to <span data-metric="modules_math_probes">26</span> math probes (<span data-metric="theorems_math_probes_en">1,254</span> theorems) and <span data-metric="modules_physics">18</span> zero-Mathlib physics modules (<span data-metric="theorems_physics">342</span> theorems across <span data-metric="physics_probes">21</span> probes, including unified discrete 3D 1PN boundaries), reached <span data-metric="complexity_probes">24</span> complexity probes, and completed Phase 0 of hardware-aware thermodynamic efficiency R&amp;D (formal bit-sliced equivalence and silicon memory-hierarchy limits; zero-float, zero-RNG).</p>
+              <p data-lang="cz">Formální základna rozšířena na <span data-metric="modules_math_probes">26</span> matematických sond (<span data-metric="theorems_math_probes_cz">1 254</span> vět) a <span data-metric="modules_physics">18</span> zero-Mathlib fyzikálních modulů (<span data-metric="theorems_physics">342</span> vět napříč <span data-metric="physics_probes">21</span> sondami vč. sjednocených diskrétních 3D 1PN hranic), dosaženo <span data-metric="complexity_probes">24</span> komplexitních sond a uzavřena Fáze 0 hardwarově uvědomělého výzkumu efektivity (formální bit-sliced ekvivalence a hranice paměťové hierarchie křemíku; 0 float, 0 RNG).</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout callout-ip" id="open-vs-protected">
+          <p data-lang="en">
+            <strong>What Is Open Today vs. What We Protect as Internal R&amp;D:</strong> Every item tagged <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code>, or <code>PUBLIC BENCHMARK</code> (Zones 1–2: <strong data-metric="theorems_m3_libs">405</strong> Lean 4 theorems in <strong data-metric="lean_m3_packages">5</strong> MIT libraries, <code>9</code> live GitHub repos, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> demos, general principles, and honest failure boundaries) is immediately downloadable and independently verifiable today. Items tagged <code>INTERNAL R&amp;D</code> (Zones 3–4: <strong data-metric="theorems_research_en">2,956</strong> internal research theorems, early-stage 3D constructions, and low-level hardware/compiler efficiency R&amp;D) stay protected until mature so independent work cannot be prematurely captured and closed off.
+          </p>
+          <p data-lang="cz">
+            <strong>Co je otevřené dnes vs. co chráníme jako interní R&amp;D:</strong> Vše se štítkem <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code> nebo <code>PUBLIC BENCHMARK</code> (Zóny 1–2: <strong data-metric="theorems_m3_libs">405</strong> Lean 4 vět v <strong data-metric="lean_m3_packages">5</strong> MIT knihovnách, <code>9</code> živých repozitářů na GitHubu, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> ukázek, obecné principy i poctivé hranice selhání) si můžete okamžitě stáhnout a nezávisle ověřit. Položky se štítkem <code>INTERNAL R&amp;D</code> (Zóny 3–4: <strong data-metric="theorems_research_cz">2 956</strong> interních výzkumných vět, rozpracované 3D konstrukce a nízkoúrovňový výzkum hardwarové/překladačové efektivity) chráníme do dozrání, aby nezávislou práci nemohla předčasně uzavřít velká korporace.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt" id="public-framework">
       <div class="container">
         <div class="section-head">
@@ -151,10 +492,10 @@
 
         <div class="callout callout-ip">
           <p data-lang="en">
-            <strong>Transparent Split — Publicly Verifiable Today (<strong data-metric="theorems_m3_libs">405</strong> Theorems) vs. Internal Research Core (<strong data-metric="theorems_research_en">2,904</strong> Theorems):</strong> Anyone can immediately inspect our verification standard through <strong><span data-metric="theorems_m3_libs">405</span> public <code>PURE</code> theorems</strong> in our <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib Lean 4 libraries (<code>M3</code>, <code>&lt; 2 s</code> build, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> forged proofs rejected), <strong>5 open MIT Python tools</strong>, and <a href="demos.html"><strong><span data-metric="demos_count">5</span> real HTML5/SVG demos + downloadable Lean 4 cert</strong></a>. Our early-stage internal research core (<strong><span data-metric="theorems_research_en">2,904</span></strong> theorems covering advanced 3D constructions, formal retrosynthesis recipes, and adaptive internals) is intentionally kept private for now — not to hide behind claims, but to protect one independent researcher's work from premature corporate appropriation and closed commercialization. Mature, self-contained parts will be released gradually as public prior art (with permanent DOIs) for the benefit of ordinary people.
+            <strong>Transparent Split — Publicly Verifiable Today (<strong data-metric="theorems_m3_libs">405</strong> Theorems) vs. Internal Research Core (<strong data-metric="theorems_research_en">2,956</strong> Theorems):</strong> Anyone can immediately inspect our verification standard through <strong><span data-metric="theorems_m3_libs">405</span> public <code>PURE</code> theorems</strong> in our <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib Lean 4 libraries (<code>M3</code>, <code>&lt; 2 s</code> build, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> forged proofs rejected), <strong>5 open MIT Python tools</strong>, and <a href="demos.html"><strong><span data-metric="demos_count">5</span> real HTML5/SVG demos + downloadable Lean 4 cert</strong></a>. Our early-stage internal research core (<strong><span data-metric="theorems_research_en">2,956</span></strong> theorems covering advanced 3D constructions, formal retrosynthesis recipes, and adaptive internals) is intentionally kept private for now — not to hide behind claims, but to protect one independent researcher's work from premature corporate appropriation and closed commercialization. Mature, self-contained parts will be released gradually as public prior art (with permanent DOIs) for the benefit of ordinary people.
           </p>
           <p data-lang="cz">
-            <strong>Otevřené rozlišení — veřejně ověřitelné už dnes (<strong data-metric="theorems_m3_libs">405</strong> vět) vs. interní výzkumné jádro (<strong data-metric="theorems_research_cz">2 904</strong> vět):</strong> Kdokoli si může během sekund nezávisle ověřit náš formální standard na <strong><span data-metric="theorems_m3_libs">405</span> veřejných <code>PURE</code> větách</strong> v <strong data-metric="lean_m3_packages">5</strong> samostatných <code>0</code>-Mathlib Lean 4 knihovnách (<code>M3</code>, build <code>&lt; 2 s</code>, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> zamítnutých padělků), na <strong>5 otevřených MIT Python nástrojích</strong> a v <a href="demos.html"><strong>galerii <span data-metric="demos_count">5</span> reálných ukázek + stažitelném Lean 4 certifikátu</strong></a>. Rozpracované interní výzkumné jádro (<strong><span data-metric="theorems_research_cz">2 904</span></strong> vět pokrývajících pokročilé 3D konstrukce, retrosyntézní recepty a vnitřní adaptivní architektury) vědomě držíme v rané fázi neveřejné — ne ze snahy tajnůstkařit, ale jako ochranu nezávislého výzkumu jednoho člověka před předčasným korporátním přivlastněním a uzavřením. Dozrálé, ucelené části uvolňujeme postupně jako veřejný <em>prior-art</em> (s trvalým DOI) ve prospěch lidí.
+            <strong>Otevřené rozlišení — veřejně ověřitelné už dnes (<strong data-metric="theorems_m3_libs">405</strong> vět) vs. interní výzkumné jádro (<strong data-metric="theorems_research_cz">2 956</strong> vět):</strong> Kdokoli si může během sekund nezávisle ověřit náš formální standard na <strong><span data-metric="theorems_m3_libs">405</span> veřejných <code>PURE</code> větách</strong> v <strong data-metric="lean_m3_packages">5</strong> samostatných <code>0</code>-Mathlib Lean 4 knihovnách (<code>M3</code>, build <code>&lt; 2 s</code>, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> zamítnutých padělků), na <strong>5 otevřených MIT Python nástrojích</strong> a v <a href="demos.html"><strong>galerii <span data-metric="demos_count">5</span> reálných ukázek + stažitelném Lean 4 certifikátu</strong></a>. Rozpracované interní výzkumné jádro (<strong><span data-metric="theorems_research_cz">2 956</span></strong> vět pokrývajících pokročilé 3D konstrukce, retrosyntézní recepty a vnitřní adaptivní architektury) vědomě držíme v rané fázi neveřejné — ne ze snahy tajnůstkařit, ale jako ochranu nezávislého výzkumu jednoho člověka před předčasným korporátním přivlastněním a uzavřením. Dozrálé, ucelené části uvolňujeme postupně jako veřejný <em>prior-art</em> (s trvalým DOI) ve prospěch lidí.
           </p>
         </div>
 
@@ -266,10 +607,10 @@
             <span data-lang="cz">Transparentní rozpad všech Lean 4 vět</span>
           </h2>
           <p data-lang="en">
-            Total verified <code>PURE</code> theorems: <strong data-metric="theorems_total_en">3,309</strong> across <strong data-metric="modules_total">103</strong> modules = <strong data-metric="theorems_m3_libs">405</strong> theorems <strong>publicly downloadable &amp; verifiable today</strong> in <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib packages (Zone 2) + <strong data-metric="theorems_research_en">2,904</strong> unique research theorems in our internal early-stage core (Zone 3, gradual release; exact arithmetic verified automatically by <code>check_site.py</code>).
+            Total verified <code>PURE</code> theorems: <strong data-metric="theorems_total_en">3,361</strong> across <strong data-metric="modules_total">105</strong> modules = <strong data-metric="theorems_m3_libs">405</strong> theorems <strong>publicly downloadable &amp; verifiable today</strong> in <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib packages (Zone 2) + <strong data-metric="theorems_research_en">2,956</strong> unique research theorems in our internal early-stage core (Zone 3, gradual release; exact arithmetic verified automatically by <code>check_site.py</code>).
           </p>
           <p data-lang="cz">
-            Celkem strojově ověřených <code>PURE</code> vět: <strong data-metric="theorems_total_cz">3 309</strong> napříč <strong data-metric="modules_total">103</strong> moduly = <strong data-metric="theorems_m3_libs">405</strong> vět <strong>veřejně stažitelných a ověřitelných už dnes</strong> v <strong data-metric="lean_m3_packages">5</strong> samostatných <code>0</code>-Mathlib knihovnách (Zóna 2) + <strong data-metric="theorems_research_cz">2 904</strong> unikátních výzkumných vět v rozpracovaném interním jádru (Zóna 3, postupné uvolňování; součty strojově ověřuje <code>check_site.py</code>).
+            Celkem strojově ověřených <code>PURE</code> vět: <strong data-metric="theorems_total_cz">3 361</strong> napříč <strong data-metric="modules_total">105</strong> moduly = <strong data-metric="theorems_m3_libs">405</strong> vět <strong>veřejně stažitelných a ověřitelných už dnes</strong> v <strong data-metric="lean_m3_packages">5</strong> samostatných <code>0</code>-Mathlib knihovnách (Zóna 2) + <strong data-metric="theorems_research_cz">2 956</strong> unikátních výzkumných vět v rozpracovaném interním jádru (Zóna 3, postupné uvolňování; součty strojově ověřuje <code>check_site.py</code>).
           </p>
         </div>
 
@@ -298,10 +639,10 @@
               </tr>
               <tr>
                 <td><strong><span data-lang="en">Mathematics Probes</span><span data-lang="cz">Matematické sondy</span></strong></td>
-                <td data-metric="modules_math_probes">25</td>
+                <td data-metric="modules_math_probes">26</td>
                 <td>
-                  <span data-lang="en" data-metric="theorems_math_probes_en">1,218</span>
-                  <span data-lang="cz" data-metric="theorems_math_probes_cz">1 218</span>
+                  <span data-lang="en" data-metric="theorems_math_probes_en">1,254</span>
+                  <span data-lang="cz" data-metric="theorems_math_probes_cz">1 254</span>
                 </td>
                 <td>
                   <span data-lang="en">Exact rational rank, discrete exterior calculus, knot invariants, periodic identifiability, toric homology &amp; algebraic bounds (lock-free isolated proofs).</span>
@@ -310,11 +651,11 @@
               </tr>
               <tr>
                 <td><strong><span data-lang="en">Physics &amp; Scaling Probes</span><span data-lang="cz">Fyzikálně-měřítkové sondy</span></strong></td>
-                <td data-metric="modules_physics">17</td>
-                <td data-metric="theorems_physics">326</td>
+                <td data-metric="modules_physics">18</td>
+                <td data-metric="theorems_physics">342</td>
                 <td>
-                  <span data-lang="en">Isolated zero-Mathlib Lean 4 theorems on conservation, open-sink bounds, dispersion regimes, and deterministic continuum limits (<strong data-metric="physics_probes">20</strong> physics probes; 17 <code>--init-only</code>).</span>
-                  <span data-lang="cz">Izolované zero-Mathlib Lean 4 věty pro zákony zachování, meze otevřeného odvodu, disperzní režimy a deterministické limity (<strong data-metric="physics_probes">20</strong> fyzikálních sond; 17 <code>--init-only</code>).</span>
+                  <span data-lang="en">Isolated zero-Mathlib Lean 4 theorems on conservation, open-sink bounds, dispersion regimes, and deterministic continuum limits (<strong data-metric="physics_probes">21</strong> physics probes; <span data-metric="modules_physics">18</span> <code>--init-only</code>).</span>
+                  <span data-lang="cz">Izolované zero-Mathlib Lean 4 věty pro zákony zachování, meze otevřeného odvodu, disperzní režimy a deterministické limity (<strong data-metric="physics_probes">21</strong> fyzikálních sond; <span data-metric="modules_physics">18</span> <code>--init-only</code>).</span>
                 </td>
               </tr>
               <tr>
@@ -466,8 +807,8 @@
               <li data-lang="cz"><strong>Spojité napojení na makroskopickou fyziku (<code>V5</code> — <code>[WORKING HYPOTHESIS]</code>):</strong> Přímé spojité přemostění od diskrétních toků <code>A1–A5</code> k makroskopické fyzice, dalekodosahové gravitaci či kvantovým korelacím zůstává <strong>otevřenou pracovní hypotézou</strong> — chybějící měřítkové vrstvy nikdy nelepíme umělými záplatami.</li>
               <li data-lang="en"><strong>Spontaneous precursor retrosynthesis:</strong> Stepping backward from verified reversible memory and adaptive envelopes toward simpler self-assembling precursors.</li>
               <li data-lang="cz"><strong>Zpětná retrosyntéza prekurzorů:</strong> Postupný krok zpět od ověřených vratných pamětí a adaptivních obálek k jednodušším samovolně vznikajícím prekurzorům.</li>
-              <li data-lang="en"><strong>Empirical ground-truth benchmarks (<strong data-metric="complexity_probes">23</strong> complexity probes):</strong> Validating structural metabolic 2-gene synthetic lethality predictions (<strong data-metric="bigg_sl_candidates">129</strong> BiGG + 44 <code>Human-GEM v2.2.0</code> enzymatic pairs) directly against CRISPR dKO, <code>SynLethDB 3.0</code>, and <code>DepMap</code>.</li>
-              <li data-lang="cz"><strong>Empirické ground-truth benchmarky (<strong data-metric="complexity_probes">23</strong> sond komplexních systémů):</strong> Přímé ověření predikcí 2-genové syntetické letality (<strong data-metric="bigg_sl_candidates">129</strong> BiGG + 44 enzymatických párů z <code>Human-GEM v2.2.0</code>) proti CRISPR dKO, <code>SynLethDB 3.0</code> a <code>DepMap</code>.</li>
+              <li data-lang="en"><strong>Empirical ground-truth benchmarks (<strong data-metric="complexity_probes">24</strong> complexity probes):</strong> Validating structural metabolic 2-gene synthetic lethality predictions (<strong data-metric="bigg_sl_candidates">129</strong> BiGG + 44 <code>Human-GEM v2.2.0</code> enzymatic pairs) directly against CRISPR dKO, <code>SynLethDB 3.0</code>, and <code>DepMap</code>.</li>
+              <li data-lang="cz"><strong>Empirické ground-truth benchmarky (<strong data-metric="complexity_probes">24</strong> sond komplexních systémů):</strong> Přímé ověření predikcí 2-genové syntetické letality (<strong data-metric="bigg_sl_candidates">129</strong> BiGG + 44 enzymatických párů z <code>Human-GEM v2.2.0</code>) proti CRISPR dKO, <code>SynLethDB 3.0</code> a <code>DepMap</code>.</li>
             </ul>
           </div>
         </div>
@@ -482,7 +823,7 @@
         <p data-lang="en">Machine-verified foundations — zero sorry, zero RNG, zero hidden failures.</p>
         <p data-lang="cz">Strojově ověřené základy — 0 sorry, 0 RNG, 0 zametených selhání.</p>
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">62d92c2</span> · <span data-metric="sync_date">2026-12-31</span>
+          sync <span data-metric="sync_commit">756d898</span> · <span data-metric="sync_date">2027-01-01</span>
         </div>
       </div>
       <div class="footer-links">
