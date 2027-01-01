@@ -56,6 +56,7 @@
 - [data/progress.json](https://oriented-cells-site.oriented-cells.workers.dev/data/progress.json): 6 active tracks and 7 daily-dated milestones (recent + archived)
 - [data/findings.json](https://oriented-cells-site.oriented-cells.workers.dev/data/findings.json): 7 double-gated verified findings & database curation items
 - [data/links.json](https://oriented-cells-site.oriented-cells.workers.dev/data/links.json): Official repository and contact links
+- [data/audio-summaries.json](https://oriented-cells-site.oriented-cells.workers.dev/data/audio-summaries.json): Synchronized EN/CZ spoken summaries for all 16 public pages (Web Speech API reader)
 - [sitemap.xml](https://oriented-cells-site.oriented-cells.workers.dev/sitemap.xml): Full bilingual XML sitemap (32 EN+CZ URLs with hreflang)
 
 ## Mandatory Epistemic & Safety Boundaries

@@ -94,8 +94,10 @@ REQUIRED_HTTP_PATHS = (
         "/data/progress.json",
         "/data/findings.json",
         "/data/papers.json",
+        "/data/audio-summaries.json",
         "/assets/style.css",
         "/assets/app.js",
+        "/assets/reader.js",
         "/assets/theme-init.js",
         "/assets/favicon.svg",
         "/favicon.ico",
@@ -254,7 +256,7 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
     """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9])\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9]|200)\b", re.IGNORECASE)),
         ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[1246])\b", re.IGNORECASE)),
     ]
 
@@ -353,6 +355,9 @@ class SiteHTMLInspector(HTMLParser):
         self.metric_values_text: List[str] = []
         self.visible_text_parts: List[str] = []
         self.has_glossary = False
+        self.has_reader_root = False
+        self.reader_page_id = ""
+        self.reader_lang = ""
 
         self._metric_stack: List[Tuple[int, str, List[str]]] = []
         self._metric_card_val_stack: List[Tuple[int, List[str]]] = []
@@ -387,6 +392,11 @@ class SiteHTMLInspector(HTMLParser):
 
         if tl == "details" and "glossary-box" in cls_tokens:
             self.has_glossary = True
+
+        if "data-reader-root" in attr_map:
+            self.has_reader_root = True
+            self.reader_page_id = attr_map.get("data-page-id", "")
+            self.reader_lang = attr_map.get("data-reader-lang", "")
 
         if tl == "section" and "hero" in cls_tokens and self._in_hero_depth == 0:
             self._in_hero_depth = self._depth
@@ -1163,6 +1173,7 @@ def check_terminology_and_jargon(
         (web_root / "cz" / "llms.txt", True),
         (web_root / "data" / "progress.json", True),
         (web_root / "data" / "findings.json", True),
+        (web_root / "data" / "audio-summaries.json", True),
     ]
     if is_monorepo:
         prose_targets.extend(
@@ -1426,6 +1437,7 @@ def check_deploy_configs(web_root: Path, errors: List[str]) -> None:
             "/data/progress.json",
             "/data/findings.json",
             "/data/papers.json",
+            "/data/audio-summaries.json",
             "/papers/*",
             "/llms.txt",
             "/llms-full.txt",
@@ -2137,6 +2149,144 @@ def check_local_http(web_root: Path, errors: List[str]) -> int:
     return ok_count
 
 
+def check_reader_gate(
+    web_root: Path,
+    metrics_data: Dict[str, object],
+    inspectors: Dict[str, SiteHTMLInspector],
+    errors: List[str],
+) -> bool:
+    """Verify zero-dependency Web Speech reader assets/reader.js, data/audio-summaries.json,
+    and 32-page [data-reader-root] / reader.js?v= wiring (READER_GATE = PASS)."""
+    before_count = len(errors)
+
+    def fail(msg: str) -> None:
+        errors.append(f"READER_GATE: {msg}")
+
+    # 1. Static security & CSP audit of assets/reader.js
+    reader_js = web_root / "assets" / "reader.js"
+    if not reader_js.is_file():
+        fail("Missing assets/reader.js")
+    else:
+        js_txt = reader_js.read_text(encoding="utf-8")
+        if re.search(r"https?://|//fonts\.|//cdn\.", js_txt, re.IGNORECASE):
+            fail("assets/reader.js contains forbidden external URL")
+        unsafe_patterns = (
+            ("eval_call", re.compile(r"\b" + "ev" + r"al\s*\(")),
+            ("new_function", re.compile(r"\bnew\s+" + "Func" + r"tion\b")),
+            ("inner_html", re.compile(r"\b" + "inner" + r"HTML\b")),
+            ("outer_html", re.compile(r"\b" + "outer" + r"HTML\b")),
+            ("insert_adj_html", re.compile(r"\b" + "insertAdjacent" + r"HTML\b")),
+            ("doc_write", re.compile(r"\bdocument\." + "wri" + r"te\s*\(")),
+            ("doc_cookie", re.compile(r"\bdocument\." + "cook" + r"ie\b")),
+        )
+        for label, pat in unsafe_patterns:
+            if pat.search(js_txt):
+                fail(f"assets/reader.js violates CSP/security rule [{label}]")
+        for tok in (
+            "speechSynthesis",
+            ".cancel(",
+            "0.75",
+            '"3"',
+            "3.0",
+            "oriented_cells_reader_rate",
+            "audio-summaries.json",
+            "reader-speaking",
+            "pagehide",
+        ):
+            if tok not in js_txt:
+                fail(f"assets/reader.js missing required token '{tok}'")
+
+    # 2. CSS support tokens
+    css_path = web_root / "assets" / "style.css"
+    if css_path.is_file():
+        css_txt = css_path.read_text(encoding="utf-8")
+        for marker in (".reader-bar-wrap", ".reader-panel", ".reader-speaking"):
+            if marker not in css_txt:
+                fail(f"assets/style.css missing reader rule '{marker}'")
+
+    # 3. Validate data/audio-summaries.json
+    summaries_path = web_root / "data" / "audio-summaries.json"
+    if not summaries_path.is_file():
+        fail("Missing data/audio-summaries.json")
+    else:
+        try:
+            sdata = json.loads(summaries_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            fail(f"Invalid JSON in data/audio-summaries.json: {exc}")
+            sdata = {}
+        if sdata.get("schema_version") != "1.0" or sdata.get("disclosure_zone") != "ZONE_1_2_PUBLIC_ONLY":
+            fail("data/audio-summaries.json invalid schema_version or disclosure_zone")
+        if sdata.get("sync_commit") != metrics_data.get("sync_commit"):
+            fail(f"data/audio-summaries.json sync_commit '{sdata.get('sync_commit')}' != metrics.json")
+        if sdata.get("sync_date") != metrics_data.get("sync_date"):
+            fail(f"data/audio-summaries.json sync_date '{sdata.get('sync_date')}' != metrics.json")
+        if sdata.get("speed_presets") != [0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0]:
+            fail(f"data/audio-summaries.json unexpected speed_presets: {sdata.get('speed_presets')}")
+
+        pages_map = sdata.get("pages")
+        if not isinstance(pages_map, dict) or sdata.get("pages_count") != len(EN_HTML_PAGES):
+            fail(f"data/audio-summaries.json expected {len(EN_HTML_PAGES)} pages")
+        else:
+            missing_pages = set(EN_HTML_PAGES) - set(pages_map.keys())
+            if missing_pages:
+                fail(f"data/audio-summaries.json missing pages: {sorted(missing_pages)}")
+            for page_key in EN_HTML_PAGES:
+                entry_pair = pages_map.get(page_key)
+                if not isinstance(entry_pair, dict):
+                    fail(f"data/audio-summaries.json[{page_key}] must be object")
+                    continue
+                for lang_code in ("en", "cz"):
+                    item = entry_pair.get(lang_code)
+                    if not isinstance(item, dict):
+                        fail(f"data/audio-summaries.json[{page_key}][{lang_code}] missing")
+                        continue
+                    paras = item.get("paragraphs")
+                    min_paras = 10 if page_key == "index.html" else 3
+                    if not isinstance(paras, list) or len(paras) < min_paras or not all(isinstance(p, str) and len(p.strip()) >= 12 for p in paras):
+                        fail(f"data/audio-summaries.json[{page_key}][{lang_code}] expected >= {min_paras} non-empty paragraphs")
+                        continue
+                    joined_low = " ".join(paras).lower()
+                    if page_key in {"paper-metabolic-topology.html", "demo-k13.html", "principles.html", "progress.html"}:
+                        if lang_code == "en" and "not medical advice" not in joined_low:
+                            fail(f"data/audio-summaries.json[{page_key}][en] missing 'not medical advice'")
+                        if lang_code == "cz" and "lékařsk" not in joined_low:
+                            fail(f"data/audio-summaries.json[{page_key}][cz] missing Czech medical disclaimer")
+                    if page_key == "demo-k16.html":
+                        if lang_code == "en" and "not investment advice" not in joined_low:
+                            fail("data/audio-summaries.json[demo-k16.html][en] missing 'not investment advice'")
+                        if lang_code == "cz" and "investiční" not in joined_low:
+                            fail("data/audio-summaries.json[demo-k16.html][cz] missing Czech investment disclaimer")
+
+    # 4. Verify all 32 public EN+CZ HTML pages wire reader.js?v= and [data-reader-root]
+    ver_re = re.compile(r"\?v=[0-9a-f]{8}$")
+    for page in EN_HTML_PAGES + CZ_HTML_PAGES:
+        insp = inspectors.get(page)
+        if insp is None:
+            continue
+        is_cz = page.startswith("cz/")
+        base_page = page[3:] if is_cz else page
+        expected_lang = "cz" if is_cz else "en"
+        expected_src_base = "../assets/reader.js" if is_cz else "assets/reader.js"
+        matching_srcs = [s for s in insp.script_srcs if s.split("?", 1)[0] == expected_src_base]
+        if not matching_srcs:
+            fail(f"{page}: missing <script src='{expected_src_base}?v=...' defer>")
+        elif not any(ver_re.search(s) for s in matching_srcs):
+            fail(f"{page}: reader.js script missing deterministic ?v=<8-hex> cache-bust ({matching_srcs})")
+        if not insp.has_reader_root:
+            fail(f"{page}: missing collapsed [data-reader-root] mount")
+        else:
+            if insp.reader_page_id != base_page:
+                fail(f"{page}: data-page-id='{insp.reader_page_id}' != '{base_page}'")
+            if insp.reader_lang != expected_lang:
+                fail(f"{page}: data-reader-lang='{insp.reader_lang}' != '{expected_lang}'")
+
+    insp_404 = inspectors.get("404.html")
+    if insp_404 is not None and insp_404.has_reader_root:
+        fail("404.html must not mount [data-reader-root]")
+
+    return len(errors) == before_count
+
+
 def main() -> int:
     web_root = Path(__file__).resolve().parent.parent
     is_monorepo = (web_root.parent / ("strategie-a-" + "plan.md")).is_file()
@@ -2153,6 +2303,7 @@ def main() -> int:
     papers_ok, papers_count = check_papers_gate(web_root, audit_root, is_monorepo, metrics_data, errors)
     ai_ok = check_ai_agent_files(web_root, metrics_data, links_mode, links_data, errors)
     html_stats = check_html_and_assets(web_root, metric_values, links_mode, links_data, errors)
+    reader_ok = check_reader_gate(web_root, metrics_data, html_stats["inspectors"], errors)
     term_errors = check_terminology_and_jargon(
         web_root, audit_root, is_monorepo, html_stats["inspectors"], errors, text_cache=text_cache
     )
@@ -2196,6 +2347,7 @@ def main() -> int:
         f"TERMINOLOGY_ERRORS={term_errors} | "
         f"AI_AGENT_FILES={'PASS' if ai_ok else 'FAIL'} | "
         f"PAPERS_GATE={'PASS' if papers_ok else 'FAIL'} ({papers_count}) | "
+        f"READER_GATE={'PASS' if reader_ok else 'FAIL'} | "
         f"BUILD_SITE_CHECK={content_stats['build_site_check']} | "
         f"PROGRESS={progress_stats['tracks']}t/{progress_stats['milestones']}m({progress_stats['recent']}r+{progress_stats['archived']}a) | "
         f"ALL_ISO={progress_stats.get('all_iso', False)} | "

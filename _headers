@@ -26,6 +26,9 @@
 /data/papers.json
   Cache-Control: public, max-age=300, must-revalidate
 
+/data/audio-summaries.json
+  Cache-Control: public, max-age=300, must-revalidate
+
 /papers/*
   Cache-Control: public, max-age=300, must-revalidate
 
