@@ -972,15 +972,17 @@ def check_html_and_assets(
         expected_css = "../assets/style.css" if is_cz else "assets/style.css"
         expected_init = "../assets/theme-init.js" if is_cz else "assets/theme-init.js"
         expected_app = "../assets/app.js" if is_cz else "assets/app.js"
-        if expected_css not in inspector.stylesheets:
+        css_paths = {s.split("?", 1)[0] for s in inspector.stylesheets}
+        script_paths = {s.split("?", 1)[0] for s in inspector.script_srcs}
+        if expected_css not in css_paths:
             errors.append(f"{page}: missing <link rel='stylesheet' href='{expected_css}'>")
         if inspector.theme_buttons != {"system", "light", "dark"}:
             errors.append(
                 f"{page}: expected 3-state theme switcher (system/light/dark), found {sorted(inspector.theme_buttons)}"
             )
-        if expected_init not in inspector.script_srcs:
+        if expected_init not in script_paths:
             errors.append(f"{page}: missing external FOUC-guard <script src='{expected_init}'>")
-        if expected_app not in inspector.script_srcs:
+        if expected_app not in script_paths:
             errors.append(f"{page}: missing external <script src='{expected_app}'>")
 
         if not is_404:
@@ -1029,6 +1031,7 @@ def check_html_and_assets(
         for ref_attr, raw_target in inspector.links:
             total_html_links += 1
             target_file, _, frag = raw_target.partition("#")
+            target_file, _, _query = target_file.partition("?")
             if not target_file:
                 if frag and frag not in inspector.ids:
                     errors.append(f"{page}: broken same-page anchor '#{frag}'")
