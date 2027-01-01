@@ -9,6 +9,7 @@ Run with:
 
 from __future__ import annotations
 
+import datetime
 import functools
 import hashlib
 import http.server
@@ -220,7 +221,7 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
     """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-7])\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[01])\b", re.IGNORECASE)),
         ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[124])\b", re.IGNORECASE)),
     ]
 
@@ -988,8 +989,8 @@ def check_progress_json(
         if field not in pdata:
             errors.append(f"data/progress.json missing required top-level field '{field}'")
 
-    if pdata.get("schema_version") != "1.1":
-        errors.append(f"data/progress.json schema_version expected '1.1', got '{pdata.get('schema_version')}'")
+    if pdata.get("schema_version") != "1.2":
+        errors.append(f"data/progress.json schema_version expected '1.2', got '{pdata.get('schema_version')}'")
 
     if pdata.get("disclosure_zone") != "ZONE_1_2_PUBLIC_ONLY":
         errors.append(f"data/progress.json disclosure_zone must be 'ZONE_1_2_PUBLIC_ONLY', got '{pdata.get('disclosure_zone')}'")
@@ -1013,6 +1014,10 @@ def check_progress_json(
             errors.append(f"data/progress.json editorial_policy.max_recent_milestones must be 1..5, got {mr!r}")
         else:
             max_recent = mr
+        if policy.get("date_granularity") != "YYYY-MM-DD":
+            errors.append(
+                f"data/progress.json editorial_policy.date_granularity expected 'YYYY-MM-DD', got {policy.get('date_granularity')!r}"
+            )
         if policy.get("patch_noise") is not False:
             errors.append("data/progress.json editorial_policy.patch_noise must be false")
         if not str(policy.get("compression_rule", "")).strip():
@@ -1137,6 +1142,32 @@ def check_progress_json(
                         f"data/progress.json track '{tid}' metrics.{mk}={mv} != metrics.json counts.{mk}={counts[mk]}"
                     )
 
+    daily_iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    coarse_quarter_re = re.compile(r"\b20\d{2}-Q[1-4]\b", re.IGNORECASE)
+    coarse_month_re = re.compile(r"\b20\d{2}-(?:0[1-9]|1[0-2])(?![-\d])")
+
+    raw_progress_json = (web_root / "data" / "progress.json").read_text(encoding="utf-8")
+    for label, pat in (("quarter", coarse_quarter_re), ("month-only", coarse_month_re)):
+        if pat.search(raw_progress_json):
+            errors.append(f"data/progress.json contains forbidden coarse {label} date (must use exact YYYY-MM-DD)")
+        if ms_sec_html and pat.search(ms_sec_html):
+            errors.append(f"progress.html#milestones contains forbidden coarse {label} date (must use exact YYYY-MM-DD)")
+
+    if ms_sec_html:
+        html_dates = re.findall(r'<span\s+class="timeline-date">\s*([^<]+?)\s*</span>', ms_sec_html)
+        if len(html_dates) != len(milestones):
+            errors.append(
+                f"progress.html#milestones has {len(html_dates)} .timeline-date spans, expected {len(milestones)}"
+            )
+        for hdate in html_dates:
+            if not daily_iso_re.match(hdate):
+                errors.append(f"progress.html .timeline-date '{hdate}' must match strict YYYY-MM-DD")
+            else:
+                try:
+                    datetime.date.fromisoformat(hdate)
+                except ValueError:
+                    errors.append(f"progress.html .timeline-date '{hdate}' is not a valid calendar date")
+
     for ms in milestones:
         if not isinstance(ms, dict):
             errors.append("data/progress.json milestone entry must be an object")
@@ -1147,6 +1178,13 @@ def check_progress_json(
         mid = str(ms.get("id", ""))
         bucket = str(ms.get("bucket", ""))
         mdate = str(ms.get("date", ""))
+        if not daily_iso_re.match(mdate):
+            errors.append(f"data/progress.json milestone '{mid}' date '{mdate}' must match strict YYYY-MM-DD")
+        else:
+            try:
+                datetime.date.fromisoformat(mdate)
+            except ValueError:
+                errors.append(f"data/progress.json milestone '{mid}' date '{mdate}' is not a valid calendar date")
         target_slice = recent_html if bucket == "recent" else arch_html
         slice_label = "progress.html#milestones (recent)" if bucket == "recent" else "progress.html#history-archive (archived)"
         if mid and f'data-milestone-id="{mid}"' not in target_slice:
@@ -1692,9 +1730,9 @@ def check_content_anti_drift(
     support_html = (web_root / "support.html").read_text(encoding="utf-8")
     if p_count != 8:
         fail(f"metrics.json counts.principles_count expected 8, got {p_count}")
-    if tot_thms != 3394 or tot_mods != 106 or m3_thms != 405 or res_thms != 2989:
+    if tot_thms != 3431 or tot_mods != 107 or m3_thms != 405 or res_thms != 3026:
         fail(
-            f"metrics.json expected 3394 (405+2989) theorems / 106 modules (78a2633), "
+            f"metrics.json expected 3431 (405+3026) theorems / 107 modules (a55851b), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
     if 'id="principle-8"' not in principles_html or "Principle 8" not in principles_html or "Princip 8" not in principles_html:
