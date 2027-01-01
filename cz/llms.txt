@@ -12,7 +12,7 @@
 ## České stránky webu (`/cz/`)
 
 - [Úvod (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/): Mise, ověřené metriky, 4 vstupní cesty, 11-bodový Rulebook a stručný slovníček
-- [8 principů stabilních systémů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/principles.html): Motivace–Vůle–Inteligence, I_eff, dva režimy stability, WAKE->SLEEP, komunikace a data spánku/učení
+- [8 principů stabilních systémů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/principles.html): Čtveřice Motivace–Užitek–Vůle–Inteligence (exergie Delta E_net > 0), I_eff, dva režimy stability, WAKE->SLEEP, 5 hranic komunikace a data spánku/učení
 - [Katalog nástrojů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html): Přesná aritmetika 9 živých MIT repozitářů a výzkumných balíků
 - [Galerie 5 živých ukázek (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html): 5 reprodukovatelných výstupů se SHA-256 + stažitelný `< 0,72 s` Lean 4 důkaz
 - [Výzkum a 4 otevřené studie (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/research.html): 4 vědecké práce Zóny 1–2 (CC-BY-4.0), 4-zónová politika, rozpad vět a vyvrácené hranice

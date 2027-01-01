@@ -68,11 +68,11 @@
     "principles.html": {
       "en": {
         "title": "8 Thermodynamic Principles of Stable Systems",
-        "approx_minutes": 1.2,
+        "approx_minutes": 1.4,
         "source": "data-driven-summary",
         "paragraphs": [
           "This guide summarizes 8 general thermodynamic principles derived from our deterministic conserved-flow research, synced to 405 publicly verifiable MIT Lean 4 theorems and 3,497 total machine-verified theorems across 109 modules.",
-          "First is the Motivation, Will, and Intelligence triad grounded in a self-versus-world comparator: blind activity without feedback wastes more energy than inactivity, and effective intelligence measures useful prediction horizon per unit of input budget and waste pressure.",
+          "First is the closed Motivation, Utility, Will, and Intelligence tetrad: motivation tilts the energy landscape, utility measures usable net gain for a specific receiver (like exergy, sharply separating genuine value from manipulation), will acts through a self-versus-world comparator where blind activity wastes more energy than inactivity, and intelligence measures useful prediction horizon per unit of input budget and waste pressure.",
           "Second is separating two stability regimes: cheap static structures excel in calm, fixed environments, whereas open adaptive systems trade steady energy throughput and excess export below a saturation threshold near one third of capacity to adapt in changing worlds.",
           "Later principles cover constructive utility today with gradual retrosynthesis, machine-linked efficiency and readability without silent drift, a three-layer selective feedback membrane, and five communication boundaries — including Boundary 5: lowering friction alone never triggers action without clear, truthful specialized value for the receiver.",
           "The page closes with public benchmarks on delayed learning retention across 586,437 memory tests and uninterrupted deep sleep across 197 Sleep-EDF nights. These are empirical benchmark analyses only — not medical advice."
@@ -84,7 +84,7 @@
         "source": "data-driven-summary",
         "paragraphs": [
           "Tento průvodce shrnuje 8 obecných termodynamických principů z našeho deterministického výzkumu zachovaných toků, synchronizováno na 405 veřejně ověřitelných otevřených MIT vět v Lean 4 a 3 497 strojově ověřených vět napříč 109 moduly.",
-          "Prvním je trojice Motivace, Vůle a Inteligence opřená o komparátor sebe versus světa: slepá aktivita bez měřitelné zpětné vazby pálí víc energie než nečinnost a účinná inteligence měří délku užitečné predikce ku vloženému rozpočtu a odpadnímu tlaku.",
+          "Prvním je uzavřená čtveřice Motivace, Užitek, Vůle a Inteligence: motivace naklání krajinu směru, užitek měří využitelný čistý zisk pro konkrétního příjemce jako protějšek exergie s ostrou hranicí proti manipulaci, vůle jedná pod komparátorem sebe versus světa a účinná inteligence měří délku užitečné predikce ku vloženému rozpočtu a odpadnímu tlaku.",
           "Druhým je přesná hranice mezi dvěma režimy stability: levné statické struktury vítězí v klidném prostředí, zatímco otevřené adaptivní systémy potřebují stálý průtok energie a odvod přebytků pod prahem zahlcení zhruba na třetině kapacity.",
           "Další principy pokrývají praktický užitek už dnes, strojové provázání efektivity a lidské čitelnosti bez tichého rozchodu, třívrstvou selektivní membránu zpětné vazby a pět hranic komunikace — včetně páté hranice, že snížení tření samo o sobě nestačí bez jasného, pravdivého užitku pro příjemce.",
           "Závěr uvádí veřejná měření odložené retence učení přes 586 437 testů a souvislého hlubokého spánku na 197 nocích Sleep-EDF. Jde výhradně o empirickou analýzu veřejných dat, nikoli o lékařskou radu."

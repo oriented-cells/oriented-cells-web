@@ -12,7 +12,7 @@
 ## Main Pages (Pure English `/` and Pure Czech `/cz/`)
 
 - [Overview (EN)](https://oriented-cells-site.oriented-cells.workers.dev/): Mission, verified metrics, 4 entry paths, 11-point Rulebook, and plain-language glossary
-- [8 Principles of Stable Systems (EN)](https://oriented-cells-site.oriented-cells.workers.dev/principles.html): Motivation–Will–Intelligence, I_eff metric, two stability regimes, WAKE->SLEEP, communication boundaries, and public sleep/learning benchmarks
+- [8 Principles of Stable Systems (EN)](https://oriented-cells-site.oriented-cells.workers.dev/principles.html): Motivation–Utility–Will–Intelligence tetrad (exergy Delta E_net > 0), I_eff metric, two stability regimes, WAKE->SLEEP, 5 communication boundaries, and public sleep/learning benchmarks
 - [Tools Catalog (EN)](https://oriented-cells-site.oriented-cells.workers.dev/tools.html): Exact accounting of 9 live MIT GitHub repos, pre-release, and dual-license/on-prem packages
 - [Live Demo Gallery (EN)](https://oriented-cells-site.oriented-cells.workers.dev/demos.html): 5 reproducible HTML5/SVG tool reports with SHA-256 hashes + downloadable `< 0.72 s` Lean 4 proof certificate
 - [Research & 4 Open Papers (EN)](https://oriented-cells-site.oriented-cells.workers.dev/research.html): 4 Zone 1–2 working papers (CC-BY-4.0), 4-zone disclosure policy, theorem accounting, and falsified boundaries

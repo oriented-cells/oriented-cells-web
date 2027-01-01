@@ -25,7 +25,7 @@ OrientedCells investigates whether recurring patterns across physics, crystals, 
 
 ## 2. Eight General Principles of Stable Systems (`/principles.html`)
 
-1. **Motivation–Comparator–Will–Intelligence & `I_eff`:** Motivation is a tilted energy landscape (attractors vs. repulsors); a self-vs.-world comparator (*efference copy*) separates own intervention from outside disturbance (`NO-COMPARATOR < NO-WILL`); intelligence is measured by prediction efficiency `I_eff = H_eff / (E_in + lambda * Q_waste)` with three strict anti-gaming safeguards.
+1. **Motivation–Utility–Will–Intelligence Tetrad & `I_eff`:** Motivation is a tilted energy landscape (attractors vs. repulsors); Utility is usable net gain for a specific receiver (`Delta E_net(Omega, X) > 0`, the thermodynamic counterpart of exergy, with a sharp boundary against manipulation where `Delta E_net < 0`); Will acts through a self-vs.-world comparator (*efference copy*, `NO-COMPARATOR < NO-WILL`); Intelligence measures long-term prediction efficiency `I_eff = H_eff / (E_in + lambda * Q_waste)` with three strict anti-gaming safeguards.
 2. **Two Stability Regimes:** Externally static blocks (which may still host hidden zero-flux internal loops) win on cost in calm fixed regimes; open non-equilibrium adaptive envelopes win in changing environments at the cost of continuous inflow and open excess export.
 3. **Open Boundary, Jamming (`rho < 0.35`) & `WAKE -> SLEEP`:** Rewriting conserved state requires exporting excess; closing the exhaust jams past `rho >= 0.35`. Software teams pair lean working memory with 100% lossless archives.
 4. **Constructive Value Today & Retrosynthesis:** Verified axiom-compliant structures deliver value immediately while retrosynthesis steps backward toward simpler precursors.
