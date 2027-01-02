@@ -428,6 +428,8 @@
       chunkIndex: 0,
       activeChunks: [],
       status: "idle",
+      utterStarted: false,
+      pausedBeforeStart: false,
       sessionToken: 0,
       activeHighlightEl: null,
       previewOpen: !speechSupported || inAppBrowser,
@@ -629,6 +631,8 @@
         }
       }
       state.status = "idle";
+      state.utterStarted = false;
+      state.pausedBeforeStart = false;
       state.activeChunks = [];
       state.chunkIndex = 0;
       clearHighlight();
@@ -767,12 +771,15 @@
       }
 
       var started = false;
+      state.utterStarted = false;
+      state.pausedBeforeStart = false;
 
       utter.onstart = function () {
         if (token !== state.sessionToken) {
           return;
         }
         started = true;
+        state.utterStarted = true;
         clearWatchdog();
       };
 
@@ -878,9 +885,23 @@
       }
       if (state.status === "speaking") {
         clearWatchdog();
+        if (!state.utterStarted) {
+          state.sessionToken += 1;
+          try {
+            window.speechSynthesis.cancel();
+          } catch (_err) {
+            /* ignore browser speechSynthesis cancel quirks */
+          }
+          state.status = "paused";
+          state.pausedBeforeStart = true;
+          setStatusMessage(t.paused, false);
+          updateControlsUi();
+          return;
+        }
         try {
           window.speechSynthesis.pause();
           state.status = "paused";
+          state.pausedBeforeStart = false;
           setStatusMessage(t.paused, false);
           updateControlsUi();
         } catch (_err) {
@@ -889,7 +910,17 @@
         return;
       }
       if (state.status === "paused") {
+        if (state.pausedBeforeStart) {
+          state.pausedBeforeStart = false;
+          speakCurrentChunk(state.sessionToken);
+          return;
+        }
         try {
+          var synthIdle = !window.speechSynthesis.paused && !window.speechSynthesis.speaking;
+          if (synthIdle) {
+            speakCurrentChunk(state.sessionToken);
+            return;
+          }
           window.speechSynthesis.resume();
           state.status = "speaking";
           setStatusMessage(t.speaking + " (" + (state.itemIndex + 1) + " / " + state.items.length + ")", false);

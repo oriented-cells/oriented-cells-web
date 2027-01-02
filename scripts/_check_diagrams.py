@@ -28,12 +28,45 @@ REQUIRED_LAYOUTS = ("flow", "cycle", "layers", "compare")
 ALLOWED_TONES = {"accent", "teal", "proven", "hyp", "limit", "ip", "muted", "surface"}
 
 HEX_COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+UID_RE = re.compile(r"^[a-z0-9-]+$")
+SVG_XSS_RE = re.compile(r"<script\b|\bon[a-z]+\s*=|javascript:", re.IGNORECASE)
 BEZ_FLOAT_RE = re.compile(r"bez-?float", re.IGNORECASE)
 INDEX_FORBIDDEN_RE = re.compile(r"\b(?:attractor|atraktor|A3|M3|K-(?:0[1-9]|1[0-7])|MT-22(?:/23)?)\b|\[F11\]", re.IGNORECASE)
 FIGURE_RE = re.compile(
     r'<figure\b[^>]*data-diagram-id="([^"]+)"[^>]*>.*?</figure>',
     re.DOTALL | re.IGNORECASE,
 )
+NARROW_CHARS = set("ilIjtfr1.,:;|!()[]'\" ")
+WIDE_CHARS = set("MWGQODÆŒΔΩ→←↑↓≥≤≠—–×")
+
+
+def _estimate_px(text: str, font_size: float, mono: bool = False, bold: bool = False) -> float:
+    if not text:
+        return 0.0
+    if mono:
+        return len(text) * font_size * (0.65 if bold else 0.63)
+    total = sum(
+        0.40 if ch in NARROW_CHARS else (0.88 if ch in WIDE_CHARS else (0.72 if ch.isupper() else 0.59))
+        for ch in text
+    )
+    return total * font_size * (1.09 if bold else 1.04)
+
+
+def _check_word_fit(
+    val: object,
+    max_px: int,
+    font_size: float,
+    label: str,
+    fail,
+    mono: bool = False,
+    bold: bool = False,
+) -> None:
+    if not isinstance(val, str):
+        return
+    for word in val.split():
+        w_px = _estimate_px(word, font_size, mono=mono, bold=bold)
+        if w_px > max_px:
+            fail(f"{label}: unbreakable word '{word[:32]}' est {w_px:.1f}px > {max_px}px box ceiling")
 
 
 def _check_len(val: object, limit: int, label: str, fail) -> None:
@@ -44,7 +77,7 @@ def _check_len(val: object, limit: int, label: str, fail) -> None:
         fail(f"{label}: length {len(val.strip())} > {limit} overflow ceiling ('{val.strip()[:48]}...')")
 
 
-def _check_card_bounds(card: object, label: str, fail) -> None:
+def _check_card_bounds(card: object, label: str, fail, inner_w: int = 176) -> None:
     if not isinstance(card, dict):
         fail(f"{label}: expected object")
         return
@@ -53,12 +86,16 @@ def _check_card_bounds(card: object, label: str, fail) -> None:
     _check_len(card.get("eyebrow"), 34, f"{label}.eyebrow", fail)
     _check_len(card.get("heading"), 36, f"{label}.heading", fail)
     _check_len(card.get("footer"), 42, f"{label}.footer", fail)
+    _check_word_fit(card.get("eyebrow"), inner_w, 11.0, f"{label}.eyebrow", fail, mono=True, bold=True)
+    _check_word_fit(card.get("heading"), inner_w, 13.5, f"{label}.heading", fail, bold=True)
+    _check_word_fit(card.get("footer"), inner_w, 10.5, f"{label}.footer", fail, mono=True, bold=True)
     lines = card.get("lines")
     if not isinstance(lines, list) or not (1 <= len(lines) <= 4):
         fail(f"{label}.lines: expected 1..4 strings")
     else:
         for i, ln in enumerate(lines):
             _check_len(ln, 44, f"{label}.lines[{i}]", fail)
+            _check_word_fit(ln, inner_w, 12.0, f"{label}.lines[{i}]", fail)
 
 
 def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[str, object], fail) -> None:
@@ -75,9 +112,10 @@ def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[
         if not (isinstance(en_s, list) and isinstance(cz_s, list) and len(en_s) == len(cz_s) and 3 <= len(en_s) <= 4):
             fail(f"{did}: EN/CZ steps count mismatch or out of 3..4 bounds")
         else:
+            step_inner_w = (900 - 26 - (len(en_s) - 1) * 22) // len(en_s) - 24
             for i, (se, sc) in enumerate(zip(en_s, cz_s)):
-                _check_card_bounds(se, f"{did}.en.steps[{i}]", fail)
-                _check_card_bounds(sc, f"{did}.cz.steps[{i}]", fail)
+                _check_card_bounds(se, f"{did}.en.steps[{i}]", fail, inner_w=step_inner_w)
+                _check_card_bounds(sc, f"{did}.cz.steps[{i}]", fail, inner_w=step_inner_w)
                 if isinstance(se, dict) and isinstance(sc, dict):
                     if se.get("tone") != sc.get("tone") or len(se.get("lines", [])) != len(sc.get("lines", [])):
                         fail(f"{did}.steps[{i}]: EN/CZ tone or line-count mismatch")
@@ -89,17 +127,21 @@ def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[
                 else:
                     _check_len(fb.get("title"), 74, f"{did}.{lc}.feedback.title", fail)
                     _check_len(fb.get("sub"), 118, f"{did}.{lc}.feedback.sub", fail)
+                    _check_word_fit(fb.get("title"), 644, 12.0, f"{did}.{lc}.feedback.title", fail, bold=True)
+                    _check_word_fit(fb.get("sub"), 644, 10.5, f"{did}.{lc}.feedback.sub", fail, mono=True)
         elif "banner" in en:
             for lc, blk in (("en", en), ("cz", cz)):
                 bn = blk.get("banner")
                 if isinstance(bn, dict):
                     _check_len(bn.get("title"), 74, f"{did}.{lc}.banner.title", fail)
                     _check_len(bn.get("sub"), 128, f"{did}.{lc}.banner.sub", fail)
+                    _check_word_fit(bn.get("title"), 834, 12.0, f"{did}.{lc}.banner.title", fail, bold=True)
+                    _check_word_fit(bn.get("sub"), 834, 11.0, f"{did}.{lc}.banner.sub", fail)
 
     elif layout == "layers":
         for side in ("left", "right"):
-            _check_card_bounds(en.get(side), f"{did}.en.{side}", fail)
-            _check_card_bounds(cz.get(side), f"{did}.cz.{side}", fail)
+            _check_card_bounds(en.get(side), f"{did}.en.{side}", fail, inner_w=176)
+            _check_card_bounds(cz.get(side), f"{did}.cz.{side}", fail, inner_w=176)
         ce, cc = en.get("center"), cz.get("center")
         if not (isinstance(ce, dict) and isinstance(cc, dict)):
             fail(f"{did}: layers missing center object")
@@ -117,12 +159,16 @@ def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[
                             continue
                         _check_len(row.get("label"), 40, f"{did}.{tag}.layers[{i}].label", fail)
                         _check_len(row.get("detail"), 78, f"{did}.{tag}.layers[{i}].detail", fail)
+                        _check_word_fit(row.get("label"), 376, 12.0, f"{did}.{tag}.layers[{i}].label", fail)
+                        _check_word_fit(row.get("detail"), 376, 12.0, f"{did}.{tag}.layers[{i}].detail", fail)
         if "feedback" in en:
             for lc, blk in (("en", en), ("cz", cz)):
                 fb = blk.get("feedback")
                 if isinstance(fb, dict):
                     _check_len(fb.get("title"), 74, f"{did}.{lc}.feedback.title", fail)
                     _check_len(fb.get("sub"), 118, f"{did}.{lc}.feedback.sub", fail)
+                    _check_word_fit(fb.get("title"), 644, 12.0, f"{did}.{lc}.feedback.title", fail, bold=True)
+                    _check_word_fit(fb.get("sub"), 644, 10.5, f"{did}.{lc}.feedback.sub", fail, mono=True)
 
     elif layout == "compare":
         ce, cc = en.get("columns"), cz.get("columns")
@@ -137,6 +183,9 @@ def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[
                     _check_len(col.get("eyebrow"), 40, f"{did}.{lc}.columns[{i}].eyebrow", fail)
                     _check_len(col.get("heading"), 44, f"{did}.{lc}.columns[{i}].heading", fail)
                     _check_len(col.get("footer"), 48, f"{did}.{lc}.columns[{i}].footer", fail)
+                    _check_word_fit(col.get("eyebrow"), 398, 11.0, f"{did}.{lc}.columns[{i}].eyebrow", fail, mono=True, bold=True)
+                    _check_word_fit(col.get("heading"), 398, 14.0, f"{did}.{lc}.columns[{i}].heading", fail, bold=True)
+                    _check_word_fit(col.get("footer"), 398, 10.5, f"{did}.{lc}.columns[{i}].footer", fail, mono=True, bold=True)
                     items = col.get("items")
                     if not isinstance(items, list) or not (2 <= len(items) <= 5):
                         fail(f"{did}.{lc}.columns[{i}].items: expected 2..5 items")
@@ -144,6 +193,9 @@ def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[
                         for j, it in enumerate(items):
                             _check_len(it.get("label") if isinstance(it, dict) else "", 34, f"{did}.{lc}.col[{i}].item[{j}].label", fail)
                             _check_len(it.get("detail") if isinstance(it, dict) else "", 78, f"{did}.{lc}.col[{i}].item[{j}].detail", fail)
+                            if isinstance(it, dict):
+                                _check_word_fit(it.get("label"), 374, 12.0, f"{did}.{lc}.col[{i}].item[{j}].label", fail)
+                                _check_word_fit(it.get("detail"), 374, 12.0, f"{did}.{lc}.col[{i}].item[{j}].detail", fail)
                 if isinstance(col_e, dict) and isinstance(col_c, dict):
                     if col_e.get("tone") != col_c.get("tone") or len(col_e.get("items", [])) != len(col_c.get("items", [])):
                         fail(f"{did}.columns[{i}]: EN/CZ tone or items count mismatch")
@@ -203,8 +255,8 @@ def check_diagrams_gate(
         did = str(entry.get("id", "")).strip()
         page = str(entry.get("page", "")).strip()
         layout = str(entry.get("layout", "")).strip()
-        if not did or did in seen_ids:
-            fail(f"missing or duplicate diagram id '{did}'")
+        if not did or did in seen_ids or UID_RE.fullmatch(did) is None:
+            fail(f"missing, invalid, or duplicate diagram id '{did}'")
             continue
         seen_ids[did] = page
         if layout not in REQUIRED_LAYOUTS:
@@ -254,6 +306,8 @@ def check_diagrams_gate(
                         fail(f"{rel_page}[{did}]: missing required element '{req_tok}'")
                 if "style=" in fig.lower():
                     fail(f"{rel_page}[{did}]: forbidden inline style= inside diagram")
+                if SVG_XSS_RE.search(fig):
+                    fail(f"{rel_page}[{did}]: forbidden XSS pattern (<script/on*/javascript:) inside diagram")
                 if HEX_COLOR_RE.search(fig):
                     fail(f"{rel_page}[{did}]: forbidden hardcoded hex color inside diagram SVG")
 

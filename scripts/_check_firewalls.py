@@ -149,7 +149,6 @@ def _build_forbidden_literals() -> List[Tuple[str, str]]:
         ("c99_hp_sh", "dc_hp_" + "shift"),
         ("old_latency_en_dash", "52\u2013" + "68"),
         ("old_latency_hyphen", "52-" + "68"),
-        ("struct_byte_size_sp", "48 " + "B"),
         ("github_token_classic", "ghp" + "_"),
         ("github_token_fg", "github_" + "pat_"),
         ("pypi_token", "pypi-" + "AgE"),
@@ -200,6 +199,8 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
     return [
         ("z3_opt_mod", "Optical" + "V4Common"),
         ("z3_opt_rc", "Optical" + "RippleCarryV4"),
+        ("z3_homeo_eff", "Homeostatic" + "Efference3D"),
+        ("z3_tbal", "Thermo" + "Balance-FDI"),
         ("z3_rt_mod", "RetroTrace" + "Bridges"),
         ("z3_rxn_4g2_mul", "4\u00d7" + "G2"),
         ("z3_rxn_4g2_x", "4x" + "G2"),
@@ -228,8 +229,6 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
         ("z3_salt3", "salt_" + "3"),
         ("z3_kern_f4", "fused" + "4"),
         ("z3_kern_o67", "opt-" + "67"),
-        ("z3_k17", "k-" + "17"),
-        ("z3_pgraph", "power" + "graph"),
         ("z3_gcycle", "grid" + "cycle"),
         ("z3_clanek1", "clanek-" + "1-"),
         ("z3_clanek2", "clanek-" + "2-"),
@@ -239,8 +238,9 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
     """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9]|20[0-9]|21[0-9]|22[0-5])\b", re.IGNORECASE)),
-        ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[1246])\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9]|20[0-9]|21[0-9]|22[0-9]|23[0-3])\b", re.IGNORECASE)),
+        ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[124])\b", re.IGNORECASE)),
+        ("z3_k17_18", re.compile(r"\b" + "k" + r"-1[78]\b", re.IGNORECASE)),
     ]
 
 

@@ -3,7 +3,7 @@
 - **Canonical Site (EN):** https://oriented-cells-site.oriented-cells.workers.dev/
 - **Czech Edition (CZ):** https://oriented-cells-site.oriented-cells.workers.dev/cz/
 - **Author / Identity:** OrientedCells Research (pseudonymous, verification-first solo independent research assisted by AI agents)
-- **Sync:** `b10b551` · `2027-01-02` · `0` RNG · `0` sorry · `0` cookies · `0` third-party CDNs
+- **Sync:** `ff810e2` · `2027-01-02` · `0` RNG · `0` sorry · `0` cookies · `0` third-party CDNs
 
 ---
 
@@ -18,8 +18,8 @@ OrientedCells investigates whether recurring patterns across physics, crystals, 
   - `CubicalDEC v0.2.0`: `135` theorems incl. 4D Hodge star `Hodge4D.lean` (https://github.com/oriented-cells/cubical-dec)
   - `PeriodSchurZ v0.1.0`: `39` theorems (https://github.com/oriented-cells/period-schur-z)
   - `ToricLoopCert v0.1.0`: `36` theorems, `11/11` forged rejected (https://github.com/oriented-cells/toric-loop-cert)
-- **Internal early-stage research core (Zone 3, gradual release):** `3,257` additional machine-verified theorems (`1,469` core in `46` modules + `1,414` math probes in `30` modules + `374` physics probes in `20` modules).
-- **Combined total:** `3,662` machine-verified Lean 4 theorems across `113` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Internal early-stage research core (Zone 3, gradual release):** `3,552` additional machine-verified theorems (`1,697` core in `48` modules + `1,465` math probes in `31` modules + `390` physics probes in `21` modules).
+- **Combined total:** `3,957` machine-verified Lean 4 theorems across `117` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
 
 ---
 
@@ -87,7 +87,7 @@ Empirical ground-truth check on public human archives (**NOT MEDICAL ADVICE**): 
 
 ---
 
-## 5. 9 Double-Gated Verified Findings & Curation (`/progress.html#verified-findings`)
+## 5. 11 Double-Gated Verified Findings & Curation (`/progress.html#verified-findings`)
 
 - **Human-GEM v2.2.0 Data Curation (4 Reproducible Issues):** 4 curated items: GBGT1 pseudogene (R_MAR08198, PMID:23255552), monomeric Class II PI3K AND-clauses across 5 reactions (PIK3C2A and PIK3C2B, PMID:34857952), monomeric CYP4F2 and CYP4F3 in R_MAR05427, and max_den = 25,000,000 in R_MAR12140. — [DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a polite, self-contained MRE package for SysBioChalmers/Human-GEM maintainers (reviewed by a human before submission).
 - **SynLethDB 3.0 Citation & Label Curation (985 Rows):** 985 Decipher rows in Human.SL.detailed.tsv (Zenodo 22843223) store truncated pubmed_id = 3965078 (an unrelated 1985 Cancer article) instead of PMID:24150940 (PMC3965078), alongside 38.8% (14,708 / 37,943) non-experimental predictions. — [DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a reproducible citation-hygiene MRE for SynLethDB 3.0 maintainers (zero clinical claims; human-reviewed before submission).
@@ -98,15 +98,18 @@ Empirical ground-truth check on public human archives (**NOT MEDICAL ADVICE**): 
 - **Spaced-Learning & Sleep Consolidation Confounds:** 1-step delta_t in field logs (Duolingo, 147k rows) inverts spacing due to working memory & scheduler bias (2-step RI >= 24 h restores +5.19 pp, matching randomized OSF pn2bh +10.08 pp); across 197 Sleep-EDF nights, blocks >= 30 min reach SWS 30.45× more often than < 15 min. — [NOT MEDICAL ADVICE] Observational and randomized public cognitive/sleep benchmark analysis only — excludes REM ultradian cycles, circadian Process C, and pharmacology; never replaces medical guidance.
 - **Legacy SBML AND-Logic Erasure in Human T-Cell Model HTimmR:** 100% Boolean AND-logic erasure (0 vs. 753 in Human-GEM) in HTimmR.xml (BioModels MODEL2101270002, PMID:34758307) stripped 216 OXPHOS subunits and collapsed signal against 30,952 human T-cell CRISPRi perturbations (Marson Cell 2026, PMID:42664972: OR = 1.13 NS vs. erased AND-only OR = 2.81, p = 2.65e-7; Stim48hr OR = 3.09), alongside 921 orphaned enzymes and fragile site FRA1I wired as an enzyme. — [DATA CURATION & COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Prepared as a self-contained maintainer MRE package for BioModels / HTimmR authors (human-reviewed before submission); zero clinical claims or treatment guidance.
 - **Age Confounding, API Version Gap & 869× MFI Batch Shift in CMI-PB:** Across all 4 CMI-PB human cohorts (172 subjects: 85 wP / 87 aP, PMID:38490204 & PMID:40163550), api/v5 leaves 2023_dataset (N = 54) blinded (0 post-boost rows) while unblinded api/v5_1 reveals it is the only cohort with broad age overlap (51/54 vs. 0% in 2020/2021); raw MFI jumps 869.3× (2020 vs. 2022) and plasmablasts are silently renamed (ASCs, 21 subjects in 2022). — [COMPUTATIONAL RESEARCH — NOT MEDICAL ADVICE] Purely methodological audit of public immunology benchmark tables; small cohort sizes carry wide ±0.29..±0.49 confidence intervals and support zero clinical or vaccination guidance.
+- **94.25% Single-Cable Reactive Confounder & Per-Graph KCL Distortion in PowerGraph:** In IEEE-24 (3,444 cascades), underground cable Bus 6–Bus 10 accounts for 94.25% (3,246/3,444; 86.27% single-edge alone) via shunt reactive overload (Q_tilde = -0.7504), while per-graph affine normalization (x - mean)/(max - min) breaks KCL on every non-Eulerian node (outDeg != inDeg) and erases absolute MW capacity scale — now formally proved in 51 zero-Mathlib Lean 4 theorems with zero Classical.choice. — [BENCHMARK CURATION & FORMAL MATH ONLY] Prepared as a constructive, self-contained MRE package for PowerGraph authors (human-reviewed before submission); zero proprietary AC solver code exposed and zero operational grid-control advice.
+- **Sub-1 KB Exact-Integer 6-Regime Separation, Zero-Label HPC/Fan Canyon & Swapped README in NASA C-MAPSS:** Across all 265,256 cycles (709 train / 707 test turbofans, DOI:10.1109/phm.2008.4711414), an 848 B (< 1 KB) zero-float regime-efference detector lifts FD002/04 AUROC (RUL <= 30) from 0.598/0.668 to 0.980/0.931, separates HPC vs. Fan faults with 0/709 overlap (40.5–52.1 IQR canyon) using zero fault labels, and catches swapped FD004 counts (248/249 vs. actual 249/248) in NASA's readme.txt. — [EMPIRICAL ENGINEERING BENCHMARK ONLY — HONEST H1/H2 LIMITS] Evaluated strictly on the public NASA C-MAPSS turbofan simulator (CC-BY-4.0); not certified for aviation safety, does not extrapolate to unseen boundary flight regimes (H1), and trails deep sequential GPU models on raw point-RUL RMSE (H2).
 
 ---
 
 ## 6. Recent Milestones & Lossless Archive (`/progress.html`)
 
+- **`2027-01-02` [RECENT] 3,957 Machine-Verified Theorems (117 Modules): Choice-Free Kirchhoff Cycle Duality, < 1 KB Exact-Integer Turbofan FDI (707 NASA C-MAPSS Engines), 1-Bit Exact 3D Flux Balance & Microscopic 3D Efference Copy:** 405 openly verifiable MIT + 3,552 internal theorems (3,957 / 117 modules) · 51 choice-free Kirchhoff cycle duality theorems · < 1 KB 0-float FDI across 707 NASA C-MAPSS engines (AUC 0.980/0.931) · 1-bit exact 3D surface flux balance · microscopic 3D open efference-copy & deadband proofs
 - **`2027-01-02` [RECENT] 3,662 Machine-Verified Theorems (113 Modules): Reversible 2-Bit 3D Ripple-Carry Adder (32/32), 30th Choice-Free Zero-Mathlib Module & CMI-PB Immunology Benchmark (172 Subjects):** 405 openly verifiable MIT + 3,257 internal theorems (3,662 / 113 modules) · reversible 2-bit 3D ripple-carry adder (32/32) · 30th zero-Mathlib module (0 Classical.choice) for homeostasis & GPR algebra · 20th isolated physics module · 28th complexity probe (CMI-PB 172 subjects)
 - **`2027-01-01` [RECENT] 3,500 Machine-Verified Theorems (110 Modules) & Formal Reversible 1-Bit 3D Full Adder (8/8 Inputs) on Z^3 (D >= 3):** 405 openly verifiable MIT + 3,095 internal theorems (3,500 / 110 modules) · exact 8/8 reversible 1-bit 3D full adder on infinite Z^3 & D >= 3 transfer · 27 complexity probes & HTimmR SBML curation
 - **`2027-01-01` [RECENT] 3,497 Machine-Verified Theorems (109 Modules), Four Open Zone 1–2 Papers & Single-Language AI-Ready Web:** 405 openly verifiable MIT + 3,092 internal theorems (3,497 / 109 modules) · 4 open CC-BY-4.0 papers · 29 math, 22 physics & 25 complexity probes · 4/4 maintainer MREs
-- **`2026-12-31` [RECENT] Public GitHub Organization, Zero-CDN Website & Five Native Live Public-Data Demos:** 9 public GitHub repos live · 5/5 MIT M3 libraries (405 publicly verifiable theorems) · 5 native HTML5/SVG demos + < 0.72 s Lean 4 cert
+- **`2026-12-31` [ARCHIVED] Public GitHub Organization, Zero-CDN Website & Five Native Live Public-Data Demos:** 9 public GitHub repos live · 5/5 MIT M3 libraries (405 publicly verifiable theorems) · 5 native HTML5/SVG demos + < 0.72 s Lean 4 cert
 - **`2026-12-31` [ARCHIVED] Empirical Ground-Truth Benchmarks & Honest Boundary Mapping:** 108 BiGG models · 197 sleep nights · 586,437 memory tests · SynLethDB 3.0 & UAV-FD
 - **`2026-12-30` [ARCHIVED] Standalone Zero-Mathlib Lean 4 Libraries (M3) & Nine Deterministic Science Tools (A3):** 5/5 M3 Lean 4 packages (52/52 forged rejected) · 9 validated Python A3 tools (exact integer, 0 RNG)
 - **`2026-12-29` [ARCHIVED] 3D Knot Topology (Hopf Link), CPT Palindromes & First Deterministic Science Tools:** Exact integer 3D Hopf link & chirality · CPT palindromes · first exact integer BiGG/A3 science tools

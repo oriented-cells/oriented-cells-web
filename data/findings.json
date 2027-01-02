@@ -3,9 +3,9 @@
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
   "safety_policy": "RESPONSIBLE_DISCLOSURE_ZERO_HARM",
-  "sync_commit": "b10b551",
+  "sync_commit": "ff810e2",
   "sync_date": "2027-01-02",
-  "findings_count": 9,
+  "findings_count": 11,
   "findings": [
     {
       "id": "human-gem-curation",
@@ -167,6 +167,42 @@
       "summary_cz": "Přesný celočíselný audit všech čtyř veřejných kohort CMI-PB ukázal, že roky 2020 a 2021 mají 0 % věkového překryvu mezi skupinami wP a aP — odslepené api/v5_1 (2023_dataset) je proto nezbytné k oddělení imunitní paměti od věkového konfounderu — a zdokumentoval 869,3× skok syrového MFI i tiché přejmenování plazmablastů v roce 2022 ('ASCs (Plasmablasts)' na 'Antibody secreting B cells (ASCs)'). Škálově invariantní bezparametrické celočíselné odchylky obnovují signál přes batch skoky bez přefitování, zatímco přesný 0-RNG Jackknife ukazuje poctivou mez malého vzorku (medián pološířky 95 % CI ±0,29, v 2022 při n = 21 až ±0,43..±0,49).",
       "safety_boundary_en": "[COMPUTATIONAL RESEARCH — NOT MEDICAL ADVICE] Purely methodological audit of public immunology benchmark tables; small cohort sizes carry wide ±0.29..±0.49 confidence intervals and support zero clinical or vaccination guidance.",
       "safety_boundary_cz": "[VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Čistě metodický audit veřejných imunologických benchmarkových tabulek; malé kohorty nesou široké intervaly spolehlivosti ±0,29..±0,49 a nepodporují žádná klinická ani očkovací doporučení.",
+      "link_href": "progress.html#milestones"
+    },
+    {
+      "id": "powergraph-reactive-confounder-and-kcl-norm",
+      "category": "curation",
+      "status_badge": "VERIFIED · PREPARED FOR MAINTAINERS · LEAN 4 PROVEN",
+      "badge_variant": "proven",
+      "zone": "ZONE_1_2_CURATION",
+      "domain_en": "Power-Grid Benchmarks · PowerGraph (arXiv:2402.02827, 9,423 Cascades)",
+      "domain_cz": "Benchmarky elektrických sítí · PowerGraph (arXiv:2402.02827, 9 423 kaskád)",
+      "title_en": "94.25% Single-Cable Reactive Confounder & Per-Graph KCL Distortion in PowerGraph",
+      "title_cz": "94,25 % jalový konfounder jediné větve a destrukce KCL normalizací v PowerGraph",
+      "fact_en": "In IEEE-24 (3,444 cascades), underground cable Bus 6–Bus 10 accounts for 94.25% (3,246/3,444; 86.27% single-edge alone) via shunt reactive overload (Q_tilde = -0.7504), while per-graph affine normalization (x - mean)/(max - min) breaks KCL on every non-Eulerian node (outDeg != inDeg) and erases absolute MW capacity scale — now formally proved in 51 zero-Mathlib Lean 4 theorems with zero Classical.choice.",
+      "fact_cz": "V IEEE-24 (3 444 kaskád) tvoří podzemní kabel Bus 6–Bus 10 celých 94,25 % případů (3 246/3 444; 86,27 % jako jediná hrana) vlivem jalového přetížení (Q_tilde = -0,7504), zatímco afinní per-graph normalizace (x - x̄)/(max - min) rozbíjí KCL na každém ne-Eulerovském uzlu (outDeg != inDeg) a maže absolutní MW měřítko kapacity — nově formálně dokázáno v 51 bez-Mathlib větách v Lean 4 bez Classical.choice.",
+      "summary_en": "Exact integer cycle-space auditing across all 9,423 cascading graphs in PowerGraph exposed two structural benchmark confounders explaining why GNN explainers score near 0.90 on IEEE-24 while collapsing on IEEE-39 and IEEE-118: a single high-shunt cable (Bus 6–Bus 10) drives 94.25% of IEEE-24 cascades via reactive apparent power P^2 + Q^2 > C^2, and per-graph affine normalization breaks Kirchhoff's Current Law and erases global MW loading levels. Both algebraic laws — KCL destruction under affine shifts, absolute capacity erasure under pure linear scaling, bridge/cut island infeasibility, and the zero-sqrt apparent-power overload witness — are now formally machine-proved in 51 standalone zero-Mathlib Lean 4 theorems without Classical.choice.",
+      "summary_cz": "Přesný celočíselný cyklový audit všech 9 423 kaskádových grafů v PowerGraph odkryl dvě strukturální pasti vysvětlující, proč GNN explainery dosahují ~0,90 na IEEE-24 a padají na IEEE-39 a IEEE-118: jediný podzemní kabel (Bus 6–Bus 10) nese 94,25 % kaskád v IEEE-24 vlivem jalového zdánlivého výkonu P^2 + Q^2 > C^2, a afinní per-graph normalizace rozbíjí Kirchhoffův 1. zákon i globální MW měřítko zátěže. Oba algebraické zákony — destrukce KCL afinním posuvem, ztráta limitu kapacity při čistě lineárním škálování, neřešitelnost výpadku mostu i 0-sqrt svědek jalového přetížení — jsou nyní formálně dokázány v 51 samostatných bez-Mathlib větách v Lean 4 bez Classical.choice.",
+      "safety_boundary_en": "[BENCHMARK CURATION & FORMAL MATH ONLY] Prepared as a constructive, self-contained MRE package for PowerGraph authors (human-reviewed before submission); zero proprietary AC solver code exposed and zero operational grid-control advice.",
+      "safety_boundary_cz": "[POUZE KURACE BENCHMARKU A FORMÁLNÍ MATEMATIKA] Připraveno jako konstruktivní, soběstačný MRE balíček pro autory PowerGraph (před odesláním schvaluje člověk); neobsahuje chráněné jádro Zóny 3–4 ani pokyny pro dispečerské řízení soustav.",
+      "link_href": "progress.html#milestones"
+    },
+    {
+      "id": "cmapss-6regime-efference-and-fault-canyon",
+      "category": "benchmark",
+      "status_badge": "PUBLIC BENCHMARK · BOUNDARY #8",
+      "badge_variant": "hyp",
+      "zone": "ZONE_1_2_BENCHMARK",
+      "domain_en": "Industrial Predictive Maintenance · NASA C-MAPSS (707 Test Engines)",
+      "domain_cz": "Průmyslová prediktivní údržba · NASA C-MAPSS (707 testovacích motorů)",
+      "title_en": "Sub-1 KB Exact-Integer 6-Regime Separation, Zero-Label HPC/Fan Canyon & Swapped README in NASA C-MAPSS",
+      "title_cz": "Sub-1 KB 0-float separace 6 letových režimů, bez-etiketový kaňon HPC/Fan a prohozený README v NASA C-MAPSS",
+      "fact_en": "Across all 265,256 cycles (709 train / 707 test turbofans, DOI:10.1109/phm.2008.4711414), an 848 B (< 1 KB) zero-float regime-efference detector lifts FD002/04 AUROC (RUL <= 30) from 0.598/0.668 to 0.980/0.931, separates HPC vs. Fan faults with 0/709 overlap (40.5–52.1 IQR canyon) using zero fault labels, and catches swapped FD004 counts (248/249 vs. actual 249/248) in NASA's readme.txt.",
+      "fact_cz": "Napříč všemi 265 256 cykly (709 trénovacích / 707 testovacích turbomotorů, DOI:10.1109/phm.2008.4711414) zvedá 848 B (< 1 KB) celočíselný režimový detektor bez plovoucí čárky AUROC (RUL <= 30) na FD002/04 z 0,598/0,668 na 0,980/0,931, odděluje závady HPC vs. Fan s 0/709 překryvem (kaňon 40,5–52,1 IQR) bez jediné etikety a odhaluje prohozené počty FD004 (248/249 vs. skutečných 249/248) v NASA readme.txt.",
+      "summary_en": "Quantizing operating commands (altitude, Mach, throttle) as an exact-integer regime efference copy removes multi-regime masking without k-means or GPUs, while an unbiased hysteresis deadband cuts healthy transition jitter 2.00–2.27× and thermodynamic sign bifurcation isolates compressor (HPC) from fan degradation without training labels. Honest H1/H2 boundaries stay explicit: omitting an extreme unseen sea-level regime (0,0,5) drops FD002 AUROC to 0.744, and single-scalar point RUL RMSE (21.0–26.6 cycles) trails 40-step GPU deep-learning models (11.8–16.5 cycles).",
+      "summary_cz": "Celočíselná kvantizace provozního povelu (výška, Mach, přípusť) coby režimová efference copy odstraňuje maskování 6 letových režimů bez k-means a bez GPU, nestranné hysterezní mrtvé pásmo snižuje přechodové chvění 2,00–2,27× a znaménková termodynamická bifurkace odděluje degradaci kompresoru (HPC) od dmychadla (Fan) bez jediné etikety. Poctivé H1/H2 hranice zůstávají jasně přiznané: vynechání okrajového neviděného režimu na hladině moře (0,0,5) sráží AUROC na FD002 na 0,744 a bodové RUL RMSE jediného skaláru (21,0–26,6 cyklu) zaostává za 40krokovými GPU neuronovými sítěmi (11,8–16,5 cyklu).",
+      "safety_boundary_en": "[EMPIRICAL ENGINEERING BENCHMARK ONLY — HONEST H1/H2 LIMITS] Evaluated strictly on the public NASA C-MAPSS turbofan simulator (CC-BY-4.0); not certified for aviation safety, does not extrapolate to unseen boundary flight regimes (H1), and trails deep sequential GPU models on raw point-RUL RMSE (H2).",
+      "safety_boundary_cz": "[POUZE EMPIRICKÝ INŽENÝRSKÝ BENCHMARK — POCTIVÉ HRANICE H1/H2] Ověřeno výhradně na veřejném simulátoru NASA C-MAPSS (CC-BY-4.0); nejde o leteckou certifikaci, neextrapoluje do neviděného okrajového letového režimu (H1) a na bodovém RUL RMSE zaostává za hlubokými GPU modely (H2).",
       "link_href": "progress.html#milestones"
     }
   ]

@@ -493,13 +493,13 @@ def check_terminology_and_jargon(
         term_errors += 1
         errors.append(f"TERMINOLOGY_ERROR: {msg}")
 
-    internal_nums = r"(?:3[,\s]?(?:662|257|500|095|497|092|437|032)|1[,\s]?(?:469|414|363|360|374|330)|374|358|342)"
+    internal_nums = r"(?:3[,\s]?(?:957|552|662|257|500|095|497|092|437|032)|1[,\s]?(?:697|469|465|414|363|360|374|330)|390|374|358|342)"
     false_friend_en_a = re.compile(
         rf"\b{internal_nums}\b[^.\n]{{0,35}}\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b",
         re.IGNORECASE,
     )
     false_friend_en_b = re.compile(
-        rf"\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b[^.\n]{{0,35}}\b(?:{internal_nums}|113\s+modules|110\s+modules|109\s+modules|107\s+modules)\b",
+        rf"\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b[^.\n]{{0,35}}\b(?:{internal_nums}|117\s+modules|113\s+modules|110\s+modules|109\s+modules|107\s+modules)\b",
         re.IGNORECASE,
     )
     false_friend_cz_a = re.compile(
@@ -507,7 +507,7 @@ def check_terminology_and_jargon(
         re.IGNORECASE,
     )
     false_friend_cz_b = re.compile(
-        rf"\bve\u0159ejn\u00fdch\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?v\u011bt\b[^.\n]{{0,35}}\b(?:{internal_nums}|113\s+modul|110\s+modul|109\s+modul|107\s+modul)\b",
+        rf"\bve\u0159ejn\u00fdch\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?v\u011bt\b[^.\n]{{0,35}}\b(?:{internal_nums}|117\s+modul|113\s+modul|110\s+modul|109\s+modul|107\s+modul)\b",
         re.IGNORECASE,
     )
     false_friend_hdr = re.compile(
@@ -628,6 +628,8 @@ def check_reader_gate(
             "Instagram",
             "2500",
             "onstart",
+            "utterStarted",
+            "pausedBeforeStart",
             "Copy link",
             "Zkopírovat odkaz",
             "Link copied!",
