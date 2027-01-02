@@ -1,12 +1,12 @@
 # OrientedCells
 
-> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `ff810e2`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
+> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `b381aaa`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
 
 ## Verified Accounting (Strict Terminology)
 
-- **Publicly verifiable open Lean 4 theorems (MIT today):** `405` theorems across `5` standalone zero-Mathlib libraries (`17` modules, `< 2 s` build, `< 450 MB` RAM, `52/52` forged certificates rejected).
-- **Internal research core (gradual Zone 3 release):** `3,552` additional machine-verified Lean 4 theorems (`1,697` core in `48` modules + `1,465` math in `31` modules + `390` physics in `21` modules) — total `3,957` machine-verified theorems across `117` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
-- **Open-source repositories live on GitHub (MIT):** `9` (`5` Lean 4 libraries + `4` zero-dependency Python tools; plus `1` Python tool in pre-release, `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `4` open Zone 1–2 papers).
+- **Publicly verifiable open Lean 4 theorems (MIT today):** `488` theorems across `6` standalone zero-Mathlib libraries (`5` live on GitHub + `GridCycleCert v0.1.0` audited & ready for release; `21` modules, `< 2 s` build, `< 450 MB` RAM, `64/64` forged certificates rejected).
+- **Internal research core (gradual Zone 3 release):** `3,576` additional machine-verified Lean 4 theorems (`1,705` core in `50` modules + `1,465` math in `31` modules + `406` physics in `22` modules) — total `4,064` machine-verified theorems across `124` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Open-source repositories live on GitHub (MIT):** `9` (`5` Lean 4 libraries + `4` zero-dependency Python tools; plus 6th audited Lean 4 library `GridCycleCert v0.1.0` and `1` Python tool ready for release, `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `4` open Zone 1–2 papers).
 - **Authorship & Identity:** Pseudonymous verification-first identity (`OrientedCells Research`) protecting quiet solo research; trust rests on locally verifiable code, proofs, and SHA-256 artifacts, with filtered asynchronous contact via GitHub Issue Forms.
 
 ## Main Pages (Pure English `/` and Pure Czech `/cz/`)
@@ -35,6 +35,7 @@
 - [cubical-dec](https://github.com/oriented-cells/cubical-dec): Zero-Mathlib Lean 4 3D/4D discrete exterior calculus + `Hodge4D.lean` (`135` theorems)
 - [period-schur-z](https://github.com/oriented-cells/period-schur-z): Zero-Mathlib Lean 4 periodic identifiability & Block Schur (`39` theorems)
 - [toric-loop-cert](https://github.com/oriented-cells/toric-loop-cert): Zero-Mathlib Lean 4 discrete toric homology on `T^3` (`36` theorems, `11/11` forged rejected)
+- `GridCycleCert v0.1.0` *(audited MIT package ready for GitHub release — not yet uploaded)*: Zero-Mathlib choice-free Kirchhoff cycle duality, N-1/N-2 cuts & AC apparent-power limits (`83` theorems, `12/12` forged rejected)
 - [lean-kernel-fasttrack](https://github.com/oriented-cells/lean-kernel-fasttrack): Static Lean 4 kernel trap & axiom-purity linter (`v1.2.1`, `action.yml`)
 - [exactlink-z](https://github.com/oriented-cells/exactlink-z): Exact integer 3D linking & chirality for DNA/proteins (`v1.2.2`)
 - [slm-bitslice3d](https://github.com/oriented-cells/slm-bitslice3d): 64-threshold x 3-axis 3D micro-CT percolation & tortuosity (`v1.3.1`, 0 CUDA)

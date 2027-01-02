@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "ff810e2",
+  "sync_commit": "b381aaa",
   "sync_date": "2027-01-02",
   "speed_presets": [
     0.75,
@@ -18,7 +18,7 @@
     "index.html": {
       "en": {
         "title": "OrientedCells — Full Spoken Overview",
-        "approx_minutes": 6.0,
+        "approx_minutes": 6.1,
         "source": "overview-script-en",
         "paragraphs": [
           "Welcome to OrientedCells — an independent foundational research project published under OrientedCells Research around one simple goal: making exact foundations verifiable and useful today.",
@@ -30,7 +30,7 @@
           "Third is mistaking surface similarity for structural coupling. In biology, standard screens prioritize sequence paralogs, yet non-paralog genes with zero sequence identity can still converge on the same essential metabolic bottleneck.",
           "Fourth is ignoring conservation and saturation budgets. In a conserved system, rewriting internal state requires exporting excess across an open boundary. Closing that exhaust drives congestion past a sharp saturation threshold near one third of capacity, separating cheap static structures for calm environments from open adaptive systems for changing ones.",
           "Fifth is mixing time scales. Naive single-step logs of human learning blend short-term working memory and scheduler bias with long-term consolidation, sometimes reversing the apparent direction of an effect.",
-          "Rather than asking anyone to trust a name or title, we keep a pseudonymous, verification-first identity and let the code speak for itself. Nine open MIT repositories are live on GitHub right now — five standalone zero-Mathlib Lean 4 libraries and four zero-dependency Python tools, alongside one pre-release Python package and four additional validated tools. Our formal accounting is completely transparent: 405 open MIT Lean 4 theorems are downloadable and verifiable on your own machine in under two seconds across ExactRankCert, ExactKnotZ, CubicalDEC, PeriodSchurZ, and ToricLoopCert, rejecting 52 of 52 forged certificates. Behind them sit 3,552 additional machine-verified theorems in our early-stage internal research core — 3,957 machine-verified theorems across 117 modules in total, with zero sorry placeholders and standard axioms only — released gradually as mature public prior art rather than exposed to premature corporate capture.",
+          "Rather than asking anyone to trust a name or title, we keep a pseudonymous, verification-first identity and let the code speak for itself. Nine open MIT repositories are live on GitHub right now — five standalone zero-Mathlib Lean 4 libraries and four zero-dependency Python tools, alongside two additional audited MIT packages ready for release and four advanced research tools. Our formal accounting is completely transparent: 488 open MIT Lean 4 theorems are verifiable locally in under two seconds across six standalone libraries — ExactRankCert, ExactKnotZ, CubicalDEC, PeriodSchurZ, and ToricLoopCert live on GitHub, plus our sixth audited library GridCycleCert ready for release — rejecting 64 of 64 forged certificates. Behind them sit 3,576 additional machine-verified theorems in our early-stage internal research core — 4,064 machine-verified theorems across 124 modules in total, with zero sorry placeholders and standard axioms only — released gradually as mature public prior art rather than exposed to premature corporate capture.",
           "Here is what those open tools already measure on public datasets.",
           "In solid-state battery electrolytes, IonicLoop-XRay and ToricLoopCert show that in a poorly conductive lithium argyrodite phase, 95.9 percent of closed loops have zero net flux. Short-window mean-squared displacement sums local cage rattling with real migration and wrongly ranks the poor conductor ahead of a superionic phase with 23.6 times higher collective conductivity. Discrete toric homology removes that distortion cleanly.",
           "In systems biology, RAF-CRNT-Audit screened 108 public BiGG metabolic models with exact integer arithmetic, finding 45,081 topological cofactor pools invisible to steady-state flux balance analysis. On Human-GEM version 2.2.0, 88.6 percent — 39 of 44 — of structural enzymatic double-knockout candidates are non-paralogs missed by standard screens yet enriched 31.82-fold in STRING. The same exact audits surfaced four curation fixes in Human-GEM 2.2.0 and 985 truncated PubMed identifiers in SynLethDB 3.0. To be clear, this is computational research and data curation only, never medical advice; every candidate requires independent wet-lab validation.",
@@ -42,7 +42,7 @@
       },
       "cz": {
         "title": "OrientedCells — Kompletní mluvený úvod",
-        "approx_minutes": 5.7,
+        "approx_minutes": 5.8,
         "source": "overview-script-cz",
         "paragraphs": [
           "Vítejte u projektu OrientedCells — nezávislého základního výzkumu publikovaného pod identitou OrientedCells Research s jedním prostým cílem: vrátit se k přesným základům, které jsou strojově ověřitelné a užitečné už dnes.",
@@ -54,7 +54,7 @@
           "Třetím je záměna povrchové podobnosti za strukturální provázání. V biologii běžné screeningy upřednostňují sekvenční paralogy, přestože zcela nepříbuzné geny s nulovou sekvenční shodou se mohou sbíhat na témže klíčovém metabolickém uzlu.",
           "Čtvrtým je přehlížení rozpočtového stropu a odvodu přebytku. V zachovaném systému vyžaduje přepis vnitřního stavu odvod přebytku přes otevřenou hranici. Uzavření výfuku vede k náhlé zácpě nad prahem zahlcení zhruba na třetině kapacity, což odděluje úsporné statické struktury pro klidné prostředí od otevřených adaptivních systémů pro proměnlivý svět.",
           "Pátým je míchání časových měřítek. Naivní jednokrokové logy učení míchají krátkodobou pracovní paměť a plánovač s dlouhodobou konsolidací a dokážou doslova otočit směr sledovaného efektu.",
-          "Nikoho nežádáme, aby věřil jménům nebo titulům — držíme klidnou pseudonymní, důkazovou identitu a necháváme mluvit ověřitelný kód. Na GitHubu dnes živě běží devět otevřených repozitářů pod licencí MIT — pět samostatných knihoven v Lean 4 bez Mathlib a čtyři bez-závislostní nástroje v Pythonu, vedle jednoho dalšího balíku před vydáním a čtyř pokročilých výzkumných nástrojů. Účetnictví držíme naprosto otevřené: 405 otevřených MIT vět v Lean 4 si hned dnes stáhnete a pod dvě sekundy přepočítáte v pěti samostatných knihovnách — ExactRankCert, ExactKnotZ, CubicalDEC, PeriodSchurZ a ToricLoopCert — které zamítnou všech 52 z 52 padělaných důkazů. Vedle nich stojí 3 552 dalších strojově ověřených vět v našem raném interním výzkumném jádru — celkem 3 957 strojově ověřených vět napříč 117 moduly bez jediné mezery sorry a pouze se standardními axiomy — které po dozrání postupně uvolňujeme jako veřejný prior art.",
+          "Nikoho nežádáme, aby věřil jménům nebo titulům — držíme klidnou pseudonymní, důkazovou identitu a necháváme mluvit ověřitelný kód. Na GitHubu dnes živě běží devět otevřených repozitářů pod licencí MIT — pět samostatných knihoven v Lean 4 bez Mathlib a čtyři bez-závislostní nástroje v Pythonu, vedle dvou dalších auditovaných MIT balíků připravených k vydání a čtyř pokročilých výzkumných nástrojů. Účetnictví držíme naprosto otevřené: 488 otevřených MIT vět v Lean 4 tvoří šest samostatných knihoven — ExactRankCert, ExactKnotZ, CubicalDEC, PeriodSchurZ a ToricLoopCert živě na GitHubu a šestá auditovaná knihovna GridCycleCert připravená k vydání — které zamítnou všech 64 ze 64 padělaných důkazů pod dvě sekundy. Vedle nich stojí 3 576 dalších strojově ověřených vět v našem raném interním výzkumném jádru — celkem 4 064 strojově ověřených vět napříč 124 moduly bez jediné mezery sorry a pouze se standardními axiomy — které po dozrání postupně uvolňujeme jako veřejný prior art.",
           "Tady je několik konkrétních výsledků nad reálnými veřejnými daty.",
           "V pevných bateriových elektrolytech IonicLoop-XRay a ToricLoopCert ukazují, že ve slabě vodivé fázi argyroditu má 95,9 procenta uzavřených smyček nulový čistý tok. Krátké střední kvadratické posunutí tak chybně řadí horší vodič před superionickou fázi s 23,6krát vyšší kolektivní vodivostí. Diskrétní torická homologie toto zkreslení čistě odstraní.",
           "V systémové biologii RAF-CRNT-Audit s přesnou celočíselnou aritmetikou bez plovoucí čárky prověřil 108 veřejných modelů BiGG, odhalil 45 081 topologických kofaktorových bazénů neviditelných pro FBA a v lidském modelu Human-GEM verze 2.2.0 našel 88,6 procenta — 39 ze 44 — ne-paralogových kandidátů s 31,82násobným obohacením v databázi STRING. Tentýž audit odkryl čtyři kurátorské chyby v Human-GEM 2.2.0 a 985 uříznutých identifikátorů PubMed v SynLethDB 3.0. Zdůrazňujeme, že jde čistě o výpočetní výzkum a kuraci dat, nikoli o lékařskou radu; každý kandidát vyžaduje nezávislé laboratorní ověření.",
@@ -71,7 +71,7 @@
         "approx_minutes": 1.4,
         "source": "data-driven-summary",
         "paragraphs": [
-          "This guide summarizes 8 general thermodynamic principles derived from our deterministic conserved-flow research, synced to 405 publicly verifiable MIT Lean 4 theorems and 3,957 total machine-verified theorems across 117 modules.",
+          "This guide summarizes 8 general thermodynamic principles derived from our deterministic conserved-flow research, synced to 488 publicly verifiable MIT Lean 4 theorems and 4,064 total machine-verified theorems across 124 modules.",
           "First is the closed Motivation, Utility, Will, and Intelligence tetrad: motivation tilts the energy landscape, utility measures usable net gain for a specific receiver (like exergy, sharply separating genuine value from manipulation), will acts through a self-versus-world comparator where blind activity wastes more energy than inactivity, and intelligence measures useful prediction horizon per unit of input budget and waste pressure.",
           "Second is separating two stability regimes: cheap static structures excel in calm, fixed environments, whereas open adaptive systems trade steady energy throughput and excess export below a saturation threshold near one third of capacity to adapt in changing worlds.",
           "Later principles cover constructive utility today with gradual retrosynthesis, machine-linked efficiency and readability without silent drift, a three-layer selective feedback membrane, and five communication boundaries — including Boundary 5: lowering friction alone never triggers action without clear, truthful specialized value for the receiver.",
@@ -83,7 +83,7 @@
         "approx_minutes": 1.2,
         "source": "data-driven-summary",
         "paragraphs": [
-          "Tento průvodce shrnuje 8 obecných termodynamických principů z našeho deterministického výzkumu zachovaných toků, synchronizováno na 405 veřejně ověřitelných otevřených MIT vět v Lean 4 a 3 957 strojově ověřených vět napříč 117 moduly.",
+          "Tento průvodce shrnuje 8 obecných termodynamických principů z našeho deterministického výzkumu zachovaných toků, synchronizováno na 488 veřejně ověřitelných otevřených MIT vět v Lean 4 a 4 064 strojově ověřených vět napříč 124 moduly.",
           "Prvním je uzavřená čtveřice Motivace, Užitek, Vůle a Inteligence: motivace naklání krajinu směru, užitek měří využitelný čistý zisk pro konkrétního příjemce jako protějšek exergie s ostrou hranicí proti manipulaci, vůle jedná pod komparátorem sebe versus světa a účinná inteligence měří délku užitečné predikce ku vloženému rozpočtu a odpadnímu tlaku.",
           "Druhým je přesná hranice mezi dvěma režimy stability: levné statické struktury vítězí v klidném prostředí, zatímco otevřené adaptivní systémy potřebují stálý průtok energie a odvod přebytků pod prahem zahlcení zhruba na třetině kapacity.",
           "Další principy pokrývají praktický užitek už dnes, strojové provázání efektivity a lidské čitelnosti bez tichého rozchodu, třívrstvou selektivní membránu zpětné vazby a pět hranic komunikace — včetně páté hranice, že snížení tření samo o sobě nestačí bez jasného, pravdivého užitku pro příjemce.",
@@ -94,22 +94,22 @@
     "tools.html": {
       "en": {
         "title": "Tools Catalog — 9 Live Open MIT Repositories",
-        "approx_minutes": 1.0,
+        "approx_minutes": 1.1,
         "source": "data-driven-summary",
         "paragraphs": [
-          "OrientedCells maintains 9 live open-source MIT repositories on GitHub today: 5 standalone zero-Mathlib Lean 4 proof libraries and 4 zero-dependency Python tools, alongside 1 pre-release Python package and 4 additional dual-license or on-premises tools.",
-          "The 5 Lean 4 libraries — ExactRankCert, ExactKnotZ, CubicalDEC version 0.2.0, PeriodSchurZ, and ToricLoopCert version 0.1.0 — provide 405 publicly verifiable theorems across 17 modules, build in under two seconds on an ordinary laptop, and reject all 52 of 52 forged certificates.",
+          "OrientedCells maintains 9 live open-source MIT repositories on GitHub today: 5 standalone zero-Mathlib Lean 4 proof libraries and 4 zero-dependency Python tools, alongside 2 audited MIT packages ready for release (GridCycleCert version 0.1.0 and ETG-PortAudit) and 4 additional dual-license or on-premises tools.",
+          "All 6 zero-Mathlib Lean 4 libraries — ExactRankCert, ExactKnotZ, CubicalDEC version 0.2.0, PeriodSchurZ, ToricLoopCert version 0.1.0 live on GitHub, plus the audited 6th library GridCycleCert version 0.1.0 — provide 488 publicly verifiable theorems across 21 modules, build in under two seconds on an ordinary laptop, and reject all 64 of 64 forged certificates.",
           "The 4 live MIT Python packages cover Lean 4 kernel linting with LeanKernel-FastTrack, exact integer DNA and protein linking with ExactLink-Z, 3D micro-CT pore percolation with SLM-BitSlice3D, and exact rational metabolic auditing with RAF-CRNT-Audit version 1.6.1.",
           "Every package is released as-is with zero random number generators, exact integer or rational arithmetic without floating-point rounding, and clear published limits. Five live public-data demos are ready to inspect in the demo gallery."
         ]
       },
       "cz": {
         "title": "Katalog nástrojů — 9 živých otevřených MIT repozitářů",
-        "approx_minutes": 1.0,
+        "approx_minutes": 1.1,
         "source": "data-driven-summary",
         "paragraphs": [
-          "OrientedCells dnes na GitHubu udržuje 9 živých otevřených repozitářů pod licencí MIT: 5 samostatných knihoven v Lean 4 bez Mathlib a 4 bez-závislostních nástrojů v Pythonu, vedle jednoho balíku před vydáním a čtyř dalších pokročilých nástrojů.",
-          "Pět knihoven v Lean 4 — ExactRankCert, ExactKnotZ, CubicalDEC verze 0.2.0, PeriodSchurZ a ToricLoopCert verze 0.1.0 — přináší 405 veřejně ověřitelných otevřených MIT vět v 17 modulech, kompilují se pod dvě sekundy a zamítají všech 52 z 52 padělaných certifikátů.",
+          "OrientedCells dnes na GitHubu udržuje 9 živých otevřených repozitářů pod licencí MIT: 5 samostatných knihoven v Lean 4 bez Mathlib a 4 bez-závislostních nástrojů v Pythonu, vedle 2 auditovaných MIT balíků připravených k vydání (GridCycleCert verze 0.1.0 a ETG-PortAudit) a čtyř dalších pokročilých nástrojů.",
+          "Všech 6 zero-Mathlib knihoven v Lean 4 — ExactRankCert, ExactKnotZ, CubicalDEC verze 0.2.0, PeriodSchurZ a ToricLoopCert verze 0.1.0 živě na GitHubu plus 6. auditovaná knihovna GridCycleCert verze 0.1.0 — přináší 488 veřejně ověřitelných otevřených MIT vět ve 21 modulech, kompilují se pod dvě sekundy a zamítají všech 64 z 64 padělaných certifikátů.",
           "Čtyři živé MIT nástroje v Pythonu pokrývají statický audit Lean 4 jádra v LeanKernel-FastTrack, přesné celočíselné uzly DNA a proteinů v ExactLink-Z, 3D analýzu pórů micro-CT bez CUDA v SLM-BitSlice3D a přesný audit metabolismu bez plovoucí desetinné čárky v RAF-CRNT-Audit verze 1.6.1.",
           "Všechny balíky jsou poskytovány ve stavu as-is bez náhodných generátorů a s jasně pojmenovanými hranicemi použití. Pět živých ukázek na reálných datech si můžete otevřít přímo v galerii ukázek."
         ]
@@ -143,9 +143,9 @@
         "approx_minutes": 1.1,
         "source": "data-driven-summary",
         "paragraphs": [
-          "This page separates our 405 publicly verifiable MIT Lean 4 theorems from 3,552 additional machine-verified theorems kept in our early-stage internal research core — 3,957 machine-verified theorems across 117 modules in total, with zero sorry placeholders and standard axioms only.",
+          "This page separates our 488 publicly verifiable MIT Lean 4 theorems from 3,576 additional machine-verified theorems kept in our early-stage internal research core — 4,064 machine-verified theorems across 124 modules in total, with zero sorry placeholders and standard axioms only.",
           "Four open working papers and technical reports under CC-BY-4.0 are readable and downloadable directly on this site: Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[ε] Degenerations, and Zero-Mathlib Lean 4 Verification; Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology & Zero-Mathlib Lean 4 Certificates; Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0; Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38.",
-          "Alongside them, we document 24 deterministic physics probes, 29 complex-system probes, our 4-zone gradual disclosure policy preventing premature corporate capture, our pseudonymous verification-first identity under OrientedCells Research, and every falsified boundary where our models stop."
+          "Alongside them, we document 25 deterministic physics probes, 30 complex-system probes, our 4-zone gradual disclosure policy preventing premature corporate capture, our pseudonymous verification-first identity under OrientedCells Research, and every falsified boundary where our models stop."
         ]
       },
       "cz": {
@@ -153,31 +153,31 @@
         "approx_minutes": 1.2,
         "source": "data-driven-summary",
         "paragraphs": [
-          "Tato stránka přesně odděluje 405 veřejně ověřitelných otevřených MIT vět v Lean 4 od 3 552 dalších strojově ověřených vět v raném interním výzkumném jádru — celkem 3 957 strojově ověřených vět napříč 117 moduly bez jediné mezery sorry a pouze se standardními axiomy.",
+          "Tato stránka přesně odděluje 488 veřejně ověřitelných otevřených MIT vět v Lean 4 od 3 576 dalších strojově ověřených vět v raném interním výzkumném jádru — celkem 4 064 strojově ověřených vět napříč 124 moduly bez jediné mezery sorry a pouze se standardními axiomy.",
           "Přímo na webu jsou pod licencí CC-BY-4.0 volně k přečtení i stažení čtyři otevřené vědecké práce: Asymptotická separace 4-bodových ETG tenzorů: přesná korespondence UDCP vs. Erasure-Mask Code Pairs (EMCP), nemonomické Z[ε] degenerace a Zero-Mathlib verifikace v Lean 4; Odstranění zkreslení klecových smyček s nulovým tokem v pevných bateriových elektrolytech pomocí diskrétní torické homologie a Zero-Mathlib certifikátů v Lean 4; Přesný celočíselný audit topologie metabolismu: 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG a ne-paralogová konvergence v Human-GEM v2.2.0; Strojově ověřené formální knihovny pod 450 MB RAM: pět Zero-Mathlib balíků v Lean 4 (405 vět) a empirické paměťové pasti v Lean v4.38.",
-          "Vedle toho zde najdete přehled 24 deterministických fyzikálních sond, 29 sond komplexních systémů, naši čtyřzónovou politiku postupného uvolňování, pseudonymní důkazovou identitu OrientedCells Research a poctivý seznam vyvrácených slepých uliček."
+          "Vedle toho zde najdete přehled 25 deterministických fyzikálních sond, 30 sond komplexních systémů, naši čtyřzónovou politiku postupného uvolňování, pseudonymní důkazovou identitu OrientedCells Research a poctivý seznam vyvrácených slepých uliček."
         ]
       }
     },
     "progress.html": {
       "en": {
-        "title": "Breakthroughs, Lossless Archive & 11 Verified Findings",
-        "approx_minutes": 1.1,
+        "title": "Breakthroughs, Lossless Archive & 12 Verified Findings",
+        "approx_minutes": 1.3,
         "source": "data-driven-summary",
         "paragraphs": [
-          "Synced to 2027-01-02, this page tracks 6 active research tracks, 10 dated breakthroughs — keeping the newest milestones visible and archiving older steps verbatim — and 11 double-gated verified findings.",
-          "Recent milestones include: 2027-01-02: 3,957 Machine-Verified Theorems (117 Modules): Choice-Free Kirchhoff Cycle Duality, < 1 KB Exact-Integer Turbofan FDI (707 NASA C-MAPSS Engines), 1-Bit Exact 3D Flux Balance & Microscopic 3D Efference Copy; 2027-01-02: 3,662 Machine-Verified Theorems (113 Modules): Reversible 2-Bit 3D Ripple-Carry Adder (32/32), 30th Choice-Free Zero-Mathlib Module & CMI-PB Immunology Benchmark (172 Subjects); 2027-01-01: 3,500 Machine-Verified Theorems (110 Modules) & Formal Reversible 1-Bit 3D Full Adder (8/8 Inputs) on Z^3 (D >= 3).",
-          "The verified findings section highlights reproducible database curation fixes in Human-GEM version 2.2.0, SynLethDB 3.0, HTimmR, and PowerGraph, alongside non-paralog metabolic blind spots, electrolyte cage distortion, float64 ledger rounding, sleep and learning benchmarks, the CMI-PB immunology cohort audit, and sub-1 KB turbofan regime separation on NASA C-MAPSS. All biological, immunology, and sleep analyses are strictly computational research and curation only — not medical advice."
+          "Synced to 2027-01-02, this page tracks 6 active research tracks, 11 dated breakthroughs — keeping the newest milestones visible and archiving older steps verbatim — and 12 double-gated verified findings.",
+          "Recent milestones include: 2027-01-02: 4,064 Machine-Verified Theorems (124 Modules): 6th MIT Library GridCycleCert v0.1.0 (488 MIT, 64/64 Forged Rejected), 50th 3D Core Module & Wind-Turbine SCADA Falsification (1.2M Rows); 2027-01-02: 3,957 Machine-Verified Theorems (117 Modules): Choice-Free Kirchhoff Cycle Duality, < 1 KB Exact-Integer Turbofan FDI (707 NASA C-MAPSS Engines), 1-Bit Exact 3D Flux Balance & Microscopic 3D Efference Copy; 2027-01-02: 3,662 Machine-Verified Theorems (113 Modules): Reversible 2-Bit 3D Ripple-Carry Adder (32/32), 30th Choice-Free Zero-Mathlib Module & CMI-PB Immunology Benchmark (172 Subjects).",
+          "The verified findings section highlights reproducible database curation fixes in Human-GEM version 2.2.0, SynLethDB 3.0, HTimmR, and PowerGraph (backed by GridCycleCert v0.1.0), alongside non-paralog metabolic blind spots, electrolyte cage distortion, float64 ledger rounding, sleep and learning benchmarks, the CMI-PB immunology cohort audit, sub-1 KB turbofan regime separation on NASA C-MAPSS, and wind-turbine SCADA oil-thermostat masking on CARE Wind Farm A. All biological, immunology, and sleep analyses are strictly computational research and curation only — not medical advice."
         ]
       },
       "cz": {
-        "title": "Průlomy, archiv vývoje a 11 ověřených nálezů",
-        "approx_minutes": 1.1,
+        "title": "Průlomy, archiv vývoje a 12 ověřených nálezů",
+        "approx_minutes": 1.2,
         "source": "data-driven-summary",
         "paragraphs": [
-          "K datu 2027-01-02 tato stránka sleduje 6 aktivních výzkumných větví, 10 denně datovaných milníků s bezeztrátovým rozbalovacím archivem a 11 dvojitě prověřených nálezů.",
-          "Mezi nejnovější milníky patří: 2027-01-02: 3 957 strojově ověřených vět (117 modulů): bez-Mathlib Kirchhoffova cyklová dualita bez axiomu výběru, < 1 KB 0-float průmyslový FDI (707 turbomotorů NASA C-MAPSS), 1bitová 3D bilance toku a mikroskopická 3D efference copy; 2027-01-02: 3 662 strojově ověřených vět (113 modulů): vratná 2bitová 3D kaskádní sčítačka (32/32), jubilejní 30. bez-Mathlib modul bez axiomu výběru a imunologický benchmark CMI-PB (172 osob); 2027-01-01: 3 500 strojově ověřených vět (110 modulů) a formální důkaz vratné 1bitové 3D sčítačky (8/8 vstupů) na mřížce Z^3 (D >= 3).",
-          "Sekce ověřených nálezů shrnuje kurátorské opravy v Human-GEM 2.2.0, SynLethDB 3.0, HTimmR a PowerGraph, vedle slepé skvrny ne-paralogových párů, klecového zkreslení elektrolytů, zaokrouhlování ve float64, benchmarků spánku a učení, imunologického auditu CMI-PB a sub-1 KB separace režimů turbomotorů NASA C-MAPSS. Všechny biologické, imunologické a spánkové analýzy jsou výhradně výpočetním výzkumem, nikoli lékařskou radou."
+          "K datu 2027-01-02 tato stránka sleduje 6 aktivních výzkumných větví, 11 denně datovaných milníků s bezeztrátovým rozbalovacím archivem a 12 dvojitě prověřených nálezů.",
+          "Mezi nejnovější milníky patří: 2027-01-02: 4 064 strojově ověřených vět (124 modulů): 6. MIT knihovna GridCycleCert v0.1.0 (488 MIT, 64/64 padělků), jubilejní 50. modul 3D jádra a falsifikace větrné SCADA (1,2M řádků); 2027-01-02: 3 957 strojově ověřených vět (117 modulů): bez-Mathlib Kirchhoffova cyklová dualita bez axiomu výběru, < 1 KB 0-float průmyslový FDI (707 turbomotorů NASA C-MAPSS), 1bitová 3D bilance toku a mikroskopická 3D efference copy; 2027-01-02: 3 662 strojově ověřených vět (113 modulů): vratná 2bitová 3D kaskádní sčítačka (32/32), jubilejní 30. bez-Mathlib modul bez axiomu výběru a imunologický benchmark CMI-PB (172 osob).",
+          "Sekce ověřených nálezů shrnuje kurátorské opravy v Human-GEM 2.2.0, SynLethDB 3.0, HTimmR a PowerGraph (podložený knihovnou GridCycleCert v0.1.0), vedle slepé skvrny ne-paralogových párů, klecového zkreslení elektrolytů, zaokrouhlování ve float64, benchmarků spánku a učení, imunologického auditu CMI-PB, sub-1 KB separace režimů turbomotorů NASA C-MAPSS a maskování olejovým termostatem ve větrné SCADA CARE Wind Farm A. Všechny biologické, imunologické a spánkové analýzy jsou výhradně výpočetním výzkumem, nikoli lékařskou radou."
         ]
       }
     },

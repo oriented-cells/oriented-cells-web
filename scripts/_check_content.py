@@ -56,12 +56,12 @@ def check_ai_agent_files(
     # Validate llms.txt required content against live metrics.json
     metrics_dict = metrics_data if isinstance(metrics_data, dict) else {}
     counts_ai = metrics_dict.get("counts", {}) if isinstance(metrics_dict.get("counts"), dict) else {}
-    m3_s = str(counts_ai.get("theorems_m3_libs", 405))
-    res_en_s = _format_en(int(counts_ai.get("theorems_research", 3552)))
-    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 3552)))
-    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 3957)))
-    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 3957)))
-    mods_s = str(counts_ai.get("modules_total", 117))
+    m3_s = str(counts_ai.get("theorems_m3_libs", 488))
+    res_en_s = _format_en(int(counts_ai.get("theorems_research", 3576)))
+    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 3576)))
+    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 4064)))
+    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 4064)))
+    mods_s = str(counts_ai.get("modules_total", 124))
 
     llms_path = web_root / "llms.txt"
     if llms_path.is_file():
@@ -167,6 +167,7 @@ def check_content_anti_drift(
     k16_ver = str(metrics_data.get("k16_version", ""))
     cubical_ver = str(metrics_data.get("cubical_dec_version", ""))
     toric_ver = str(metrics_data.get("toric_loop_cert_version", ""))
+    grid_cycle_ver = str(metrics_data.get("grid_cycle_cert_version", ""))
     tools_html = _read_required_text(web_root / "tools.html", "tools.html", fail)
     demos_html = _read_required_text(web_root / "demos.html", "demos.html", fail)
 
@@ -177,6 +178,7 @@ def check_content_anti_drift(
             ("K-16", k16_ver, "1.1.0", f'CycleLedger-Cert <code>v<span data-metric="k16_version">{k16_ver}</span></code>'),
             ("CubicalDEC", cubical_ver, "0.2.0", f'CubicalDEC <code>v<span data-metric="cubical_dec_version">{cubical_ver}</span></code>'),
             ("ToricLoopCert", toric_ver, "0.1.0", f'ToricLoopCert <code>v<span data-metric="toric_loop_cert_version">{toric_ver}</span></code>'),
+            ("GridCycleCert", grid_cycle_ver, "0.1.0", f'GridCycleCert <code>v<span data-metric="grid_cycle_cert_version">{grid_cycle_ver}</span></code>'),
         ):
             if ver != expected_ver or snippet not in tools_html:
                 fail(f"tools.html {label} version mismatch (got '{ver}', expected '{expected_ver}')")
@@ -218,7 +220,7 @@ def check_content_anti_drift(
         if not demo_builder.is_file():
             fail("Monorepo missing scripts/build_demo_pages.py")
 
-    # (d) Exact metrics 3957 (405 + 3552) / 117 + Identity + 4th AI path + Principles + Support
+    # (d) Exact metrics 4064 (488 + 3576) / 124 + Identity + 4th AI path + Principles + Support
     checks += 1
     counts = metrics_data.get("counts", {})
     tot_thms = counts.get("theorems_total") if isinstance(counts, dict) else None
@@ -226,9 +228,9 @@ def check_content_anti_drift(
     m3_thms = counts.get("theorems_m3_libs") if isinstance(counts, dict) else None
     res_thms = counts.get("theorems_research") if isinstance(counts, dict) else None
 
-    if tot_thms != 3957 or tot_mods != 117 or m3_thms != 405 or res_thms != 3552:
+    if tot_thms != 4064 or tot_mods != 124 or m3_thms != 488 or res_thms != 3576:
         fail(
-            f"metrics.json expected 3957 (405+3552) theorems / 117 modules (ff810e2), "
+            f"metrics.json expected 4064 (488+3576) theorems / 124 modules (b381aaa), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
 
@@ -274,8 +276,9 @@ def check_content_anti_drift(
         if pub_readme and (tot_cz not in pub_readme or str(tot_mods) not in pub_readme):
             fail(f"branch README.md out of sync with {tot_cz} / {tot_mods}")
         res_en = _format_en(int(res_thms or 0))
-        if org_md and (tot_en not in org_md or tot_cz not in org_md or str(tot_mods) not in org_md or "405" not in org_md or res_en not in org_md):
-            fail(f"org-dot-github/profile/README.md out of sync with {tot_en} / {tot_mods} / 405 / {res_en}")
+        m3_str = str(m3_thms or 488)
+        if org_md and (tot_en not in org_md or tot_cz not in org_md or str(tot_mods) not in org_md or m3_str not in org_md or res_en not in org_md):
+            fail(f"org-dot-github/profile/README.md out of sync with {tot_en} / {tot_mods} / {m3_str} / {res_en}")
 
     return {"content_checks": checks, "content_drift": drift, "build_site_check": build_site_check}
 

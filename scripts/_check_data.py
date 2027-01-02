@@ -39,6 +39,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "k16_version",
         "cubical_dec_version",
         "toric_loop_cert_version",
+        "grid_cycle_cert_version",
         "counts",
         "values",
     ):
@@ -60,6 +61,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         + c["m3_cubical_dec"]
         + c["m3_period_schur_z"]
         + c["m3_toric_loop_cert"]
+        + c["m3_grid_cycle_cert"]
     )
     if m3_sum != c["theorems_m3_libs"]:
         errors.append(f"metrics.json arithmetic mismatch: sum(m3 libs)={m3_sum} != {c['theorems_m3_libs']}")
@@ -70,8 +72,11 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         errors.append("metrics.json expects rng_count == 0 and sorry_count == 0")
     if c.get("principles_count") != 8:
         errors.append(f"metrics.json expects principles_count == 8, got {c.get('principles_count')}")
-    if c.get("live_github_repos") != c.get("lean_m3_packages", 0) + c.get("live_mit_python_repos", 0):
-        errors.append("metrics.json arithmetic mismatch: live_github_repos != lean_m3_packages + live_mit_python_repos")
+    live_mit_lean = c.get("live_mit_lean_repos", 0)
+    if c.get("live_github_repos") != live_mit_lean + c.get("live_mit_python_repos", 0):
+        errors.append("metrics.json arithmetic mismatch: live_github_repos != live_mit_lean_repos + live_mit_python_repos")
+    if live_mit_lean > c.get("lean_m3_packages", 0):
+        errors.append("metrics.json arithmetic mismatch: live_mit_lean_repos > lean_m3_packages")
     if c.get("papers_count") != 4:
         errors.append(f"metrics.json expects papers_count == 4, got {c.get('papers_count')}")
 
@@ -83,6 +88,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "k16_version": data["k16_version"],
         "cubical_dec_version": data["cubical_dec_version"],
         "toric_loop_cert_version": data["toric_loop_cert_version"],
+        "grid_cycle_cert_version": data["grid_cycle_cert_version"],
         "principles_count": str(c["principles_count"]),
         "theorems_total_en": _format_en(c["theorems_total"]),
         "theorems_total_cz": _format_cz(c["theorems_total"]),
@@ -104,9 +110,11 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "m3_cubical_dec": str(c["m3_cubical_dec"]),
         "m3_period_schur_z": str(c["m3_period_schur_z"]),
         "m3_toric_loop_cert": str(c["m3_toric_loop_cert"]),
+        "m3_grid_cycle_cert": str(c["m3_grid_cycle_cert"]),
         "m3_tamper_rejected": str(c["m3_tamper_rejected"]),
         "python_a3_packages": str(c["python_a3_packages"]),
         "lean_m3_packages": str(c["lean_m3_packages"]),
+        "live_mit_lean_repos": str(c["live_mit_lean_repos"]),
         "mit_export_ready_packages": str(c["mit_export_ready_packages"]),
         "live_github_repos": str(c["live_github_repos"]),
         "live_mit_python_repos": str(c["live_mit_python_repos"]),
@@ -640,8 +648,8 @@ def check_findings_json(
         errors.append(f"data/findings.json sync_commit '{fdata.get('sync_commit')}' != metrics.json")
 
     items = fdata.get("findings")
-    if not isinstance(items, list) or len(items) != 11 or fdata.get("findings_count") != 11:
-        errors.append("data/findings.json expected 11 findings")
+    if not isinstance(items, list) or len(items) != 12 or fdata.get("findings_count") != 12:
+        errors.append("data/findings.json expected 12 findings")
         return {"findings": 0}
 
     for p_label, req_tokens in (

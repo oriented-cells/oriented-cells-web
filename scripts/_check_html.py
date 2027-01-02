@@ -381,10 +381,12 @@ def check_html_and_assets(
             if len(inspector.metric_values_text) < 4:
                 errors.append(f"{page}: expected 4 hero metric cards, found {len(inspector.metric_values_text)}")
             else:
-                if inspector.metric_values_text[0] != "405":
-                    errors.append(f"{page}: primary metric card #1 must be '405', got '{inspector.metric_values_text[0]}'")
-                if inspector.metric_values_text[2] != "9":
-                    errors.append(f"{page}: tools metric card #3 must be '9', got '{inspector.metric_values_text[2]}'")
+                expected_m3 = metric_values.get("theorems_m3_libs", "488")
+                expected_live_repos = metric_values.get("live_github_repos", "9")
+                if inspector.metric_values_text[0] != expected_m3:
+                    errors.append(f"{page}: primary metric card #1 must be '{expected_m3}', got '{inspector.metric_values_text[0]}'")
+                if inspector.metric_values_text[2] != expected_live_repos:
+                    errors.append(f"{page}: tools metric card #3 must be '{expected_live_repos}', got '{inspector.metric_values_text[2]}'")
 
         if page in {
             "index.html",
@@ -493,13 +495,13 @@ def check_terminology_and_jargon(
         term_errors += 1
         errors.append(f"TERMINOLOGY_ERROR: {msg}")
 
-    internal_nums = r"(?:3[,\s]?(?:957|552|662|257|500|095|497|092|437|032)|1[,\s]?(?:697|469|465|414|363|360|374|330)|390|374|358|342)"
+    internal_nums = r"(?:4[,\s]?064|3[,\s]?(?:576|957|552|662|257|500|095|497|092|437|032)|1[,\s]?(?:705|697|469|465|414|363|360|374|330)|406|390|374|358|342)"
     false_friend_en_a = re.compile(
         rf"\b{internal_nums}\b[^.\n]{{0,35}}\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b",
         re.IGNORECASE,
     )
     false_friend_en_b = re.compile(
-        rf"\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b[^.\n]{{0,35}}\b(?:{internal_nums}|117\s+modules|113\s+modules|110\s+modules|109\s+modules|107\s+modules)\b",
+        rf"\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b[^.\n]{{0,35}}\b(?:{internal_nums}|124\s+modules|117\s+modules|113\s+modules|110\s+modules|109\s+modules|107\s+modules)\b",
         re.IGNORECASE,
     )
     false_friend_cz_a = re.compile(
@@ -507,7 +509,7 @@ def check_terminology_and_jargon(
         re.IGNORECASE,
     )
     false_friend_cz_b = re.compile(
-        rf"\bve\u0159ejn\u00fdch\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?v\u011bt\b[^.\n]{{0,35}}\b(?:{internal_nums}|117\s+modul|113\s+modul|110\s+modul|109\s+modul|107\s+modul)\b",
+        rf"\bve\u0159ejn\u00fdch\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?v\u011bt\b[^.\n]{{0,35}}\b(?:{internal_nums}|124\s+modul|117\s+modul|113\s+modul|110\s+modul|109\s+modul|107\s+modul)\b",
         re.IGNORECASE,
     )
     false_friend_hdr = re.compile(

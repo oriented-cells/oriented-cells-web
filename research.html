@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research, Open Papers &amp; Formal Verification — OrientedCells</title>
-  <meta name="description" content="4 open Zone 1–2 working papers (CC-BY-4.0, LaTeX &amp; Markdown), 405 publicly verifiable MIT Lean 4 theorems + 3,552 internal theorems (3,957 / 117 modules), and honest falsified boundaries.">
+  <meta name="description" content="4 open Zone 1–2 working papers (CC-BY-4.0, LaTeX &amp; Markdown), 488 publicly verifiable MIT Lean 4 theorems across 6 libraries + 3,576 internal theorems (4,064 / 124 modules), and honest falsified boundaries.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script src="assets/theme-init.js?v=34ff1aa1"></script>
   <link rel="stylesheet" href="assets/style.css?v=8426a5d8">
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/research.html">
   <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
   <meta property="og:title" content="Research, Open Papers &amp; Formal Verification — OrientedCells">
-  <meta property="og:description" content="4 open Zone 1–2 working papers (CC-BY-4.0, LaTeX &amp; Markdown), 405 publicly verifiable MIT Lean 4 theorems + 3,552 internal theorems (3,957 / 117 modules), and honest falsified boundaries.">
+  <meta property="og:description" content="4 open Zone 1–2 working papers (CC-BY-4.0, LaTeX &amp; Markdown), 488 publicly verifiable MIT Lean 4 theorems across 6 libraries + 3,576 internal theorems (4,064 / 124 modules), and honest falsified boundaries.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/research.html">
   <meta property="og:locale" content="en_US">
@@ -116,11 +116,11 @@
           
         </h1>
         <p class="lead">
-          Every mathematical claim in OrientedCells is machine-checked in Lean 4 with standard axioms only (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) and zero random number generators. Below you can read and download our <strong data-metric="papers_count">4</strong> open Zone 1–2 working papers immediately, inspect our exact theorem accounting (<strong data-metric="theorems_m3_libs">405</strong> openly verifiable MIT + <strong data-metric="theorems_research_en">3,552</strong> internal = <strong data-metric="theorems_total_en">3,957</strong> across <strong data-metric="modules_total">117</strong> modules), and check our documented failure boundaries.
+          Every mathematical claim in OrientedCells is machine-checked in Lean 4 with standard axioms only (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) and zero random number generators. Below you can read and download our <strong data-metric="papers_count">4</strong> open Zone 1–2 working papers immediately, inspect our exact theorem accounting (<strong data-metric="theorems_m3_libs">488</strong> openly verifiable MIT across <strong data-metric="lean_m3_packages">6</strong> libraries + <strong data-metric="theorems_research_en">3,576</strong> internal = <strong data-metric="theorems_total_en">4,064</strong> across <strong data-metric="modules_total">124</strong> modules), and check our documented failure boundaries.
         </p>
         
         <p class="value-cue">
-          <strong>What you get here (3 min):</strong> <span data-metric="papers_count">4</span> downloadable open papers (CC-BY-4.0, LaTeX + Markdown + BibTeX), exact separation of <span data-metric="theorems_m3_libs">405</span> public MIT vs. <span data-metric="theorems_research_en">3,552</span> internal theorems, and every falsified limit in one place.
+          <strong>What you get here (3 min):</strong> <span data-metric="papers_count">4</span> downloadable open papers (CC-BY-4.0, LaTeX + Markdown + BibTeX), exact separation of <span data-metric="theorems_m3_libs">488</span> public MIT vs. <span data-metric="theorems_research_en">3,576</span> internal theorems, and every falsified limit in one place.
         </p>
         
       </div>
@@ -135,7 +135,7 @@
               
             </div>
             <p>
-              <strong>Looking for recent breakthroughs, our collapsible history archive, or the 11 verified public-data findings?</strong> See the dedicated <a href="progress.html">Progress page</a> while this page focuses on our open papers, formal axioms, theorem accounting, and falsified boundaries.
+              <strong>Looking for recent breakthroughs, our collapsible history archive, or the 12 verified public-data findings?</strong> See the dedicated <a href="progress.html">Progress page</a> while this page focuses on our open papers, formal axioms, theorem accounting, and falsified boundaries.
             </p>
             
           </div>
@@ -149,7 +149,7 @@
               
             </a>
             <a class="btn btn-secondary" href="progress.html#verified-findings">
-              <span>11 Verified Findings →</span>
+              <span>12 Verified Findings →</span>
               
             </a>
           </div>
@@ -262,7 +262,7 @@
               
             </h3>
             <p>
-              Practical guide for the Lean 4 community covering our <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib MIT libraries (<strong data-metric="theorems_m3_libs">405</strong> publicly verifiable theorems, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> forged rejected), MIT linter <code>LeanKernel-FastTrack</code>, and four directly measured <code>Init</code>-only low-RAM memory pitfalls in Lean <code>v4.38</code>.
+              Practical guide for the Lean 4 community covering the first <strong>5</strong> standalone zero-Mathlib MIT libraries (<strong>405</strong> publicly verifiable theorems, <code>52/52</code> forged rejected — later expanded to <strong>6</strong> libraries / <strong>488</strong> theorems with <code>GridCycleCert v0.1.0</code>), MIT linter <code>LeanKernel-FastTrack</code>, and four directly measured <code>Init</code>-only low-RAM memory pitfalls in Lean <code>v4.38</code>.
             </p>
             
             <div class="card-actions">
@@ -336,7 +336,7 @@
 
         <div class="callout callout-ip">
           <p>
-            <strong>Transparent Split — Publicly Verifiable Today (<strong data-metric="theorems_m3_libs">405</strong> MIT Theorems) vs. Internal Research Core (<strong data-metric="theorems_research_en">3,552</strong> Machine-Verified Theorems):</strong> Anyone can immediately inspect our verification standard through <strong><span data-metric="theorems_m3_libs">405</span> openly verifiable MIT theorems</strong> in our <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib Lean 4 libraries (<code>M3</code>, <code>&lt; 2 s</code> build, <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> forged proofs rejected), <strong><span data-metric="live_mit_python_repos">4</span> live MIT Python repositories</strong>, <a href="demos.html"><strong><span data-metric="demos_count">5</span> real HTML5/SVG demos + downloadable Lean 4 cert</strong></a>, and <a href="#papers"><strong><span data-metric="papers_count">4</span> open Zone 1–2 papers</strong></a>. Our early-stage internal research core (<strong><span data-metric="theorems_research_en">3,552</span></strong> machine-verified theorems covering advanced 3D constructions, formal retrosynthesis recipes, and adaptive internals) is intentionally kept private for now to protect independent research from premature closed capture; mature parts release gradually as public prior art.
+            <strong>Transparent Split — Publicly Verifiable Today (<strong data-metric="theorems_m3_libs">488</strong> MIT Theorems) vs. Internal Research Core (<strong data-metric="theorems_research_en">3,576</strong> Machine-Verified Theorems):</strong> Anyone can immediately inspect our verification standard through <strong><span data-metric="theorems_m3_libs">488</span> openly verifiable MIT theorems</strong> across <strong data-metric="lean_m3_packages">6</strong> standalone zero-Mathlib Lean 4 libraries (<code>M3</code>: <strong data-metric="live_mit_lean_repos">5</strong> live on GitHub + 6th <code>GridCycleCert v<span data-metric="grid_cycle_cert_version">0.1.0</span></code> audited &amp; ready for release, <code>&lt; 2 s</code> build, <code><span data-metric="m3_tamper_rejected">64</span>/<span data-metric="m3_tamper_rejected">64</span></code> forged proofs rejected), <strong><span data-metric="live_mit_python_repos">4</span> live MIT Python repositories</strong>, <a href="demos.html"><strong><span data-metric="demos_count">5</span> real HTML5/SVG demos + downloadable Lean 4 cert</strong></a>, and <a href="#papers"><strong><span data-metric="papers_count">4</span> open Zone 1–2 papers</strong></a>. Our early-stage internal research core (<strong><span data-metric="theorems_research_en">3,576</span></strong> machine-verified theorems covering advanced 3D constructions, formal retrosynthesis recipes, and adaptive internals) is intentionally kept private for now to protect independent research from premature closed capture; mature parts release gradually as public prior art.
           </p>
           
         </div>
@@ -394,7 +394,7 @@
     </text>
     <rect x="476" y="264" width="398" height="48" rx="6" class="dg-subbox"/>
     <text x="675" y="284" text-anchor="middle" class="dg-body dg-text-ink">
-      <tspan x="675" dy="0">4. Low-RAM Lean 4: 405 open MIT theorems (&lt; 2 s, 52/52</tspan>
+      <tspan x="675" dy="0">4. Low-RAM Lean 4: 488 open MIT theorems (&lt; 2 s, 64/64</tspan>
       <tspan x="675" dy="16">forged rejected)</tspan>
     </text>
     <rect x="476" y="322" width="398" height="48" rx="6" class="dg-subbox"/>
@@ -402,7 +402,7 @@
       <tspan x="675" dy="0">5. Multi-scale checks: 197 nights, 586k tests &amp; CMI-PB</tspan>
       <tspan x="675" dy="16">172-subject audit</tspan>
     </text>
-    <text x="675" y="402" text-anchor="middle" class="dg-code dg-text-proven">0 RNG · 0-float · 405 MIT + 3,552 internal</text>
+    <text x="675" y="402" text-anchor="middle" class="dg-code dg-text-proven">0 RNG · 0-float · 488 MIT + 3,576 internal</text>
     <rect x="12" y="434" width="876" height="63" rx="10" class="dg-subbox dg-tone-teal"/>
     <text x="450" y="456" text-anchor="middle" class="dg-pill-title dg-text-teal">Shared Method Across Domains (Zero Black Boxes)</text>
     <text x="450" y="475" text-anchor="middle" class="dg-body">Replace opaque averages and float tolerances with exact conservation, explicit topology, and machine-checked proofs.</text>
@@ -489,7 +489,7 @@
             
           </a>
           <a class="btn btn-secondary" href="tools.html#m3-libs">
-            <span>Inspect <span data-metric="lean_m3_packages">5</span> Open M3 Libraries →</span>
+            <span>Inspect <span data-metric="lean_m3_packages">6</span> Open M3 Libraries →</span>
             
           </a>
           <a class="btn btn-secondary" href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">
@@ -508,7 +508,7 @@
             
           </h2>
           <p>
-            Total machine-verified <code>PURE</code> theorems: <strong data-metric="theorems_total_en">3,957</strong> across <strong data-metric="modules_total">117</strong> modules = <strong data-metric="theorems_m3_libs">405</strong> theorems <strong>publicly downloadable &amp; verifiable today under MIT</strong> in <strong data-metric="lean_m3_packages">5</strong> standalone zero-Mathlib packages (Zone 2) + <strong data-metric="theorems_research_en">3,552</strong> machine-verified theorems in our internal early-stage research core (Zone 3, gradual release; exact arithmetic verified automatically by <code>check_site.py</code>).
+            Total machine-verified <code>PURE</code> theorems: <strong data-metric="theorems_total_en">4,064</strong> across <strong data-metric="modules_total">124</strong> modules = <strong data-metric="theorems_m3_libs">488</strong> theorems <strong>publicly verifiable under MIT</strong> across <strong data-metric="lean_m3_packages">6</strong> standalone zero-Mathlib packages (Zone 2: <strong data-metric="live_mit_lean_repos">5</strong> live on GitHub + <code>GridCycleCert v<span data-metric="grid_cycle_cert_version">0.1.0</span></code> audited for release) + <strong data-metric="theorems_research_en">3,576</strong> machine-verified theorems in our internal early-stage research core (Zone 3, gradual release; exact arithmetic verified automatically by <code>check_site.py</code>).
           </p>
           
         </div>
@@ -527,24 +527,24 @@
             <tbody>
               <tr>
                 <td><strong><span>Standalone Zero-Mathlib Libraries (M3)</span></strong></td>
-                <td><span class="badge badge-proven">OPEN MIT TODAY</span></td>
-                <td data-metric="modules_m3_libs">17</td>
-                <td><strong data-metric="theorems_m3_libs">405</strong></td>
+                <td><span class="badge badge-proven">OPEN MIT (5 LIVE + 1 READY)</span></td>
+                <td data-metric="modules_m3_libs">21</td>
+                <td><strong data-metric="theorems_m3_libs">488</strong></td>
                 <td>
-                  <span>Publicly downloadable &amp; verifiable today on GitHub (<code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> forged proofs rejected <code>rc=1</code>, direct core imports, <code>CITATION.cff</code> + <code>lake-manifest.json</code>): <code>ExactRankCert</code> (<span data-metric="m3_exact_rank_cert">83</span>), <code>ExactKnotZ</code> (<span data-metric="m3_exact_knot_z">112</span>), <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> (<span data-metric="m3_cubical_dec">135</span>, incl. <code>Hodge4D.lean</code>), <code>PeriodSchurZ</code> (<span data-metric="m3_period_schur_z">39</span>), <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code> (<span data-metric="m3_toric_loop_cert">36</span>, <code>11/11</code> forged rejected).</span>
+                  <span>Standalone MIT packages (<code><span data-metric="m3_tamper_rejected">64</span>/<span data-metric="m3_tamper_rejected">64</span></code> forged proofs rejected <code>rc=1</code>, direct core imports, <code>CITATION.cff</code> + <code>lake-manifest.json</code>): 5 live on GitHub — <code>ExactRankCert</code> (<span data-metric="m3_exact_rank_cert">83</span>), <code>ExactKnotZ</code> (<span data-metric="m3_exact_knot_z">112</span>), <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> (<span data-metric="m3_cubical_dec">135</span>, incl. <code>Hodge4D.lean</code>), <code>PeriodSchurZ</code> (<span data-metric="m3_period_schur_z">39</span>), <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code> (<span data-metric="m3_toric_loop_cert">36</span>, <code>11/11</code> forged rejected) — plus 6th choice-free library <code>GridCycleCert v<span data-metric="grid_cycle_cert_version">0.1.0</span></code> (<span data-metric="m3_grid_cycle_cert">83</span>, <code>12/12</code> forged rejected, audited &amp; ready for GitHub release).</span>
                   
                 </td>
               </tr>
               <tr>
                 <td><strong>OrientedCells Core</strong></td>
                 <td><span class="badge badge-ip">INTERNAL CORE</span></td>
-                <td data-metric="modules_core">48</td>
+                <td data-metric="modules_core">50</td>
                 <td>
-                  <span data-metric="theorems_core_en">1,697</span>
+                  <span data-metric="theorems_core_en">1,705</span>
                   
                 </td>
                 <td>
-                  <span>5 axioms (A1–A5), D=3 uniqueness, worldlines, hidden zero-flux exchanges, 3D knot topology, reversible optical memory, reversible 1-bit &amp; 2-bit 3D ripple-carry adders (32/32 on <code>ℤ³</code>), microscopic 3D open efference-copy &amp; deadband proofs (<code>D ≥ 3</code>) &amp; formal zero-waste retrosynthesis (Zone 3 internal core, gradual release; + <strong data-metric="core_scripts">75</strong> deterministic Python scripts).</span>
+                  <span>5 axioms (A1–A5), D=3 uniqueness, worldlines, hidden zero-flux exchanges, 3D knot topology, reversible optical memory, reversible 1-bit &amp; 2-bit 3D ripple-carry adders (32/32 on <code>ℤ³</code>), exact causal cone &amp; 1-bit Gauss balance, repeatable 3D catalysis &amp; 3-layer acyclic cascade, microscopic 3D open efference-copy &amp; deadband proofs (<code>D ≥ 3</code>) &amp; formal zero-waste retrosynthesis (Zone 3 internal core, gradual release; + <strong data-metric="core_scripts">77</strong> deterministic Python scripts).</span>
                   
                 </td>
               </tr>
@@ -564,10 +564,10 @@
               <tr>
                 <td><strong><span>Physics &amp; Scaling Probes</span></strong></td>
                 <td><span class="badge badge-ip">INTERNAL CORE</span></td>
-                <td data-metric="modules_physics">21</td>
-                <td data-metric="theorems_physics">390</td>
+                <td data-metric="modules_physics">22</td>
+                <td data-metric="theorems_physics">406</td>
                 <td>
-                  <span>Isolated zero-Mathlib Lean 4 theorems on conservation, open-sink bounds, dispersion regimes, 1-bit exact 3D Gauss &amp; Poynting surface flux balance, quadrupole back-reaction, and deterministic continuum limits (<strong data-metric="physics_probes">24</strong> physics probes; <span data-metric="modules_physics">21</span> <code>--init-only</code>).</span>
+                  <span>Isolated zero-Mathlib Lean 4 theorems on conservation, open-sink bounds, dispersion regimes, 1-bit exact 3D Gauss &amp; orbital Poynting surface flux balance (<code>L = 32</code>), quadrupole back-reaction, and deterministic continuum limits (<strong data-metric="physics_probes">25</strong> physics probes; <span data-metric="modules_physics">22</span> <code>--init-only</code>).</span>
                   
                 </td>
               </tr>
@@ -585,23 +585,23 @@
               
             </h3>
             <p>
-              Inside our internal research core (<strong data-metric="modules_core">48</strong> Lean 4 modules), we formally verify constructive zero-waste retrosynthesis of reversible 3D structures alongside universal conservation bounds on excess exhaust across lattice dimensions. Under our 4-zone gradual release policy, full formal constructions and internal core modules stay private until mature, peer-reviewable publication.
+              Inside our internal research core (<strong data-metric="modules_core">50</strong> Lean 4 modules), we formally verify constructive zero-waste retrosynthesis of reversible 3D structures alongside universal conservation bounds on excess exhaust across lattice dimensions. Under our 4-zone gradual release policy, full formal constructions and internal core modules stay private until mature, peer-reviewable publication.
             </p>
             
           </div>
 
           <div class="card">
             <div class="badge-row">
-              <span class="badge badge-proven">5/5 M3 · 52/52</span>
+              <span class="badge badge-proven">6/6 M3 · 64/64</span>
               <span class="badge">CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></span>
-              <span class="badge">ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></span>
+              <span class="badge">GridCycleCert v<span data-metric="grid_cycle_cert_version">0.1.0</span></span>
             </div>
             <h3>
-              <span>Hardened Zero-Mathlib Libraries (<code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> Tamper Rejections)</span>
+              <span>Hardened Zero-Mathlib Libraries (<code><span data-metric="m3_tamper_rejected">64</span>/<span data-metric="m3_tamper_rejected">64</span></code> Tamper Rejections)</span>
               
             </h3>
             <p>
-              All <strong data-metric="lean_m3_packages">5</strong> standalone <code>M3</code> packages (including <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> with 4D Hodge star <code>Hodge4D.lean</code> and <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code> on <code>T³</code>) import their verified cores directly, reject <code><span data-metric="m3_tamper_rejected">52</span>/<span data-metric="m3_tamper_rejected">52</span></code> adversarially forged certificates with <code>rc=1</code>, and ship complete <code>CITATION.cff</code> + <code>lake-manifest.json</code> live on GitHub.
+              All <strong data-metric="lean_m3_packages">6</strong> standalone <code>M3</code> packages (<strong data-metric="live_mit_lean_repos">5</strong> live on GitHub including <code>CubicalDEC v<span data-metric="cubical_dec_version">0.2.0</span></code> and <code>ToricLoopCert v<span data-metric="toric_loop_cert_version">0.1.0</span></code>, plus 6th choice-free library <code>GridCycleCert v<span data-metric="grid_cycle_cert_version">0.1.0</span></code> audited &amp; ready for release) import their verified cores directly, reject <code><span data-metric="m3_tamper_rejected">64</span>/<span data-metric="m3_tamper_rejected">64</span></code> adversarially forged certificates with <code>rc=1</code>, and ship complete <code>CITATION.cff</code> + <code>lake-manifest.json</code>.
             </p>
             
           </div>
@@ -708,7 +708,7 @@
               
               <li><strong>Spontaneous precursor retrosynthesis:</strong> Stepping backward from verified reversible memory and adaptive envelopes toward simpler self-assembling precursors.</li>
               
-              <li><strong>Empirical ground-truth benchmarks (<strong data-metric="complexity_probes">29</strong> complexity probes):</strong> Validating structural metabolic 2-gene synthetic lethality predictions (<strong data-metric="bigg_sl_candidates">129</strong> BiGG + 44 <code>Human-GEM v2.2.0</code> enzymatic pairs) directly against CRISPR dKO, <code>SynLethDB 3.0</code>, <code>DepMap</code>, human immunology datasets (<code>HTimmR</code> × Marson Cell 2026 &amp; <code>CMI-PB</code> 172 subjects), power-grid cascades (<code>PowerGraph</code>), and industrial turbofans (<code>NASA C-MAPSS</code>, 707 test engines).</li>
+              <li><strong>Empirical ground-truth benchmarks (<strong data-metric="complexity_probes">30</strong> complexity probes):</strong> Validating structural metabolic 2-gene synthetic lethality predictions (<strong data-metric="bigg_sl_candidates">129</strong> BiGG + 44 <code>Human-GEM v2.2.0</code> enzymatic pairs) directly against CRISPR dKO, <code>SynLethDB 3.0</code>, <code>DepMap</code>, human immunology datasets (<code>HTimmR</code> × Marson Cell 2026 &amp; <code>CMI-PB</code> 172 subjects), power-grid cascades (<code>PowerGraph</code>), industrial turbofans (<code>NASA C-MAPSS</code>, 707 test engines), and real wind-turbine SCADA (<code>CARE Wind Farm A</code>, 1.2M rows / 22 events).</li>
               
             </ul>
           </div>
@@ -716,7 +716,7 @@
 
         <div class="callout identity-card cards-after-table" id="research-identity">
           <p>
-            <strong>Pseudonymous, Verification-First Authorship (<code>OrientedCells Research</code>):</strong> All papers and repositories are published under our pseudonymous project identity to protect quiet deep work from reactive noise. Scientific accountability is anchored in deterministic reproducibility — anyone can verify our <strong data-metric="theorems_m3_libs">405</strong> MIT Lean 4 theorems, <strong data-metric="demos_count">5</strong> SHA-256 demos, and <strong data-metric="papers_count">4</strong> open papers directly without relying on author prestige. <a href="support.html#identity">Full identity &amp; filtered contact policy →</a>
+            <strong>Pseudonymous, Verification-First Authorship (<code>OrientedCells Research</code>):</strong> All papers and repositories are published under our pseudonymous project identity to protect quiet deep work from reactive noise. Scientific accountability is anchored in deterministic reproducibility — anyone can verify our <strong data-metric="theorems_m3_libs">488</strong> MIT Lean 4 theorems, <strong data-metric="demos_count">5</strong> SHA-256 demos, and <strong data-metric="papers_count">4</strong> open papers directly without relying on author prestige. <a href="support.html#identity">Full identity &amp; filtered contact policy →</a>
           </p>
           
         </div>
@@ -728,7 +728,7 @@
           </summary>
           <dl class="glossary-list">
             <dt><span>Exported (<code>public</code>) vs. publicly released theorems</span></dt>
-            <dd>In Lean 4 syntax, an exported (non-<code>private</code>) theorem is visible to importing modules, which does not imply the source file is published online. We therefore always separate <strong>405</strong> publicly verifiable MIT theorems from <strong>3,552</strong> machine-verified internal core theorems.</dd>
+            <dd>In Lean 4 syntax, an exported (non-<code>private</code>) theorem is visible to importing modules, which does not imply the source file is published online. We therefore always separate <strong>488</strong> publicly verifiable MIT theorems (6 standalone libraries: 5 live on GitHub + <code>GridCycleCert</code> audited for release) from <strong>3,576</strong> machine-verified internal core theorems.</dd>
             
             <dt><code>PURE</code> &amp; Standard Axioms</dt>
             <dd>A theorem verified solely with Lean 4's three standard mathematical axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), with zero <code>sorry</code>, zero <code>native_decide</code>, and zero custom axioms.</dd>
@@ -755,7 +755,7 @@
         <p>Machine-verified foundations — zero sorry, zero RNG, zero hidden failures.</p>
         
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">ff810e2</span> · <span data-metric="sync_date">2027-01-02</span>
+          sync <span data-metric="sync_commit">b381aaa</span> · <span data-metric="sync_date">2027-01-02</span>
         </div>
       </div>
       <div class="footer-links">

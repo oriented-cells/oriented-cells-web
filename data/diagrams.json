@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "ff810e2",
+  "sync_commit": "b381aaa",
   "sync_date": "2027-01-02",
   "supported_layouts": [
     "flow",
@@ -48,7 +48,7 @@
               "Compiler-checked theorems",
               "Zero sorry, zero handwaving"
             ],
-            "footer": "405 public MIT theorems"
+            "footer": "488 public MIT theorems"
           },
           {
             "tone": "hyp",
@@ -100,7 +100,7 @@
               "Každou větu ověří kompilátor",
               "0 sorry, 0 neověřených skoků"
             ],
-            "footer": "405 veřejných MIT vět"
+            "footer": "488 veřejných MIT vět"
           },
           {
             "tone": "hyp",
@@ -476,7 +476,7 @@
             "heading": "Independent Kernel",
             "lines": [
               "Zero-Mathlib verifier",
-              "Rejects 52/52 forged proofs"
+              "Rejects 64/64 forged proofs"
             ],
             "footer": "0 sorry · < 2 s build"
           },
@@ -528,7 +528,7 @@
             "heading": "Strojový certifikátor",
             "lines": [
               "Zero-Mathlib jádro ověří důkaz",
-              "Zamítne 52/52 padělků"
+              "Zamítne 64/64 padělků"
             ],
             "footer": "0 sorry · build < 2 s"
           },
@@ -606,14 +606,14 @@
               },
               {
                 "label": "4. Low-RAM Lean 4:",
-                "detail": "405 open MIT theorems (< 2 s, 52/52 forged rejected)"
+                "detail": "488 open MIT theorems (< 2 s, 64/64 forged rejected)"
               },
               {
                 "label": "5. Multi-scale checks:",
                 "detail": "197 nights, 586k tests & CMI-PB 172-subject audit"
               }
             ],
-            "footer": "0 RNG · 0-float · 405 MIT + 3,552 internal"
+            "footer": "0 RNG · 0-float · 488 MIT + 3,576 internal"
           }
         ],
         "bridge": {
@@ -673,14 +673,14 @@
               },
               {
                 "label": "4. Úsporný Lean 4:",
-                "detail": "405 otevřených MIT vět (< 2 s, 52/52 padělků)"
+                "detail": "488 otevřených MIT vět (< 2 s, 64/64 padělků)"
               },
               {
                 "label": "5. Víceškálové testy:",
                 "detail": "197 nocí, 586 tis. testů a audit CMI-PB (172 lidí)"
               }
             ],
-            "footer": "0 RNG · 0-float · 405 MIT + 3 552 interních"
+            "footer": "0 RNG · 0-float · 488 MIT + 3 576 interních"
           }
         ],
         "bridge": {
@@ -726,7 +726,7 @@
               "Standard axioms, 0 sorry",
               "Builds in < 2 s on laptop"
             ],
-            "footer": "3,957 PURE · 117 modules"
+            "footer": "4,064 PURE · 124 modules"
           },
           {
             "tone": "hyp",
@@ -734,9 +734,9 @@
             "heading": "Public Verified Value",
             "lines": [
               "9 live MIT repos & 5 demos",
-              "11 curated public findings"
+              "12 curated public findings"
             ],
-            "footer": "405 MIT · SHA-256 · CC-BY"
+            "footer": "488 MIT · SHA-256 · CC-BY"
           }
         ],
         "banner": {
@@ -778,7 +778,7 @@
               "Standardní axiomy, 0 sorry",
               "Build pod 2 s na notebooku"
             ],
-            "footer": "3 957 PURE · 117 modulů"
+            "footer": "4 064 PURE · 124 modulů"
           },
           {
             "tone": "hyp",
@@ -786,9 +786,9 @@
             "heading": "Veřejný ověřený užitek",
             "lines": [
               "9 MIT repozitářů a 5 ukázek",
-              "11 ověřených nálezů v datech"
+              "12 ověřených nálezů v datech"
             ],
-            "footer": "405 MIT · SHA-256 · CC-BY"
+            "footer": "488 MIT · SHA-256 · CC-BY"
           }
         ],
         "banner": {
