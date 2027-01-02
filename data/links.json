@@ -15,7 +15,9 @@
     "slm-bitslice3d": "https://github.com/oriented-cells/slm-bitslice3d",
     "raf-crnt-audit": "https://github.com/oriented-cells/raf-crnt-audit",
     "grid-cycle-cert": "https://github.com/oriented-cells/grid-cycle-cert",
-    "thermo-balance-cert": "https://github.com/oriented-cells/thermo-balance-cert"
+    "thermo-balance-cert": "https://github.com/oriented-cells/thermo-balance-cert",
+    "etg-portaudit": "https://github.com/oriented-cells/etg-portaudit",
+    "exact-rank-cert-v020": "https://github.com/oriented-cells/exact-rank-cert/releases/tag/v0.2.0"
   },
   "channels": {
     "micro_donation": {

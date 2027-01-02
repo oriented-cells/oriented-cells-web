@@ -518,6 +518,7 @@
       }
     }
 
+    var ioActive = false;
     if (typeof window.IntersectionObserver === "function") {
       try {
         var obs = new window.IntersectionObserver(
@@ -537,11 +538,14 @@
           { threshold: 0 }
         );
         obs.observe(sentinel);
+        ioActive = true;
       } catch (_err) {
         /* fallback to scroll listener below */
       }
     }
-    window.addEventListener("scroll", checkScrolledPastTop, { passive: true });
+    if (!ioActive) {
+      window.addEventListener("scroll", checkScrolledPastTop, { passive: true });
+    }
     window.addEventListener("resize", checkScrolledPastTop, { passive: true });
 
     function isAudioAvailable() {

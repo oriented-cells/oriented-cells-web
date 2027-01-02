@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "928ebad",
+  "sync_commit": "d62386f",
   "sync_date": "2027-01-02",
   "supported_layouts": [
     "flow",
@@ -613,7 +613,7 @@
                 "detail": "197 nights, 586k tests & CMI-PB 172-subject audit"
               }
             ],
-            "footer": "0 RNG · 0-float · 637 MIT + 4,123 internal"
+            "footer": "0 RNG · 0-float · 637 MIT + 4,185 internal"
           }
         ],
         "bridge": {
@@ -680,7 +680,7 @@
                 "detail": "197 nocí, 586 tis. testů a audit CMI-PB (172 lidí)"
               }
             ],
-            "footer": "0 RNG · 0-float · 637 MIT + 4 123 interních"
+            "footer": "0 RNG · 0-float · 637 MIT + 4 185 interních"
           }
         ],
         "bridge": {
@@ -726,14 +726,14 @@
               "Standard axioms, 0 sorry",
               "Builds in < 2 s on laptop"
             ],
-            "footer": "4,760 PURE · 150 modules"
+            "footer": "4,822 PURE · 152 modules"
           },
           {
             "tone": "hyp",
             "eyebrow": "4. OPEN MIT & FINDINGS",
             "heading": "Public Verified Value",
             "lines": [
-              "11 live MIT repos & 5 demos",
+              "12 live MIT repos & 5 demos",
               "15 curated public findings"
             ],
             "footer": "637 MIT · SHA-256 · CC-BY"
@@ -778,14 +778,14 @@
               "Standardní axiomy, 0 sorry",
               "Build pod 2 s na notebooku"
             ],
-            "footer": "4 760 PURE · 150 modulů"
+            "footer": "4 822 PURE · 152 modulů"
           },
           {
             "tone": "hyp",
             "eyebrow": "4. MIT BALÍKY A NÁLEZY",
             "heading": "Veřejný ověřený užitek",
             "lines": [
-              "11 MIT repozitářů a 5 ukázek",
+              "12 MIT repozitářů a 5 ukázek",
               "15 ověřených nálezů v datech"
             ],
             "footer": "637 MIT · SHA-256 · CC-BY"

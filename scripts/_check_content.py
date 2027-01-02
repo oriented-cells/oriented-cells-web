@@ -57,11 +57,11 @@ def check_ai_agent_files(
     metrics_dict = metrics_data if isinstance(metrics_data, dict) else {}
     counts_ai = metrics_dict.get("counts", {}) if isinstance(metrics_dict.get("counts"), dict) else {}
     m3_s = str(counts_ai.get("theorems_m3_libs", 637))
-    res_en_s = _format_en(int(counts_ai.get("theorems_research", 4123)))
-    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 4123)))
-    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 4760)))
-    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 4760)))
-    mods_s = str(counts_ai.get("modules_total", 150))
+    res_en_s = _format_en(int(counts_ai.get("theorems_research", 4185)))
+    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 4185)))
+    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 4822)))
+    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 4822)))
+    mods_s = str(counts_ai.get("modules_total", 152))
 
     llms_path = web_root / "llms.txt"
     if llms_path.is_file():
@@ -163,8 +163,10 @@ def check_content_anti_drift(
     # (b) Tool & library version parity
     checks += 1
     k02_ver = str(metrics_data.get("k02_version", ""))
+    k12_ver = str(metrics_data.get("k12_version", ""))
     k13_ver = str(metrics_data.get("k13_version", ""))
     k16_ver = str(metrics_data.get("k16_version", ""))
+    exact_rank_ver = str(metrics_data.get("exact_rank_cert_version", ""))
     cubical_ver = str(metrics_data.get("cubical_dec_version", ""))
     toric_ver = str(metrics_data.get("toric_loop_cert_version", ""))
     grid_cycle_ver = str(metrics_data.get("grid_cycle_cert_version", ""))
@@ -175,8 +177,10 @@ def check_content_anti_drift(
     if tools_html:
         for label, ver, expected_ver, snippet in (
             ("K-02", k02_ver, "1.1.1", f'IonicLoop-XRay <code>v<span data-metric="k02_version">{k02_ver}</span></code>'),
+            ("K-12", k12_ver, "1.1.0", f'ETG-PortAudit <code>v<span data-metric="k12_version">{k12_ver}</span></code>'),
             ("K-13", k13_ver, "1.6.1", f'RAF-CRNT-Audit <code>v<span data-metric="k13_version">{k13_ver}</span></code>'),
             ("K-16", k16_ver, "1.1.0", f'CycleLedger-Cert <code>v<span data-metric="k16_version">{k16_ver}</span></code>'),
+            ("ExactRankCert", exact_rank_ver, "0.2.0", f'ExactRankCert <code>v<span data-metric="exact_rank_cert_version">{exact_rank_ver}</span></code>'),
             ("CubicalDEC", cubical_ver, "0.2.0", f'CubicalDEC <code>v<span data-metric="cubical_dec_version">{cubical_ver}</span></code>'),
             ("ToricLoopCert", toric_ver, "0.1.0", f'ToricLoopCert <code>v<span data-metric="toric_loop_cert_version">{toric_ver}</span></code>'),
             ("GridCycleCert", grid_cycle_ver, "0.1.0", f'GridCycleCert <code>v<span data-metric="grid_cycle_cert_version">{grid_cycle_ver}</span></code>'),
@@ -222,7 +226,7 @@ def check_content_anti_drift(
         if not demo_builder.is_file():
             fail("Monorepo missing scripts/build_demo_pages.py")
 
-    # (d) Exact metrics 4760 (637 + 4123) / 150 + Identity + 4th AI path + Principles + Support
+    # (d) Exact metrics 4822 (637 + 4185) / 152 + Identity + 4th AI path + Principles + Support
     checks += 1
     counts = metrics_data.get("counts", {})
     tot_thms = counts.get("theorems_total") if isinstance(counts, dict) else None
@@ -230,9 +234,9 @@ def check_content_anti_drift(
     m3_thms = counts.get("theorems_m3_libs") if isinstance(counts, dict) else None
     res_thms = counts.get("theorems_research") if isinstance(counts, dict) else None
 
-    if tot_thms != 4760 or tot_mods != 150 or m3_thms != 637 or res_thms != 4123:
+    if tot_thms != 4822 or tot_mods != 152 or m3_thms != 637 or res_thms != 4185:
         fail(
-            f"metrics.json expected 4760 (637+4123) theorems / 150 modules (928ebad), "
+            f"metrics.json expected 4822 (637+4185) theorems / 152 modules (d62386f), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
 
