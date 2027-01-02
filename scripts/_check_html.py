@@ -495,13 +495,13 @@ def check_terminology_and_jargon(
         term_errors += 1
         errors.append(f"TERMINOLOGY_ERROR: {msg}")
 
-    internal_nums = r"(?:4[,\s]?(?:539|429|372|201|123|064)|3[,\s]?(?:943|833|776|713|635|576|957|552|662|257|500|095|497|092|437|032)|1[,\s]?(?:736|705|697|642|601|570|508|469|465|414|363|360|374|330)|502|486|470|438|422|406|390|374|358|342)"
+    internal_nums = r"(?:4[,\s]?(?:613|539|429|372|201|123|064)|3[,\s]?(?:980|943|833|776|713|635|576|957|552|662|257|500|095|497|092|437|032)|1[,\s]?(?:773|736|705|697|642|601|570|508|469|465|414|363|360|374|330)|502|486|470|438|422|406|390|374|358|342)"
     false_friend_en_a = re.compile(
         rf"\b{internal_nums}\b[^.\n]{{0,35}}\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b",
         re.IGNORECASE,
     )
     false_friend_en_b = re.compile(
-        rf"\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b[^.\n]{{0,35}}\b(?:{internal_nums}|142\s+modules|139\s+modules|137\s+modules|129\s+modules|126\s+modules|124\s+modules|117\s+modules|113\s+modules|110\s+modules|109\s+modules|107\s+modules)\b",
+        rf"\bpublic\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?theorems\b[^.\n]{{0,35}}\b(?:{internal_nums}|144\s+modules|142\s+modules|139\s+modules|137\s+modules|129\s+modules|126\s+modules|124\s+modules|117\s+modules|113\s+modules|110\s+modules|109\s+modules|107\s+modules)\b",
         re.IGNORECASE,
     )
     false_friend_cz_a = re.compile(
@@ -509,7 +509,7 @@ def check_terminology_and_jargon(
         re.IGNORECASE,
     )
     false_friend_cz_b = re.compile(
-        rf"\bve\u0159ejn\u00fdch\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?v\u011bt\b[^.\n]{{0,35}}\b(?:{internal_nums}|142\s+modul|139\s+modul|137\s+modul|129\s+modul|126\s+modul|124\s+modul|117\s+modul|113\s+modul|110\s+modul|109\s+modul|107\s+modul)\b",
+        rf"\bve\u0159ejn\u00fdch\s+(?:`?PURE`?\s+)?(?:Lean\s*4\s+)?v\u011bt\b[^.\n]{{0,35}}\b(?:{internal_nums}|144\s+modul|142\s+modul|139\s+modul|137\s+modul|129\s+modul|126\s+modul|124\s+modul|117\s+modul|113\s+modul|110\s+modul|109\s+modul|107\s+modul)\b",
         re.IGNORECASE,
     )
     false_friend_hdr = re.compile(

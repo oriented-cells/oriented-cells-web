@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "6dac8e0",
+  "sync_commit": "20c3ac3",
   "sync_date": "2027-01-02",
   "editorial_policy": {
     "max_recent_milestones": 5,
@@ -12,18 +12,18 @@
     "archive_split_threshold": 15
   },
   "summary": {
-    "theorems_total": 4539,
-    "theorems_research": 3943,
+    "theorems_total": 4613,
+    "theorems_research": 3980,
     "theorems_core": 1705,
-    "theorems_math_probes": 1736,
+    "theorems_math_probes": 1773,
     "theorems_physics": 502,
-    "theorems_m3_libs": 596,
-    "modules_total": 142,
+    "theorems_m3_libs": 633,
+    "modules_total": 144,
     "modules_core": 50,
-    "modules_math_probes": 38,
-    "modules_m3_libs": 26,
+    "modules_math_probes": 39,
+    "modules_m3_libs": 27,
     "modules_physics": 28,
-    "m3_tamper_rejected": 76,
+    "m3_tamper_rejected": 78,
     "python_a3_packages": 9,
     "lean_m3_packages": 7,
     "mit_export_ready_packages": 12,
@@ -31,7 +31,7 @@
     "demos_count": 5,
     "papers_count": 5,
     "physics_probes": 31,
-    "complexity_probes": 35,
+    "complexity_probes": 36,
     "rng_count": 0,
     "sorry_count": 0
   },
@@ -61,18 +61,18 @@
       "zone": "ZONE_2_OPEN",
       "title_en": "Standalone Zero-Mathlib Lean 4 Libraries (M3)",
       "title_cz": "Samostatné 0-Mathlib knihovny Lean 4 (M3)",
-      "stat_en": "7 MIT libraries (5 live on GitHub + GridCycleCert & ThermoBalanceCert ready for release) · 596 publicly verifiable theorems · 76/76 forged rejected · 38 math probes (1,736 internal theorems)",
-      "stat_cz": "7 MIT knihoven (5 živě na GitHubu + GridCycleCert & ThermoBalanceCert k vydání) · 596 veřejně ověřitelných vět · 76/76 padělků zamítnuto · 38 matematických sond (1 736 interních vět)",
-      "summary_en": "Self-contained zero-Mathlib MIT libraries (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 live on GitHub + 6th GridCycleCert v0.1.0 & 7th ThermoBalanceCert v0.1.0 with 108 choice-free, Quot.sound-free theorems ready for release) building in under 2 seconds with direct core imports, backed by 38 isolated mathematical probes (2,332 total math theorems, including choice-free proofs of the finite timescale band 4 <= r < 6, star metric CAT(0) trees 9/4, threshold α = 1/2, emergent-pool fan-in >= 2 at N = 8, and multi-prime rank-drop budgets under 220 MB RAM).",
-      "summary_cz": "Samostatné zero-Mathlib MIT knihovny (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 živě na GitHubu + 6. GridCycleCert v0.1.0 a 7. ThermoBalanceCert v0.1.0 se 108 větami bez Classical.choice a Quot.sound připravené k vydání) s buildem pod 2 sekundy, opřené o 38 izolovaných matematických sond (2 332 vět v matematické větvi, vč. důkazů bez axiomu výběru pro konečné pásmo 4 <= r < 6, hvězdicové metrické CAT(0) stromy 9/4, práh α = 1/2, podmínku fan-in >= 2 při N = 8 i více-prvočíselný rozpočet poklesu hodnosti pod 220 MB RAM).",
+      "stat_en": "7 MIT libraries (5 live on GitHub + ExactRankCert v0.2.0 update, GridCycleCert & ThermoBalanceCert audited for release) · 633 publicly verifiable theorems · 78/78 forged rejected · 39 math probes (1,773 internal theorems)",
+      "stat_cz": "7 MIT knihoven (5 živě na GitHubu + aktualizace ExactRankCert v0.2.0, GridCycleCert & ThermoBalanceCert auditované k vydání) · 633 veřejně ověřitelných vět · 78/78 padělků zamítnuto · 39 matematických sond (1 773 interních vět)",
+      "summary_en": "Self-contained zero-Mathlib MIT libraries (ExactRankCert v0.1.0 live on GitHub + audited v0.2.0 update adding 37 choice-free multi-prime rank-drop budget theorems to 120, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 live on GitHub + audited 6th GridCycleCert v0.1.0 & 7th ThermoBalanceCert v0.1.0 ready for release) building in seconds on an ordinary laptop, backed by 39 isolated mathematical probes (2,406 total math theorems, including choice-free, Quot.sound-free proofs of the Landauer circuit erasure floor (n - 1) * e_min, bijective boundary-only waste localization, and Maxwell's demon test-gate threshold ΔE_net > 0 under 200 MB RAM).",
+      "summary_cz": "Samostatné zero-Mathlib MIT knihovny (ExactRankCert v0.1.0 živě na GitHubu + auditovaná aktualizace v0.2.0 přidávající 37 bez-choice vět více-prvočíselného rozpočtu hodnosti na 120, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 živě na GitHubu + auditovaná 6. GridCycleCert v0.1.0 a 7. ThermoBalanceCert v0.1.0 připravené k vydání) s rychlým buildem na běžném notebooku, opřené o 39 izolovaných matematických sond (2 406 vět v matematické větvi, vč. důkazů bez Classical.choice a bez Quot.sound pro Landauerovo dno obvodů (n - 1) * e_min, bijektivní lokalizaci odpadu čistě na hranici a práh testovací brány Maxwellova démona ΔE_net > 0 pod 200 MB RAM).",
       "link_href": "tools.html#m3-libs",
       "metrics": {
         "lean_m3_packages": 7,
-        "modules_m3_libs": 26,
-        "theorems_m3_libs": 596,
-        "m3_tamper_rejected": 76,
-        "modules_math_probes": 38,
-        "theorems_math_probes": 1736
+        "modules_m3_libs": 27,
+        "theorems_m3_libs": 633,
+        "m3_tamper_rejected": 78,
+        "modules_math_probes": 39,
+        "theorems_math_probes": 1773
       }
     },
     {
@@ -119,13 +119,13 @@
       "zone": "ZONE_1_BENCHMARKS",
       "title_en": "Complex Systems & Empirical Ground-Truth Validation",
       "title_cz": "Komplexní systémy a empirické ověření nad reálnými daty",
-      "stat_en": "35 probes · 197 sleep nights · 586,437 memory tests · BIDMC (53 ICU), 2-City Traffic (24.03M), Wind SCADA, NASA C-MAPSS, PowerGraph & Multi-Layer Scaling",
-      "stat_cz": "35 sond · 197 spánkových nocí · 586 437 testů učení · BIDMC (53 JIP), 2-městská doprava (24,03M), větrná SCADA, NASA C-MAPSS, PowerGraph a vícevrstvé škálování",
-      "summary_en": "Direct falsification and benchmarking against public human-confirmed and engineering datasets: sleep consolidation and spaced-learning horizons, metabolic & human immunology curation (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 subjects), human cardiorespiratory timescale separation 4 <= HR/RR < 6 on PhysioNet BIDMC (53 ICU patients / 3.18M samples, 216 B fusion 2.01 bpm; not medical advice), power-grid cascades (PowerGraph), industrial turbofan FDI (NASA C-MAPSS), wind-turbine SCADA (CARE Wind Farm A), two-city freeway traffic (METR-LA + PEMS-BAY, 24.03M readings), and falsification tests of multi-layer width-by-depth scaling, self-organizing pools over true 2-loop blocks (2.47× efficiency jump, N = 8 fan-in >= 2 geometric bound), refractory guards, and the Goodhart trap of single-scalar efficiency.",
-      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými a technickými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace metabolismu a lidské imunologie (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 osob), lidské klinické potvrzení pásma časových měřítek 4 <= HR/RR < 6 na PhysioNet BIDMC (53 JIP pacientů / 3,18M vzorků, 216 B fúze 2,01 bpm; není lékařská rada), kaskády elektrických sítí (PowerGraph), průmyslový FDI turbomotorů (NASA C-MAPSS), větrná SCADA (CARE Wind Farm A), dvouměstská doprava (METR-LA + PEMS-BAY, 24,03M měření) a falzifikační testy vícevrstvého škálování, samoorganizujících se bazénů nad pravými 2-smyčkovými bloky (2,47× skok účinnosti, geometrická mez N = 8 s fan-in >= 2), refrakterní pojistky a Goodhartovy pasti jedné metriky.",
+      "stat_en": "36 probes · 197 sleep nights · 586,437 memory tests · BIDMC (53 ICU), 2-City Traffic (24.03M), Wind SCADA, NASA C-MAPSS, PowerGraph & Multi-Layer Scaling",
+      "stat_cz": "36 sond · 197 spánkových nocí · 586 437 testů učení · BIDMC (53 JIP), 2-městská doprava (24,03M), větrná SCADA, NASA C-MAPSS, PowerGraph a vícevrstvé škálování",
+      "summary_en": "Direct falsification and benchmarking against public human-confirmed and engineering datasets: sleep consolidation and spaced-learning horizons, metabolic & human immunology curation (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 subjects), human cardiorespiratory timescale separation 4 <= HR/RR < 6 on PhysioNet BIDMC (53 ICU patients / 3.18M samples, 216 B fusion 2.01 bpm; not medical advice), power-grid cascades (PowerGraph), industrial turbofan FDI (NASA C-MAPSS), wind-turbine SCADA (CARE Wind Farm A), two-city freeway traffic (METR-LA + PEMS-BAY, 24.03M readings), and falsification tests of multi-layer scaling and self-organizing pools over true 2-loop blocks (2.47× jump; breaking sensor-placement symmetry at N = 8 via {0, 3} reaches d = 2, DAG = 1.000, I_eff = 32.61 > 31.79 full unpruned hand-built baseline, narrowing the gap behind hand-pruned 51.17 to 1.57×) plus the Goodhart trap of single-scalar efficiency.",
+      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými a technickými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace metabolismu a lidské imunologie (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 osob), lidské klinické potvrzení pásma časových měřítek 4 <= HR/RR < 6 na PhysioNet BIDMC (53 JIP pacientů / 3,18M vzorků, 216 B fúze 2,01 bpm; není lékařská rada), kaskády elektrických sítí (PowerGraph), průmyslový FDI turbomotorů (NASA C-MAPSS), větrná SCADA (CARE Wind Farm A), dvouměstská doprava (METR-LA + PEMS-BAY, 24,03M měření) a falzifikační testy vícevrstvého škálování i samoorganizujících se bazénů nad pravými 2-smyčkovými bloky (2,47× skok; prolomení symetrie rozmístění senzorů při N = 8 přes {0, 3} dosahuje d = 2, DAG = 1,000, I_eff = 32,61 > 31,79 plná neprořezaná ruční síť a sráží manko za ručně prořezanou 51,17 na 1,57×) i Goodhartovy pasti jedné metriky.",
       "link_href": "principles.html#human-learning-sleep",
       "metrics": {
-        "complexity_probes": 35
+        "complexity_probes": 36
       }
     },
     {
@@ -147,6 +147,19 @@
     }
   ],
   "milestones": [
+    {
+      "id": "ms-17-4613-exactrank-v02-b60-landauer-symmetry",
+      "bucket": "recent",
+      "date": "2027-01-02",
+      "zone_badge": "MILESTONE · 4,613 · 633 MIT · PAPER 5 CH. 8",
+      "badge_variant": "proven",
+      "title_en": "4,613 Machine-Verified Theorems (144 Modules): 633 MIT Theorems (ExactRankCert v0.2.0 Multi-Prime Budget), Formal Landauer & Maxwell's Demon Proofs + Paper 5 World Comparison (2025–2027) & N = 8 Symmetry Breakthrough",
+      "title_cz": "4 613 strojově ověřených vět (144 modulů): 633 MIT vět (ExactRankCert v0.2.0 více-prvočíselný rozpočet), formální důkazy Landauerova dna a Maxwellova démona + Kapitola 8 v 5. studii a průlom symetrie u N = 8",
+      "fact_en": "633 openly verifiable MIT (7 libs, 27 modules: 5 live on GitHub + audited ExactRankCert v0.2.0 update 83 -> 120, GridCycleCert & ThermoBalanceCert ready for release; 78/78 forged rejected) + 3,980 internal (4,613 / 144 modules; 2,406 math branch) · Paper 5 Chapter 8 cited comparison across 6 global streams (2025–2027: arXiv:2611.23375, arXiv:2610.33193, Extropic/Normal Computing, Bejan, Friston, Green Software) + choice-free Lean 4 Landauer floor (n-1)*e_min, 4.81× 8-input AND tree-vs-chain mismatch cost, Maxwell's demon gate threshold (58.82% vs. -45 H2) & honest stochastic (16/16 Ising) vs. 0-RNG (16/16 var=0.0000 audit) boundary · N = 8 unlabeled pool sensor-placement symmetry breakthrough: {0, 3} reaches d = 2, DAG = 1.000, I_eff = 32.61 > 31.79 full unpruned hand-built network (1.57× behind hand-pruned 51.17; 36 complexity probes)",
+      "fact_cz": "633 veřejně ověřitelných MIT (7 knihoven, 27 modulů: 5 živě na GitHubu + auditovaná aktualizace ExactRankCert v0.2.0 83 -> 120, GridCycleCert & ThermoBalanceCert připravené k vydání; 78/78 padělků zamítnuto) + 3 980 interních (4 613 / 144 modulů; 2 406 v matematické větvi) · nová Kapitola 8 v 5. studii se srovnáním 6 světových proudů (2025–2027: arXiv:2611.23375, arXiv:2610.33193, Extropic/Normal Computing, Bejan, Friston, Green Software) + bez-choice Lean 4 důkazy Landauerova dna (n-1)*e_min, 4,81× poměru strom vs. řetěz u 8-vstupového AND, prahu Maxwellova démona (58,82 % vs. -45 H2) a poctivé hranice stochastika (16/16 Ising) vs. 0-RNG (16/16 rozptyl 0,0000) · průlom symetrie rozmístění senzorů u 8-blokového emergentního bazénu: {0, 3} dosahuje d = 2, DAG = 1,000, I_eff = 32,61 > 31,79 plná neprořezaná ruční síť (1,57× za ručně prořezanou 51,17; 36 sond komplexity)",
+      "summary_en": "Surpassed 4,613 machine-verified PURE Lean 4 theorems across 144 modules (633 openly verifiable MIT across 7 libraries / 27 modules + 3,980 internal across 50 core, 39 math, and 28 zero-import physics modules; 2,406 math-branch theorems, 0 sorry, 0 RNG): expanded ExactRankCert to v0.2.0 (+37 choice-free, Quot.sound-free multi-prime mod-p rank-drop budget & square-root-free Hadamard sandwich theorems -> 120 theorems, 11/11 forged -> 78/78 across all 7 libraries; audited & ready alongside GridCycleCert & ThermoBalanceCert while 5 Lean + 4 Python repos stay live on GitHub); added cited Chapter 8 to Paper 5 mapping our methodology against 6 global research streams (2025–2027: Software Thermodynamics arXiv:2611.23375, Thermodynamic Complexity of Circuits arXiv:2610.33193, Stochastic Thermodynamic Computing Extropic/Normal Computing, Bejan EGM, Friston Active Inference, Green Software SCI) backed by choice-free Lean 4 proofs of the Landauer floor, bijective boundary-only waste, and Maxwell's demon gate threshold plus honest benchmarks showing where stochastic sampling wins (16/16 vs. 0/16 on frustrated Ising traps) and where 0-RNG determinism wins (16/16 var=0.0000 vs. 11/16 std=0.4635 on certified Self-vs-World auditing); and corrected Finding #15 after independent symmetry auditing showed that non-adjacent sensor placement {0, 3} in the unlabeled 8-block emergent pool breaks depth-1 symmetry to reach d = 2, DAG = 1.000, I_eff = 32.61 — beating the full unpruned hand-built network (31.79) and narrowing the gap behind the hand-pruned network (51.17) to 1.57× (36 complexity probes).",
+      "summary_cz": "Překročili jsme 4 613 strojově ověřených PURE vět v Lean 4 napříč 144 moduly (633 veřejně ověřitelných MIT v 7 knihovnách / 27 modulech + 3 980 interních napříč 50 moduly jádra, 39 matematiky a 28 moduly 0-importové fyziky; 2 406 vět v matematické větvi, 0 sorry, 0 RNG): rozšířili jsme ExactRankCert na v0.2.0 (+37 vět bez Classical.choice a bez Quot.sound pro konečný více-prvočíselný rozpočet poklesu hodnosti mod p a Hadamardovy meze bez odmocnin -> 120 vět, 11/11 padělků -> 78/78 napříč všemi 7 knihovnami; auditováno k vydání vedle GridCycleCert a ThermoBalanceCert, zatímco 5 Lean + 4 Python rep běží živě na GitHubu); doplnili jsme citovanou Kapitolu 8 do 5. studie porovnávající naši metodiku proti 6 světovým proudům (2025–2027: Software Thermodynamics arXiv:2611.23375, Thermodynamic Complexity of Circuits arXiv:2610.33193, stochastické p-bity Extropic/Normal Computing, Bejan EGM, Friston Active Inference, Green Software SCI), opřenou o bez-choice důkazy Landauerova dna, bijektivního hraničního odpadu a Maxwellova démona i poctivé měření, kde vyhrává stochastika (16/16 vs. 0/16 na frustrovaném Isingu) a kde 0-RNG determinismus (16/16 s rozptylem 0,0000 vs. 11/16 std=0,4635 v certifikovaném auditu Já vs. Svět); a zpřesnili nález #15, kde nezávislý audit symetrie ukázal, že nesouvislé rozmístění senzorů {0, 3} v 8-blokovém emergentním bazénu bez štítků láme symetrii hloubky 1 na d = 2, DAG = 1,000, I_eff = 32,61 — překonává plnou neprořezanou ruční síť (31,79) a sráží manko za ručně prořezanou sítí (51,17) na 1,57× (36 sond komplexity)."
+    },
     {
       "id": "ms-16-4539-photon-n10-e4b-star-trees",
       "bucket": "recent",
@@ -188,7 +201,7 @@
     },
     {
       "id": "ms-13-4201-two-city-traffic-3layer-cascade",
-      "bucket": "recent",
+      "bucket": "archived",
       "date": "2027-01-02",
       "zone_badge": "FORMAL & TWO-CITY MILESTONE · 4,201",
       "badge_variant": "proven",
