@@ -1,11 +1,11 @@
 # OrientedCells
 
-> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `d62386f`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
+> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `3adf8da`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
 
 ## Verified Accounting (Strict Terminology)
 
 - **Publicly verifiable open Lean 4 theorems (MIT today):** `637` theorems across `7` standalone zero-Mathlib libraries (all `7/7` live on GitHub including `ExactRankCert v0.2.0`, `GridCycleCert v0.1.0` & `ThermoBalanceCert v0.1.0`; `27` modules, `< 450 MB` RAM, `79/79` forged certificates rejected).
-- **Internal research core (gradual Zone 3 release):** `4,185` additional machine-verified Lean 4 theorems (`1,709` core in `51` modules + `1,895` math in `42` modules + `581` physics in `32` modules) — total `4,822` machine-verified theorems across `152` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Internal research core (gradual Zone 3 release):** `4,271` additional machine-verified Lean 4 theorems (`1,720` core in `53` modules + `1,948` math in `43` modules + `603` physics in `33` modules) — total `4,908` machine-verified theorems across `156` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
 - **Open-source repositories live on GitHub (MIT):** `12/12` (`7/7` Lean 4 libraries + `5/5` zero-dependency Python tools including newly released `ETG-PortAudit v1.1.0`; plus `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `5` open Zone 1–2 papers).
 - **Authorship & Identity:** Pseudonymous verification-first identity (`OrientedCells Research`) protecting quiet solo research; trust rests on locally verifiable code, proofs, and SHA-256 artifacts, with filtered asynchronous contact via GitHub Issue Forms.
 
@@ -38,7 +38,7 @@
 - [toric-loop-cert](https://github.com/oriented-cells/toric-loop-cert): Zero-Mathlib Lean 4 discrete toric homology on `T^3` (`36` theorems, `11/11` forged rejected)
 - [grid-cycle-cert](https://github.com/oriented-cells/grid-cycle-cert): Zero-Mathlib choice-free Kirchhoff cycle duality, N-1/N-2 cuts & AC apparent-power limits (`v0.1.0`, `83` theorems, `12/12` forged rejected)
 - [thermo-balance-cert](https://github.com/oriented-cells/thermo-balance-cert): Zero-Mathlib, choice-free & Quot.sound-free exact integer floor-division, thermostat masking, cross-sensor guard & Dual-Law F_beta certification (`v0.1.0`, `108` theorems, `12/12` forged rejected, `<= 220 MB`)
-- [lean-kernel-fasttrack](https://github.com/oriented-cells/lean-kernel-fasttrack): Static Lean 4 kernel trap & axiom-purity linter (`v1.2.1`, `action.yml`)
+- [lean-kernel-fasttrack](https://github.com/oriented-cells/lean-kernel-fasttrack): Static Lean 4 kernel trap & axiom-purity linter (`v1.2.2`, `action.yml`)
 - [exactlink-z](https://github.com/oriented-cells/exactlink-z): Exact integer 3D linking & chirality for DNA/proteins (`v1.2.2`)
 - [slm-bitslice3d](https://github.com/oriented-cells/slm-bitslice3d): 64-threshold x 3-axis 3D micro-CT percolation & tortuosity (`v1.3.1`, 0 CUDA)
 - [etg-portaudit](https://github.com/oriented-cells/etg-portaudit): Exact integer/rational matrix rank, port conservation & multi-prime divisor auditor (`v1.1.0`, paired with `ExactRankCert v0.2.0`)

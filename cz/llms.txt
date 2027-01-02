@@ -1,11 +1,11 @@
 # OrientedCells — Český průvodce pro AI agenty
 
-> Nezávislý základní výzkum (OrientedCells Research, stav 2027-01-02, commit `d62386f`) zaměřený na přesnou celočíselnou matematiku, zero-Mathlib knihovny v Lean 4 a deterministické vědecké nástroje — 0 RNG, 0 sorry, 0 cookies.
+> Nezávislý základní výzkum (OrientedCells Research, stav 2027-01-02, commit `3adf8da`) zaměřený na přesnou celočíselnou matematiku, zero-Mathlib knihovny v Lean 4 a deterministické vědecké nástroje — 0 RNG, 0 sorry, 0 cookies.
 
 ## Přesné účetnictví ověření (bez záměny interního a otevřeného kódu)
 
 - **Veřejně ověřitelné otevřené věty v Lean 4 (MIT dnes):** `637` vět v `7` samostatných knihovnách bez Mathlib (všech `7/7` živě na GitHubu vč. `ExactRankCert v0.2.0`, `GridCycleCert v0.1.0` a `ThermoBalanceCert v0.1.0`; `27` modulů, `< 450 MB` RAM, `79/79` zamítnutých padělků).
-- **Interní výzkumné jádro (postupné uvolňování Zóny 3):** `4 185` dalších strojově ověřených vět (`1 709` jádro v `51` modulech + `1 895` matematika ve `42` modulech + `581` fyzika ve `32` modulech) — celkem `4 822` strojově ověřených vět napříč `152` moduly.
+- **Interní výzkumné jádro (postupné uvolňování Zóny 3):** `4 271` dalších strojově ověřených vět (`1 720` jádro v `53` modulech + `1 948` matematika ve `43` modulech + `603` fyzika ve `33` modulech) — celkem `4 908` strojově ověřených vět napříč `156` moduly.
 - **Živé MIT repozitáře na GitHubu:** všech `12/12` (`7/7` Lean 4 knihoven + `5/5` Python nástrojů bez závislostí vč. `ETG-PortAudit v1.1.0`; dále `4` pokročilé balíky, `5` živých ukázek se SHA-256 a `5` otevřených studií).
 - **Identita a kontakt:** Pseudonymní důkazová identita (`OrientedCells Research`) chránící soustředění před šumem; důvěra stojí na lokálně ověřitelném kódu, důkazech a filtrovaném asynchronním kontaktu přes GitHub formuláře.
 

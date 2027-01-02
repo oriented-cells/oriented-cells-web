@@ -3,7 +3,7 @@
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
   "safety_policy": "RESPONSIBLE_DISCLOSURE_ZERO_HARM",
-  "sync_commit": "d62386f",
+  "sync_commit": "3adf8da",
   "sync_date": "2027-01-02",
   "findings_count": 15,
   "findings": [
