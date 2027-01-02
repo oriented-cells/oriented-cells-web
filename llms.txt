@@ -1,11 +1,11 @@
 # OrientedCells
 
-> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `b381aaa`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
+> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `0151fdb`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
 
 ## Verified Accounting (Strict Terminology)
 
 - **Publicly verifiable open Lean 4 theorems (MIT today):** `488` theorems across `6` standalone zero-Mathlib libraries (`5` live on GitHub + `GridCycleCert v0.1.0` audited & ready for release; `21` modules, `< 2 s` build, `< 450 MB` RAM, `64/64` forged certificates rejected).
-- **Internal research core (gradual Zone 3 release):** `3,576` additional machine-verified Lean 4 theorems (`1,705` core in `50` modules + `1,465` math in `31` modules + `406` physics in `22` modules) — total `4,064` machine-verified theorems across `124` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Internal research core (gradual Zone 3 release):** `3,635` additional machine-verified Lean 4 theorems (`1,705` core in `50` modules + `1,508` math in `32` modules + `422` physics in `23` modules) — total `4,123` machine-verified theorems across `126` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
 - **Open-source repositories live on GitHub (MIT):** `9` (`5` Lean 4 libraries + `4` zero-dependency Python tools; plus 6th audited Lean 4 library `GridCycleCert v0.1.0` and `1` Python tool ready for release, `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `4` open Zone 1–2 papers).
 - **Authorship & Identity:** Pseudonymous verification-first identity (`OrientedCells Research`) protecting quiet solo research; trust rests on locally verifiable code, proofs, and SHA-256 artifacts, with filtered asynchronous contact via GitHub Issue Forms.
 

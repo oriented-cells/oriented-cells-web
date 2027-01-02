@@ -7,6 +7,7 @@ unmigrated manual SVG diagrams, and monorepo compiler byte-exact determinism.
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -29,7 +30,10 @@ ALLOWED_TONES = {"accent", "teal", "proven", "hyp", "limit", "ip", "muted", "sur
 
 HEX_COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 UID_RE = re.compile(r"^[a-z0-9-]+$")
-SVG_XSS_RE = re.compile(r"<script\b|\bon[a-z]+\s*=|javascript:", re.IGNORECASE)
+SVG_XSS_RE = re.compile(
+    r"<script\b|<foreignObject\b|<iframe\b|\bon[a-z]+\s*=|javascript:|data\s*:\s*text/html",
+    re.IGNORECASE,
+)
 BEZ_FLOAT_RE = re.compile(r"bez-?float", re.IGNORECASE)
 INDEX_FORBIDDEN_RE = re.compile(r"\b(?:attractor|atraktor|A3|M3|K-(?:0[1-9]|1[0-7])|MT-22(?:/23)?)\b|\[F11\]", re.IGNORECASE)
 FIGURE_RE = re.compile(
@@ -205,6 +209,8 @@ def _check_layout_parity(did: str, layout: str, en: Dict[str, object], cz: Dict[
                 if isinstance(br, dict):
                     _check_len(br.get("title"), 74, f"{did}.{lc}.bridge.title", fail)
                     _check_len(br.get("sub"), 128, f"{did}.{lc}.bridge.sub", fail)
+                    _check_word_fit(br.get("title"), 834, 12.0, f"{did}.{lc}.bridge.title", fail, bold=True)
+                    _check_word_fit(br.get("sub"), 834, 11.0, f"{did}.{lc}.bridge.sub", fail)
 
 
 def check_diagrams_gate(
@@ -306,8 +312,12 @@ def check_diagrams_gate(
                         fail(f"{rel_page}[{did}]: missing required element '{req_tok}'")
                 if "style=" in fig.lower():
                     fail(f"{rel_page}[{did}]: forbidden inline style= inside diagram")
-                if SVG_XSS_RE.search(fig):
-                    fail(f"{rel_page}[{did}]: forbidden XSS pattern (<script/on*/javascript:) inside diagram")
+                decoded_fig = html.unescape(fig)
+                if SVG_XSS_RE.search(fig) or SVG_XSS_RE.search(decoded_fig):
+                    fail(
+                        f"{rel_page}[{did}]: forbidden XSS pattern "
+                        f"(<script/<foreignObject/<iframe/on*/javascript:/data:text/html) inside diagram"
+                    )
                 if HEX_COLOR_RE.search(fig):
                     fail(f"{rel_page}[{did}]: forbidden hardcoded hex color inside diagram SVG")
 

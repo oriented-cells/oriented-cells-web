@@ -57,11 +57,11 @@ def check_ai_agent_files(
     metrics_dict = metrics_data if isinstance(metrics_data, dict) else {}
     counts_ai = metrics_dict.get("counts", {}) if isinstance(metrics_dict.get("counts"), dict) else {}
     m3_s = str(counts_ai.get("theorems_m3_libs", 488))
-    res_en_s = _format_en(int(counts_ai.get("theorems_research", 3576)))
-    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 3576)))
-    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 4064)))
-    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 4064)))
-    mods_s = str(counts_ai.get("modules_total", 124))
+    res_en_s = _format_en(int(counts_ai.get("theorems_research", 3635)))
+    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 3635)))
+    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 4123)))
+    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 4123)))
+    mods_s = str(counts_ai.get("modules_total", 126))
 
     llms_path = web_root / "llms.txt"
     if llms_path.is_file():
@@ -220,7 +220,7 @@ def check_content_anti_drift(
         if not demo_builder.is_file():
             fail("Monorepo missing scripts/build_demo_pages.py")
 
-    # (d) Exact metrics 4064 (488 + 3576) / 124 + Identity + 4th AI path + Principles + Support
+    # (d) Exact metrics 4123 (488 + 3635) / 126 + Identity + 4th AI path + Principles + Support
     checks += 1
     counts = metrics_data.get("counts", {})
     tot_thms = counts.get("theorems_total") if isinstance(counts, dict) else None
@@ -228,9 +228,9 @@ def check_content_anti_drift(
     m3_thms = counts.get("theorems_m3_libs") if isinstance(counts, dict) else None
     res_thms = counts.get("theorems_research") if isinstance(counts, dict) else None
 
-    if tot_thms != 4064 or tot_mods != 124 or m3_thms != 488 or res_thms != 3576:
+    if tot_thms != 4123 or tot_mods != 126 or m3_thms != 488 or res_thms != 3635:
         fail(
-            f"metrics.json expected 4064 (488+3576) theorems / 124 modules (b381aaa), "
+            f"metrics.json expected 4123 (488+3635) theorems / 126 modules (0151fdb), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
 
