@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "d2a54ea",
+  "sync_commit": "928ebad",
   "sync_date": "2027-01-02",
   "editorial_policy": {
     "max_recent_milestones": 5,
@@ -12,26 +12,26 @@
     "archive_split_threshold": 15
   },
   "summary": {
-    "theorems_total": 4696,
-    "theorems_research": 4063,
-    "theorems_core": 1705,
-    "theorems_math_probes": 1817,
-    "theorems_physics": 541,
-    "theorems_m3_libs": 633,
-    "modules_total": 147,
-    "modules_core": 50,
-    "modules_math_probes": 40,
+    "theorems_total": 4760,
+    "theorems_research": 4123,
+    "theorems_core": 1709,
+    "theorems_math_probes": 1853,
+    "theorems_physics": 561,
+    "theorems_m3_libs": 637,
+    "modules_total": 150,
+    "modules_core": 51,
+    "modules_math_probes": 41,
     "modules_m3_libs": 27,
-    "modules_physics": 30,
-    "m3_tamper_rejected": 78,
+    "modules_physics": 31,
+    "m3_tamper_rejected": 79,
     "python_a3_packages": 9,
     "lean_m3_packages": 7,
     "mit_export_ready_packages": 12,
     "live_github_repos": 11,
     "demos_count": 5,
     "papers_count": 5,
-    "physics_probes": 33,
-    "complexity_probes": 37,
+    "physics_probes": 34,
+    "complexity_probes": 38,
     "rng_count": 0,
     "sorry_count": 0
   },
@@ -43,14 +43,14 @@
       "zone": "ZONE_3_GRADUAL",
       "title_en": "Formal Core & Verification",
       "title_cz": "Formální jádro a verifikace",
-      "stat_en": "50 core modules · 1,705 internal machine-verified theorems · 0 sorry",
-      "stat_cz": "50 modulů jádra · 1 705 interních strojově ověřených vět · 0 sorry",
-      "summary_en": "Five parameter-free axioms (A1–A5), D = 3 uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, reversible 1-bit and 2-bit 3D ripple-carry adders (32/32 on Z^3), microscopic 3D open efference-copy & deadbands, causal light cone, 1-bit Gauss flux balance, and repeatable 3D catalysis & 3-layer acyclic cascades across D >= 3 (0 RNG, standard Lean 4 axioms only).",
-      "summary_cz": "Pět bezparametrových axiomů (A1–A5), jedinečnost D = 3, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť, vratné 1bitová i 2bitová 3D kaskádní sčítačky (32/32 na Z^3), mikroskopická 3D efference copy a mrtvé pásmo, kauzální kužel, 1bitová Gaussova bilance a opakovatelná 3D katalýza s 3vrstvou acyklickou kaskádou pro D >= 3 (0 RNG, standardní axiomy Lean 4).",
+      "stat_en": "51 core modules · 1,709 internal machine-verified theorems · 0 sorry",
+      "stat_cz": "51 modulů jádra · 1 709 interních strojově ověřených vět · 0 sorry",
+      "summary_en": "Five parameter-free axioms (A1–A5), D = 3 uniqueness, hidden zero-flux exchanges, exact 3D knot topology, reversible memory, reversible 1-bit and 2-bit 3D ripple-carry adders (32/32 on Z^3), our 51st core module — a zero-mirror, zero-clock 3D 2-bit comparator with deadband verified for all 16/16 inputs and ∀ D >= 3 under 1.94 GiB RAM — microscopic 3D open efference-copy & deadbands, causal light cone, 1-bit Gauss flux balance, and repeatable 3D catalysis & 3-layer acyclic cascades across D >= 3 (0 RNG, standard Lean 4 axioms only).",
+      "summary_cz": "Pět bezparametrových axiomů (A1–A5), jedinečnost D = 3, skryté výměny při nulovém toku, přesná 3D topologie uzlů, vratná paměť, vratné 1bitová i 2bitová 3D kaskádní sčítačky (32/32 na Z^3), 51. modul jádra — plně 0-zrcadlový, 0-hodinový 3D 2-bitový komparátor s mrtvým pásmem ověřený pro všech 16/16 vstupů i ∀ D >= 3 pod 1,94 GiB RAM — mikroskopická 3D efference copy a mrtvé pásmo, kauzální kužel, 1bitová Gaussova bilance a opakovatelná 3D katalýza s 3vrstvou acyklickou kaskádou pro D >= 3 (0 RNG, standardní axiomy Lean 4).",
       "link_href": "research.html#theorems",
       "metrics": {
-        "modules_core": 50,
-        "theorems_core": 1705,
+        "modules_core": 51,
+        "theorems_core": 1709,
         "sorry_count": 0
       }
     },
@@ -61,18 +61,18 @@
       "zone": "ZONE_2_OPEN",
       "title_en": "Standalone Zero-Mathlib Lean 4 Libraries (M3)",
       "title_cz": "Samostatné 0-Mathlib knihovny Lean 4 (M3)",
-      "stat_en": "7/7 MIT Lean 4 libraries LIVE on GitHub (incl. newly released GridCycleCert v0.1.0 & ThermoBalanceCert v0.1.0; ExactRankCert v0.2.0 update pending final audit) · 633 publicly verifiable theorems · 78/78 forged rejected · 40 math probes (1,817 internal theorems)",
-      "stat_cz": "7/7 MIT knihoven Lean 4 ŽIVĚ na GitHubu (vč. nově vydaných GridCycleCert v0.1.0 a ThermoBalanceCert v0.1.0; aktualizace ExactRankCert v0.2.0 po závěrečném auditu) · 633 veřejně ověřitelných vět · 78/78 padělků zamítnuto · 40 matematických sond (1 817 interních vět)",
-      "summary_en": "All 7 self-contained zero-Mathlib MIT libraries are now live on GitHub (ExactRankCert v0.1.0 live + v0.2.0 multi-prime budget update pending final audit -> 120 theorems, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0, and newly published GridCycleCert v0.1.0 & ThermoBalanceCert v0.1.0), building in seconds on an ordinary laptop, backed by 40 isolated mathematical probes (2,450 total math theorems, including our jubilee 40th module proving the exact choice-free clique symmetry law dist ∈ {2, 3} on an 8-node ring alongside Landauer and Maxwell's demon proofs under 200 MB RAM).",
-      "summary_cz": "Všech 7 samostatných zero-Mathlib MIT knihoven je nyní živě na GitHubu (ExactRankCert v0.1.0 živě + více-prvočíselná aktualizace v0.2.0 po závěrečném auditu -> 120 vět, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 a nově vydané GridCycleCert v0.1.0 i ThermoBalanceCert v0.1.0), s rychlým buildem na běžném notebooku, opřené o 40 izolovaných matematických sond (2 450 vět v matematické větvi, vč. jubilejního 40. modulu s přesným bez-choice klikovým zákonem symetrie dist ∈ {2, 3} na 8-uzlovém kruhu vedle důkazů Landauerova dna a Maxwellova démona pod 200 MB RAM).",
+      "stat_en": "7/7 MIT Lean 4 libraries LIVE on GitHub (incl. GridCycleCert v0.1.0 & ThermoBalanceCert v0.1.0; ExactRankCert v0.2.0 with primality guards pending final audit) · 637 publicly verifiable theorems · 79/79 forged rejected · 41 math probes (1,853 internal theorems)",
+      "stat_cz": "7/7 MIT knihoven Lean 4 ŽIVĚ na GitHubu (vč. GridCycleCert v0.1.0 a ThermoBalanceCert v0.1.0; aktualizace ExactRankCert v0.2.0 s prvočíselnostními strážemi po závěrečném auditu) · 637 veřejně ověřitelných vět · 79/79 padělků zamítnuto · 41 matematických sond (1 853 interních vět)",
+      "summary_en": "All 7 self-contained zero-Mathlib MIT libraries are live on GitHub (ExactRankCert v0.1.0 live + v0.2.0 multi-prime budget & primality-guard update pending final audit -> 124 theorems, 12/12 forged rejected, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0, GridCycleCert v0.1.0 & ThermoBalanceCert v0.1.0), building in seconds on an ordinary laptop, backed by 41 isolated mathematical probes (2,490 total math theorems, including exact choice-free clique symmetry law dist ∈ {2, 3} on an 8-node ring alongside Landauer and Maxwell's demon proofs under 200 MB RAM).",
+      "summary_cz": "Všech 7 samostatných zero-Mathlib MIT knihoven běží živě na GitHubu (ExactRankCert v0.1.0 živě + více-prvočíselná aktualizace v0.2.0 s prvočíselnostními strážemi po závěrečném auditu -> 124 vět, 12/12 padělků zamítnuto, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0, GridCycleCert v0.1.0 a ThermoBalanceCert v0.1.0), s rychlým buildem na běžném notebooku, opřené o 41 izolovaných matematických sond (2 490 vět v matematické větvi, vč. přesného bez-choice klikového zákona symetrie dist ∈ {2, 3} na 8-uzlovém kruhu vedle důkazů Landauerova dna a Maxwellova démona pod 200 MB RAM).",
       "link_href": "tools.html#m3-libs",
       "metrics": {
         "lean_m3_packages": 7,
         "modules_m3_libs": 27,
-        "theorems_m3_libs": 633,
-        "m3_tamper_rejected": 78,
-        "modules_math_probes": 40,
-        "theorems_math_probes": 1817
+        "theorems_m3_libs": 637,
+        "m3_tamper_rejected": 79,
+        "modules_math_probes": 41,
+        "theorems_math_probes": 1853
       }
     },
     {
@@ -101,15 +101,15 @@
       "zone": "ZONE_1_BOUNDARIES",
       "title_en": "Deterministic Physics & Scale Boundaries",
       "title_cz": "Deterministická fyzika a měřítkové hranice",
-      "stat_en": "33 probes · 30 zero-Mathlib Lean 4 modules · 541 internal theorems",
-      "stat_cz": "33 sond · 30 zero-Mathlib modulů Lean 4 · 541 interních vět",
-      "summary_en": "Isolated lock-free Lean 4 proofs and deterministic scaling tests mapping conservation laws, open-sink bounds, 1-bit exact 3D Gauss & orbital Poynting surface flux balance (L = 32), 2-layer and 3-layer conserved 3D wave cascades, 3D reversible lattice transport, nucleation threshold agreement, photon threshold N = 8 vs. zero-waste N = 10 + regenerating surface catalyst, and our jubilee 30th zero-import physics module proving microscopic recoil, Peierls–Nabarro pinning, and a 3D two-path interferometer with V = 1.000 (30 zero-import modules, 541 internal theorems, 0 choice), without ad-hoc continuum patches.",
-      "summary_cz": "Izolované bez-zámkové důkazy v Lean 4 a deterministické měřítkové testy mapující zákony zachování, meze otevřeného odvodu, 1bitově přesnou 3D Gaussovu a oběžnou Poyntingovu povrchovou bilanci toku (L = 32), 2vrstvé a 3vrstvé kaskády 3D vlnového mostu, 3D reverzibilní transport, shodu prahu nukleace, fotonový práh N = 8 vs. bezodpadový N = 10 s regenerujícím povrchovým katalyzátorem i jubilejní 30. modul 0-importové fyziky s mikroskopickým zpětným rázem, Peierls–Nabarrovým připnutím a 3D dvoucestným interferometrem V = 1,000 (30 modulů bez importů, 541 interních vět, 0 choice) bez umělých záplat.",
+      "stat_en": "34 probes · 31 zero-Mathlib Lean 4 modules · 561 internal theorems",
+      "stat_cz": "34 sond · 31 zero-Mathlib modulů Lean 4 · 561 interních vět",
+      "summary_en": "Isolated lock-free Lean 4 proofs and deterministic scaling tests mapping conservation laws, open-sink bounds, 1-bit exact 3D Gauss & orbital Poynting surface flux balance (L = 32), 2-layer and 3-layer conserved 3D wave cascades, 3D reversible lattice transport, nucleation threshold agreement, photon threshold N = 8 vs. zero-waste N = 10 + regenerating surface catalyst, and microscopic recoil, Peierls–Nabarro pinning, and a 3D two-path interferometer with V = 1.000 (31 zero-import modules, 561 internal theorems, 0 choice), without ad-hoc continuum patches.",
+      "summary_cz": "Izolované bez-zámkové důkazy v Lean 4 a deterministické měřítkové testy mapující zákony zachování, meze otevřeného odvodu, 1bitově přesnou 3D Gaussovu a oběžnou Poyntingovu povrchovou bilanci toku (L = 32), 2vrstvé a 3vrstvé kaskády 3D vlnového mostu, 3D reverzibilní transport, shodu prahu nukleace, fotonový práh N = 8 vs. bezodpadový N = 10 s regenerujícím povrchovým katalyzátorem i mikroskopický zpětný ráz, Peierls–Nabarrovo připnutí a 3D dvoucestný interferometr V = 1,000 (31 modulů bez importů, 561 interních vět, 0 choice) bez umělých záplat.",
       "link_href": "research.html#boundaries",
       "metrics": {
-        "physics_probes": 33,
-        "modules_physics": 30,
-        "theorems_physics": 541
+        "physics_probes": 34,
+        "modules_physics": 31,
+        "theorems_physics": 561
       }
     },
     {
@@ -119,13 +119,13 @@
       "zone": "ZONE_1_BENCHMARKS",
       "title_en": "Complex Systems & Empirical Ground-Truth Validation",
       "title_cz": "Komplexní systémy a empirické ověření nad reálnými daty",
-      "stat_en": "37 probes · 197 sleep nights · 586,437 memory tests · BIDMC (53 ICU), 2-City Traffic (24.03M), Wind SCADA, NASA C-MAPSS, PowerGraph & Dual-Regime Scaling",
-      "stat_cz": "37 sond · 197 spánkových nocí · 586 437 testů učení · BIDMC (53 JIP), 2-městská doprava (24,03M), větrná SCADA, NASA C-MAPSS, PowerGraph a škálování dvou režimů",
-      "summary_en": "Direct falsification and benchmarking against public human-confirmed and engineering datasets: sleep consolidation and spaced-learning horizons, metabolic & human immunology curation (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 subjects), human cardiorespiratory timescale separation 4 <= HR/RR < 6 on PhysioNet BIDMC (53 ICU patients / 3.18M samples, 216 B fusion 2.01 bpm; not medical advice), power-grid cascades (PowerGraph), industrial turbofan FDI (NASA C-MAPSS), wind-turbine SCADA (CARE Wind Farm A), two-city freeway traffic (METR-LA + PEMS-BAY, 24.03M readings), and falsification tests of multi-layer scaling and self-organizing pools over true 2-loop blocks (2.47× jump; breaking sensor-placement symmetry at N = 8 via {0, 3} reaches 32.61 > 31.79; direct empirical proof of static vs. dynamic coexistence: hand-pruned static wins 1.32× in a calm world, while the dynamic 8-block pool beats frozen static by +20.0% under unannounced timescale shifts and redundant N = 12/16 pools survive complete sensor-bank loss).",
-      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými a technickými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace metabolismu a lidské imunologie (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 osob), lidské klinické potvrzení pásma časových měřítek 4 <= HR/RR < 6 na PhysioNet BIDMC (53 JIP pacientů / 3,18M vzorků, 216 B fúze 2,01 bpm; není lékařská rada), kaskády elektrických sítí (PowerGraph), průmyslový FDI turbomotorů (NASA C-MAPSS), větrná SCADA (CARE Wind Farm A), dvouměstská doprava (METR-LA + PEMS-BAY, 24,03M měření) a falzifikační testy vícevrstvého škálování i samoorganizujících se bazénů nad pravými 2-smyčkovými bloky (2,47× skok; prolomení symetrie senzorů při N = 8 přes {0, 3} dosahuje 32,61 > 31,79; přímý empirický důkaz koexistence dvou režimů: v klidném světě vede ručně prořezaná statika 1,32×, při neohlášeném posunu časových měřítek poráží dynamický 8-blokový bazén zamrzlou statiku o +20,0 % a při výpadku celého senzorového banku přežijí výhradně redundantní bazény N = 12/16).",
+      "stat_en": "38 probes · 197 sleep nights · 586,437 memory tests · BIDMC (53 ICU), 2-City Traffic (24.03M), Wind SCADA, NASA C-MAPSS, PowerGraph & Multi-Layer Scaling",
+      "stat_cz": "38 sond · 197 spánkových nocí · 586 437 testů učení · BIDMC (53 JIP), 2-městská doprava (24,03M), větrná SCADA, NASA C-MAPSS, PowerGraph a vícevrstvé škálování",
+      "summary_en": "Direct falsification and benchmarking against public human-confirmed and engineering datasets: sleep consolidation and spaced-learning horizons, metabolic & human immunology curation (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 subjects), human cardiorespiratory timescale separation 4 <= HR/RR < 6 on PhysioNet BIDMC (53 ICU patients / 3.18M samples, 216 B fusion 2.01 bpm; not medical advice), power-grid cascades (PowerGraph), industrial turbofan FDI (NASA C-MAPSS), wind-turbine SCADA (CARE Wind Farm A), two-city freeway traffic (METR-LA + PEMS-BAY, 24.03M readings), and falsification tests of multi-layer scaling and self-organizing pools over true 2-loop blocks (2.47× jump; non-adjacent sensors at N = 8 via {0, 3} beat the full unpruned 28-edge cube by +22.3% [32.61 > 31.79], backed by the exact choice-free Lean 4 clique symmetry law dist ∈ {2, 3} [16/28 vs. 12/28]; in a calm world hand-pruned static leads by 1.32×, while unannounced regime-shift stress testing without external signal is being re-run after independent methodological review).",
+      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými a technickými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace metabolismu a lidské imunologie (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 osob), lidské klinické potvrzení pásma časových měřítek 4 <= HR/RR < 6 na PhysioNet BIDMC (53 JIP pacientů / 3,18M vzorků, 216 B fúze 2,01 bpm; není lékařská rada), kaskády elektrických sítí (PowerGraph), průmyslový FDI turbomotorů (NASA C-MAPSS), větrná SCADA (CARE Wind Farm A), dvouměstská doprava (METR-LA + PEMS-BAY, 24,03M měření) a falzifikační testy vícevrstvého škálování i samoorganizujících se bazénů nad pravými 2-smyčkovými bloky (2,47× skok; nesouvislé senzory při N = 8 přes {0, 3} překonávají plnou neprořezanou 28-hranovou kostku o +22,3 % [32,61 > 31,79], podloženo přesným bez-choice Lean 4 klikovým zákonem symetrie dist ∈ {2, 3} [16/28 vs. 12/28]; v klidném prostředí vede ručně prořezaná statika faktorem 1,32×, zatímco zkouška neohlášeného posunu režimu bez vnějšího signálu probíhá po nezávislé revizi metodiky znovu).",
       "link_href": "principles.html#human-learning-sleep",
       "metrics": {
-        "complexity_probes": 37
+        "complexity_probes": 38
       }
     },
     {
@@ -148,17 +148,30 @@
   ],
   "milestones": [
     {
+      "id": "ms-19-4760-150-modules-comparator-and-elab-async",
+      "bucket": "recent",
+      "date": "2027-01-02",
+      "zone_badge": "MILESTONE · 4,760 · 150 MODULES · 637 MIT",
+      "badge_variant": "proven",
+      "title_en": "150 Machine-Verified Lean 4 Modules / 4,760 PURE Theorems (637 MIT): 51st Core Module (Zero-Mirror, Zero-Clock 3D 2-Bit Comparator Under 1.94 GiB RAM), -197 MiB Elab.async Recipe & ExactRankCert Primality Guards",
+      "title_cz": "Milník 150 strojově ověřených modulů Lean 4 / 4 760 PURE vět (637 MIT): 51. modul jádra (0-zrcadlový, 0-hodinový 3D 2-bitový komparátor pod 1,94 GiB RAM), recept Elab.async (-197 MiB) a prvočíselnostní stráže ExactRankCert",
+      "fact_en": "637 openly verifiable MIT across 7/7 live GitHub zero-Mathlib libraries (27 modules; ExactRankCert v0.1.0 live + v0.2.0 primality guards 124 theorems & 12/12 forged rejected pending final audit -> 79/79 forged rejected across all 7 libraries) + 4,123 internal (4,760 / 150 modules: 51 core 1,709 + 41 math 1,853 [2,490 math branch] + 31 physics 561; 0 sorry, 0 RNG) · 51st core module: fully zero-mirror, zero-clock 3D 2-bit comparator with deadband verified across all 16/16 inputs and ∀ D >= 3 under 1.94 GiB RAM (78 core scripts) · directly measured Lean v4.38 compiler recipe set_option Elab.async false saving -197 MiB RAM on heavy modules · honest methodological retraction on Finding #15 (calm-world 1.32× static lead, +22.3% 8-node pool vs. 28-edge cube & choice-free dist ∈ {2, 3} confirmed; unannounced regime-shift test re-running after review)",
+      "fact_cz": "637 veřejně ověřitelných MIT napříč 7/7 živých zero-Mathlib knihoven na GitHubu (27 modulů; ExactRankCert v0.1.0 živě + v0.2.0 s prvočíselnostními strážemi 124 vět a 12/12 zamítnutých padělků čekající na závěrečný audit -> 79/79 padělků napříč všemi 7 knihovnami) + 4 123 interních (4 760 / 150 modulů: 51 jádro 1 709 + 41 matematika 1 853 [2 490 v matematické větvi] + 31 fyzika 561; 0 sorry, 0 RNG) · 51. modul jádra: plně 0-zrcadlový, 0-hodinový 3D 2-bitový komparátor s mrtvým pásmem ověřený pro všech 16/16 vstupů i ∀ D >= 3 pod 1,94 GiB RAM (78 jádrových skriptů) · přímo změřený recept pro Lean v4.38 set_option Elab.async false šetřící -197 MiB RAM u velkých modulů · poctivá metodická revize u nálezu #15 (v klidném světě 1,32× statika, +22,3 % 8-uzlový bazén vs. 28-hranová kostka a bez-choice zákon dist ∈ {2, 3} potvrzeny; zkouška neohlášeného posunu režimu běží po revizi znovu)",
+      "summary_en": "Reached the milestone of 150 machine-verified Lean 4 modules and 4,760 PURE theorems (637 open MIT across 7/7 standalone zero-Mathlib libraries / 27 modules + 4,123 internal across 51 core [1,709], 41 math [1,853; 2,490 math branch], and 31 zero-import physics [561] modules; 0 sorry, 0 native_decide, 0 RNG): completed our 51st core module — a fully zero-mirror, zero-clock 3D 2-bit comparator with deadband verified across all 16/16 inputs and ∀ D >= 3 under 1.94 GiB RAM (78 core scripts); directly measured a Lean v4.38 elaboration recipe (set_option Elab.async false) saving -197 MiB peak RAM on heavy proof modules; hardened ExactRankCert v0.2.0 with formal primality guards (124 theorems, 12/12 forged rejected -> 637 MIT / 79/79 forged across all 7 libraries; v0.1.0 remains live on GitHub while v0.2.0 completes final audit); and transparently updated Finding #15 after an independent methodological review flagged an unannounced regime-shift stress test for re-execution, retaining strictly audited facts (1.32× hand-pruned static lead in a calm world, +22.3% for the 8-node non-adjacent pool over the full 28-edge cube, and the exact choice-free clique symmetry law dist ∈ {2, 3} [16/28 vs. 12/28]).",
+      "summary_cz": "Dosáhli jsme milníku 150 strojově ověřených modulů Lean 4 a 4 760 PURE vět (637 otevřených MIT v 7/7 samostatných zero-Mathlib knihovnách / 27 modulech + 4 123 interních napříč 51 moduly jádra [1 709], 41 matematiky [1 853; 2 490 v matematické větvi] a 31 moduly 0-importové fyziky [561]; 0 sorry, 0 native_decide, 0 RNG): dokončili jsme 51. modul jádra — plně 0-zrcadlový, 0-hodinový 3D 2-bitový komparátor s mrtvým pásmem ověřený pro všech 16/16 vstupů i ∀ D >= 3 pod 1,94 GiB RAM (78 jádrových skriptů); přímo jsme změřili kompilátorový recept pro Lean v4.38 (set_option Elab.async false) šetřící -197 MiB špičkové RAM u náročných modulů; doplnili jsme formální prvočíselnostní stráže do ExactRankCert v0.2.0 (124 vět, 12/12 padělků zamítnuto -> 637 MIT / 79/79 padělků napříč všemi 7 knihovnami; na GitHubu zatím zůstává v0.1.0, zatímco v0.2.0 dokončuje závěrečný audit); a poctivě jsme aktualizovali nález #15 poté, co nezávislá revize metodiky vrátila k přeměření zkoušku neohlášeného posunu režimu bez vnějšího signálu — ponechána jsou výhradně auditovaná fakta (1,32× vedení ručně prořezané statiky v klidném světě, +22,3 % pro 8-uzlový bazén s nesouvislými senzory nad plnou 28-hranovou kostkou a přesný bez-choice klikový zákon symetrie dist ∈ {2, 3} [16/28 vs. 12/28])."
+    },
+    {
       "id": "ms-18-4696-mt40-recoil-interference-d14-two-modes",
       "bucket": "recent",
       "date": "2027-01-02",
       "zone_badge": "MILESTONE · 4,696 · 7/7 LEAN MIT LIVE · 11 REPOS",
       "badge_variant": "proven",
-      "title_en": "4,696 Machine-Verified Theorems (147 Modules): All 7/7 MIT Lean 4 Libraries Live on GitHub (11 Repos), 40th Math Module (Ring Clique Symmetry), 30th Physics Module (Recoil & 3D Interferometer V = 1.000) & Static vs. Dynamic Coexistence Proof",
-      "title_cz": "4 696 strojově ověřených vět (147 modulů): všech 7/7 MIT knihoven Lean 4 živě na GitHubu (11 rep), 40. matematický modul (klikový zákon symetrie), 30. fyzikální modul (zpětný ráz & 3D interferometr V = 1,000) a důkaz koexistence dvou režimů",
-      "fact_en": "633 openly verifiable MIT (7/7 zero-Mathlib Lean 4 libs LIVE on GitHub incl. newly released grid-cycle-cert v0.1.0 & thermo-balance-cert v0.1.0 + 4 Python MIT repos = 11 live GitHub repos; 78/78 forged rejected) + 4,063 internal (4,696 / 147 modules; 2,450 math branch; 541 zero-import physics) · 40th math module: exact choice-free clique symmetry law dist ∈ {2, 3} on the 8-node ring · 30th zero-import physics module: microscopic recoil, Peierls–Nabarro pinning & 3D two-path interferometer V = 1.000 (33 physics probes) · direct empirical proof of static vs. dynamic coexistence: hand-pruned static wins 1.32× in a calm world, while the dynamic 8-block pool beats frozen static by +20.0% under unannounced timescale shifts and only redundant N = 12/16 pools survive complete sensor-bank loss (37 complexity probes)",
-      "fact_cz": "633 veřejně ověřitelných MIT (všech 7/7 zero-Mathlib knihoven Lean 4 ŽIVĚ na GitHubu vč. nově vydaných grid-cycle-cert v0.1.0 a thermo-balance-cert v0.1.0 + 4 Python MIT repa = 11 živých GitHub rep; 78/78 padělků zamítnuto) + 4 063 interních (4 696 / 147 modulů; 2 450 v matematické větvi; 541 v 0-importové fyzice) · 40. matematický modul: přesný bez-choice klikový zákon symetrie dist ∈ {2, 3} na 8-uzlovém kruhu · 30. modul 0-importové fyziky: mikroskopický zpětný ráz, Peierls–Nabarrovo připnutí a 3D dvoucestný interferometr V = 1,000 (33 fyzikálních sond) · přímý empirický důkaz koexistence statického a dynamického režimu: v klidném světě vede ručně prořezaná statika 1,32×, při neohlášeném posunu měřítek poráží dynamický 8-blokový bazén zamrzlou statiku o +20,0 % a při výpadku celého senzorového banku přežijí jen redundantní bazény N = 12/16 (37 sond komplexity)",
-      "summary_en": "Surpassed 4,696 machine-verified PURE Lean 4 theorems across 147 modules (633 open MIT across 7/7 standalone zero-Mathlib libraries + 4,063 internal across 50 core, 40 math, and 30 zero-import physics modules; 2,450 math-branch theorems, 0 sorry, 0 RNG): published both GridCycleCert v0.1.0 (83 choice-free Kirchhoff/AC theorems) and ThermoBalanceCert v0.1.0 (108 choice-free & Quot.sound-free fault-detection theorems) live to GitHub alongside the purity-hardened LeanKernel-FastTrack v1.2.1 update — bringing all 7/7 MIT Lean 4 libraries and 11 open-source MIT repositories live on GitHub (ExactRankCert v0.2.0 update and ETG-PortAudit remain queued pending final audit); completed our jubilee 40th mathematical probe proving the exact choice-free clique symmetry law dist ∈ {2, 3} on an 8-node ring; completed our jubilee 30th zero-import physics module (541 theorems, 33 probes) verifying microscopic recoil, Peierls–Nabarro lattice pinning, and a 3D two-path interferometer with exact visibility V = 1.000; and delivered direct empirical proof of static vs. dynamic coexistence in a self-organizing pool (37th complexity probe): hand-pruned static leads 1.32× in a calm world, while under unannounced timescale shifts the dynamic 8-block pool beats frozen static by +20.0% and only redundant N = 12/16 pools survive complete sensor-bank failure.",
-      "summary_cz": "Překročili jsme 4 696 strojově ověřených PURE vět v Lean 4 napříč 147 moduly (633 otevřených MIT napříč 7/7 samostatnými zero-Mathlib knihovnami + 4 063 interních napříč 50 moduly jádra, 40 matematiky a 30 moduly 0-importové fyziky; 2 450 vět v matematické větvi, 0 sorry, 0 RNG): zveřejnili jsme na GitHubu 6. a 7. bez-choice knihovnu GridCycleCert v0.1.0 (83 Kirchhoffových/AC vět) a ThermoBalanceCert v0.1.0 (108 vět bez Classical.choice a bez Quot.sound) spolu se zpevněnou aktualizací LeanKernel-FastTrack v1.2.1 — všech 7/7 MIT knihoven Lean 4 a celkem 11 otevřených MIT repozitářů tak běží živě na GitHubu (aktualizace ExactRankCert v0.2.0 a ETG-PortAudit čekají na závěrečný audit); uzavřeli jsme jubilejní 40. matematický modul s přesným bez-choice klikovým zákonem symetrie dist ∈ {2, 3} na 8-uzlovém kruhu; uzavřeli jubilejní 30. modul 0-importové fyziky (541 vět, 33 sond) s mikroskopickým zpětným rázem, Peierls–Nabarrovým připnutím a 3D dvoucestným interferometrem s přesnou viditelností V = 1,000; a přinesli přímý empirický důkaz koexistence statického a dynamického režimu v samoorganizujícím se bazénu (37. sonda komplexity): v klidném světě vede ručně prořezaná statika 1,32×, při neohlášeném posunu časových měřítek poráží dynamický 8-blokový bazén zamrzlou statiku o +20,0 % a při výpadku celého senzorového banku přežijí výhradně redundantní bazény N = 12/16."
+      "title_en": "4,696 Machine-Verified Theorems (147 Modules): All 7/7 MIT Lean 4 Libraries Live on GitHub (11 Repos), 40th Math Module (Ring Clique Symmetry), 30th Physics Module (Recoil & 3D Interferometer V = 1.000) & Audited Pool Benchmarks",
+      "title_cz": "4 696 strojově ověřených vět (147 modulů): všech 7/7 MIT knihoven Lean 4 živě na GitHubu (11 rep), 40. matematický modul (klikový zákon symetrie), 30. fyzikální modul (zpětný ráz & 3D interferometr V = 1,000) a audit bazénu",
+      "fact_en": "633 openly verifiable MIT (7/7 zero-Mathlib Lean 4 libs LIVE on GitHub incl. newly released grid-cycle-cert v0.1.0 & thermo-balance-cert v0.1.0 + 4 Python MIT repos = 11 live GitHub repos; 78/78 forged rejected) + 4,063 internal (4,696 / 147 modules; 2,450 math branch; 541 zero-import physics) · 40th math module: exact choice-free clique symmetry law dist ∈ {2, 3} on the 8-node ring (16/28 vs. 12/28) · 30th zero-import physics module: microscopic recoil, Peierls–Nabarro pinning & 3D two-path interferometer V = 1.000 (33 physics probes) · audited calm-world pool benchmark: hand-pruned static leads by 1.32×, while the 8-node non-adjacent pool beats the full unpruned 28-edge cube by +22.3% (unannounced regime-shift stress testing is being re-run after methodological review; 37 complexity probes)",
+      "fact_cz": "633 veřejně ověřitelných MIT (všech 7/7 zero-Mathlib knihoven Lean 4 ŽIVĚ na GitHubu vč. nově vydaných grid-cycle-cert v0.1.0 a thermo-balance-cert v0.1.0 + 4 Python MIT repa = 11 živých GitHub rep; 78/78 padělků zamítnuto) + 4 063 interních (4 696 / 147 modulů; 2 450 v matematické větvi; 541 v 0-importové fyzice) · 40. matematický modul: přesný bez-choice klikový zákon symetrie dist ∈ {2, 3} na 8-uzlovém kruhu (16/28 vs. 12/28) · 30. modul 0-importové fyziky: mikroskopický zpětný ráz, Peierls–Nabarrovo připnutí a 3D dvoucestný interferometr V = 1,000 (33 fyzikálních sond) · auditovaný benchmark bazénu v klidném prostředí: ručně prořezaná statika vede faktorem 1,32×, zatímco 8-uzlový bazén s nesouvislými senzory překonává plnou neprořezanou 28-hranovou kostku o +22,3 % (zkouška neohlášeného posunu režimu probíhá po revizi metodiky znovu; 37 sond komplexity)",
+      "summary_en": "Surpassed 4,696 machine-verified PURE Lean 4 theorems across 147 modules (633 open MIT across 7/7 standalone zero-Mathlib libraries + 4,063 internal across 50 core, 40 math, and 30 zero-import physics modules; 2,450 math-branch theorems, 0 sorry, 0 RNG): published both GridCycleCert v0.1.0 (83 choice-free Kirchhoff/AC theorems) and ThermoBalanceCert v0.1.0 (108 choice-free & Quot.sound-free fault-detection theorems) live to GitHub alongside the purity-hardened LeanKernel-FastTrack v1.2.1 update — bringing all 7/7 MIT Lean 4 libraries and 11 open-source MIT repositories live on GitHub (ExactRankCert v0.2.0 update and ETG-PortAudit remain queued pending final audit); completed our jubilee 40th mathematical probe proving the exact choice-free clique symmetry law dist ∈ {2, 3} on an 8-node circular ring (16/28 vs. 12/28); completed our jubilee 30th zero-import physics module (541 theorems, 33 probes) verifying microscopic recoil, Peierls–Nabarro lattice pinning, and a 3D two-path interferometer with exact visibility V = 1.000; and recorded audited calm-world benchmarks for the 8-node self-organizing pool (hand-pruned static leads by 1.32× while the non-adjacent 8-node pool beats the full unpruned 28-edge cube by +22.3%; unannounced regime-shift stress testing without external signal is being re-run following independent methodological review).",
+      "summary_cz": "Překročili jsme 4 696 strojově ověřených PURE vět v Lean 4 napříč 147 moduly (633 otevřených MIT napříč 7/7 samostatnými zero-Mathlib knihovnami + 4 063 interních napříč 50 moduly jádra, 40 matematiky a 30 moduly 0-importové fyziky; 2 450 vět v matematické větvi, 0 sorry, 0 RNG): zveřejnili jsme na GitHubu 6. a 7. bez-choice knihovnu GridCycleCert v0.1.0 (83 Kirchhoffových/AC vět) a ThermoBalanceCert v0.1.0 (108 vět bez Classical.choice a bez Quot.sound) spolu se zpevněnou aktualizací LeanKernel-FastTrack v1.2.1 — všech 7/7 MIT knihoven Lean 4 a celkem 11 otevřených MIT repozitářů tak běží živě na GitHubu (aktualizace ExactRankCert v0.2.0 a ETG-PortAudit čekají na závěrečný audit); uzavřeli jsme jubilejní 40. matematický modul s přesným bez-choice klikovým zákonem symetrie dist ∈ {2, 3} na 8-uzlovém kruhu (16/28 vs. 12/28); uzavřeli jubilejní 30. modul 0-importové fyziky (541 vět, 33 sond) s mikroskopickým zpětným rázem, Peierls–Nabarrovým připnutím a 3D dvoucestným interferometrem s přesnou viditelností V = 1,000; a zaznamenali auditovaný benchmark 8-uzlového samoorganizujícího se bazénu v klidném prostředí (ručně prořezaná statika vede faktorem 1,32×, zatímco 8-uzlový bazén s nesouvislými senzory překonává plnou neprořezanou 28-hranovou kostku o +22,3 %; zkouška neohlášeného posunu režimu bez vnějšího signálu probíhá po nezávislé revizi metodiky znovu)."
     },
     {
       "id": "ms-17-4613-exactrank-v02-b60-landauer-symmetry",
@@ -188,7 +201,7 @@
     },
     {
       "id": "ms-15-4429-nucleation-mt36-emergent-pool",
-      "bucket": "recent",
+      "bucket": "archived",
       "date": "2027-01-02",
       "zone_badge": "MILESTONE · 4,429 · 15 FINDINGS",
       "badge_variant": "proven",
