@@ -32,9 +32,14 @@ ALLOWED_TONES = {"accent", "teal", "proven", "hyp", "limit", "ip", "muted", "sur
 HEX_COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 UID_RE = re.compile(r"^[a-z0-9-]+$")
 SVG_XSS_RE = re.compile(
-    r"<script\b|<foreignObject\b|<iframe\b|\bon[a-z]+\s*=|javascript:|data\s*:\s*text/html",
+    r"<script\b|<foreignObject\b|<iframe\b|<embed\b|<object\b|<style\b|\bon[a-z]+\s*=|(?:java|vb)script:|data\s*:\s*(?:text/html|image/svg\+xml)",
     re.IGNORECASE,
 )
+SVG_COMPACT_XSS_RE = re.compile(
+    r"(?:java|vb)script:|data\s*:\s*(?:text/html|image/svg\+xml)",
+    re.IGNORECASE,
+)
+SVG_CTRL_WS_RE = re.compile(r"[\x00-\x20]+")
 BEZ_FLOAT_RE = re.compile(r"bez-?float", re.IGNORECASE)
 INDEX_FORBIDDEN_RE = re.compile(r"\b(?:attractor|atraktor|A3|M3|K-(?:0[1-9]|1[0-7])|MT-22(?:/23)?)\b|\[F11\]", re.IGNORECASE)
 FIGURE_RE = re.compile(
@@ -314,10 +319,17 @@ def check_diagrams_gate(
                 if "style=" in fig.lower():
                     fail(f"{rel_page}[{did}]: forbidden inline style= inside diagram")
                 decoded_fig = html.unescape(fig)
-                if SVG_XSS_RE.search(fig) or SVG_XSS_RE.search(decoded_fig):
+                compact_fig = SVG_CTRL_WS_RE.sub("", decoded_fig)
+                if (
+                    SVG_XSS_RE.search(fig)
+                    or SVG_XSS_RE.search(decoded_fig)
+                    or SVG_COMPACT_XSS_RE.search(fig)
+                    or SVG_COMPACT_XSS_RE.search(decoded_fig)
+                    or SVG_COMPACT_XSS_RE.search(compact_fig)
+                ):
                     fail(
                         f"{rel_page}[{did}]: forbidden XSS pattern "
-                        f"(<script/<foreignObject/<iframe/on*/javascript:/data:text/html) inside diagram"
+                        f"(<script/<foreignObject/<iframe/<embed/<object/<style/on*/java|vbscript:/data:) inside diagram"
                     )
                 if HEX_COLOR_RE.search(fig):
                     fail(f"{rel_page}[{did}]: forbidden hardcoded hex color inside diagram SVG")

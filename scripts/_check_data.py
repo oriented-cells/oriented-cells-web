@@ -40,6 +40,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "cubical_dec_version",
         "toric_loop_cert_version",
         "grid_cycle_cert_version",
+        "thermo_balance_cert_version",
         "counts",
         "values",
     ):
@@ -62,6 +63,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         + c["m3_period_schur_z"]
         + c["m3_toric_loop_cert"]
         + c["m3_grid_cycle_cert"]
+        + c["m3_thermo_balance_cert"]
     )
     if m3_sum != c["theorems_m3_libs"]:
         errors.append(f"metrics.json arithmetic mismatch: sum(m3 libs)={m3_sum} != {c['theorems_m3_libs']}")
@@ -89,6 +91,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "cubical_dec_version": data["cubical_dec_version"],
         "toric_loop_cert_version": data["toric_loop_cert_version"],
         "grid_cycle_cert_version": data["grid_cycle_cert_version"],
+        "thermo_balance_cert_version": data["thermo_balance_cert_version"],
         "principles_count": str(c["principles_count"]),
         "theorems_total_en": _format_en(c["theorems_total"]),
         "theorems_total_cz": _format_cz(c["theorems_total"]),
@@ -111,6 +114,7 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         "m3_period_schur_z": str(c["m3_period_schur_z"]),
         "m3_toric_loop_cert": str(c["m3_toric_loop_cert"]),
         "m3_grid_cycle_cert": str(c["m3_grid_cycle_cert"]),
+        "m3_thermo_balance_cert": str(c["m3_thermo_balance_cert"]),
         "m3_tamper_rejected": str(c["m3_tamper_rejected"]),
         "python_a3_packages": str(c["python_a3_packages"]),
         "lean_m3_packages": str(c["lean_m3_packages"]),
@@ -648,8 +652,8 @@ def check_findings_json(
         errors.append(f"data/findings.json sync_commit '{fdata.get('sync_commit')}' != metrics.json")
 
     items = fdata.get("findings")
-    if not isinstance(items, list) or len(items) != 13 or fdata.get("findings_count") != 13:
-        errors.append("data/findings.json expected 13 findings")
+    if not isinstance(items, list) or len(items) != 14 or fdata.get("findings_count") != 14:
+        errors.append("data/findings.json expected 14 findings")
         return {"findings": 0}
 
     for p_label, req_tokens in (

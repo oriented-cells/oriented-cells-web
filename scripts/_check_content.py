@@ -56,12 +56,12 @@ def check_ai_agent_files(
     # Validate llms.txt required content against live metrics.json
     metrics_dict = metrics_data if isinstance(metrics_data, dict) else {}
     counts_ai = metrics_dict.get("counts", {}) if isinstance(metrics_dict.get("counts"), dict) else {}
-    m3_s = str(counts_ai.get("theorems_m3_libs", 488))
-    res_en_s = _format_en(int(counts_ai.get("theorems_research", 3713)))
-    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 3713)))
-    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 4201)))
-    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 4201)))
-    mods_s = str(counts_ai.get("modules_total", 129))
+    m3_s = str(counts_ai.get("theorems_m3_libs", 596))
+    res_en_s = _format_en(int(counts_ai.get("theorems_research", 3776)))
+    res_cz_s = _format_cz(int(counts_ai.get("theorems_research", 3776)))
+    tot_en_s = _format_en(int(counts_ai.get("theorems_total", 4372)))
+    tot_cz_s = _format_cz(int(counts_ai.get("theorems_total", 4372)))
+    mods_s = str(counts_ai.get("modules_total", 137))
 
     llms_path = web_root / "llms.txt"
     if llms_path.is_file():
@@ -168,6 +168,7 @@ def check_content_anti_drift(
     cubical_ver = str(metrics_data.get("cubical_dec_version", ""))
     toric_ver = str(metrics_data.get("toric_loop_cert_version", ""))
     grid_cycle_ver = str(metrics_data.get("grid_cycle_cert_version", ""))
+    thermo_balance_ver = str(metrics_data.get("thermo_balance_cert_version", ""))
     tools_html = _read_required_text(web_root / "tools.html", "tools.html", fail)
     demos_html = _read_required_text(web_root / "demos.html", "demos.html", fail)
 
@@ -179,6 +180,7 @@ def check_content_anti_drift(
             ("CubicalDEC", cubical_ver, "0.2.0", f'CubicalDEC <code>v<span data-metric="cubical_dec_version">{cubical_ver}</span></code>'),
             ("ToricLoopCert", toric_ver, "0.1.0", f'ToricLoopCert <code>v<span data-metric="toric_loop_cert_version">{toric_ver}</span></code>'),
             ("GridCycleCert", grid_cycle_ver, "0.1.0", f'GridCycleCert <code>v<span data-metric="grid_cycle_cert_version">{grid_cycle_ver}</span></code>'),
+            ("ThermoBalanceCert", thermo_balance_ver, "0.1.0", f'ThermoBalanceCert <code>v<span data-metric="thermo_balance_cert_version">{thermo_balance_ver}</span></code>'),
         ):
             if ver != expected_ver or snippet not in tools_html:
                 fail(f"tools.html {label} version mismatch (got '{ver}', expected '{expected_ver}')")
@@ -220,7 +222,7 @@ def check_content_anti_drift(
         if not demo_builder.is_file():
             fail("Monorepo missing scripts/build_demo_pages.py")
 
-    # (d) Exact metrics 4201 (488 + 3713) / 129 + Identity + 4th AI path + Principles + Support
+    # (d) Exact metrics 4372 (596 + 3776) / 137 + Identity + 4th AI path + Principles + Support
     checks += 1
     counts = metrics_data.get("counts", {})
     tot_thms = counts.get("theorems_total") if isinstance(counts, dict) else None
@@ -228,9 +230,9 @@ def check_content_anti_drift(
     m3_thms = counts.get("theorems_m3_libs") if isinstance(counts, dict) else None
     res_thms = counts.get("theorems_research") if isinstance(counts, dict) else None
 
-    if tot_thms != 4201 or tot_mods != 129 or m3_thms != 488 or res_thms != 3713:
+    if tot_thms != 4372 or tot_mods != 137 or m3_thms != 596 or res_thms != 3776:
         fail(
-            f"metrics.json expected 4201 (488+3713) theorems / 129 modules (bd62fe9), "
+            f"metrics.json expected 4372 (596+3776) theorems / 137 modules (5582c16), "
             f"got {tot_thms} ({m3_thms}+{res_thms}) / {tot_mods}"
         )
 
