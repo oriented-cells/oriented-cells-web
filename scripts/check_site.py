@@ -61,6 +61,8 @@ def main(argv: List[str] | None = None) -> int:
     )
     from _check_diagrams import check_diagrams_gate  # noqa: PLC0415
     from _check_firewalls import (  # noqa: PLC0415
+        CZ_HTML_PAGES,
+        EN_HTML_PAGES,
         REQUIRED_HTML_PAGES,
         REQUIRED_HTTP_PATHS,
         _collect_public_targets,
@@ -139,7 +141,7 @@ def main(argv: List[str] | None = None) -> int:
         f"CHECK_SITE PASS={len(errors) == 0} | "
         f"MODE={'monorepo' if is_monorepo else 'standalone'} | "
         f"LINKS_MODE={links_mode} | "
-        f"PAGES={len(REQUIRED_HTML_PAGES)} (16 EN + 16 CZ + 404) | "
+        f"PAGES={len(REQUIRED_HTML_PAGES)} ({len(EN_HTML_PAGES)} EN + {len(CZ_HTML_PAGES)} CZ + 404) | "
         f"SINGLE_LANG_DOM={'PASS' if html_stats['single_lang_ok'] else 'FAIL'} | "
         f"HERO_CTA_COUNT={html_stats['hero_cta_max']} | "
         f"LIVE_STALE_FALLBACK_HREFS={html_stats['live_stale_fallback_hrefs']} | "

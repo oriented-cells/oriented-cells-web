@@ -572,11 +572,11 @@
             </h3>
             <p class="finding-fact">
               
-              <span>985 řádků Decipher (Zenodo 22843223): uříznuté pubmed_id = 3965078 místo PMID:24150940 (PMC3965078) · 38,8 % (14 708 / 37 943) neexperimentálních predikcí</span>
+              <span>985 samostatných řádků Decipher (Zenodo 22843223): dvojitá ETL chyba (pubmed_id = 3965078 ← Sanger CNV PMC3965078 vs. Cellecta shRNA DECIPHER PMID:26516187) · 38,8 % (14 708 / 37 943) neexperimentálních řádků</span>
             </p>
             
             <p>
-              Živé ověření proti NCBI PubMed <code>esummary</code> odhalilo systematické uříznutí prefixu <code>PMC</code> u všech 985 řádků <code>Decipher</code> v <code>SynLethDB 3.0</code> (odkazujících na nesouvisející článek <em>Cancer</em> 1985) a vyčíslilo podíl 38,8 % výpočetních/text-mining predikcí smíchaných s mokrolaboratorními daty bez ostré separace.
+              Živé ověření proti NCBI PubMed <code>esummary</code> odhalilo jak uříznutí prefixu <code>PMC</code> (<code>3965078</code> mířící na nesouvisející článek <em>Cancer</em> 1985), tak záměnu databáze Sanger DECIPHER CNV (<code>PMC3965078</code>) za nepublikovaný projekt Cellecta shRNA DECIPHER doložený v <code>SynLethDB 1.0</code> (<code>PMID:26516187</code>), vedle 38,8 % neexperimentálních řádků smíchaných v <code>Human.SL.detailed.tsv</code>.
             </p>
             
             <p class="finding-boundary"><strong>Hranice (#8):</strong> [POUZE KURACE DAT — NENÍ LÉKAŘSKÁ RADA] Připraveno jako reprodukovatelný citační MRE balíček pro správce <code>SynLethDB 3.0</code> (žádná klinická tvrzení; před odesláním schvaluje člověk).</p>
@@ -956,7 +956,7 @@
           </h2>
           
           <p>
-            Kompaktní živý přehled všech šesti pilířů (<strong data-metric="theorems_m3_libs">596</strong> veřejně ověřitelných MIT + <strong data-metric="theorems_research_cz">3 776</strong> interních = <strong data-metric="theorems_total_cz">4 372</strong> strojově ověřených vět ve <strong data-metric="modules_total">137</strong> modulech, <strong data-metric="lean_m3_packages">7</strong> MIT knihoven Lean 4, <strong data-metric="demos_count">5</strong> živých ukázek, <strong data-metric="papers_count">4</strong> otevřené studie) strojově svázaný s <code>data/metrics.json</code> a <code>data/progress.json</code>.
+            Kompaktní živý přehled všech šesti pilířů (<strong data-metric="theorems_m3_libs">596</strong> veřejně ověřitelných MIT + <strong data-metric="theorems_research_cz">3 776</strong> interních = <strong data-metric="theorems_total_cz">4 372</strong> strojově ověřených vět ve <strong data-metric="modules_total">137</strong> modulech, <strong data-metric="lean_m3_packages">7</strong> MIT knihoven Lean 4, <strong data-metric="demos_count">5</strong> živých ukázek, <strong data-metric="papers_count">5</strong> otevřených studií) strojově svázaný s <code>data/metrics.json</code> a <code>data/progress.json</code>.
           </p>
         </div>
 
@@ -1019,11 +1019,11 @@
             </h3>
             <p class="progress-card-stat">
               
-              <span><span data-metric="live_github_repos">9</span> živých MIT repozitářů (<span data-metric="live_mit_lean_repos">5</span> Lean + <span data-metric="live_mit_python_repos">4</span> Python) + 3 k vydání · <span data-metric="demos_count">5</span> SHA-256 ukázek + &lt; 0,72 s Lean důkaz · <span data-metric="papers_count">4</span> otevřené studie</span>
+              <span><span data-metric="live_github_repos">9</span> živých MIT repozitářů (<span data-metric="live_mit_lean_repos">5</span> Lean + <span data-metric="live_mit_python_repos">4</span> Python) + 3 k vydání · <span data-metric="demos_count">5</span> SHA-256 ukázek + &lt; 0,72 s Lean důkaz · <span data-metric="papers_count">5</span> otevřených studií</span>
             </p>
             
             <p>
-              Přesné celočíselné Python balíky bez plovoucí desetinné čárky a s nulovým RNG pro biologii, baterie, 3D micro-CT, Lean CI a účetní knihy — doplněné o <span data-metric="demos_count">5</span> nativních reprodukovatelných reportů nad veřejnými daty, <span data-metric="papers_count">4</span> otevřené studie a stažitelný Lean 4 certifikát.
+              Přesné celočíselné Python balíky bez plovoucí desetinné čárky a s nulovým RNG pro biologii, baterie, 3D micro-CT, Lean CI a účetní knihy — doplněné o <span data-metric="demos_count">5</span> nativních reprodukovatelných reportů nad veřejnými daty, <span data-metric="papers_count">5</span> otevřených studií a stažitelný Lean 4 certifikát.
             </p>
             <div class="card-actions">
               <a class="path-chip" href="demos.html">
@@ -1113,7 +1113,7 @@
         <div class="callout callout-ip cards-after-table" id="open-vs-protected">
           
           <p>
-            <strong>Co je otevřené dnes vs. co chráníme jako interní R&amp;D:</strong> Vše se štítkem <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code>, <code>OPEN PAPERS</code> nebo <code>PUBLIC BENCHMARK</code> (Zóny 1–2: <strong data-metric="theorems_m3_libs">596</strong> veřejně ověřitelných MIT vět v <strong data-metric="lean_m3_packages">7</strong> knihovnách Lean 4 [<strong data-metric="live_mit_lean_repos">5</strong> živých na GitHubu + <code>GridCycleCert</code> a <code>ThermoBalanceCert</code> k vydání], <strong data-metric="live_github_repos">9</strong> živých repozitářů na GitHubu, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> ukázek, <strong data-metric="papers_count">4</strong> otevřené studie, obecné principy i poctivé hranice selhání) je otevřeně zdokumentované a ověřitelné. Položky se štítkem <code>INTERNAL R&amp;D</code> (Zóny 3–4: <strong data-metric="theorems_research_cz">3 776</strong> interních strojově ověřených vět, rozpracované 3D konstrukce a nízkoúrovňový výzkum hardwarové/překladačové efektivity) chráníme do dozrání.
+            <strong>Co je otevřené dnes vs. co chráníme jako interní R&amp;D:</strong> Vše se štítkem <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code>, <code>OPEN PAPERS</code> nebo <code>PUBLIC BENCHMARK</code> (Zóny 1–2: <strong data-metric="theorems_m3_libs">596</strong> veřejně ověřitelných MIT vět v <strong data-metric="lean_m3_packages">7</strong> knihovnách Lean 4 [<strong data-metric="live_mit_lean_repos">5</strong> živých na GitHubu + <code>GridCycleCert</code> a <code>ThermoBalanceCert</code> k vydání], <strong data-metric="live_github_repos">9</strong> živých repozitářů na GitHubu, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> ukázek, <strong data-metric="papers_count">5</strong> otevřených studií, obecné principy i poctivé hranice selhání) je otevřeně zdokumentované a ověřitelné. Položky se štítkem <code>INTERNAL R&amp;D</code> (Zóny 3–4: <strong data-metric="theorems_research_cz">3 776</strong> interních strojově ověřených vět, rozpracované 3D konstrukce a nízkoúrovňový výzkum hardwarové/překladačové efektivity) chráníme do dozrání.
           </p>
         </div>
 

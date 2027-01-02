@@ -561,11 +561,11 @@
               
             </h3>
             <p class="finding-fact">
-              <span>985 Decipher rows (Zenodo 22843223): truncated pubmed_id = 3965078 instead of PMID:24150940 (PMC3965078) · 38.8% (14,708 / 37,943) non-experimental predictions</span>
+              <span>985 standalone Decipher rows (Zenodo 22843223): double ETL error (pubmed_id = 3965078 ← Sanger CNV PMC3965078 vs. Cellecta shRNA DECIPHER PMID:26516187) · 38.8% (14,708 / 37,943) non-experimental rows</span>
               
             </p>
             <p>
-              Live verification against NCBI PubMed <code>esummary</code> revealed a systematic <code>PMC</code>-prefix truncation on all 985 <code>Decipher</code> rows in <code>SynLethDB 3.0</code> (pointing to an unrelated 1985 <em>Cancer</em> paper) and quantified how mixing 38.8% computational/text-mining rows with wet-lab screens can distort ML benchmarks unless filtered strictly to experimental sources.
+              Live verification against NCBI PubMed <code>esummary</code> uncovered both <code>PMC</code>-prefix truncation (<code>3965078</code> pointing to an unrelated 1985 <em>Cancer</em> paper) and same-name database conflation between Sanger DECIPHER CNV (<code>PMC3965078</code>) and the unpublished Cellecta shRNA DECIPHER Project documented in <code>SynLethDB 1.0</code> (<code>PMID:26516187</code>), alongside 38.8% non-experimental rows still mixed inside <code>Human.SL.detailed.tsv</code>.
             </p>
             
             <p class="finding-boundary"><strong>Boundary (#8):</strong> [DATA CURATION ONLY — NOT MEDICAL ADVICE] Prepared as a reproducible citation-hygiene MRE for <code>SynLethDB 3.0</code> maintainers (zero clinical claims; human-reviewed before submission).</p>
@@ -945,7 +945,7 @@
             
           </h2>
           <p>
-            Compact live snapshot across all six tracks (<strong data-metric="theorems_m3_libs">596</strong> publicly verifiable MIT + <strong data-metric="theorems_research_en">3,776</strong> internal = <strong data-metric="theorems_total_en">4,372</strong> machine-verified theorems in <strong data-metric="modules_total">137</strong> modules, <strong data-metric="lean_m3_packages">7</strong> MIT Lean 4 libraries, <strong data-metric="demos_count">5</strong> live demos, <strong data-metric="papers_count">4</strong> open papers) mechanically synchronized with <code>data/metrics.json</code> and <code>data/progress.json</code>.
+            Compact live snapshot across all six tracks (<strong data-metric="theorems_m3_libs">596</strong> publicly verifiable MIT + <strong data-metric="theorems_research_en">3,776</strong> internal = <strong data-metric="theorems_total_en">4,372</strong> machine-verified theorems in <strong data-metric="modules_total">137</strong> modules, <strong data-metric="lean_m3_packages">7</strong> MIT Lean 4 libraries, <strong data-metric="demos_count">5</strong> live demos, <strong data-metric="papers_count">5</strong> open papers) mechanically synchronized with <code>data/metrics.json</code> and <code>data/progress.json</code>.
           </p>
           
         </div>
@@ -1008,11 +1008,11 @@
               
             </h3>
             <p class="progress-card-stat">
-              <span><span data-metric="live_github_repos">9</span> live MIT repos (<span data-metric="live_mit_lean_repos">5</span> Lean + <span data-metric="live_mit_python_repos">4</span> Python) + 3 audited ready · <span data-metric="demos_count">5</span> SHA-256 demos + &lt; 0.72 s Lean proof · <span data-metric="papers_count">4</span> open papers</span>
+              <span><span data-metric="live_github_repos">9</span> live MIT repos (<span data-metric="live_mit_lean_repos">5</span> Lean + <span data-metric="live_mit_python_repos">4</span> Python) + 3 audited ready · <span data-metric="demos_count">5</span> SHA-256 demos + &lt; 0.72 s Lean proof · <span data-metric="papers_count">5</span> open papers</span>
               
             </p>
             <p>
-              Exact integer, zero-RNG Python packages spanning biology, batteries, 3D micro-CT, Lean CI, and ledgers — paired with <span data-metric="demos_count">5</span> native reproducible public-data reports, <span data-metric="papers_count">4</span> open papers, and a downloadable standalone Lean 4 proof certificate.
+              Exact integer, zero-RNG Python packages spanning biology, batteries, 3D micro-CT, Lean CI, and ledgers — paired with <span data-metric="demos_count">5</span> native reproducible public-data reports, <span data-metric="papers_count">5</span> open papers, and a downloadable standalone Lean 4 proof certificate.
             </p>
             
             <div class="card-actions">
@@ -1102,7 +1102,7 @@
 
         <div class="callout callout-ip cards-after-table" id="open-vs-protected">
           <p>
-            <strong>What Is Open Today vs. What We Protect as Internal R&amp;D:</strong> Every item tagged <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code>, <code>OPEN PAPERS</code>, or <code>PUBLIC BENCHMARK</code> (Zones 1–2: <strong data-metric="theorems_m3_libs">596</strong> publicly verifiable MIT theorems in <strong data-metric="lean_m3_packages">7</strong> Lean 4 libraries [<strong data-metric="live_mit_lean_repos">5</strong> live on GitHub + <code>GridCycleCert</code> &amp; <code>ThermoBalanceCert</code> ready for release], <strong data-metric="live_github_repos">9</strong> live GitHub repos, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> demos, <strong data-metric="papers_count">4</strong> open working papers, general principles, and honest failure boundaries) is openly documented and verifiable. Items tagged <code>INTERNAL R&amp;D</code> (Zones 3–4: <strong data-metric="theorems_research_en">3,776</strong> internal machine-verified theorems, early-stage 3D constructions, and low-level hardware/compiler efficiency R&amp;D) stay protected until mature.
+            <strong>What Is Open Today vs. What We Protect as Internal R&amp;D:</strong> Every item tagged <code>OPEN / MIT</code>, <code>PUBLIC DEMO</code>, <code>OPEN PAPERS</code>, or <code>PUBLIC BENCHMARK</code> (Zones 1–2: <strong data-metric="theorems_m3_libs">596</strong> publicly verifiable MIT theorems in <strong data-metric="lean_m3_packages">7</strong> Lean 4 libraries [<strong data-metric="live_mit_lean_repos">5</strong> live on GitHub + <code>GridCycleCert</code> &amp; <code>ThermoBalanceCert</code> ready for release], <strong data-metric="live_github_repos">9</strong> live GitHub repos, <strong data-metric="demos_count">5</strong> <code>SHA-256</code> demos, <strong data-metric="papers_count">5</strong> open working papers, general principles, and honest failure boundaries) is openly documented and verifiable. Items tagged <code>INTERNAL R&amp;D</code> (Zones 3–4: <strong data-metric="theorems_research_en">3,776</strong> internal machine-verified theorems, early-stage 3D constructions, and low-level hardware/compiler efficiency R&amp;D) stay protected until mature.
           </p>
           
         </div>

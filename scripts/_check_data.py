@@ -79,8 +79,8 @@ def check_metrics_json(web_root: Path, errors: List[str]) -> Tuple[Dict[str, obj
         errors.append("metrics.json arithmetic mismatch: live_github_repos != live_mit_lean_repos + live_mit_python_repos")
     if live_mit_lean > c.get("lean_m3_packages", 0):
         errors.append("metrics.json arithmetic mismatch: live_mit_lean_repos > lean_m3_packages")
-    if c.get("papers_count") != 4:
-        errors.append(f"metrics.json expects papers_count == 4, got {c.get('papers_count')}")
+    if c.get("papers_count") != 5:
+        errors.append(f"metrics.json expects papers_count == 5, got {c.get('papers_count')}")
 
     expected_values = {
         "sync_commit": data["sync_commit"],
@@ -359,7 +359,7 @@ def check_papers_gate(
     metrics_data: Dict[str, object],
     errors: List[str],
 ) -> Tuple[bool, int]:
-    """Validate data/papers.json, 5 downloadable files in papers/ (SHA-256), 4+4 HTML pages, and 0 Zone-3 manuscript export."""
+    """Validate data/papers.json, 6 downloadable files in papers/ (SHA-256), 5+5 HTML pages, and 0 Zone-3 manuscript export."""
     import hashlib  # noqa: PLC0415
 
     ok = True
@@ -382,8 +382,8 @@ def check_papers_gate(
         ok = False
 
     papers = pdata.get("papers")
-    if not isinstance(papers, list) or len(papers) != 4 or pdata.get("papers_count") != 4:
-        errors.append(f"PAPERS_GATE: expected 4 papers in data/papers.json, got {len(papers) if isinstance(papers, list) else type(papers).__name__}")
+    if not isinstance(papers, list) or len(papers) != 5 or pdata.get("papers_count") != 5:
+        errors.append(f"PAPERS_GATE: expected 5 papers in data/papers.json, got {len(papers) if isinstance(papers, list) else type(papers).__name__}")
         return False, 0
 
     seen_files: Dict[str, str] = {}

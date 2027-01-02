@@ -13,12 +13,12 @@
     2.5,
     3.0
   ],
-  "pages_count": 16,
+  "pages_count": 17,
   "pages": {
     "index.html": {
       "en": {
         "title": "OrientedCells — Full Spoken Overview",
-        "approx_minutes": 6.1,
+        "approx_minutes": 6.3,
         "source": "overview-script-en",
         "paragraphs": [
           "Welcome to OrientedCells — an independent foundational research project published under OrientedCells Research around one simple goal: making exact foundations verifiable and useful today.",
@@ -33,16 +33,16 @@
           "Rather than asking anyone to trust a name or title, we keep a pseudonymous, verification-first identity and let the code speak for itself. Nine open MIT repositories are live on GitHub right now — five standalone zero-Mathlib Lean 4 libraries and four zero-dependency Python tools, alongside three additional audited MIT packages ready for release and four advanced research tools. Our formal accounting is completely transparent: 596 open MIT Lean 4 theorems are verifiable locally in under two seconds across seven standalone libraries — ExactRankCert, ExactKnotZ, CubicalDEC, PeriodSchurZ, and ToricLoopCert live on GitHub, plus our sixth and seventh audited libraries GridCycleCert and ThermoBalanceCert ready for release — rejecting 76 of 76 forged certificates. Behind them sit 3,776 additional machine-verified theorems in our early-stage internal research core — 4,372 machine-verified theorems across 137 modules in total, with zero sorry placeholders and standard axioms only — released gradually as mature public prior art rather than exposed to premature corporate capture.",
           "Here is what those open tools already measure on public datasets.",
           "In solid-state battery electrolytes, IonicLoop-XRay and ToricLoopCert show that in a poorly conductive lithium argyrodite phase, 95.9 percent of closed loops have zero net flux. Short-window mean-squared displacement sums local cage rattling with real migration and wrongly ranks the poor conductor ahead of a superionic phase with 23.6 times higher collective conductivity. Discrete toric homology removes that distortion cleanly.",
-          "In systems biology, RAF-CRNT-Audit screened 108 public BiGG metabolic models with exact integer arithmetic, finding 45,081 topological cofactor pools invisible to steady-state flux balance analysis. On Human-GEM version 2.2.0, 88.6 percent — 39 of 44 — of structural enzymatic double-knockout candidates are non-paralogs missed by standard screens yet enriched 31.82-fold in STRING. The same exact audits surfaced four curation fixes in Human-GEM 2.2.0 and 985 truncated PubMed identifiers in SynLethDB 3.0. To be clear, this is computational research and data curation only, never medical advice; every candidate requires independent wet-lab validation.",
+          "In systems biology, RAF-CRNT-Audit screened 108 public BiGG metabolic models with exact integer arithmetic, finding 45,081 topological cofactor pools invisible to steady-state flux balance analysis. On Human-GEM version 2.2.0, 88.6 percent — 39 of 44 — of structural enzymatic double-knockout candidates are non-paralogs missed by standard screens yet enriched 31.82-fold in STRING. The same exact audits surfaced four curation fixes in Human-GEM 2.2.0 and a 985-row double ETL citation error in SynLethDB 3.0. To be clear, this is computational research and data curation only, never medical advice; every candidate requires independent wet-lab validation.",
           "In on-chain auditing, CycleLedger-Cert found that 26.9 percent — 1,623 of 6,038 — of archived decentralized-exchange 256-bit trades lose precision in float64, and outputs a standalone Lean 4 wash-trading proof verifiable locally in under 0.72 seconds. This is pure arithmetic auditing, never investment advice, and cyclic checks do not catch acyclic money-laundering layering.",
-          "Alongside them, ExactLink-Z certifies integer DNA and protein knot linking, SLM-BitSlice3D analyzes 3D micro-CT pores without expensive GPUs, and LeanKernel-FastTrack catches Lean 4 memory pitfalls on ordinary laptops. Four open working papers under CC-BY-4.0 — including our full 96-theorem LaTeX preprint on asymptotic tensor separation — are readable and downloadable directly on the website.",
+          "Alongside them, ExactLink-Z certifies integer DNA and protein knot linking, SLM-BitSlice3D analyzes 3D micro-CT pores without expensive GPUs, and LeanKernel-FastTrack catches Lean 4 memory pitfalls on ordinary laptops. Five open working papers under CC-BY-4.0 — including our full 96-theorem LaTeX preprint on asymptotic tensor separation and our methodological paper Thermodynamic Engineering in Practice on dual static and dynamic regimes, Pause-and-Compress memory hygiene, and Self-versus-World Smart Senses — are readable and downloadable directly on the website.",
           "Finally, on public learning and sleep benchmarks, two-step delayed retention across 586,437 memory tests restores the true spacing gain — plus 5.19 percentage points in field logs, consistent with plus 10.08 percentage points in randomized trials — while across 197 Sleep-EDF nights, uninterrupted blocks of at least 30 minutes reach deep slow-wave sleep 30.45 times more often than blocks under 15 minutes. Again, this is empirical benchmark analysis only, never medical advice.",
-          "Every page separates proven theorems, public-data measurements, working hypotheses, and known failure limits — calmly, independently, with zero cookies and zero trackers. Visit the OrientedCells website in English or Czech to explore five live public-data demos with SHA-256 hashes, four open papers, and a downloadable Lean 4 proof, or inspect our open repositories on GitHub under oriented-cells. Thank you for listening."
+          "Every page separates proven theorems, public-data measurements, working hypotheses, and known failure limits — calmly, independently, with zero cookies and zero trackers. Visit the OrientedCells website in English or Czech to explore five live public-data demos with SHA-256 hashes, five open papers, and a downloadable Lean 4 proof, or inspect our open repositories on GitHub under oriented-cells. Thank you for listening."
         ]
       },
       "cz": {
         "title": "OrientedCells — Kompletní mluvený úvod",
-        "approx_minutes": 5.8,
+        "approx_minutes": 5.9,
         "source": "overview-script-cz",
         "paragraphs": [
           "Vítejte u projektu OrientedCells — nezávislého základního výzkumu publikovaného pod identitou OrientedCells Research s jedním prostým cílem: vrátit se k přesným základům, které jsou strojově ověřitelné a užitečné už dnes.",
@@ -57,36 +57,36 @@
           "Nikoho nežádáme, aby věřil jménům nebo titulům — držíme klidnou pseudonymní, důkazovou identitu a necháváme mluvit ověřitelný kód. Na GitHubu dnes živě běží devět otevřených repozitářů pod licencí MIT — pět samostatných knihoven v Lean 4 bez Mathlib a čtyři bez-závislostní nástroje v Pythonu, vedle tří dalších auditovaných MIT balíků připravených k vydání a čtyř pokročilých výzkumných nástrojů. Účetnictví držíme naprosto otevřené: 596 otevřených MIT vět v Lean 4 tvoří sedm samostatných knihoven — ExactRankCert, ExactKnotZ, CubicalDEC, PeriodSchurZ a ToricLoopCert živě na GitHubu a šestá a sedmá auditovaná knihovna GridCycleCert a ThermoBalanceCert připravené k vydání — které zamítnou všech 76 ze 76 padělaných důkazů pod dvě sekundy. Vedle nich stojí 3 776 dalších strojově ověřených vět v našem raném interním výzkumném jádru — celkem 4 372 strojově ověřených vět napříč 137 moduly bez jediné mezery sorry a pouze se standardními axiomy — které po dozrání postupně uvolňujeme jako veřejný prior art.",
           "Tady je několik konkrétních výsledků nad reálnými veřejnými daty.",
           "V pevných bateriových elektrolytech IonicLoop-XRay a ToricLoopCert ukazují, že ve slabě vodivé fázi argyroditu má 95,9 procenta uzavřených smyček nulový čistý tok. Krátké střední kvadratické posunutí tak chybně řadí horší vodič před superionickou fázi s 23,6krát vyšší kolektivní vodivostí. Diskrétní torická homologie toto zkreslení čistě odstraní.",
-          "V systémové biologii RAF-CRNT-Audit s přesnou celočíselnou aritmetikou bez plovoucí čárky prověřil 108 veřejných modelů BiGG, odhalil 45 081 topologických kofaktorových bazénů neviditelných pro FBA a v lidském modelu Human-GEM verze 2.2.0 našel 88,6 procenta — 39 ze 44 — ne-paralogových kandidátů s 31,82násobným obohacením v databázi STRING. Tentýž audit odkryl čtyři kurátorské chyby v Human-GEM 2.2.0 a 985 uříznutých identifikátorů PubMed v SynLethDB 3.0. Zdůrazňujeme, že jde čistě o výpočetní výzkum a kuraci dat, nikoli o lékařskou radu; každý kandidát vyžaduje nezávislé laboratorní ověření.",
+          "V systémové biologii RAF-CRNT-Audit s přesnou celočíselnou aritmetikou bez plovoucí čárky prověřil 108 veřejných modelů BiGG, odhalil 45 081 topologických kofaktorových bazénů neviditelných pro FBA a v lidském modelu Human-GEM verze 2.2.0 našel 88,6 procenta — 39 ze 44 — ne-paralogových kandidátů s 31,82násobným obohacením v databázi STRING. Tentýž audit odkryl čtyři kurátorské chyby v Human-GEM 2.2.0 a dvojitou ETL citační chybu na 985 řádcích v SynLethDB 3.0. Zdůrazňujeme, že jde čistě o výpočetní výzkum a kuraci dat, nikoli o lékařskou radu; každý kandidát vyžaduje nezávislé laboratorní ověření.",
           "V auditu účetních a blockchainových knih CycleLedger-Cert ukázal, že 26,9 procenta — 1 623 ze 6 038 — archivních 256bitových obchodů ztrácí přesnost ve float64, a vytváří samostatný Lean 4 důkaz ověřitelný pod 0,72 sekundy. Jde výhradně o aritmetický audit, nikoli o investiční radu, a cyklické kontroly nezachytí acyklické praní peněz.",
-          "Sadu doplňují ExactLink-Z pro celočíselné uzly DNA a proteinů, SLM-BitSlice3D pro 3D analýzu micro-CT pórů bez drahých GPU a LeanKernel-FastTrack proti paměťovým pastem Lean 4 na běžných noteboocích. Přímo na webu si také můžete pod licencí CC-BY-4.0 přečíst a stáhnout čtyři otevřené vědecké práce včetně plného 96větového LaTeX preprintu o asymptotické separaci tenzorů.",
+          "Sadu doplňují ExactLink-Z pro celočíselné uzly DNA a proteinů, SLM-BitSlice3D pro 3D analýzu micro-CT pórů bez drahých GPU a LeanKernel-FastTrack proti paměťovým pastem Lean 4 na běžných noteboocích. Přímo na webu si také můžete pod licencí CC-BY-4.0 přečíst a stáhnout pět otevřených vědeckých prací včetně plného 96větového LaTeX preprintu o asymptotické separaci tenzorů a metodologického článku Termodynamické inženýrství v praxi o dvou režimech, hygieně paměti Zastav se a zkomprimuj a inteligentních smyslech Já versus Svět.",
           "Nakonec na datech lidského učení a spánku dvoukroková odložená retence přes 586 437 testů obnovuje přínos rozloženého učení — plus 5,19 procentního bodu v terénních logách ve shodě s plus 10,08 procentního bodu v randomizovaných testech — a na 197 nocích Sleep-EDF dosahují souvislé spánkové bloky alespoň 30 minut hlubokého spánku 30,45krát častěji než bloky pod 15 minut. I zde jde výhradně o analýzu veřejných dat, nikoli o lékařskou radu.",
-          "Každá stránka našeho webu přísně odděluje dokázané věty, empirická měření, pracovní hypotézy a hranice selhání — klidně, nezávisle, bez cookies a bez trackerů. Navštivte web OrientedCells v angličtině nebo češtině s pěti živými ukázkami, ověřenými otisky SHA-256, čtyřmi otevřenými pracemi a stažitelným Lean 4 důkazem, nebo si prohlédněte naše otevřené repozitáře na GitHubu v organizaci oriented-cells. Děkujeme za poslech."
+          "Každá stránka našeho webu přísně odděluje dokázané věty, empirická měření, pracovní hypotézy a hranice selhání — klidně, nezávisle, bez cookies a bez trackerů. Navštivte web OrientedCells v angličtině nebo češtině s pěti živými ukázkami, ověřenými otisky SHA-256, pěti otevřenými pracemi a stažitelným Lean 4 důkazem, nebo si prohlédněte naše otevřené repozitáře na GitHubu v organizaci oriented-cells. Děkujeme za poslech."
         ]
       }
     },
     "principles.html": {
       "en": {
         "title": "8 Thermodynamic Principles of Stable Systems",
-        "approx_minutes": 1.4,
+        "approx_minutes": 1.5,
         "source": "data-driven-summary",
         "paragraphs": [
           "This guide summarizes 8 general thermodynamic principles derived from our deterministic conserved-flow research, synced to 596 publicly verifiable MIT Lean 4 theorems and 4,372 total machine-verified theorems across 137 modules.",
           "First is the closed Motivation, Utility, Will, and Intelligence tetrad: motivation tilts the energy landscape, utility measures usable net gain for a specific receiver (like exergy, sharply separating genuine value from manipulation), will acts through a self-versus-world comparator where blind activity wastes more energy than inactivity, and intelligence measures useful prediction horizon per unit of input budget and waste pressure.",
-          "Second is separating two stability regimes: cheap static structures excel in calm, fixed environments, whereas open adaptive systems trade steady energy throughput and excess export below a saturation threshold near one third of capacity to adapt in changing worlds.",
-          "Later principles cover constructive utility today with gradual retrosynthesis, machine-linked efficiency and readability without silent drift, a three-layer selective feedback membrane, and five communication boundaries — including Boundary 5: lowering friction alone never triggers action without clear, truthful specialized value for the receiver.",
+          "Second is the Universal Dual-Regime Principle across tools, memory, language, communication, and physics: low-cost static structures win on fixed rules, while dynamic adaptive systems track change under open excess export — and any dynamic intelligent tool must beat a static baseline on long-term future prediction before deployment.",
+          "Later principles cover dual-state memory with Pause-and-Compress near one third saturation, constructive utility today, mechanically coupled anti-drift layers with live freshness checks, a three-layer selective membrane paired with Self-versus-World Smart Senses, and five communication boundaries distinguishing static universal from dynamic specialized word meanings — detailed in our fifth open paper, Thermodynamic Engineering in Practice.",
           "The page closes with public benchmarks on delayed learning retention across 586,437 memory tests and uninterrupted deep sleep across 197 Sleep-EDF nights. These are empirical benchmark analyses only — not medical advice."
         ]
       },
       "cz": {
         "title": "8 termodynamických principů stabilních systémů",
-        "approx_minutes": 1.2,
+        "approx_minutes": 1.4,
         "source": "data-driven-summary",
         "paragraphs": [
           "Tento průvodce shrnuje 8 obecných termodynamických principů z našeho deterministického výzkumu zachovaných toků, synchronizováno na 596 veřejně ověřitelných otevřených MIT vět v Lean 4 a 4 372 strojově ověřených vět napříč 137 moduly.",
           "Prvním je uzavřená čtveřice Motivace, Užitek, Vůle a Inteligence: motivace naklání krajinu směru, užitek měří využitelný čistý zisk pro konkrétního příjemce jako protějšek exergie s ostrou hranicí proti manipulaci, vůle jedná pod komparátorem sebe versus světa a účinná inteligence měří délku užitečné predikce ku vloženému rozpočtu a odpadnímu tlaku.",
-          "Druhým je přesná hranice mezi dvěma režimy stability: levné statické struktury vítězí v klidném prostředí, zatímco otevřené adaptivní systémy potřebují stálý průtok energie a odvod přebytků pod prahem zahlcení zhruba na třetině kapacity.",
-          "Další principy pokrývají praktický užitek už dnes, strojové provázání efektivity a lidské čitelnosti bez tichého rozchodu, třívrstvou selektivní membránu zpětné vazby a pět hranic komunikace — včetně páté hranice, že snížení tření samo o sobě nestačí bez jasného, pravdivého užitku pro příjemce.",
+          "Druhým je univerzální princip dvou režimů napříč nástroji, pamětí, jazykem, komunikací i fyzikou: levné statické struktury vítězí na pevných pravidlech, zatímco dynamické adaptivní systémy sledují změny pod otevřeným odvodem přebytku — a každý dynamický inteligentní nástroj musí před nasazením porazit statický baseline dlouhodobou předpovědí budoucnosti.",
+          "Další principy pokrývají dvoustavovou paměť se stabilizací Zastav se a zkomprimuj u prahu jedné třetiny, praktický užitek už dnes, strojové provázání s kontrolou čerstvosti vrstev, třívrstvou selektivní membránu s inteligentními smysly Já versus Svět a pět hranic komunikace s rozlišením statického a dynamického významu slov — podrobně v našem pátém otevřeném článku Termodynamické inženýrství v praxi.",
           "Závěr uvádí veřejná měření odložené retence učení přes 586 437 testů a souvislého hlubokého spánku na 197 nocích Sleep-EDF. Jde výhradně o empirickou analýzu veřejných dat, nikoli o lékařskou radu."
         ]
       }
@@ -139,23 +139,23 @@
     },
     "research.html": {
       "en": {
-        "title": "Research Core, 4 Open Papers & 4-Zone Policy",
-        "approx_minutes": 1.1,
+        "title": "Research Core, 5 Open Papers & 4-Zone Policy",
+        "approx_minutes": 1.3,
         "source": "data-driven-summary",
         "paragraphs": [
           "This page separates our 596 publicly verifiable MIT Lean 4 theorems from 3,776 additional machine-verified theorems kept in our early-stage internal research core — 4,372 machine-verified theorems across 137 modules in total, with zero sorry placeholders and standard axioms only.",
-          "Four open working papers and technical reports under CC-BY-4.0 are readable and downloadable directly on this site: Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[ε] Degenerations, and Zero-Mathlib Lean 4 Verification; Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology & Zero-Mathlib Lean 4 Certificates; Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0; Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38.",
-          "Alongside them, we document 29 deterministic physics probes, 33 complex-system probes, our 4-zone gradual disclosure policy preventing premature corporate capture, our pseudonymous verification-first identity under OrientedCells Research, and every falsified boundary where our models stop."
+          "Five open working papers and technical reports under CC-BY-4.0 are readable and downloadable directly on this site: Asymptotic Separation of 4-Point ETG Tensors: Exact UDCP vs. Erasure-Mask Code Pairs (EMCP), Non-Monomial Z[ε] Degenerations, and Zero-Mathlib Lean 4 Verification; Eliminating Zero-Net-Flux Cage Distortion in Solid-State Electrolyte Diffusion via Discrete Toric Homology & Zero-Mathlib Lean 4 Certificates; Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0; Machine-Checked Formal Libraries Below 450 MB RAM: Five Zero-Mathlib Lean 4 Packages (405 Theorems) and Empirical Memory Pitfalls in Lean v4.38; Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools.",
+          "Alongside them, we document 29 deterministic physics probes, 33 complex-system probes, quick citation and reproducibility commands for our 9 live MIT repositories, our 4-zone gradual disclosure policy preventing premature corporate capture, our pseudonymous verification-first identity under OrientedCells Research, and every falsified boundary where our models stop."
         ]
       },
       "cz": {
-        "title": "Výzkumné jádro, 4 otevřené studie a 4-zónová politika",
-        "approx_minutes": 1.2,
+        "title": "Výzkumné jádro, 5 otevřených studií a 4-zónová politika",
+        "approx_minutes": 1.4,
         "source": "data-driven-summary",
         "paragraphs": [
           "Tato stránka přesně odděluje 596 veřejně ověřitelných otevřených MIT vět v Lean 4 od 3 776 dalších strojově ověřených vět v raném interním výzkumném jádru — celkem 4 372 strojově ověřených vět napříč 137 moduly bez jediné mezery sorry a pouze se standardními axiomy.",
-          "Přímo na webu jsou pod licencí CC-BY-4.0 volně k přečtení i stažení čtyři otevřené vědecké práce: Asymptotická separace 4-bodových ETG tenzorů: přesná korespondence UDCP vs. Erasure-Mask Code Pairs (EMCP), nemonomické Z[ε] degenerace a Zero-Mathlib verifikace v Lean 4; Odstranění zkreslení klecových smyček s nulovým tokem v pevných bateriových elektrolytech pomocí diskrétní torické homologie a Zero-Mathlib certifikátů v Lean 4; Přesný celočíselný audit topologie metabolismu: 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG a ne-paralogová konvergence v Human-GEM v2.2.0; Strojově ověřené formální knihovny pod 450 MB RAM: pět Zero-Mathlib balíků v Lean 4 (405 vět) a empirické paměťové pasti v Lean v4.38.",
-          "Vedle toho zde najdete přehled 29 deterministických fyzikálních sond, 33 sond komplexních systémů, naši čtyřzónovou politiku postupného uvolňování, pseudonymní důkazovou identitu OrientedCells Research a poctivý seznam vyvrácených slepých uliček."
+          "Přímo na webu je pod licencí CC-BY-4.0 volně k přečtení i stažení pět otevřených vědeckých prací: Asymptotická separace 4-bodových ETG tenzorů: přesná korespondence UDCP vs. Erasure-Mask Code Pairs (EMCP), nemonomické Z[ε] degenerace a Zero-Mathlib verifikace v Lean 4; Odstranění zkreslení klecových smyček s nulovým tokem v pevných bateriových elektrolytech pomocí diskrétní torické homologie a Zero-Mathlib certifikátů v Lean 4; Přesný celočíselný audit topologie metabolismu: 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG a ne-paralogová konvergence v Human-GEM v2.2.0; Strojově ověřené formální knihovny pod 450 MB RAM: pět Zero-Mathlib balíků v Lean 4 (405 vět) a empirické paměťové pasti v Lean v4.38; Termodynamické inženýrství v praxi: dva režimy, komunikace, jazyk, paměť, inteligentní smysly a cesta k průhledným inteligentním nástrojům.",
+          "Vedle toho zde najdete přehled 29 deterministických fyzikálních sond, 33 sond komplexních systémů, rychlý návod k citacím a lokálnímu ověření 9 živých MIT repozitářů, naši čtyřzónovou politiku postupného uvolňování, pseudonymní důkazovou identitu OrientedCells Research a poctivý seznam vyvrácených slepých uliček."
         ]
       }
     },
@@ -254,11 +254,11 @@
     "paper-metabolic-topology.html": {
       "en": {
         "title": "Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0",
-        "approx_minutes": 0.7,
+        "approx_minutes": 0.8,
         "source": "papers-json-summary",
         "paragraphs": [
           "Open working paper under CC-BY-4.0 by OrientedCells Research, dated 2027-01-01: Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0.",
-          "Open technical report over MIT RAF-CRNT-Audit v1.6.1 documenting 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% (39/44) non-paralog enzymatic 2-KO pairs in Human-GEM v2.2.0 (31.82x STRING enrichment), 4 Human-GEM curation fixes, and 985 truncated PMIDs in SynLethDB 3.0.",
+          "Open technical report over MIT RAF-CRNT-Audit v1.6.1 documenting 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% (39/44) non-paralog enzymatic 2-KO pairs in Human-GEM v2.2.0 (31.82x STRING enrichment), 4 Human-GEM curation fixes, and a 985-row double ETL citation error in SynLethDB 3.0.",
           "Boundary and scope: [COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Static stoichiometric/Boolean graph auditing excludes kinetics, thermodynamics, and tissue expression; every predicted gene pair requires independent wet-lab CRISPR dKO validation.",
           "Downloadable artifacts on this page include metabolic-topology-2027.md, together with a ready-to-copy BibTeX citation."
         ]
@@ -269,7 +269,7 @@
         "source": "papers-json-summary",
         "paragraphs": [
           "Otevřená vědecká studie pod licencí CC-BY-4.0 od OrientedCells Research ze dne 2027-01-01: Přesný celočíselný audit topologie metabolismu: 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG a ne-paralogová konvergence v Human-GEM v2.2.0.",
-          "Otevřená technická zpráva nad MIT nástrojem RAF-CRNT-Audit v1.6.1 dokumentující 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG, 88,6 % (39/44) ne-paralogových enzymatických 2-KO párů v Human-GEM v2.2.0 (31,82× obohacení v STRING), 4 kurátorské nálezy v Human-GEM a 985 uříznutých PMID v SynLethDB 3.0.",
+          "Otevřená technická zpráva nad MIT nástrojem RAF-CRNT-Audit v1.6.1 dokumentující 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG, 88,6 % (39/44) ne-paralogových enzymatických 2-KO párů v Human-GEM v2.2.0 (31,82× obohacení v STRING), 4 kurátorské nálezy v Human-GEM a dvojitou ETL citační chybu na 985 řádcích v SynLethDB 3.0.",
           "Hranice platnosti: [POUZE VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Statický stechiometrický a booleovský audit nezahrnuje kinetiku, termodynamiku ani tkáňovou expresi; každý predikovaný genový pár vyžaduje nezávislé laboratorní ověření CRISPR dKO.",
           "Přímo na této stránce jsou ke stažení soubory metabolic-topology-2027.md spolu s připravenou citací BibTeX."
         ]
@@ -296,6 +296,30 @@
           "Praktický inženýrský článek pro Lean 4 komunitu shrnující pět samostatných zero-Mathlib MIT knihoven (405 veřejně ověřitelných vět, 52/52 zamítnutých padělků, build pod 2 s; k 2027-01-02 rozšířeno na 7 knihoven / 596 vět / 76/76 zamítnutých padělků o GridCycleCert v0.1.0 a ThermoBalanceCert v0.1.0), statický linter LeanKernel-FastTrack a čtyři obecné Init-only paměťové pasti přímo změřené na Lean v4.38.0-rc2.",
           "Hranice platnosti: Empirické profilování na Lean v4.38.0-rc2 (Linux x86_64, 15,34 GiB RAM); přesná paměťová režie se může v budoucích verzích Lean 4 měnit; statický linter LeanKernel-FastTrack doplňuje a nikdy nenahrazuje typový kontrolér jádra Lean.",
           "Přímo na této stránce jsou ke stažení soubory lean4-low-ram-2027.md spolu s připravenou citací BibTeX."
+        ]
+      }
+    },
+    "paper-thermodynamic-engineering.html": {
+      "en": {
+        "title": "Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools",
+        "approx_minutes": 0.9,
+        "source": "papers-json-summary",
+        "paragraphs": [
+          "Open working paper under CC-BY-4.0 by OrientedCells Research, dated 2027-01-02: Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools.",
+          "Open Zone 1–2 methodological paper translating our thermodynamic tetrad (Motivation–Utility–Will–Intelligence) into daily engineering: No Silent Black Box, the Universal Dual-Regime Principle (Static vs. Dynamic) across Tools, Memory, Language, Communication, and Models, Pause-and-Compress memory hygiene near rho -> 0.35, Barrier Classification & Smart Senses (Self vs. World), and the deployment gate requiring dynamic intelligent tools to beat static baselines on long-term future prediction.",
+          "Boundary and scope: Portable Zone 1–2 operational methodology and conceptual architectures only (zero internal Zone 3–4 source code or recipes). Does not replace large language models, makes zero AGI claims, and keeps all strategic, ethical, licensing, and publication decisions under human authority.",
+          "Downloadable artifacts on this page include thermodynamic-engineering-2027.md, together with a ready-to-copy BibTeX citation."
+        ]
+      },
+      "cz": {
+        "title": "Termodynamické inženýrství v praxi: dva režimy, komunikace, jazyk, paměť, inteligentní smysly a cesta k průhledným inteligentním nástrojům",
+        "approx_minutes": 0.9,
+        "source": "papers-json-summary",
+        "paragraphs": [
+          "Otevřená vědecká studie pod licencí CC-BY-4.0 od OrientedCells Research ze dne 2027-01-02: Termodynamické inženýrství v praxi: dva režimy, komunikace, jazyk, paměť, inteligentní smysly a cesta k průhledným inteligentním nástrojům.",
+          "Otevřený metodologický článek Zóny 1–2 překládající naši termodynamickou čtveřici (Motivace–Užitek–Vůle–Inteligence) do každodenního inženýrství: No Silent Black Box, univerzální princip dvou režimů (Statický vs. Dynamický) napříč nástroji, pamětí, jazykem, komunikací a modely, hygiena paměti Zastav se a zkomprimuj u rho -> 0,35, klasifikace bariér a inteligentní smysly (Já vs. Svět) a brána dlouhodobého ověření predikce dynamických nástrojů proti statickému baseline.",
+          "Hranice platnosti: Přenositelná metodika a koncepční architektury Zóny 1–2 (bez interního kódu či receptů Zóny 3–4). Nenahrazuje velké jazykové modely, netvrdí vyřešení AGI a veškerá strategická, etická, licenční i publikační rozhodnutí ponechává v lidských rukou.",
+          "Přímo na této stránce jsou ke stažení soubory thermodynamic-engineering-2027.md spolu s připravenou citací BibTeX."
         ]
       }
     },

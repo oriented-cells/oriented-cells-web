@@ -129,7 +129,7 @@
             
             <span>RAF-CRNT-Audit (MIT) ↗</span>
           </a>
-          <span class="demo-sha-pill">MD SHA-256: <code>a1e6e1974e04</code></span>
+          <span class="demo-sha-pill">MD SHA-256: <code>896a31813548</code></span>
         </div>
       </div>
     </section>
@@ -149,7 +149,7 @@
             
             <li><strong>Čtyři kurátorské nálezy v <code>Human-GEM v2.2.0</code>:</strong> Neaktivní pseudogen <code>GBGT1</code> (<code>R_MAR08198</code>, <code>PMID:23255552</code>), monomerní <code>AND</code> u Class II PI3K (<code>PIK3C2A/B</code>, <code>PMID:34857952</code>), monomerní <code>CYP4F2/3</code> (<code>R_MAR05427</code>) a racionální jmenovatel <code>max_den = 25 000 000</code> v <code>R_MAR12140</code>.</li>
             
-            <li><strong>Citační hygiena v <code>SynLethDB 3.0</code> (<code>985</code> řádků):</strong> Všech <code>985</code> řádků <code>Decipher</code> v <code>Human.SL.detailed.tsv</code> (<code>Zenodo 22843223</code>) ukládá uříznuté <code>pubmed_id = 3965078</code> místo <code>PMID:24150940</code> (<code>PMC3965078</code>) vedle <code>38,8 %</code> (<code>14 708 / 37 943</code>) neexperimentálních predikcí.</li>
+            <li><strong>Citační hygiena v <code>SynLethDB 3.0</code> (<code>985</code> řádků):</strong> Všech <code>985</code> samostatných řádků <code>Decipher</code> (<code>A549;MDA468;PC3</code>) v <code>Human.SL.detailed.tsv</code> (<code>Zenodo 22843223</code>) nese dvojitou ETL chybu: <code>pubmed_id = 3965078</code> (nesouvisející článek <em>Cancer</em> 1985) z uříznutého <code>PMC3965078</code> (Sanger DECIPHER CNV), zatímco <code>SynLethDB 1.0</code> (<code>PMID:26516187</code>) uvádí nepublikovaný projekt Cellecta shRNA DECIPHER (<code>pubmed_id</code> je tedy vhodné vyčistit na <code>""</code> nebo citovat <code>PMID:26516187</code>), vedle <code>38,8 %</code> (<code>14 708 / 37 943</code>) neexperimentálních řádků smíchaných v <code>Human.SL.detailed.tsv</code>.</li>
           </ul>
         </div>
 

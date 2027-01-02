@@ -129,7 +129,7 @@
             <span>RAF-CRNT-Audit (MIT) ↗</span>
             
           </a>
-          <span class="demo-sha-pill">MD SHA-256: <code>a1e6e1974e04</code></span>
+          <span class="demo-sha-pill">MD SHA-256: <code>896a31813548</code></span>
         </div>
       </div>
     </section>
@@ -148,7 +148,7 @@
             
             <li><strong>Four <code>Human-GEM v2.2.0</code> Curation Fixes:</strong> Inactivated pseudogene <code>GBGT1</code> (<code>R_MAR08198</code>, <code>PMID:23255552</code>), monomeric Class II PI3K <code>AND</code>-clauses (<code>PIK3C2A/B</code>, <code>PMID:34857952</code>), monomeric <code>CYP4F2/3</code> (<code>R_MAR05427</code>), and exact rational denominator <code>max_den = 25,000,000</code> in <code>R_MAR12140</code>.</li>
             
-            <li><strong><code>SynLethDB 3.0</code> Citation Hygiene (<code>985</code> Rows):</strong> All <code>985</code> <code>Decipher</code> rows in <code>Human.SL.detailed.tsv</code> (<code>Zenodo 22843223</code>) store truncated <code>pubmed_id = 3965078</code> instead of <code>PMID:24150940</code> (<code>PMC3965078</code>), alongside <code>38.8%</code> (<code>14,708 / 37,943</code>) non-experimental computational/text-mining rows.</li>
+            <li><strong><code>SynLethDB 3.0</code> Citation Hygiene (<code>985</code> Rows):</strong> All <code>985</code> standalone <code>Decipher</code> (<code>A549;MDA468;PC3</code>) rows in <code>Human.SL.detailed.tsv</code> (<code>Zenodo 22843223</code>) carry a double ETL error: <code>pubmed_id = 3965078</code> (an unrelated 1985 <em>Cancer</em> paper) from truncating Sanger DECIPHER CNV <code>PMC3965078</code>, whereas <code>SynLethDB 1.0</code> (<code>PMID:26516187</code>) documents the source as the unpublished Cellecta shRNA DECIPHER Project (so <code>pubmed_id</code> should be cleared to <code>""</code> or cite <code>PMID:26516187</code>), alongside <code>38.8%</code> (<code>14,708 / 37,943</code>) non-experimental rows still mixed inside <code>Human.SL.detailed.tsv</code>.</li>
             
           </ul>
         </div>

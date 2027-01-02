@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-base-path="." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper 5: Thermodynamic Engineering in Practice — OrientedCells</title>
+  <meta name="description" content="Open Methodological Paper (CC-BY-4.0): Dual regimes (Static vs. Dynamic) across Tools, Memory, Language, Communication, and Models, Pause-and-Compress, Smart Senses (Self vs. World), and transparent intelligent tools.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/theme-init.js?v=34ff1aa1"></script>
+  <link rel="stylesheet" href="assets/style.css?v=8426a5d8">
+  <script src="assets/app.js?v=d747484b" defer></script>
+  <script src="assets/reader.js?v=e87f2188" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-thermodynamic-engineering.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-thermodynamic-engineering.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-thermodynamic-engineering.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-thermodynamic-engineering.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/llms.txt" title="AI Agent Guide (EN)">
+  <meta property="og:title" content="Paper 5: Thermodynamic Engineering in Practice — OrientedCells">
+  <meta property="og:description" content="Open Methodological Paper (CC-BY-4.0): Dual regimes (Static vs. Dynamic) across Tools, Memory, Language, Communication, and Models, Pause-and-Compress, Smart Senses (Self vs. World), and transparent intelligent tools.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/paper-thermodynamic-engineering.html">
+  <meta property="og:locale" content="en_US">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span>Skip to content</span>
+    
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html"><span>Overview</span></a>
+          <a href="principles.html"><span>Principles</span></a>
+          <a href="tools.html"><span>Tools</span></a>
+          <a href="demos.html"><span>Demos</span></a>
+          <a href="research.html" aria-current="page"><span>Research</span></a>
+          <a href="progress.html"><span>Progress</span></a>
+          <a href="support.html"><span>Support</span></a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Theme switch">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System theme (Auto)" aria-label="System theme (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <a class="lang-btn lang-btn-active" href="paper-thermodynamic-engineering.html" lang="en" hreflang="en" aria-current="true" data-lang-switch="en">EN</a>
+            <a class="lang-btn" href="cz/paper-thermodynamic-engineering.html" lang="cs" hreflang="cs" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="reader-bar-wrap" id="page-reader" data-reader-root data-reader-skip="true" data-page-id="paper-thermodynamic-engineering.html" data-reader-lang="en">
+      <div class="container">
+        <div class="reader-bar">
+          <button type="button" class="reader-toggle" data-reader-toggle aria-expanded="false" aria-controls="reader-panel">
+            <svg class="reader-icon" viewBox="0 0 16 16" aria-hidden="true"><polygon points="2.5,6 6,6 9.5,3 9.5,13 6,10 2.5,10"></polygon><path d="M12 5.5a3.5 3.5 0 0 1 0 5"></path><path d="M13.8 3.8a6 6 0 0 1 0 8.4"></path></svg>
+            <span data-reader-toggle-label>Listen to this page</span>
+            <span class="reader-meta-hint">Summary &amp; Full Page · 0.75×–3.0×</span>
+          </button>
+          <noscript><p class="reader-noscript">Built-in audio reader (0.75×–3.0×) is available when JavaScript is enabled in Chrome, Safari, Edge, or Firefox.</p></noscript>
+          <div class="reader-panel is-hidden" id="reader-panel" data-reader-panel hidden></div>
+        </div>
+      </div>
+    </div>
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="research.html#papers">
+            <span>&larr; Back to Open Papers</span>
+            
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-proven">PAPER 5 · ZONE 1–2 METHODOLOGY &amp; ENGINEERING</span>
+          <span class="badge">CC-BY-4.0 · Dual Regimes &amp; Smart Senses</span>
+          <span class="badge">OrientedCells Research · 2027-01-02</span>
+        </div>
+
+        <h1>
+          <span>Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools</span>
+          
+        </h1>
+
+        <p class="demo-meta">
+          <strong>Status:</strong> Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned · <strong>Scope:</strong> Portable Zone 1–2 engineering methodology &amp; operational compass (zero internal implementation code)
+        </p>
+
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="papers/thermodynamic-engineering-2027.md" download="thermodynamic-engineering-2027.md">
+            <span>Download Full Paper (.md) ↓</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="principles.html">
+            <span>8 Stability Principles →</span>
+            
+          </a>
+          <a class="btn btn-secondary" href="tools.html">
+            <span>Tools Catalog →</span>
+            
+          </a>
+          <span class="demo-sha-pill">MD SHA-256: <code>dc047a74920a</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>
+            <span>1. No Silent Black Box &amp; 2. The Thermodynamic Tetrad</span>
+            
+          </h2>
+          <p>
+            The same failure modes that distort scientific models — hidden internal state, silent rounding or overflow, stale intermediate layers, and unbounded working memory — also erode software engineering and multi-agent teams. Our foundational rule is simple: <strong>a rule without a machine-checked boundary (<code>exit != 0</code>) decays silently</strong>, and every internal check must emit concise, truthful feedback rather than silent fallback or silent truncation.
+          </p>
+          
+          <p>
+            Operationally, every action is guided by the closed tetrad: <strong>Motivation</strong> (energy-landscape attractors <code>↑</code> and repulsors <code>↓</code>), <strong>Utility</strong> as thermodynamic exergy (<code>ΔE_net(Ω, X) = Gain(Ω) − (E_in + λ · Q_waste) &gt; 0</code>, with a sharp boundary against manipulation where <code>ΔE_net &lt; 0</code>), <strong>Will</strong> grounded in a self-vs.-world comparator (<code>NO-COMPARATOR &lt; NO-WILL</code>), and <strong>Intelligence</strong> measured by reliable prediction horizon per energy and waste budget (<code>I_eff = H_eff / (E_in + λ · Q_waste)</code>) below jamming (<code>ρ &lt; 0.35</code>).
+          </p>
+          
+        </div>
+
+        <div class="section-head cards-after-table" id="dual-regimes">
+          <h2>
+            <span>3. Universal Dual-Regime Principle (*Static* ↔ *Dynamic*) &amp; *Communication – Language – Memory*</span>
+            
+          </h2>
+          <p>
+            Across five layers — <strong>Tools, Memory, Language, Communication, and Models/Physics</strong> — externally stable, low-cost <em>static regimes</em> coexist with adaptive, predictive <em>dynamic regimes</em>. Neither replaces the other; engineering matches the regime to the environment.
+          </p>
+          
+        </div>
+
+        <figure class="diagram-frame dg-figure" data-diagram-id="paper-te-dual-modes-memory" data-diagram-layout="compare">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 511" role="img" aria-labelledby="dg-paper-te-dual-modes-memory-en-title dg-paper-te-dual-modes-memory-en-desc">
+    <title id="dg-paper-te-dual-modes-memory-en-title">Universal Dual-Regime Matrix &amp; Pause-and-Compress Memory</title>
+    <desc id="dg-paper-te-dual-modes-memory-en-desc">Side-by-side matrix contrasting Static (stable, low-cost, deterministic) and Dynamic (adaptive, predictive, open-boundary) regimes across Tools, Memory, Language, Communication, and Models/Physics, linked by Pause-and-Compress stabilization near rho -&gt; 0.35.</desc>
+    <rect x="12" y="14" width="426" height="402" rx="12" class="dg-box dg-tone-proven"/>
+    <text x="225" y="38" text-anchor="middle" class="dg-eyebrow dg-text-proven">STATIC REGIME · STABLE &amp; EFFICIENT</text>
+    <text x="225" y="62" text-anchor="middle" class="dg-title">Low-Cost Fixed Stability</text>
+    <rect x="26" y="90" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="110" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">1. Tools: exact integer certifiers, linters &amp; formal proofs</tspan>
+      <tspan x="225" dy="16">(&lt; 2 s)</tspan>
+    </text>
+    <rect x="26" y="148" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="168" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">2. Memory: long-term compressed invariants + 100%</tspan>
+      <tspan x="225" dy="16">lossless archive</tspan>
+    </text>
+    <rect x="26" y="206" width="398" height="36" rx="6" class="dg-subbox"/>
+    <text x="225" y="228" text-anchor="middle" class="dg-body dg-text-ink">3. Language: universal cross-domain core word meanings</text>
+    <rect x="26" y="252" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="272" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">4. Communication: shared decoding base stripped of</tspan>
+      <tspan x="225" dy="16">domain jargon</tspan>
+    </text>
+    <rect x="26" y="310" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="330" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">5. Models &amp; Physics: zero-flux equilibria &amp; verified</tspan>
+      <tspan x="225" dy="16">conservation laws</tspan>
+    </text>
+    <text x="225" y="402" text-anchor="middle" class="dg-code dg-text-proven">minimal idle cost · wins on fixed rules</text>
+    <rect x="462" y="14" width="426" height="402" rx="12" class="dg-box dg-tone-teal"/>
+    <text x="675" y="38" text-anchor="middle" class="dg-eyebrow dg-text-teal">DYNAMIC REGIME · ADAPTIVE &amp; PREDICTIVE</text>
+    <text x="675" y="62" text-anchor="middle" class="dg-title">Open Feedback &amp; Prediction</text>
+    <rect x="476" y="90" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="110" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">1. Tools: adaptive predictors gated vs. static baseline</tspan>
+      <tspan x="675" dy="16">over time</tspan>
+    </text>
+    <rect x="476" y="148" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="168" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">2. Memory: hot working context; Pause-and-Compress near</tspan>
+      <tspan x="675" dy="16">ρ → 0.35</tspan>
+    </text>
+    <rect x="476" y="206" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="226" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">3. Language: specialized meanings + new terms</tspan>
+      <tspan x="675" dy="16">compressing shared ideas</tspan>
+    </text>
+    <rect x="476" y="264" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="284" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">4. Communication: tailored to receiver specialization</tspan>
+      <tspan x="675" dy="16">across 5 boundaries</tspan>
+    </text>
+    <rect x="476" y="322" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="342" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">5. Models &amp; Physics: open non-equilibrium tracking with</tspan>
+      <tspan x="675" dy="16">self-vs-world feedback</tspan>
+    </text>
+    <text x="675" y="402" text-anchor="middle" class="dg-code dg-text-teal">tracks drift · requires export &amp; ρ &lt; 0.35</text>
+    <rect x="12" y="434" width="876" height="63" rx="10" class="dg-subbox dg-tone-teal"/>
+    <text x="450" y="456" text-anchor="middle" class="dg-pill-title dg-text-teal">Pause-and-Compress Cycle (Working Memory Pressure ρ → 0.35)</text>
+    <text x="450" y="475" text-anchor="middle" class="dg-body">Halt incoming streams → distill invariants into static archive → release pressure → resume cleanly (ΔE_net &gt; 0).</text>
+  </svg>
+  <figcaption class="diagram-caption">Dual-regime design: neither regime obsoletes the other — match static efficiency to fixed rules and dynamic adaptation to drifting inputs, compressing working memory before ρ → 0.35.</figcaption>
+</figure>
+
+        <div class="grid-3 cards-after-table">
+          <div class="card">
+            <h3>
+              <span>Communication (Static Base + Dynamic Focus)</span>
+              
+            </h3>
+            <p>Strip accidental domain jargon down to a static shared decoding base, then build dynamically toward the receiver's specialization across all <strong>5 transfer boundaries</strong> (including Boundary 5: truthful specialized utility <code>ΔE_net &gt; 0</code>).</p>
+            
+          </div>
+
+          <div class="card">
+            <h3>
+              <span>Language as Compression</span>
+              
+            </h3>
+            <p>Separate <strong>static (universal)</strong> meanings from <strong>dynamic (specialized/contextual)</strong> meanings to prevent cross-domain "false friends". Coin new terms precisely when they compress already-shared understanding (<code>E_in ↓</code>, <code>ΔE_net ↑</code>).</p>
+            
+          </div>
+
+          <div class="card">
+            <h3>
+              <span>Dual-State Memory &amp; Pause-and-Compress</span>
+              
+            </h3>
+            <p>Separate hot dynamic working memory from compressed static long-term memory + 100% lossless archives. As incoming novelty pushes working pressure toward <code>ρ → 0.35</code>, <strong>pause intake, compress invariants, release pressure, and resume cleanly</strong>.</p>
+            
+          </div>
+        </div>
+
+        <div class="section-head cards-after-table" id="smart-senses">
+          <h2>
+            <span>4. Barrier Classification, Smart Senses (*Self vs. World*) &amp; 5. Multi-Agent Operations</span>
+            
+          </h2>
+          <p>
+            Static substrates (drivers, OS kernels, compilers, datasets, rules) age in a dynamic world — without live freshness verification, a stale intermediate layer (<code>H2</code>) impersonates a hard law (<code>H1</code>). We run this 4-step protocol daily across 8 non-colliding roles + a 100% read-only adversarial auditor on a single <code>16 GiB</code> laptop (directly measuring <code>18–355×</code> OS layer gaps, keeping MIT Lean 4 libraries under <code>&lt; 450 MB</code> RAM, and applying <code>2×</code> priority to bidirectional bottom-up ↔ top-down convergence).
+          </p>
+          
+        </div>
+
+        <figure class="diagram-frame dg-figure" data-diagram-id="paper-te-smart-senses-gate" data-diagram-layout="flow">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 278" role="img" aria-labelledby="dg-paper-te-smart-senses-gate-en-title dg-paper-te-smart-senses-gate-en-desc">
+    <title id="dg-paper-te-smart-senses-gate-en-title">Barrier Protocol, Smart Senses (Self vs. World) &amp; Deployment Gate</title>
+    <desc id="dg-paper-te-smart-senses-gate-en-desc">Four-step engineering pipeline for handling barriers and intelligent tools: live freshness verification of substrate age, lifecycle classification (one-off vs. drifting), Smart Sense (sensor plus local Self-vs-World comparator sending deviation only), and deployment gate requiring long-term future prediction beating a static baseline.</desc>
+    <defs>
+      <marker id="dg-paper-te-smart-senses-gate-en-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" class="dg-marker-fill"/>
+      </marker>
+    </defs>
+    <rect x="13" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-accent"/>
+    <text x="114" y="40" text-anchor="middle" class="dg-eyebrow dg-text-accent">1. LIVE FRESHNESS</text>
+    <text x="114" y="64" text-anchor="middle" class="dg-title">Verify Version &amp; Age</text>
+    <text x="114" y="90" text-anchor="middle" class="dg-body">
+      <tspan x="114" dy="0">Check current upstream</tspan>
+      <tspan x="114" dy="16">layer</tspan>
+    </text>
+    <text x="114" y="127" text-anchor="middle" class="dg-body">Separate H1 law vs stale H2</text>
+    <text x="114" y="169" text-anchor="middle" class="dg-code dg-text-accent">no stale assumptions</text>
+    <line x1="215" y1="99" x2="234" y2="99" class="dg-arrow" marker-end="url(#dg-paper-te-smart-senses-gate-en-arrow)"/>
+    <rect x="237" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-hyp"/>
+    <text x="338" y="40" text-anchor="middle" class="dg-eyebrow dg-text-hyp">2. LIFECYCLE SPLIT</text>
+    <text x="338" y="64" text-anchor="middle" class="dg-title">One-Off vs. Drifting</text>
+    <text x="338" y="90" text-anchor="middle" class="dg-body">One-off: fix + static test</text>
+    <text x="338" y="111" text-anchor="middle" class="dg-body">
+      <tspan x="338" dy="0">Drifting: attach smart</tspan>
+      <tspan x="338" dy="16">sense</tspan>
+    </text>
+    <text x="338" y="169" text-anchor="middle" class="dg-code dg-text-hyp">match check to barrier</text>
+    <line x1="439" y1="99" x2="458" y2="99" class="dg-arrow" marker-end="url(#dg-paper-te-smart-senses-gate-en-arrow)"/>
+    <rect x="461" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-teal"/>
+    <text x="562" y="40" text-anchor="middle" class="dg-eyebrow dg-text-teal">3. SMART SENSE</text>
+    <text x="562" y="64" text-anchor="middle" class="dg-title">Self vs. World Check</text>
+    <text x="562" y="90" text-anchor="middle" class="dg-body">Sensor + local comparator</text>
+    <text x="562" y="111" text-anchor="middle" class="dg-body">
+      <tspan x="562" dy="0">Sends deviation signal</tspan>
+      <tspan x="562" dy="16">only</tspan>
+    </text>
+    <text x="562" y="169" text-anchor="middle" class="dg-code dg-text-teal">No Silent Workaround</text>
+    <line x1="663" y1="99" x2="682" y2="99" class="dg-arrow" marker-end="url(#dg-paper-te-smart-senses-gate-en-arrow)"/>
+    <rect x="685" y="16" width="202" height="167" rx="10" class="dg-box dg-tone-proven"/>
+    <text x="786" y="40" text-anchor="middle" class="dg-eyebrow dg-text-proven">4. DEPLOYMENT GATE</text>
+    <text x="786" y="64" text-anchor="middle" class="dg-title">Beat Static Baseline</text>
+    <text x="786" y="90" text-anchor="middle" class="dg-body">Compare vs. static baseline</text>
+    <text x="786" y="111" text-anchor="middle" class="dg-body">Long-term future prediction</text>
+    <text x="786" y="169" text-anchor="middle" class="dg-code dg-text-proven">ΔE_net &gt; 0 · transparent</text>
+    <rect x="13" y="201" width="874" height="63" rx="10" class="dg-subbox dg-tone-limit"/>
+    <text x="450" y="223" text-anchor="middle" class="dg-pill-title dg-text-limit">Mandatory Escalation &amp; Coexistence Rule</text>
+    <text x="450" y="242" text-anchor="middle" class="dg-body">Escalate unresolved H2 errors upward; deploy dynamic tools only when long-term prediction beats static baseline.</text>
+  </svg>
+  <figcaption class="diagram-caption">No Silent Workaround: separate hard H1 laws from stale H2 layers, attach Smart Senses to drifting barriers, and deploy dynamic tools only when long-term prediction beats a static baseline.</figcaption>
+</figure>
+
+        <div class="card cards-after-table" id="coexistence">
+          <h2>
+            <span>6. Coexistence of Static &amp; Dynamic Intelligent Tools + Three Conceptual Examples</span>
+            
+          </h2>
+          <p>
+            Dynamic tools never blindly replace static ones. Before deployment, any dynamic intelligent tool must pass a hard gate: <strong>(1) head-to-head comparison against a static baseline</strong> and <strong>(2) long-term validation of genuine future prediction accuracy</strong> with net-positive utility (<code>ΔE_net &gt; 0</code>) and full transparency. Our four staged lines move from static deterministic foundations → forward prediction with comparator &amp; dual-state memory → multi-layer integer networks with <strong>active <em>Self-vs.-World</em> elements strictly where environment and safety allow</strong> (observational/advisory mode elsewhere) → a long-term experimental horizon toward self-organizing open neuron pools while keeping hand-built structures productive today.
+          </p>
+          
+          <ul>
+            <li><strong>Example A — Static Deterministic Foundation (<code>PROVEN / LIVE</code>):</strong> <strong data-metric="lean_m3_packages">7</strong> standalone zero-Mathlib MIT Lean 4 libraries (<strong data-metric="theorems_m3_libs">596</strong> publicly verifiable theorems, <code><span data-metric="m3_tamper_rejected">76</span>/<span data-metric="m3_tamper_rejected">76</span></code> forged rejected, <code>&lt; 450 MB</code> RAM, <code>&lt; 2 s</code> build). Fixed mathematical invariants belong firmly in the static regime.</li>
+            
+            <li><strong>Example B — Adaptive Zero-Float Transfer Controller &amp; Honest <code>H2</code> Limit (<code>VERIFIED CONCEPT</code>):</strong> A zero-float regulator for parallel network transfers using a local <em>Self-vs.-World</em> comparator to separate local congestion (<em>Self</em>) from remote server failure (<em>World</em>) — <strong>together with its honest <code>H2</code> limit:</strong> against a clean, predictable static server, fixed static concurrency slightly wins because it pays zero adaptation overhead. Both regimes must coexist.</li>
+            
+            <li><strong>Example C — Scaling &amp; Self-Organization Falsification Tests (<code>[OPEN EXPERIMENT]</code>):</strong> Ongoing deterministic width × depth scaling and spontaneous self-organization experiments in conserved discrete networks — explicitly marked as open research, not solved capability.</li>
+            
+          </ul>
+        </div>
+
+        <div class="callout callout-limit cards-after-table" id="boundaries">
+          <p>
+            <strong>7. Honest Boundaries (Rulebook #8):</strong> This framework neither replaces large language models nor claims solved AGI. Strategic, ethical, legal, licensing, and publication decisions remain strictly under human authority. Internal compilers, low-level optimizations, and early-stage research prototypes remain outside public repositories under our 4-zone gradual disclosure firewall.
+          </p>
+          
+        </div>
+
+        <div class="card cards-after-table" id="bibtex">
+          <h2>BibTeX</h2>
+          <pre class="bibtex-block"><code>@misc{orientedcells2027thermoeng,
+  title        = {Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools},
+  author       = {{OrientedCells Research}},
+  year         = {2027},
+  month        = {jan},
+  howpublished = {Open Methodological Paper (CC-BY-4.0), OrientedCells},
+  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        <p>Open methodological paper (CC-BY-4.0) — OrientedCells Research · SHA-256 verified in <code>data/papers.json</code>.</p>
+        
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">5582c16</span> · <span data-metric="sync_date">2027-01-02</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Overview</span></a>
+        <a href="principles.html"><span>Principles</span></a>
+        <a href="tools.html"><span>Tools</span></a>
+        <a href="demos.html"><span>Demos</span></a>
+        <a href="research.html"><span>Research</span></a>
+        <a href="progress.html"><span>Progress</span></a>
+        <a href="support.html"><span>Support</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -261,11 +261,11 @@
         <div class="section-head">
           <h2>
             
-            <span>Princip 2 — Dva režimy stability a vymezení jejich hranice</span>
+            <span>Princip 2 — Univerzální princip dvou režimů (Statický ↔ Dynamický) a koexistence nástrojů</span>
           </h2>
           
           <p>
-            Zvenku nehybné neznamená uvnitř mrtvé: strojově jsme dokázali, že i struktury s nulovým čistým tokem přes hranici (<code>flux = 0</code>) mohou uvnitř nést trvalý pohyb a 3D topologicky svázané skryté výměny. Dobrý návrh kombinuje oba režimy.
+            Zvenku nehybné neznamená uvnitř mrtvé: strojově jsme dokázali, že i struktury s nulovým čistým tokem přes hranici (<code>flux = 0</code>) mohou uvnitř nést trvalý pohyb a 3D topologicky svázané skryté výměny. Napříč všemi vrstvami — <strong>Nástroje, Paměť, Jazyk, Komunikace i Modely/Fyzika</strong> — vedle sebe koexistují zvenku stabilní, maximálně efektivní <em>statické režimy</em> a adaptivní, předpovídající <em>dynamické režimy</em>. Dobrý návrh volí oba režimy podle prostředí, aniž by jeden slepě vytlačoval druhý.
           </p>
         </div>
 
@@ -307,6 +307,13 @@
               <li><strong>Hranice selhání:</strong> Zbytečná režie tam, kde se nic nemění — a okamžité zamrznutí, jakmile se uzavře odvod přebytků (<code>CLOSED-SINK</code>).</li>
             </ul>
           </div>
+        </div>
+
+        <div class="callout cards-after-table" id="dual-regime-gate">
+          
+          <p>
+            <strong>Koexistence a tvrdá brána před nasazením dynamického inteligentního nástroje:</strong> Statické nástroje nevytlačujeme tam, kde vyhrávají svou přesností a nulovou klidovou cenou. Před nasazením jakéhokoli dynamického inteligentního nástroje jej vždy nejprve <strong>porovnáme se statickým baseline</strong> a <strong>dlouhodobě ověříme jeho skutečnou inteligenci — tedy přesnost předpovědi budoucnosti</strong> při kladném čistém zisku (<code>ΔE_net &gt; 0</code>) a plné průhlednosti. <a href="paper-thermodynamic-engineering.html">Přečíst 5. studii: Termodynamické inženýrství v praxi →</a>
+          </p>
         </div>
 
         <figure class="diagram-frame dg-figure" data-diagram-id="principles-open-vs-closed" data-diagram-layout="compare">
@@ -370,15 +377,15 @@
             </div>
             <h2>
               
-              <span>Odvod přebytku, WAKE → SLEEP &amp; hygiena paměti</span>
+              <span>Dvoustavová paměť, odvod přebytku &amp; „Zastav se a zkomprimuj“</span>
             </h2>
             
             <p>
-              Uzavřený zachovaný systém se nemůže trvale učit ani resetovat — každé přepsání vyžaduje odvod přebytku přes otevřenou hranici. Hlubší vrstvy hierarchie potřebují střídání zátěže a komprese (<code>WAKE → SLEEP</code>).
+              Uzavřený zachovaný systém se nemůže trvale učit ani resetovat — každé přepsání vyžaduje odvod přebytku přes otevřenou hranici. Zdravé adaptivní systémy proto oddělují <strong>krátkodobou dynamickou paměť</strong> (pracovní, horký kontext) od <strong>dlouhodobé statické paměti</strong> (komprimované, stabilní invarianty) se střídáním zátěže a konsolidace (<code>WAKE → SLEEP</code>).
             </p>
             
             <p>
-              V softwaru a výzkumu máme oproti biologii výhodu: udržujeme <strong>štíhlou živou paměť</strong> pod prahem zahlcení a uzavřenou historii přesouváme do <strong>100 % bezeztrátového archivu</strong> pro zpětnou forenzní dohledatelnost.
+              <strong>Stabilizační dynamika „Zastav se a zkomprimuj“ (<em>Pause-and-Compress</em>):</strong> jakmile v krátkodobé paměti přeroste přísun novinek k prahu tlaku (<code>ρ → 0,35</code>), zastavíme přísun vstupů, zkomprimujeme poznatky do dlouhodobé statické paměti — přičemž uzavřenou historii přesuneme do <strong>100 % bezeztrátového archivu</strong> — uvolníme tlak a čistě pokračujeme dál.
             </p>
           </div>
 
@@ -417,7 +424,7 @@
           </h2>
           
           <p>
-            AI systémy i spěchající týmy bez disciplíny snadno zanechají nezkomprimované, rozházené výstupy — v přímém rozporu s kladnou energetickou bilancí inteligence. Čitelnost nesmí brzdit výkon a efektivní jádro se nikdy nesmí tiše rozejít s lidským výkladem.
+            AI systémy i spěchající týmy bez disciplíny snadno zanechají nezkomprimované, rozházené výstupy — v přímém rozporu s kladnou energetickou bilancí inteligence (<code>ΔE_net &gt; 0</code>). Čitelnost nesmí brzdit výkon a efektivní jádro se nikdy nesmí tiše rozejít s lidským výkladem. Tatáž anti-drift disciplína platí pro spodní statické vrstvy (ovladače, OS jádra, překladače, datasety): živé <strong>kontroly čerstvosti</strong> a lokální <strong>inteligentní smysly</strong> brání tomu, aby se zastaralá mezivrstva (<code>H2</code>) tvářila jako tvrdý zákon (<code>H1</code>).
           </p>
         </div>
 
@@ -571,11 +578,11 @@
                 <td><strong><span>(e) Organizace výzkumu &amp; IT</span></strong></td>
                 <td>
                   
-                  <span>Atraktory/repulzory rolí, měřitelná zpětná vazba, štíhlá živá paměť + bezeztrátový archiv, strojově provázaný web, selektivní membrána a komunikace na míru se 4 hranicemi.</span>
+                  <span>Atraktory/repulzory rolí, dvoustavová paměť + „Zastav se a zkomprimuj“, klasifikace bariér (jednorázová vs. driftující), kontrola čerstvosti vrstev, inteligentní smysly (<em>Já vs. Svět</em>), <em>No Silent Workaround</em>, strojově provázaný web, selektivní membrána a komunikace na míru s 5 hranicemi.</span>
                 </td>
                 <td>
                   
-                  <span>Denně nasazeno v našem multi-agentním repozitáři (0 kolizí zápisu, 100 % bezeztrátová komprese, brána <code>check_site.py</code>, 3-vrstvá filtrace a 3 adaptivní vstupní cesty na webu).</span>
+                  <span>Denně nasazeno v našem multi-agentním repozitáři (8 nekolizních rolí + read-only audit, 100 % bezeztrátová komprese, brána <code>check_site.py</code>, 3-vrstvá filtrace a 4 adaptivní vstupní cesty na webu — detailně v <a href="paper-thermodynamic-engineering.html">5. studii</a>).</span>
                 </td>
                 <td>
                   
@@ -601,7 +608,7 @@
           </h2>
           
           <p>
-            Zdravý systém zůstává otevřený konstruktivní zpětné vazbě ze světa, ale nepouští syrový šum a vnější tlak přímo do řídicího jádra nad práh zácpy (<code>ρ &lt; 0,35</code>). Stejně jako vstupní senzory organismu řeší rutinu na okraji, chráníme nízko-tlakovou stabilitu (<code>AS-IS</code>, 0 SLA) třemi jasnými vrstvami.
+            Zdravý systém zůstává otevřený konstruktivní zpětné vazbě ze světa, ale nepouští syrový šum a vnější tlak přímo do řídicího jádra nad práh zácpy (<code>ρ &lt; 0,35</code>). Stejně jako vstupní senzory organismu řeší rutinu na okraji, chráníme nízko-tlakovou stabilitu (<code>AS-IS</code>, 0 SLA) třemi jasnými vrstvami — a uvnitř provozu totéž zajišťují <strong>inteligentní smysly</strong> (senzor + lokální komparátor <em>Já vs. Svět</em> posílající nahoru jen komprimovaný signál odchylky bez šumu) a průběžná <strong>kontrola čerstvosti statických vrstev</strong> s povinnou eskalací (<em>No Silent Workaround</em>).
           </p>
         </div>
 
@@ -660,7 +667,7 @@
           </h2>
           
           <p>
-            Uzavírá okruh s Principem 7 (selektivní membrána): přesné pojmy jsou zapouzdřené kompresní uzly (<code>M_Ω</code>), které šetří energii jen tehdy, když obě strany sdílejí <strong>společné dekódovací dno očištěné od náhodného doménového šumu</strong>. Přenos mezi dvěma specializovanými obálkami podléhá pěti fyzikálním hranicím.
+            Uzavírá okruh s Principem 7 (selektivní membrána): přesné pojmy jsou zapouzdřené kompresní uzly (<code>M_Ω</code>), které šetří energii jen tehdy, když obě strany sdílejí <strong>společné dekódovací dno očištěné od náhodného doménového šumu</strong>. Stejně jako nástroje a paměť má i jazyk dva režimy — <strong>statický (univerzální)</strong> vs. <strong>dynamický (specializovaný/kontextový)</strong> význam slov — a tvorba nových výrazů má smysl právě tehdy, když komprimují již sdílené porozumění pro úspornější další přenos (<code>E_in ↓</code>, <code>ΔE_net ↑</code>). Přenos mezi dvěma specializovanými obálkami podléhá pěti fyzikálním hranicím.
           </p>
         </div>
 
@@ -775,6 +782,13 @@
             <strong>Povinná formální &amp; etická hranice:</strong> Naše jádro v Lean 4 dokazuje (<code>InverseUnpack.lean</code>), že uzavřený vnitřek jiné obálky nelze nikdy pozorovat úplně — každý model druhého je jen pokornou pracovní aproximací. Eticky slouží Princip 8 <strong>výhradně ke snížení tření a vzájemnému porozumění — nikdy k manipulaci či obcházení hranic druhého</strong>.
           </p>
         </div>
+
+        <div class="callout cards-after-table">
+          
+          <p>
+            <strong>Jak všech 8 principů používáme v každodenní inženýrské praxi:</strong> Náš 5. otevřený metodologický článek krok za krokem rozebírá zásadu <em>No Silent Black Box</em>, 5-vrstvou matici dvou režimů, hygienu paměti <em>Zastav se a zkomprimuj</em>, klasifikaci bariér a inteligentní smysly (<em>Já vs. Svět</em>) i bránu nasazení průhledných statických a dynamických nástrojů. <a href="paper-thermodynamic-engineering.html">Přečíst 5. studii: Termodynamické inženýrství v praxi (CC-BY-4.0) →</a>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -873,6 +887,15 @@
             <dt><code>I_eff</code></dt>
             
             <dd>Termodynamická účinnost predikce: jak daleko dopředu systém spolehlivě předpoví a zvládne netriviální vývoj vztaženo na vloženou energii a odpadní tlak.</dd>
+            <dt><span>Dva režimy (Statický vs. Dynamický)</span></dt>
+            
+            <dd>Doplňující se provozní režimy napříč nástroji, pamětí, jazykem, komunikací i modely: statický režim má minimální cenu u pevných pravidel, zatímco dynamický režim se přizpůsobuje a předpovídá v měnícím se prostředí.</dd>
+            <dt><span>Zastav se a zkomprimuj (<em>Pause-and-Compress</em>)</span></dt>
+            
+            <dd>Stabilizační cyklus paměti spouštěný při přiblížení pracovní paměti k prahu tlaku (<code>ρ → 0,35</code>): zastavit nové vstupy, zkomprimovat trvalé poznatky do dlouhodobé statické paměti a bezeztrátového archivu, uvolnit tlak a čistě pokračovat.</dd>
+            <dt><span>Inteligentní smysl (Senzor + Komparátor)</span></dt>
+            
+            <dd>Lehký hlídač pro opakující se či driftující bariéry, který lokálně porovnává vnitřní očekávání (<em>Já</em>) s vnější realitou (<em>Svět</em>) a nahoru posílá jen komprimovaný signál odchylky bez balastu.</dd>
           </dl>
         </details>
       </div>

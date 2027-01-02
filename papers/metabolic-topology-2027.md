@@ -25,7 +25,7 @@ Using our open-source, zero-dependency, exact rational/integer (`Q/Z`) auditor *
    - monomeric Class II PI3K `AND`-clauses across 5 reactions (`PIK3C2A and PIK3C2B`, `PMID:34857952`),
    - monomeric `CYP4F2 and CYP4F3` in `R_MAR05427`,
    - exact rational denominator `max_den = 25,000,000` in biomass stoichiometry `R_MAR12140`.
-4. **`SynLethDB 3.0` Citation & Label Hygiene Audit (`985` Rows):** Live verification against NCBI PubMed `esummary` on `Human.SL.detailed.tsv` (`Zenodo 22843223`) showed that all **985 `Decipher` rows** store truncated `pubmed_id = 3965078` (pointing to an unrelated 1985 *Cancer* paper) instead of `PMID:24150940` (`PMC3965078`), and quantified **38.8% (`14,708 / 37,943`)** non-experimental computational/text-mining rows mixed with wet-lab screens unless filtered strictly to experimental evidence.
+4. **`SynLethDB 3.0` Citation & Label Hygiene Audit (`985` Rows):** Live verification against NCBI PubMed `esummary` on `Human.SL.detailed.tsv` (`Zenodo 22843223`) uncovered a double ETL error on all **985 standalone `Decipher` (`A549;MDA468;PC3`) rows**: they store `pubmed_id = 3965078` (an unrelated 1985 *Cancer* paper) from truncating `PMC3965078` (`PMID:24150940`, the unrelated Sanger DECIPHER CNV database), whereas `SynLethDB 1.0` (`PMID:26516187`) identifies the `Decipher` source as the unpublished Cellecta bi-specific shRNA DECIPHER Project (so `pubmed_id` should be cleared to `""` or cite `PMID:26516187`, not `24150940`). We also quantified **38.8% (`14,708 / 37,943`)** non-experimental rows still mixed inside `Human.SL.detailed.tsv` alongside wet-lab screens.
 
 ---
 
@@ -36,7 +36,7 @@ Using our open-source, zero-dependency, exact rational/integer (`Q/Z`) auditor *
 | **BiGG Models (`108` models)** | `45,081` FBA-blind topological `2-KO` cofactor pools; `129` SL candidates; `Recon3D` audited in `< 0.5 s` | BiGG Models Database |
 | **`Human-GEM v2.2.0` (`8,349 x 12,677`)** | `44` enzymatic `2-KO` gene pairs (`39/44 = 88.6%` non-paralogs, `31.82x` `STRING >= 0.4`, `p = 4.34e-20`) | `DOI: 10.1126/scisignal.aaz1482` |
 | **`Human-GEM v2.2.0` Curation** | `4` reproducible SBML3-FBC curation issues (`GBGT1`, `PIK3C2A/B`, `CYP4F2/3`, `max_den = 25,000,000`) | `PMID:23255552`, `PMID:34857952` |
-| **`SynLethDB 3.0` (`37,943` rows)** | `985` `Decipher` rows with `PMC`-prefix truncation (`3965078` vs `PMID:24150940`); `38.8%` non-experimental rows | `Zenodo 22843223`, NCBI `esummary` |
+| **`SynLethDB 3.0` (`37,943` rows)** | `985` standalone `Decipher` rows with double ETL error (`3965078` ← `PMC3965078` Sanger CNV vs. Cellecta shRNA `PMID:26516187`); `38.8%` non-experimental rows in `Human.SL.detailed.tsv` | `Zenodo 22843223`, `PMID:26516187`, NCBI `esummary` |
 
 ---
 

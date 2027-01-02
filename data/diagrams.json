@@ -904,6 +904,254 @@
           "sub": "Oddělení 1-směrné vlny a <= 1,5 km hystereze od 4,5 km hrdel dává vyšší spolehlivost než černá skříňka."
         }
       }
+    },
+    {
+      "id": "paper-te-dual-modes-memory",
+      "page": "paper-thermodynamic-engineering.html",
+      "layout": "compare",
+      "en": {
+        "title": "Universal Dual-Regime Matrix & Pause-and-Compress Memory",
+        "desc": "Side-by-side matrix contrasting Static (stable, low-cost, deterministic) and Dynamic (adaptive, predictive, open-boundary) regimes across Tools, Memory, Language, Communication, and Models/Physics, linked by Pause-and-Compress stabilization near rho -> 0.35.",
+        "caption": "Dual-regime design: neither regime obsoletes the other — match static efficiency to fixed rules and dynamic adaptation to drifting inputs, compressing working memory before ρ → 0.35.",
+        "columns": [
+          {
+            "tone": "proven",
+            "eyebrow": "STATIC REGIME · STABLE & EFFICIENT",
+            "heading": "Low-Cost Fixed Stability",
+            "items": [
+              {
+                "label": "1. Tools:",
+                "detail": "exact integer certifiers, linters & formal proofs (< 2 s)"
+              },
+              {
+                "label": "2. Memory:",
+                "detail": "long-term compressed invariants + 100% lossless archive"
+              },
+              {
+                "label": "3. Language:",
+                "detail": "universal cross-domain core word meanings"
+              },
+              {
+                "label": "4. Communication:",
+                "detail": "shared decoding base stripped of domain jargon"
+              },
+              {
+                "label": "5. Models & Physics:",
+                "detail": "zero-flux equilibria & verified conservation laws"
+              }
+            ],
+            "footer": "minimal idle cost · wins on fixed rules"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "DYNAMIC REGIME · ADAPTIVE & PREDICTIVE",
+            "heading": "Open Feedback & Prediction",
+            "items": [
+              {
+                "label": "1. Tools:",
+                "detail": "adaptive predictors gated vs. static baseline over time"
+              },
+              {
+                "label": "2. Memory:",
+                "detail": "hot working context; Pause-and-Compress near ρ → 0.35"
+              },
+              {
+                "label": "3. Language:",
+                "detail": "specialized meanings + new terms compressing shared ideas"
+              },
+              {
+                "label": "4. Communication:",
+                "detail": "tailored to receiver specialization across 5 boundaries"
+              },
+              {
+                "label": "5. Models & Physics:",
+                "detail": "open non-equilibrium tracking with self-vs-world feedback"
+              }
+            ],
+            "footer": "tracks drift · requires export & ρ < 0.35"
+          }
+        ],
+        "bridge": {
+          "title": "Pause-and-Compress Cycle (Working Memory Pressure ρ → 0.35)",
+          "sub": "Halt incoming streams → distill invariants into static archive → release pressure → resume cleanly (ΔE_net > 0)."
+        }
+      },
+      "cz": {
+        "title": "Univerzální matice 2 režimů a paměť „Zastav se a zkomprimuj“",
+        "desc": "Srovnávací matice statického (stabilního, úsporného) a dynamického (adaptivního, prediktivního) režimu napříč nástroji, pamětí, jazykem, komunikací a modely/fyzikou, propojená cyklem Zastav se a zkomprimuj u rho -> 0,35.",
+        "caption": "Princip dvou režimů: jeden nevytlačuje druhý — statická účinnost patří pevným pravidlům a dynamická adaptace měnícímu se prostředí při včasné kompresi paměti před ρ → 0,35.",
+        "columns": [
+          {
+            "tone": "proven",
+            "eyebrow": "STATICKÝ REŽIM · STABILNÍ A ÚSPORNÝ",
+            "heading": "Nízkoúdržbová pevná stabilita",
+            "items": [
+              {
+                "label": "1. Nástroje:",
+                "detail": "přesné celočíselné certifikátory, lintery a důkazy (< 2 s)"
+              },
+              {
+                "label": "2. Paměť:",
+                "detail": "dlouhodobé komprimované invarianty + bezeztrátový archiv"
+              },
+              {
+                "label": "3. Jazyk:",
+                "detail": "univerzální mezioborový základ významu slov"
+              },
+              {
+                "label": "4. Komunikace:",
+                "detail": "společné dekódovací dno očištěné od oborového žargonu"
+              },
+              {
+                "label": "5. Modely a fyzika:",
+                "detail": "rovnováhy s nulovým tokem a ověřené zákony zachování"
+              }
+            ],
+            "footer": "minimální cena · vyhrává na pevných pravidlech"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "DYNAMICKÝ REŽIM · ADAPTACE A PREDIKCE",
+            "heading": "Otevřená zpětná vazba a predikce",
+            "items": [
+              {
+                "label": "1. Nástroje:",
+                "detail": "adaptivní prediktory ověřené proti statickému základu"
+              },
+              {
+                "label": "2. Paměť:",
+                "detail": "horká pracovní paměť; Zastav se a zkomprimuj u ρ → 0,35"
+              },
+              {
+                "label": "3. Jazyk:",
+                "detail": "kontextový význam + nové výrazy komprimující porozumění"
+              },
+              {
+                "label": "4. Komunikace:",
+                "detail": "zacílená na specializaci příjemce přes všech 5 hranic"
+              },
+              {
+                "label": "5. Modely a fyzika:",
+                "detail": "otevřené nerovnovážné sledování se zpětnou vazbou Já vs. Svět"
+              }
+            ],
+            "footer": "sleduje drift · vyžaduje odvod a ρ < 0,35"
+          }
+        ],
+        "bridge": {
+          "title": "Cyklus „Zastav se a zkomprimuj“ (tlak pracovní paměti ρ → 0,35)",
+          "sub": "Zastav přísun vstupů → zkomprimuj poznatky do statického archivu → uvolni tlak → pokračuj čistě dál (ΔE_net > 0)."
+        }
+      }
+    },
+    {
+      "id": "paper-te-smart-senses-gate",
+      "page": "paper-thermodynamic-engineering.html",
+      "layout": "flow",
+      "en": {
+        "title": "Barrier Protocol, Smart Senses (Self vs. World) & Deployment Gate",
+        "desc": "Four-step engineering pipeline for handling barriers and intelligent tools: live freshness verification of substrate age, lifecycle classification (one-off vs. drifting), Smart Sense (sensor plus local Self-vs-World comparator sending deviation only), and deployment gate requiring long-term future prediction beating a static baseline.",
+        "caption": "No Silent Workaround: separate hard H1 laws from stale H2 layers, attach Smart Senses to drifting barriers, and deploy dynamic tools only when long-term prediction beats a static baseline.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. LIVE FRESHNESS",
+            "heading": "Verify Version & Age",
+            "lines": [
+              "Check current upstream layer",
+              "Separate H1 law vs stale H2"
+            ],
+            "footer": "no stale assumptions"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "2. LIFECYCLE SPLIT",
+            "heading": "One-Off vs. Drifting",
+            "lines": [
+              "One-off: fix + static test",
+              "Drifting: attach smart sense"
+            ],
+            "footer": "match check to barrier"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "3. SMART SENSE",
+            "heading": "Self vs. World Check",
+            "lines": [
+              "Sensor + local comparator",
+              "Sends deviation signal only"
+            ],
+            "footer": "No Silent Workaround"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "4. DEPLOYMENT GATE",
+            "heading": "Beat Static Baseline",
+            "lines": [
+              "Compare vs. static baseline",
+              "Long-term future prediction"
+            ],
+            "footer": "ΔE_net > 0 · transparent"
+          }
+        ],
+        "banner": {
+          "tone": "limit",
+          "title": "Mandatory Escalation & Coexistence Rule",
+          "sub": "Escalate unresolved H2 errors upward; deploy dynamic tools only when long-term prediction beats static baseline."
+        }
+      },
+      "cz": {
+        "title": "Protokol bariér, inteligentní smysly (Já vs. Svět) a brána nasazení",
+        "desc": "Čtyřkrokový inženýrský protokol pro bariéry a inteligentní nástroje: živé ověření čerstvosti vrstvy, rozlišení jednorázové a driftující překážky, inteligentní smysl (senzor + místní komparátor Já vs. Svět posílající jen odchylku) a brána dlouhodobého ověření predikce proti statickému základu.",
+        "caption": "No Silent Workaround: odděluj tvrdé zákony H1 od zastaralé vrstvy H2, na driftující bariéry připoj inteligentní smysl a dynamický nástroj nasaď až po porážce statického základu.",
+        "steps": [
+          {
+            "tone": "accent",
+            "eyebrow": "1. KONTROLA ČERSTVOSTI",
+            "heading": "Ověř verzi a stáří",
+            "lines": [
+              "Živě ověř aktuální vrstvu",
+              "Odliš zákon H1 od staré H2"
+            ],
+            "footer": "žádné slepé předpoklady"
+          },
+          {
+            "tone": "hyp",
+            "eyebrow": "2. ŽIVOTNÍ CYKLUS",
+            "heading": "Jednorázová vs. drift",
+            "lines": [
+              "Jednorázová: oprava + test",
+              "Driftující: připoj smysl"
+            ],
+            "footer": "správný režim na bariéru"
+          },
+          {
+            "tone": "teal",
+            "eyebrow": "3. INTELIGENTNÍ SMYSL",
+            "heading": "Komparátor Já vs. Svět",
+            "lines": [
+              "Senzor + místní komparátor",
+              "Posílá jen signál odchylky"
+            ],
+            "footer": "No Silent Workaround"
+          },
+          {
+            "tone": "proven",
+            "eyebrow": "4. BRÁNA NASAZENÍ",
+            "heading": "Poraz statický základ",
+            "lines": [
+              "Srovnání se statickou verzí",
+              "Dlouhodobý test budoucnosti"
+            ],
+            "footer": "ΔE_net > 0 · průhledné"
+          }
+        ],
+        "banner": {
+          "tone": "limit",
+          "title": "Pravidlo eskalace a koexistence režimů",
+          "sub": "Neřešené H2 chyby eskaluj výše; dynamický nástroj nasaď jen tehdy, když dlouhodobou predikcí porazí statický základ."
+        }
+      }
     }
   ]
 }

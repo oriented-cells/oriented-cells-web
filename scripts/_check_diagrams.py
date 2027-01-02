@@ -25,6 +25,8 @@ REQUIRED_DIAGRAM_IDS = (
     "research-blindspots-to-lines",
     "research-traffic-hysteresis-24m",
     "progress-verification-ladder",
+    "paper-te-dual-modes-memory",
+    "paper-te-smart-senses-gate",
 )
 REQUIRED_LAYOUTS = ("flow", "cycle", "layers", "compare")
 ALLOWED_TONES = {"accent", "teal", "proven", "hyp", "limit", "ip", "muted", "surface"}

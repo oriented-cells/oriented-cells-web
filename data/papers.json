@@ -4,7 +4,7 @@
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
   "sync_commit": "5582c16",
   "sync_date": "2027-01-02",
-  "papers_count": 4,
+  "papers_count": 5,
   "papers": [
     {
       "id": "etg-emcp-separation-2026",
@@ -85,8 +85,8 @@
       "category_cz": "Systémová biologie & kurace databází",
       "title_en": "Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0",
       "title_cz": "Přesný celočíselný audit topologie metabolismu: 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG a ne-paralogová konvergence v Human-GEM v2.2.0",
-      "summary_en": "Open technical report over MIT RAF-CRNT-Audit v1.6.1 documenting 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% (39/44) non-paralog enzymatic 2-KO pairs in Human-GEM v2.2.0 (31.82x STRING enrichment), 4 Human-GEM curation fixes, and 985 truncated PMIDs in SynLethDB 3.0.",
-      "summary_cz": "Otevřená technická zpráva nad MIT nástrojem RAF-CRNT-Audit v1.6.1 dokumentující 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG, 88,6 % (39/44) ne-paralogových enzymatických 2-KO párů v Human-GEM v2.2.0 (31,82× obohacení v STRING), 4 kurátorské nálezy v Human-GEM a 985 uříznutých PMID v SynLethDB 3.0.",
+      "summary_en": "Open technical report over MIT RAF-CRNT-Audit v1.6.1 documenting 45,081 FBA-blind cofactor pools across 108 BiGG models, 88.6% (39/44) non-paralog enzymatic 2-KO pairs in Human-GEM v2.2.0 (31.82x STRING enrichment), 4 Human-GEM curation fixes, and a 985-row double ETL citation error in SynLethDB 3.0.",
+      "summary_cz": "Otevřená technická zpráva nad MIT nástrojem RAF-CRNT-Audit v1.6.1 dokumentující 45 081 FBA-slepých kofaktorových bazénů napříč 108 modely BiGG, 88,6 % (39/44) ne-paralogových enzymatických 2-KO párů v Human-GEM v2.2.0 (31,82× obohacení v STRING), 4 kurátorské nálezy v Human-GEM a dvojitou ETL citační chybu na 985 řádcích v SynLethDB 3.0.",
       "safety_boundary_en": "[COMPUTATIONAL RESEARCH ONLY — NOT MEDICAL ADVICE] Static stoichiometric/Boolean graph auditing excludes kinetics, thermodynamics, and tissue expression; every predicted gene pair requires independent wet-lab CRISPR dKO validation.",
       "safety_boundary_cz": "[POUZE VÝPOČETNÍ VÝZKUM — NENÍ LÉKAŘSKÁ RADA] Statický stechiometrický a booleovský audit nezahrnuje kinetiku, termodynamiku ani tkáňovou expresi; každý predikovaný genový pár vyžaduje nezávislé laboratorní ověření CRISPR dKO.",
       "bibtex": "@misc{orientedcells2027metabolic,\n  title        = {Exact Integer Metabolic Topology Auditing: 45,081 FBA-Blind Cofactor Pools Across 108 BiGG Models and Non-Paralog Convergence in Human-GEM v2.2.0},\n  author       = {{OrientedCells Research}},\n  year         = {2027},\n  month        = {jan},\n  howpublished = {Open Technical Report (CC-BY-4.0), OrientedCells},\n  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned. Computational research only -- not medical advice}\n}",
@@ -94,8 +94,8 @@
         {
           "filename": "metabolic-topology-2027.md",
           "href": "papers/metabolic-topology-2027.md",
-          "bytes": 6153,
-          "sha256": "a1e6e1974e04f789b02f1abc5c40502cd172e1855698b7d4cbf47a481bc04350",
+          "bytes": 6521,
+          "sha256": "896a318135486f93e21d5ff657057e0818e8b512d1af5946f9f5c6a36e9df2cb",
           "media_type": "text/markdown"
         }
       ]
@@ -125,6 +125,35 @@
           "href": "papers/lean4-low-ram-2027.md",
           "bytes": 6669,
           "sha256": "46e79e91bcbd1cf2662b5657ddabb4a3d135f99adbc6ff97af479a2c0e95d874",
+          "media_type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "id": "thermodynamic-engineering-2027",
+      "page_en": "paper-thermodynamic-engineering.html",
+      "page_cz": "cz/paper-thermodynamic-engineering.html",
+      "author": "OrientedCells Research",
+      "date": "2027-01-02",
+      "license": "CC-BY-4.0",
+      "doi": null,
+      "status_en": "Open Working Paper / Preprint (CC-BY-4.0) · Permanent Zenodo DOI archival planned",
+      "status_cz": "Otevřený metodologický článek / preprint (CC-BY-4.0) · Trvalá archivace Zenodo DOI v plánu",
+      "category_en": "Thermodynamic Engineering & Systems Methodology",
+      "category_cz": "Termodynamické inženýrství & systémová metodika",
+      "title_en": "Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools",
+      "title_cz": "Termodynamické inženýrství v praxi: dva režimy, komunikace, jazyk, paměť, inteligentní smysly a cesta k průhledným inteligentním nástrojům",
+      "summary_en": "Open Zone 1–2 methodological paper translating our thermodynamic tetrad (Motivation–Utility–Will–Intelligence) into daily engineering: No Silent Black Box, the Universal Dual-Regime Principle (Static vs. Dynamic) across Tools, Memory, Language, Communication, and Models, Pause-and-Compress memory hygiene near rho -> 0.35, Barrier Classification & Smart Senses (Self vs. World), and the deployment gate requiring dynamic intelligent tools to beat static baselines on long-term future prediction.",
+      "summary_cz": "Otevřený metodologický článek Zóny 1–2 překládající naši termodynamickou čtveřici (Motivace–Užitek–Vůle–Inteligence) do každodenního inženýrství: No Silent Black Box, univerzální princip dvou režimů (Statický vs. Dynamický) napříč nástroji, pamětí, jazykem, komunikací a modely, hygiena paměti Zastav se a zkomprimuj u rho -> 0,35, klasifikace bariér a inteligentní smysly (Já vs. Svět) a brána dlouhodobého ověření predikce dynamických nástrojů proti statickému baseline.",
+      "safety_boundary_en": "Portable Zone 1–2 operational methodology and conceptual architectures only (zero internal Zone 3–4 source code or recipes). Does not replace large language models, makes zero AGI claims, and keeps all strategic, ethical, licensing, and publication decisions under human authority.",
+      "safety_boundary_cz": "Přenositelná metodika a koncepční architektury Zóny 1–2 (bez interního kódu či receptů Zóny 3–4). Nenahrazuje velké jazykové modely, netvrdí vyřešení AGI a veškerá strategická, etická, licenční i publikační rozhodnutí ponechává v lidských rukou.",
+      "bibtex": "@misc{orientedcells2027thermoeng,\n  title        = {Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools},\n  author       = {{OrientedCells Research}},\n  year         = {2027},\n  month        = {jan},\n  howpublished = {Open Methodological Paper (CC-BY-4.0), OrientedCells},\n  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}\n}",
+      "files": [
+        {
+          "filename": "thermodynamic-engineering-2027.md",
+          "href": "papers/thermodynamic-engineering-2027.md",
+          "bytes": 20582,
+          "sha256": "dc047a74920a6e7cd77fec047aebb6a03b8f3c89f03f4b5e476dd9b0e7955a63",
           "media_type": "text/markdown"
         }
       ]

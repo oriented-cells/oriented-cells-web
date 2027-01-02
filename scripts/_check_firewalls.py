@@ -23,6 +23,7 @@ REQUIRED_PAPER_PAGES = [
     "paper-toric-electrolytes.html",
     "paper-metabolic-topology.html",
     "paper-lean4-low-ram.html",
+    "paper-thermodynamic-engineering.html",
 ]
 
 CORE_EN_PAGES = [
@@ -54,6 +55,7 @@ REQUIRED_PAPER_FILES = [
     "toric-electrolytes-2027.md",
     "metabolic-topology-2027.md",
     "lean4-low-ram-2027.md",
+    "thermodynamic-engineering-2027.md",
 ]
 
 REQUIRED_AI_SEO_FILES = [

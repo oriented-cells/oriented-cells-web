@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+
+<html lang="cs" data-base-path=".." data-launch-mode="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studie 5: Termodynamické inženýrství v praxi — OrientedCells</title>
+  <meta name="description" content="Otevřený metodologický článek (CC-BY-4.0): dva režimy (Statický vs. Dynamický) napříč nástroji, pamětí, jazykem, komunikací a modely, Zastav se a zkomprimuj, inteligentní smysly (Já vs. Svět) a průhledné inteligentní nástroje.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script src="../assets/theme-init.js?v=34ff1aa1"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=8426a5d8">
+  <script src="../assets/app.js?v=d747484b" defer></script>
+  <script src="../assets/reader.js?v=e87f2188" defer></script>
+  <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-thermodynamic-engineering.html">
+  <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-thermodynamic-engineering.html">
+  <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-thermodynamic-engineering.html">
+  <link rel="alternate" hreflang="x-default" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-thermodynamic-engineering.html">
+  <link rel="alternate" type="text/plain" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/llms.txt" title="Průvodce pro AI agenty (CZ)">
+  <meta property="og:title" content="Studie 5: Termodynamické inženýrství v praxi — OrientedCells">
+  <meta property="og:description" content="Otevřený metodologický článek (CC-BY-4.0): dva režimy (Statický vs. Dynamický) napříč nástroji, pamětí, jazykem, komunikací a modely, Zastav se a zkomprimuj, inteligentní smysly (Já vs. Svět) a průhledné inteligentní nástroje.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-thermodynamic-engineering.html">
+  <meta property="og:locale" content="cs_CZ">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    
+    <span>Přeskočit na obsah</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="#e6f0fa" stroke="#0f4c81" stroke-width="2"></rect>
+          <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" fill="none" stroke="#0f4c81" stroke-width="1.8"></polygon>
+          <line x1="16" y1="7" x2="16" y2="16" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="24" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <line x1="16" y1="16" x2="8" y2="20.5" stroke="#0e7490" stroke-width="1.8"></line>
+          <circle cx="16" cy="16" r="2.2" fill="#0f4c81"></circle>
+        </svg>
+        <span>OrientedCells</span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <a href="index.html"><span>Úvod</span></a>
+          <a href="principles.html"><span>Principy</span></a>
+          <a href="tools.html"><span>Nástroje</span></a>
+          <a href="demos.html"><span>Ukázky</span></a>
+          <a href="research.html" aria-current="page"><span>Výzkum</span></a>
+          <a href="progress.html"><span>Postup</span></a>
+          <a href="support.html"><span>Podpora</span></a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Přepínač motivu">
+            <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="Systémový motiv (Auto)" aria-label="Systémový motiv (Auto)">Auto</button>
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Světlý motiv" aria-label="Světlý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><line x1="8" y1="1.5" x2="8" y2="3"></line><line x1="8" y1="13" x2="8" y2="14.5"></line><line x1="1.5" y1="8" x2="3" y2="8"></line><line x1="13" y1="8" x2="14.5" y2="8"></line><line x1="3.4" y1="3.4" x2="4.5" y2="4.5"></line><line x1="11.5" y1="11.5" x2="12.6" y2="12.6"></line><line x1="12.6" y1="3.4" x2="11.5" y2="4.5"></line><line x1="4.5" y1="11.5" x2="3.4" y2="12.6"></line></svg></button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Tmavý motiv" aria-label="Tmavý motiv"><svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path></svg></button>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Přepínač jazyka">
+            <a class="lang-btn" href="../paper-thermodynamic-engineering.html" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+            <a class="lang-btn lang-btn-active" href="paper-thermodynamic-engineering.html" lang="cs" hreflang="cs" aria-current="true" data-lang-switch="cz">CZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="reader-bar-wrap" id="page-reader" data-reader-root data-reader-skip="true" data-page-id="paper-thermodynamic-engineering.html" data-reader-lang="cz">
+      <div class="container">
+        <div class="reader-bar">
+          <button type="button" class="reader-toggle" data-reader-toggle aria-expanded="false" aria-controls="reader-panel">
+            <svg class="reader-icon" viewBox="0 0 16 16" aria-hidden="true"><polygon points="2.5,6 6,6 9.5,3 9.5,13 6,10 2.5,10"></polygon><path d="M12 5.5a3.5 3.5 0 0 1 0 5"></path><path d="M13.8 3.8a6 6 0 0 1 0 8.4"></path></svg>
+            <span data-reader-toggle-label>Poslechnout stránku</span>
+            <span class="reader-meta-hint">Souhrn i celá stránka · 0,75×–3,0×</span>
+          </button>
+          <noscript><p class="reader-noscript">Vestavěný audio přehrávač (0,75×–3,0×) je k dispozici při zapnutém JavaScriptu v podporovaném prohlížeči (Chrome, Safari, Edge nebo Firefox).</p></noscript>
+          <div class="reader-panel is-hidden" id="reader-panel" data-reader-panel hidden></div>
+        </div>
+      </div>
+    </div>
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-breadcrumb">
+          <a class="demo-back-link" href="research.html#papers">
+            
+            <span>&larr; Zpět na otevřené studie</span>
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-proven">PAPER 5 · ZONE 1–2 METHODOLOGY &amp; ENGINEERING</span>
+          <span class="badge">CC-BY-4.0 · Dual Regimes &amp; Smart Senses</span>
+          <span class="badge">OrientedCells Research · 2027-01-02</span>
+        </div>
+
+        <h1>
+          
+          <span>Termodynamické inženýrství v praxi: dva režimy, komunikace, jazyk, paměť, inteligentní smysly a cesta k průhledným inteligentním nástrojům</span>
+        </h1>
+
+        <p class="demo-meta">
+          <strong>Stav:</strong> Otevřený metodologický článek / preprint (CC-BY-4.0) · Trvalá archivace Zenodo DOI v plánu · <strong>Rozsah:</strong> Přenositelná inženýrská metodika Zóny 1–2 (bez interního zdrojového kódu)
+        </p>
+
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="../papers/thermodynamic-engineering-2027.md" download="thermodynamic-engineering-2027.md">
+            
+            <span>Stáhnout celý článek (.md) ↓</span>
+          </a>
+          <a class="btn btn-secondary" href="principles.html">
+            
+            <span>8 principů stability →</span>
+          </a>
+          <a class="btn btn-secondary" href="tools.html">
+            
+            <span>Katalog nástrojů →</span>
+          </a>
+          <span class="demo-sha-pill">MD SHA-256: <code>dc047a74920a</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>
+            
+            <span>1. Problém tichých černých skříněk &amp; 2. Termodynamická čtveřice jako provozní kompas</span>
+          </h2>
+          
+          <p>
+            Stejné chyby, které zkreslují vědecké modely — skrytý stav, tiché zaokrouhlování či přetečení, zastaralé mezivrstvy a neomezená pracovní paměť — rozkládají i vývoj softwaru a multi-agentní týmy. Naše základní provozní pravidlo je přímé: <strong>pravidlo bez strojově hlídané hranice (<code>exit != 0</code>) časem zanikne</strong> a každý nástroj musí vracet krátkou, pravdivou zpětnou vazbu bez tichého polykání či ořezávání.
+          </p>
+          
+          <p>
+            V provozu každé rozhodnutí vede uzavřená čtveřice: <strong>Motivace</strong> (atraktory <code>↑</code> a repulzory <code>↓</code>), <strong>Užitek</strong> jako protějšek exergie (<code>ΔE_net(Ω, X) = Zisk(Ω) − (E_in + λ · Q_waste) &gt; 0</code> s ostrou hranicí proti manipulaci, kde <code>ΔE_net &lt; 0</code>), <strong>Vůle</strong> podložená komparátorem sebe vs. světa (<code>NO-COMPARATOR &lt; NO-WILL</code>) a <strong>Inteligence</strong> měřená spolehlivým predikčním horizontem na jednotku vložené energie a odpadního tlaku (<code>I_eff = H_eff / (E_in + λ · Q_waste)</code>) pod prahem zahlcení (<code>ρ &lt; 0,35</code>).
+          </p>
+        </div>
+
+        <div class="section-head cards-after-table" id="dual-regimes">
+          <h2>
+            
+            <span>3. Univerzální princip dvou režimů (*Statický* ↔ *Dynamický*) a *Komunikace – Jazyk – Paměť*</span>
+          </h2>
+          
+          <p>
+            Napříč pěti vrstvami — <strong>Nástroje, Paměť, Jazyk, Komunikace a Modely/Fyzika</strong> — vedle sebe vždy koexistují zvenku stabilní, úsporné <em>statické režimy</em> a adaptivní, předpovídající <em>dynamické režimy</em>. Jeden nevytlačuje druhý — správný návrh volí režim podle prostředí.
+          </p>
+        </div>
+
+        <figure class="diagram-frame dg-figure" data-diagram-id="paper-te-dual-modes-memory" data-diagram-layout="compare">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 511" role="img" aria-labelledby="dg-paper-te-dual-modes-memory-cz-title dg-paper-te-dual-modes-memory-cz-desc">
+    <title id="dg-paper-te-dual-modes-memory-cz-title">Univerzální matice 2 režimů a paměť „Zastav se a zkomprimuj“</title>
+    <desc id="dg-paper-te-dual-modes-memory-cz-desc">Srovnávací matice statického (stabilního, úsporného) a dynamického (adaptivního, prediktivního) režimu napříč nástroji, pamětí, jazykem, komunikací a modely/fyzikou, propojená cyklem Zastav se a zkomprimuj u rho -&gt; 0,35.</desc>
+    <rect x="12" y="14" width="426" height="402" rx="12" class="dg-box dg-tone-proven"/>
+    <text x="225" y="38" text-anchor="middle" class="dg-eyebrow dg-text-proven">STATICKÝ REŽIM · STABILNÍ A ÚSPORNÝ</text>
+    <text x="225" y="62" text-anchor="middle" class="dg-title">Nízkoúdržbová pevná stabilita</text>
+    <rect x="26" y="90" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="110" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">1. Nástroje: přesné celočíselné certifikátory, lintery a</tspan>
+      <tspan x="225" dy="16">důkazy (&lt; 2 s)</tspan>
+    </text>
+    <rect x="26" y="148" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="168" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">2. Paměť: dlouhodobé komprimované invarianty +</tspan>
+      <tspan x="225" dy="16">bezeztrátový archiv</tspan>
+    </text>
+    <rect x="26" y="206" width="398" height="36" rx="6" class="dg-subbox"/>
+    <text x="225" y="228" text-anchor="middle" class="dg-body dg-text-ink">3. Jazyk: univerzální mezioborový základ významu slov</text>
+    <rect x="26" y="252" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="272" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">4. Komunikace: společné dekódovací dno očištěné od</tspan>
+      <tspan x="225" dy="16">oborového žargonu</tspan>
+    </text>
+    <rect x="26" y="310" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="225" y="330" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="225" dy="0">5. Modely a fyzika: rovnováhy s nulovým tokem a ověřené</tspan>
+      <tspan x="225" dy="16">zákony zachování</tspan>
+    </text>
+    <text x="225" y="402" text-anchor="middle" class="dg-code dg-text-proven">minimální cena · vyhrává na pevných pravidlech</text>
+    <rect x="462" y="14" width="426" height="402" rx="12" class="dg-box dg-tone-teal"/>
+    <text x="675" y="38" text-anchor="middle" class="dg-eyebrow dg-text-teal">DYNAMICKÝ REŽIM · ADAPTACE A PREDIKCE</text>
+    <text x="675" y="62" text-anchor="middle" class="dg-title">Otevřená zpětná vazba a predikce</text>
+    <rect x="476" y="90" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="110" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">1. Nástroje: adaptivní prediktory ověřené proti statickému</tspan>
+      <tspan x="675" dy="16">základu</tspan>
+    </text>
+    <rect x="476" y="148" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="168" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">2. Paměť: horká pracovní paměť; Zastav se a zkomprimuj u</tspan>
+      <tspan x="675" dy="16">ρ → 0,35</tspan>
+    </text>
+    <rect x="476" y="206" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="226" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">3. Jazyk: kontextový význam + nové výrazy komprimující</tspan>
+      <tspan x="675" dy="16">porozumění</tspan>
+    </text>
+    <rect x="476" y="264" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="284" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">4. Komunikace: zacílená na specializaci příjemce přes</tspan>
+      <tspan x="675" dy="16">všech 5 hranic</tspan>
+    </text>
+    <rect x="476" y="322" width="398" height="48" rx="6" class="dg-subbox"/>
+    <text x="675" y="342" text-anchor="middle" class="dg-body dg-text-ink">
+      <tspan x="675" dy="0">5. Modely a fyzika: otevřené nerovnovážné sledování se</tspan>
+      <tspan x="675" dy="16">zpětnou vazbou Já vs. Svět</tspan>
+    </text>
+    <text x="675" y="402" text-anchor="middle" class="dg-code dg-text-teal">sleduje drift · vyžaduje odvod a ρ &lt; 0,35</text>
+    <rect x="12" y="434" width="876" height="63" rx="10" class="dg-subbox dg-tone-teal"/>
+    <text x="450" y="456" text-anchor="middle" class="dg-pill-title dg-text-teal">Cyklus „Zastav se a zkomprimuj“ (tlak pracovní paměti ρ → 0,35)</text>
+    <text x="450" y="475" text-anchor="middle" class="dg-body">Zastav přísun vstupů → zkomprimuj poznatky do statického archivu → uvolni tlak → pokračuj čistě dál (ΔE_net &gt; 0).</text>
+  </svg>
+  <figcaption class="diagram-caption">Princip dvou režimů: jeden nevytlačuje druhý — statická účinnost patří pevným pravidlům a dynamická adaptace měnícímu se prostředí při včasné kompresi paměti před ρ → 0,35.</figcaption>
+</figure>
+
+        <div class="grid-3 cards-after-table">
+          <div class="card">
+            <h3>
+              
+              <span>Komunikace (statické dno + dynamické zacílení)</span>
+            </h3>
+            
+            <p>Nejprve očistit doménové nánosy na statické společné dno, a teprve od něj dynamicky stavět směrem ke specializaci protistrany přes všech <strong>5 hranic přenosu</strong> (včetně Hranice 5: pravdivý specializovaný užitek <code>ΔE_net &gt; 0</code>).</p>
+          </div>
+
+          <div class="card">
+            <h3>
+              
+              <span>Jazyk jako komprese znalostí</span>
+            </h3>
+            
+            <p>Důsledně rozlišovat <strong>statický (univerzální)</strong> a <strong>dynamický (specializovaný/kontextový)</strong> význam slov proti „falešným přátelům“. Nové výrazy tvořit právě tehdy, když komprimují již sdílené porozumění pro úspornější přenos (<code>E_in ↓</code>, <code>ΔE_net ↑</code>).</p>
+          </div>
+
+          <div class="card">
+            <h3>
+              
+              <span>Dvoustavová paměť &amp; „Zastav se a zkomprimuj“</span>
+            </h3>
+            
+            <p>Oddělit horkou dynamickou krátkodobou paměť od stabilní komprimované dlouhodobé paměti + 100 % bezeztrátového archivu. Jakmile přísun novinek přiblíží tlak k <code>ρ → 0,35</code>, <strong>zastavit vstupy, zkomprimovat poznatky, uvolnit tlak a čistě pokračovat</strong>.</p>
+          </div>
+        </div>
+
+        <div class="section-head cards-after-table" id="smart-senses">
+          <h2>
+            
+            <span>4. Klasifikace bariér, inteligentní smysly (*Já vs. Svět*) &amp; 5. Multi-agentní provoz</span>
+          </h2>
+          
+          <p>
+            Statické vrstvy (ovladače, OS jádra, překladače, datasety, pravidla) v dynamickém světě časem zastarávají — bez živé kontroly se zastaralá mezivrstva (<code>H2</code>) tváří jako tvrdý zákon (<code>H1</code>). Tento 4-krokový protokol denně provozujeme napříč 8 nekolizními rolemi a 100 % read-only adversariálním auditem na jediném <code>16 GiB</code> notebooku (přímo měříme <code>18–355×</code> rozdíly vrstev OS, držíme MIT Lean 4 knihovny pod <code>&lt; 450 MB</code> RAM a dáváme <code>2×</code> váhu obousměrnému přibližování zdola i shora).
+          </p>
+        </div>
+
+        <figure class="diagram-frame dg-figure" data-diagram-id="paper-te-smart-senses-gate" data-diagram-layout="flow">
+  <svg class="diagram-svg dg-svg" viewBox="0 0 900 294" role="img" aria-labelledby="dg-paper-te-smart-senses-gate-cz-title dg-paper-te-smart-senses-gate-cz-desc">
+    <title id="dg-paper-te-smart-senses-gate-cz-title">Protokol bariér, inteligentní smysly (Já vs. Svět) a brána nasazení</title>
+    <desc id="dg-paper-te-smart-senses-gate-cz-desc">Čtyřkrokový inženýrský protokol pro bariéry a inteligentní nástroje: živé ověření čerstvosti vrstvy, rozlišení jednorázové a driftující překážky, inteligentní smysl (senzor + místní komparátor Já vs. Svět posílající jen odchylku) a brána dlouhodobého ověření predikce proti statickému základu.</desc>
+    <defs>
+      <marker id="dg-paper-te-smart-senses-gate-cz-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" class="dg-marker-fill"/>
+      </marker>
+    </defs>
+    <rect x="13" y="16" width="202" height="183" rx="10" class="dg-box dg-tone-accent"/>
+    <text x="114" y="40" text-anchor="middle" class="dg-eyebrow dg-text-accent">1. KONTROLA ČERSTVOSTI</text>
+    <text x="114" y="64" text-anchor="middle" class="dg-title">Ověř verzi a stáří</text>
+    <text x="114" y="90" text-anchor="middle" class="dg-body">Živě ověř aktuální vrstvu</text>
+    <text x="114" y="111" text-anchor="middle" class="dg-body">Odliš zákon H1 od staré H2</text>
+    <text x="114" y="185" text-anchor="middle" class="dg-code dg-text-accent">žádné slepé předpoklady</text>
+    <line x1="215" y1="107" x2="234" y2="107" class="dg-arrow" marker-end="url(#dg-paper-te-smart-senses-gate-cz-arrow)"/>
+    <rect x="237" y="16" width="202" height="183" rx="10" class="dg-box dg-tone-hyp"/>
+    <text x="338" y="40" text-anchor="middle" class="dg-eyebrow dg-text-hyp">2. ŽIVOTNÍ CYKLUS</text>
+    <text x="338" y="64" text-anchor="middle" class="dg-title">Jednorázová vs. drift</text>
+    <text x="338" y="90" text-anchor="middle" class="dg-body">Jednorázová: oprava + test</text>
+    <text x="338" y="111" text-anchor="middle" class="dg-body">Driftující: připoj smysl</text>
+    <text x="338" y="185" text-anchor="middle" class="dg-code dg-text-hyp">správný režim na bariéru</text>
+    <line x1="439" y1="107" x2="458" y2="107" class="dg-arrow" marker-end="url(#dg-paper-te-smart-senses-gate-cz-arrow)"/>
+    <rect x="461" y="16" width="202" height="183" rx="10" class="dg-box dg-tone-teal"/>
+    <text x="562" y="40" text-anchor="middle" class="dg-eyebrow dg-text-teal">3. INTELIGENTNÍ SMYSL</text>
+    <text x="562" y="64" text-anchor="middle" class="dg-title">Komparátor Já vs. Svět</text>
+    <text x="562" y="90" text-anchor="middle" class="dg-body">Senzor + místní komparátor</text>
+    <text x="562" y="111" text-anchor="middle" class="dg-body">Posílá jen signál odchylky</text>
+    <text x="562" y="185" text-anchor="middle" class="dg-code dg-text-teal">No Silent Workaround</text>
+    <line x1="663" y1="107" x2="682" y2="107" class="dg-arrow" marker-end="url(#dg-paper-te-smart-senses-gate-cz-arrow)"/>
+    <rect x="685" y="16" width="202" height="183" rx="10" class="dg-box dg-tone-proven"/>
+    <text x="786" y="40" text-anchor="middle" class="dg-eyebrow dg-text-proven">4. BRÁNA NASAZENÍ</text>
+    <text x="786" y="64" text-anchor="middle" class="dg-title">Poraz statický základ</text>
+    <text x="786" y="90" text-anchor="middle" class="dg-body">
+      <tspan x="786" dy="0">Srovnání se statickou</tspan>
+      <tspan x="786" dy="16">verzí</tspan>
+    </text>
+    <text x="786" y="127" text-anchor="middle" class="dg-body">
+      <tspan x="786" dy="0">Dlouhodobý test</tspan>
+      <tspan x="786" dy="16">budoucnosti</tspan>
+    </text>
+    <text x="786" y="185" text-anchor="middle" class="dg-code dg-text-proven">ΔE_net &gt; 0 · průhledné</text>
+    <rect x="13" y="217" width="874" height="63" rx="10" class="dg-subbox dg-tone-limit"/>
+    <text x="450" y="239" text-anchor="middle" class="dg-pill-title dg-text-limit">Pravidlo eskalace a koexistence režimů</text>
+    <text x="450" y="258" text-anchor="middle" class="dg-body">Neřešené H2 chyby eskaluj výše; dynamický nástroj nasaď jen tehdy, když dlouhodobou predikcí porazí statický základ.</text>
+  </svg>
+  <figcaption class="diagram-caption">No Silent Workaround: odděluj tvrdé zákony H1 od zastaralé vrstvy H2, na driftující bariéry připoj inteligentní smysl a dynamický nástroj nasaď až po porážce statického základu.</figcaption>
+</figure>
+
+        <div class="card cards-after-table" id="coexistence">
+          <h2>
+            
+            <span>6. Koexistence statických a dynamických inteligentních nástrojů + tři koncepční ukázky</span>
+          </h2>
+          
+          <p>
+            Dynamické nástroje nikdy slepě nevytlačují statické. Před nasazením musí každý dynamický inteligentní nástroj projít tvrdou bránou: <strong>(1) přímé srovnání se statickým baseline</strong> a <strong>(2) dlouhodobé ověření skutečné inteligence — tedy přesnosti předpovědi do budoucna</strong> při čistém zisku (<code>ΔE_net &gt; 0</code>) a plné průhlednosti. Naše čtyři vývojové linie postupují od přesných statických základů → prediktoru budoucnosti s komparátorem a dvoustavovou pamětí → vícevrstvých celočíselných sítí s <strong>aktivními prvky <em>Sebe vs. Svět</em> výhradně tam, kde to prostředí a bezpečnost dovolují</strong> (jinde pozorovací/poradní režim) → až k dlouhodobému experimentálnímu horizontu samoorganizujícího se bazénu neuronů při plném využití ručních staveb už dnes.
+          </p>
+          <ul>
+            
+            <li><strong>Ukázka A — Statický deterministický základ (<code>PROVEN / LIVE</code>):</strong> <strong data-metric="lean_m3_packages">7</strong> samostatných zero-Mathlib MIT knihoven v Lean 4 (<strong data-metric="theorems_m3_libs">596</strong> veřejně ověřitelných vět, <code><span data-metric="m3_tamper_rejected">76</span>/<span data-metric="m3_tamper_rejected">76</span></code> zamítnutých padělků, <code>&lt; 450 MB</code> RAM, build <code>&lt; 2 s</code>). Pevné matematické invarianty patří čistě do statického režimu.</li>
+            
+            <li><strong>Ukázka B — Adaptivní celočíselný regulátor přenosů &amp; poctivý limit <code>H2</code> (<code>VERIFIED CONCEPT</code>):</strong> Celočíselný regulátor paralelních síťových přenosů bez plovoucí čárky oddělující komparátorem <em>Já vs. Svět</em> vlastní přetížení od cizího výpadku serveru — <strong>včetně poctivého limitu <code>H2</code>:</strong> na čistém, předvídatelném statickém serveru mírně vyhrává pevné statické nastavení bez adaptační režie. Učebnicový důkaz koexistence obou režimů.</li>
+            
+            <li><strong>Ukázka C — Falzifikační testy škálování a samoorganizace (<code>[OPEN EXPERIMENT]</code>):</strong> Probíhající deterministické testy škálování do šířky i výšky a samoorganizace v zachovaných diskrétních sítích — poctivě označené jako otevřený experiment, nikoli hotová technologie.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-limit cards-after-table" id="boundaries">
+          
+          <p>
+            <strong>7. Poctivé hranice (Pravidlo #8):</strong> Tento rámec nenahrazuje velké jazykové modely ani netvrdí, že vyřešil AGI. Strategická, etická, licenční i publikační rozhodnutí vždy zůstávají pevně v rukou člověka. Interní optimalizace, překladače a rané výzkumné prototypy zůstávají mimo veřejný repozitář podle naší 4-zónové politiky.
+          </p>
+        </div>
+
+        <div class="card cards-after-table" id="bibtex">
+          <h2>BibTeX</h2>
+          <pre class="bibtex-block"><code>@misc{orientedcells2027thermoeng,
+  title        = {Thermodynamic Engineering in Practice: Dual Regimes, Communication, Language, Memory, Smart Senses, and Transparent Intelligent Tools},
+  author       = {{OrientedCells Research}},
+  year         = {2027},
+  month        = {jan},
+  howpublished = {Open Methodological Paper (CC-BY-4.0), OrientedCells},
+  note         = {Status: Open Working Paper / Preprint (CC-BY-4.0); Permanent Zenodo DOI archival planned}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OrientedCells</strong>
+        
+        <p>Otevřený metodologický článek (CC-BY-4.0) — OrientedCells Research · SHA-256 ověřeno v <code>data/papers.json</code>.</p>
+        <div class="footer-meta">
+          sync <span data-metric="sync_commit">5582c16</span> · <span data-metric="sync_date">2027-01-02</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span>Úvod</span></a>
+        <a href="principles.html"><span>Principy</span></a>
+        <a href="tools.html"><span>Nástroje</span></a>
+        <a href="demos.html"><span>Ukázky</span></a>
+        <a href="research.html"><span>Výzkum</span></a>
+        <a href="progress.html"><span>Postup</span></a>
+        <a href="support.html"><span>Podpora</span></a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/oriented-cells" data-link-slot="github_org" data-live-only target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
