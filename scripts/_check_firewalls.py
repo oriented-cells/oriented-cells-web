@@ -226,11 +226,15 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
         ("z3_twire", "thermo" + "wire"),
         ("z3_sched", "hw_" + "board"),
         ("z3_net", "hw_" + "net"),
+        ("z3_net_cortex", "_hw_" + "net_" + "cortex"),
+        ("z3_q1_edge", "UniversalQ1" + "Edge"),
         ("z3_prof", "hw_" + "xray"),
         ("z3_prof_hid", "_hw_" + "xray_hidden"),
         ("z3_bl_51", "b-" + "51"),
         ("z3_bl_48", "b-" + "48"),
         ("z3_bl_50", "b-" + "50"),
+        ("z3_bl_57", "b-" + "57"),
+        ("z3_bl_59", "b-" + "59"),
         ("z3_salt3", "salt_" + "3"),
         ("z3_kern_f4", "fused" + "4"),
         ("z3_kern_o67", "opt-" + "67"),
@@ -242,7 +246,7 @@ def _build_forbidden_zone3_literals() -> List[Tuple[str, str]]:
 def _build_forbidden_zone3_regexes() -> List[Tuple[str, re.Pattern[str]]]:
     """Regex guards for internal wave task IDs and Zone-3/4 discovery IDs constructed from fragments."""
     return [
-        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9]|20[0-9]|21[0-9]|22[0-9]|23[0-9]|24[0-9]|25[0-9]|26[0-9])\b", re.IGNORECASE)),
+        ("z3_task_id", re.compile(r"\b" + "z" + r"(?:17[2-9]|18[0-9]|19[0-9]|20[0-9]|21[0-9]|22[0-9]|23[0-9]|24[0-9]|25[0-9]|26[0-9]|27[0-9])\b", re.IGNORECASE)),
         ("z3_obj_priv", re.compile(r"\b" + "obj-" + r"(?:0[89]|1[124])\b", re.IGNORECASE)),
         ("z3_k17_18", re.compile(r"\b" + "k" + r"-1[78]\b", re.IGNORECASE)),
         ("z3_gcycle_raw", re.compile(r"\b" + "grid" + r"cycle(?!cert)\b", re.IGNORECASE)),

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "5582c16",
+  "sync_commit": "ca2863e",
   "sync_date": "2027-01-02",
   "supported_layouts": [
     "flow",
@@ -613,7 +613,7 @@
                 "detail": "197 nights, 586k tests & CMI-PB 172-subject audit"
               }
             ],
-            "footer": "0 RNG · 0-float · 596 MIT + 3,776 internal"
+            "footer": "0 RNG · 0-float · 596 MIT + 3,833 internal"
           }
         ],
         "bridge": {
@@ -680,7 +680,7 @@
                 "detail": "197 nocí, 586 tis. testů a audit CMI-PB (172 lidí)"
               }
             ],
-            "footer": "0 RNG · 0-float · 596 MIT + 3 776 interních"
+            "footer": "0 RNG · 0-float · 596 MIT + 3 833 interních"
           }
         ],
         "bridge": {
@@ -726,7 +726,7 @@
               "Standard axioms, 0 sorry",
               "Builds in < 2 s on laptop"
             ],
-            "footer": "4,372 PURE · 137 modules"
+            "footer": "4,429 PURE · 139 modules"
           },
           {
             "tone": "hyp",
@@ -734,7 +734,7 @@
             "heading": "Public Verified Value",
             "lines": [
               "9 live MIT repos & 5 demos",
-              "14 curated public findings"
+              "15 curated public findings"
             ],
             "footer": "596 MIT · SHA-256 · CC-BY"
           }
@@ -778,7 +778,7 @@
               "Standardní axiomy, 0 sorry",
               "Build pod 2 s na notebooku"
             ],
-            "footer": "4 372 PURE · 137 modulů"
+            "footer": "4 429 PURE · 139 modulů"
           },
           {
             "tone": "hyp",
@@ -786,7 +786,7 @@
             "heading": "Veřejný ověřený užitek",
             "lines": [
               "9 MIT repozitářů a 5 ukázek",
-              "14 ověřených nálezů v datech"
+              "15 ověřených nálezů v datech"
             ],
             "footer": "596 MIT · SHA-256 · CC-BY"
           }
