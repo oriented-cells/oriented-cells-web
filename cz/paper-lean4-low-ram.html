@@ -9,9 +9,9 @@
   <meta name="description" content="Otevřená technická zpráva (CC-BY-4.0): Pět samostatných zero-Mathlib MIT knihoven v Lean 4 (405 veřejně ověřitelných vět, 52/52 zamítnutých padělků) a čtyři přímo změřené Init-only paměťové pasti v Lean v4.38.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script src="../assets/theme-init.js?v=34ff1aa1"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=28de1cb5">
+  <link rel="stylesheet" href="../assets/style.css?v=ac2cae99">
   <script src="../assets/app.js?v=d747484b" defer></script>
-  <script src="../assets/reader.js?v=e87f2188" defer></script>
+  <script src="../assets/reader.js?v=229443b4" defer></script>
   <link rel="canonical" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-lean4-low-ram.html">
   <link rel="alternate" hreflang="en" href="https://oriented-cells-site.oriented-cells.workers.dev/paper-lean4-low-ram.html">
   <link rel="alternate" hreflang="cs" href="https://oriented-cells-site.oriented-cells.workers.dev/cz/paper-lean4-low-ram.html">
@@ -135,7 +135,7 @@
           </h2>
           
           <p>
-            Ukazujeme, že zpevněné certifikační knihovny v Lean 4 nepotřebují ani Mathlib, ani 128 GB CI servery: <strong>5</strong> samostatných MIT knihoven změřených v této zprávě z 2027-01-01 (<strong>405</strong> veřejně ověřitelných vět v <strong>17</strong> modulech, <code>52/52</code> zamítnutých padělků <code>rc=1</code>) se překládá čistě nad <code>prelude + Init</code> pod 2 sekundy a pod 450 MiB špičkové RAM na běžném 16 GiB notebooku. <em>Aktualizace (2027-01-02):</em> MIT sada se následně rozrostla o auditovanou více-prvočíselnou aktualizaci <code>ExactRankCert v0.2.0</code> (<code>+37</code> bez-choice vět → <code><span data-metric="m3_exact_rank_cert">120</span></code>, <code>+2</code> padělky) a 6. a 7. bez-choice knihovnu <a href="tools.html#grid-cycle-cert"><code>GridCycleCert v<span data-metric="grid_cycle_cert_version">0.1.0</span></code></a> (<code>+<span data-metric="m3_grid_cycle_cert">83</span></code> vět, <code>12/12</code> zamítnutých padělků) a <a href="tools.html#thermo-balance-cert"><code>ThermoBalanceCert v<span data-metric="thermo_balance_cert_version">0.1.0</span></code></a> (<code>+<span data-metric="m3_thermo_balance_cert">108</span></code> vět, <code>0 Classical.choice</code>, <code>0 Quot.sound</code>, <code>12/12</code> zamítnutých padělků, <code>≤ 220 MB</code> RAM) na celkem <strong data-metric="theorems_m3_libs">633</strong> MIT vět v <strong data-metric="lean_m3_packages">7</strong> knihovnách (<code><span data-metric="m3_tamper_rejected">78</span>/<span data-metric="m3_tamper_rejected">78</span></code> padělků zamítnuto).
+            Ukazujeme, že zpevněné certifikační knihovny v Lean 4 nepotřebují ani Mathlib, ani 128 GB CI servery: <strong>5</strong> samostatných MIT knihoven změřených v této zprávě z 2027-01-01 (<strong>405</strong> veřejně ověřitelných vět v <strong>17</strong> modulech, <code>52/52</code> zamítnutých padělků <code>rc=1</code>) se překládá čistě nad <code>prelude + Init</code> pod 2 sekundy a pod 450 MiB špičkové RAM na běžném 16 GiB notebooku. <em>Aktualizace (2027-01-02):</em> MIT sada se následně rozrostla na všech <strong>7/7</strong> samostatných knihoven živě na GitHubu — o 6. a 7. bez-choice knihovnu <a href="tools.html#grid-cycle-cert"><code>GridCycleCert v<span data-metric="grid_cycle_cert_version">0.1.0</span></code></a> (<code>+<span data-metric="m3_grid_cycle_cert">83</span></code> vět, <code>12/12</code> zamítnutých padělků) a <a href="tools.html#thermo-balance-cert"><code>ThermoBalanceCert v<span data-metric="thermo_balance_cert_version">0.1.0</span></code></a> (<code>+<span data-metric="m3_thermo_balance_cert">108</span></code> vět, <code>0 Classical.choice</code>, <code>0 Quot.sound</code>, <code>12/12</code> zamítnutých padělků, <code>≤ 220 MB</code> RAM) vedle více-prvočíselné aktualizace <code>ExactRankCert v0.2.0</code> (<code>+37</code> bez-choice vět → <code><span data-metric="m3_exact_rank_cert">120</span></code>, <code>+2</code> padělky, dokončující závěrečný audit) — celkem <strong data-metric="theorems_m3_libs">633</strong> MIT vět v <strong data-metric="lean_m3_packages">7</strong> knihovnách (<code><span data-metric="m3_tamper_rejected">78</span>/<span data-metric="m3_tamper_rejected">78</span></code> padělků zamítnuto).
           </p>
         </div>
 
@@ -224,7 +224,7 @@
         
         <p>Otevřená technická zpráva (CC-BY-4.0) — OrientedCells Research · SHA-256 ověřeno v <code>data/papers.json</code>.</p>
         <div class="footer-meta">
-          sync <span data-metric="sync_commit">20c3ac3</span> · <span data-metric="sync_date">2027-01-02</span>
+          sync <span data-metric="sync_commit">d2a54ea</span> · <span data-metric="sync_date">2027-01-02</span>
         </div>
       </div>
       <div class="footer-links">

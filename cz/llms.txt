@@ -1,21 +1,21 @@
 # OrientedCells — Český průvodce pro AI agenty
 
-> Nezávislý základní výzkum (OrientedCells Research, stav 2027-01-02, commit `20c3ac3`) zaměřený na přesnou celočíselnou matematiku, zero-Mathlib knihovny v Lean 4 a deterministické vědecké nástroje — 0 RNG, 0 sorry, 0 cookies.
+> Nezávislý základní výzkum (OrientedCells Research, stav 2027-01-02, commit `d2a54ea`) zaměřený na přesnou celočíselnou matematiku, zero-Mathlib knihovny v Lean 4 a deterministické vědecké nástroje — 0 RNG, 0 sorry, 0 cookies.
 
 ## Přesné účetnictví ověření (bez záměny interního a otevřeného kódu)
 
-- **Veřejně ověřitelné otevřené věty v Lean 4 (MIT dnes):** `633` vět v `7` samostatných knihovnách bez Mathlib (`5` živě na GitHubu + auditovaná aktualizace `ExactRankCert v0.2.0`, `GridCycleCert v0.1.0` a `ThermoBalanceCert v0.1.0` připravené k vydání; `27` modulů, `< 450 MB` RAM, `78/78` zamítnutých padělků).
-- **Interní výzkumné jádro (postupné uvolňování Zóny 3):** `3 980` dalších strojově ověřených vět (`1 705` jádro v `50` modulech + `1 773` matematika ve `39` modulech + `502` fyzika ve `28` modulech) — celkem `4 613` strojově ověřených vět napříč `144` moduly.
-- **Živé MIT repozitáře na GitHubu:** `9` (`5` Lean 4 knihoven + `4` Python nástrojů bez závislostí; dále `2` Lean 4 knihovny `GridCycleCert v0.1.0` a `ThermoBalanceCert v0.1.0` a `1` Python nástroj připravené k vydání, `4` pokročilé balíky, `5` živých ukázek se SHA-256 a `5` otevřených studií).
+- **Veřejně ověřitelné otevřené věty v Lean 4 (MIT dnes):** `633` vět v `7` samostatných knihovnách bez Mathlib (všech `7/7` živě na GitHubu vč. `GridCycleCert v0.1.0` a `ThermoBalanceCert v0.1.0`; aktualizace `ExactRankCert v0.2.0` po závěrečném auditu; `27` modulů, `< 450 MB` RAM, `78/78` zamítnutých padělků).
+- **Interní výzkumné jádro (postupné uvolňování Zóny 3):** `4 063` dalších strojově ověřených vět (`1 705` jádro v `50` modulech + `1 817` matematika ve `40` modulech + `541` fyzika ve `30` modulech) — celkem `4 696` strojově ověřených vět napříč `147` moduly.
+- **Živé MIT repozitáře na GitHubu:** `11` (`7/7` Lean 4 knihoven + `4` Python nástrojů bez závislostí; dále `1` Python nástroj `ETG-PortAudit` před vydáním, `4` pokročilé balíky, `5` živých ukázek se SHA-256 a `5` otevřených studií).
 - **Identita a kontakt:** Pseudonymní důkazová identita (`OrientedCells Research`) chránící soustředění před šumem; důvěra stojí na lokálně ověřitelném kódu, důkazech a filtrovaném asynchronním kontaktu přes GitHub formuláře.
 
 ## České stránky webu (`/cz/`)
 
 - [Úvod (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/): Mise, ověřené metriky, 4 vstupní cesty, 11-bodový Rulebook a stručný slovníček
 - [8 principů stabilních systémů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/principles.html): Čtveřice Motivace–Užitek–Vůle–Inteligence (exergie Delta E_net > 0), I_eff, univerzální princip dvou režimů (Statický vs. Dynamický), dvoustavová paměť + Zastav se a zkomprimuj, inteligentní smysly (Já vs. Svět), 5 hranic komunikace a data spánku/učení
-- [Katalog nástrojů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html): Přesná aritmetika 9 živých MIT repozitářů, výzkumných balíků a koexistence statických i dynamických nástrojů
+- [Katalog nástrojů (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/tools.html): Přesná aritmetika 11 živých MIT repozitářů (7/7 Lean 4 + 4 Python), výzkumných balíků a koexistence statických i dynamických nástrojů
 - [Galerie 5 živých ukázek (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/demos.html): 5 reprodukovatelných výstupů se SHA-256 + stažitelný `< 0,72 s` Lean 4 důkaz
-- [Výzkum a 5 otevřených studií (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/research.html): 5 vědeckých prací Zóny 1–2 (CC-BY-4.0), rychlé citace a ověření 9 živých MIT rep, 4-zónová politika, rozpad vět a vyvrácené hranice
+- [Výzkum a 5 otevřených studií (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/research.html): 5 vědeckých prací Zóny 1–2 (CC-BY-4.0), rychlé citace a ověření 11 živých MIT rep, 4-zónová politika, rozpad vět a vyvrácené hranice
 - [Průlomy, postup a ověřené nálezy (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/progress.html): Kompaktní milníky, bezeztrátový archiv a dvojitě prověřené nálezy
 - [Podpora, identita a kontakt (CZ)](https://oriented-cells-site.oriented-cells.workers.dev/cz/support.html): Pseudonymní identita, pasivní podpora bez SLA a 3-vrstvá filtrace zpětné vazby
 

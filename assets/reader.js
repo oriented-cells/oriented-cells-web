@@ -18,7 +18,16 @@
   var SPEED_VALUES = ["0.75", "1", "1.25", "1.5", "2", "2.5", "3"];
   var MAX_CHUNK_CHARS = 220;
   var SPEECH_WATCHDOG_MS = 2500;
+  var COMPACT_MAX_WIDTH = 720;
   var IN_APP_BROWSER_RE = /(?:FBAN|FBAV|Messenger|Instagram|Line\/|TikTok|LinkedInApp|Snapchat|MicroMessenger|;\s*wv\))/i;
+
+  var ICON_PREV = "\u23ee\ufe0e";
+  var ICON_PLAY = "\u25b6\ufe0e";
+  var ICON_PAUSE = "\u23f8\ufe0e";
+  var ICON_STOP = "\u23f9\ufe0e";
+  var ICON_NEXT = "\u23ed\ufe0e";
+  var ICON_SETTINGS = "\u2699\ufe0e";
+  var ICON_CLOSE = "\u2715";
 
   var I18N = {
     en: {
@@ -31,8 +40,11 @@
       pause: "Pause",
       resume: "Resume",
       stop: "Stop",
-      prev: "Prev",
+      prev: "Previous",
       next: "Next",
+      settingsLabel: "Settings",
+      settingsOpen: "Open reader settings",
+      settingsClose: "Hide reader settings",
       speedLabel: "Speed",
       voiceLabel: "Voice",
       voiceAuto: "System default (EN)",
@@ -69,6 +81,9 @@
       stop: "Zastavit",
       prev: "Předchozí",
       next: "Další",
+      settingsLabel: "Nastavení",
+      settingsOpen: "Otevřít nastavení čtečky",
+      settingsClose: "Skrýt nastavení čtečky",
       speedLabel: "Rychlost",
       voiceLabel: "Hlas",
       voiceAuto: "Výchozí hlas systému (CZ)",
@@ -94,6 +109,17 @@
       decimalSep: ",",
     },
   };
+
+  function isCompactViewport() {
+    try {
+      if (typeof window.matchMedia === "function") {
+        return window.matchMedia("(max-width: " + COMPACT_MAX_WIDTH + "px)").matches;
+      }
+      return window.innerWidth <= COMPACT_MAX_WIDTH;
+    } catch (_err) {
+      return false;
+    }
+  }
 
   function getBasePath() {
     var raw = document.documentElement.getAttribute("data-base-path") || ".";
@@ -416,6 +442,9 @@
 
     var state = {
       open: false,
+      drawerOpen: false,
+      scrolledPastTop: false,
+      docked: false,
       mode: "summary",
       rateStr: storedRate,
       voiceUri: storedVoiceUri,
@@ -440,6 +469,80 @@
     };
 
     var ui = {};
+    var sentinel = elCreate("div", "reader-sentinel");
+    sentinel.setAttribute("aria-hidden", "true");
+    if (root.parentNode) {
+      root.parentNode.insertBefore(sentinel, root);
+    }
+
+    function syncDockState() {
+      var shouldDock =
+        state.open &&
+        (state.status === "speaking" || state.status === "paused" || state.scrolledPastTop);
+      var enteringDock = shouldDock && !state.docked;
+      if (enteringDock && !(state.mode === "summary" && state.previewOpen && !isAudioAvailable())) {
+        state.drawerOpen = false;
+      }
+      state.docked = shouldDock;
+      root.classList.toggle("reader-is-open", state.open);
+      root.classList.toggle("reader-docked", shouldDock);
+      root.classList.toggle("reader-drawer-open", state.open && state.drawerOpen);
+      if (document.body) {
+        document.body.classList.toggle("reader-dock-active", shouldDock);
+      }
+      if (ui.drawer) {
+        var showDrawer = state.open && state.drawerOpen;
+        ui.drawer.classList.toggle("is-hidden", !showDrawer);
+        ui.drawer.hidden = !showDrawer;
+      }
+      if (ui.settingsToggleBtn) {
+        var expanded = state.open && state.drawerOpen;
+        ui.settingsToggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        ui.settingsToggleBtn.setAttribute("aria-label", expanded ? t.settingsClose : t.settingsOpen);
+        ui.settingsToggleBtn.title = expanded ? t.settingsClose : t.settingsOpen;
+      }
+    }
+
+    function checkScrolledPastTop() {
+      try {
+        var rect = sentinel.getBoundingClientRect();
+        var passed = rect.bottom < 0;
+        if (passed !== state.scrolledPastTop) {
+          state.scrolledPastTop = passed;
+          if (state.open) {
+            syncDockState();
+          }
+        }
+      } catch (_err) {
+        /* ignore geometry errors */
+      }
+    }
+
+    if (typeof window.IntersectionObserver === "function") {
+      try {
+        var obs = new window.IntersectionObserver(
+          function (entries) {
+            if (!entries || !entries.length) {
+              return;
+            }
+            var entry = entries[entries.length - 1];
+            var passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+            if (passed !== state.scrolledPastTop) {
+              state.scrolledPastTop = passed;
+              if (state.open) {
+                syncDockState();
+              }
+            }
+          },
+          { threshold: 0 }
+        );
+        obs.observe(sentinel);
+      } catch (_err) {
+        /* fallback to scroll listener below */
+      }
+    }
+    window.addEventListener("scroll", checkScrolledPastTop, { passive: true });
+    window.addEventListener("resize", checkScrolledPastTop, { passive: true });
 
     function isAudioAvailable() {
       return speechSupported && !state.stubDetected;
@@ -477,6 +580,7 @@
 
         var manualInput = elCreate("input", "reader-copy-url is-hidden");
         manualInput.type = "text";
+        manualInput.name = "reader-copy-url";
         manualInput.readOnly = true;
         manualInput.setAttribute("aria-label", t.copyFallbackHint);
 
@@ -512,8 +616,9 @@
         readSummaryBtn.addEventListener("click", function () {
           state.mode = "summary";
           state.previewOpen = true;
+          state.drawerOpen = true;
           if (!state.open) {
-            toggleBtn.click();
+            openReader(true);
           } else {
             loadSummaryData();
             updateControlsUi();
@@ -585,20 +690,27 @@
 
     function updateControlsUi() {
       if (!state.uiBuilt) {
+        syncDockState();
         return;
       }
       var audioOk = isAudioAvailable();
       var total = state.items.length;
       var shownIdx = total > 0 ? Math.min(state.itemIndex + 1, total) : 0;
-      ui.progress.textContent = shownIdx + " / " + total;
+      ui.progress.textContent = shownIdx + "/" + total;
 
+      var playLabel = t.play;
+      var playIcon = ICON_PLAY;
       if (state.status === "speaking") {
-        ui.playBtn.textContent = t.pause;
+        playLabel = t.pause;
+        playIcon = ICON_PAUSE;
       } else if (state.status === "paused") {
-        ui.playBtn.textContent = t.resume;
-      } else {
-        ui.playBtn.textContent = t.play;
+        playLabel = t.resume;
+        playIcon = ICON_PLAY;
       }
+      ui.playBtn.textContent = playIcon;
+      ui.playBtn.setAttribute("aria-label", playLabel);
+      ui.playBtn.title = playLabel;
+      ui.playBtn.setAttribute("data-reader-state", state.status);
 
       ui.playBtn.disabled = !audioOk || total === 0;
       ui.stopBtn.disabled = !audioOk || state.status === "idle";
@@ -617,6 +729,7 @@
 
       var showPreview = state.mode === "summary" && state.previewOpen && total > 0;
       ui.previewBox.classList.toggle("is-hidden", !showPreview);
+      syncDockState();
       updateMainJumpState();
     }
 
@@ -1049,7 +1162,9 @@
       }
       clearNode(panel);
 
-      var rowTop = elCreate("div", "reader-row");
+      var primary = elCreate("div", "reader-primary");
+
+      var primaryTop = elCreate("div", "reader-primary-top");
 
       var modeGroup = elCreate("div", "reader-mode-group");
       modeGroup.setAttribute("role", "group");
@@ -1071,55 +1186,69 @@
 
       modeGroup.appendChild(ui.modeSummaryBtn);
       modeGroup.appendChild(ui.modeFullBtn);
-      rowTop.appendChild(modeGroup);
+      primaryTop.appendChild(modeGroup);
+
+      ui.statusText = elCreate("span", "reader-status", isAudioAvailable() ? t.ready : (state.stubDetected ? t.stubWarning : t.unsupported));
+      ui.statusText.setAttribute("role", "status");
+      ui.statusText.setAttribute("aria-live", "polite");
+      primaryTop.appendChild(ui.statusText);
+
+      var primaryControls = elCreate("div", "reader-primary-controls");
 
       var transport = elCreate("div", "reader-transport");
 
-      ui.playBtn = elCreate("button", "reader-ctrl-btn reader-ctrl-primary", t.play);
-      ui.playBtn.type = "button";
-      ui.playBtn.setAttribute("data-reader-action", "play");
-      ui.playBtn.addEventListener("click", handlePlayPause);
-
-      ui.stopBtn = elCreate("button", "reader-ctrl-btn", t.stop);
-      ui.stopBtn.type = "button";
-      ui.stopBtn.setAttribute("data-reader-action", "stop");
-      ui.stopBtn.addEventListener("click", stopReading);
-
-      ui.prevBtn = elCreate("button", "reader-ctrl-btn", t.prev);
+      ui.prevBtn = elCreate("button", "reader-ctrl-btn reader-icon-btn", ICON_PREV);
       ui.prevBtn.type = "button";
       ui.prevBtn.setAttribute("data-reader-action", "prev");
+      ui.prevBtn.setAttribute("aria-label", t.prev);
+      ui.prevBtn.title = t.prev;
       ui.prevBtn.addEventListener("click", function () {
         if (state.itemIndex > 0) {
           startReadingAt(state.itemIndex - 1);
         }
       });
 
-      ui.nextBtn = elCreate("button", "reader-ctrl-btn", t.next);
+      ui.playBtn = elCreate("button", "reader-ctrl-btn reader-ctrl-primary reader-icon-btn reader-play-btn", ICON_PLAY);
+      ui.playBtn.type = "button";
+      ui.playBtn.setAttribute("data-reader-action", "play");
+      ui.playBtn.setAttribute("aria-label", t.play);
+      ui.playBtn.title = t.play;
+      ui.playBtn.addEventListener("click", handlePlayPause);
+
+      ui.stopBtn = elCreate("button", "reader-ctrl-btn reader-icon-btn", ICON_STOP);
+      ui.stopBtn.type = "button";
+      ui.stopBtn.setAttribute("data-reader-action", "stop");
+      ui.stopBtn.setAttribute("aria-label", t.stop);
+      ui.stopBtn.title = t.stop;
+      ui.stopBtn.addEventListener("click", stopReading);
+
+      ui.nextBtn = elCreate("button", "reader-ctrl-btn reader-icon-btn", ICON_NEXT);
       ui.nextBtn.type = "button";
       ui.nextBtn.setAttribute("data-reader-action", "next");
+      ui.nextBtn.setAttribute("aria-label", t.next);
+      ui.nextBtn.title = t.next;
       ui.nextBtn.addEventListener("click", function () {
         if (state.itemIndex < state.items.length - 1) {
           startReadingAt(state.itemIndex + 1);
         }
       });
 
-      ui.progress = elCreate("span", "reader-progress", "0 / 0");
-      ui.progress.setAttribute("data-reader-progress", "true");
-
+      transport.appendChild(ui.prevBtn);
       transport.appendChild(ui.playBtn);
       transport.appendChild(ui.stopBtn);
-      transport.appendChild(ui.prevBtn);
       transport.appendChild(ui.nextBtn);
-      transport.appendChild(ui.progress);
-      rowTop.appendChild(transport);
+      primaryControls.appendChild(transport);
 
-      var settings = elCreate("div", "reader-settings");
+      ui.progress = elCreate("span", "reader-progress", "0/0");
+      ui.progress.setAttribute("data-reader-progress", "true");
+      primaryControls.appendChild(ui.progress);
 
-      var speedLabel = elCreate("label", "reader-field");
-      speedLabel.appendChild(elCreate("span", "reader-field-label", t.speedLabel));
-      ui.speedSelect = elCreate("select", "reader-select");
+      ui.speedSelect = elCreate("select", "reader-select reader-speed-select");
+      ui.speedSelect.id = "reader-speed-select";
+      ui.speedSelect.name = "reader-speed";
       ui.speedSelect.setAttribute("data-reader-rate", "true");
       ui.speedSelect.setAttribute("aria-label", t.speedLabel);
+      ui.speedSelect.title = t.speedLabel;
       for (var i = 0; i < SPEED_VALUES.length; i += 1) {
         var opt = elCreate("option", "", formatSpeedLabel(SPEED_VALUES[i], t.decimalSep));
         opt.value = SPEED_VALUES[i];
@@ -1136,12 +1265,45 @@
           }
         }
       });
-      speedLabel.appendChild(ui.speedSelect);
-      settings.appendChild(speedLabel);
+      primaryControls.appendChild(ui.speedSelect);
+
+      ui.settingsToggleBtn = elCreate("button", "reader-ctrl-btn reader-icon-btn reader-drawer-toggle", ICON_SETTINGS);
+      ui.settingsToggleBtn.type = "button";
+      ui.settingsToggleBtn.setAttribute("data-reader-settings-toggle", "true");
+      ui.settingsToggleBtn.setAttribute("aria-expanded", "false");
+      ui.settingsToggleBtn.setAttribute("aria-label", t.settingsOpen);
+      ui.settingsToggleBtn.title = t.settingsLabel;
+      ui.settingsToggleBtn.addEventListener("click", function () {
+        state.drawerOpen = !state.drawerOpen;
+        syncDockState();
+      });
+      primaryControls.appendChild(ui.settingsToggleBtn);
+
+      ui.closeBtn = elCreate("button", "reader-ctrl-btn reader-icon-btn reader-close-btn", ICON_CLOSE);
+      ui.closeBtn.type = "button";
+      ui.closeBtn.setAttribute("data-reader-close", "true");
+      ui.closeBtn.setAttribute("aria-label", t.toggleClose);
+      ui.closeBtn.title = t.toggleClose;
+      ui.closeBtn.addEventListener("click", function () {
+        closeReader(true);
+      });
+      primaryControls.appendChild(ui.closeBtn);
+
+      primary.appendChild(primaryTop);
+      primary.appendChild(primaryControls);
+
+      var drawer = elCreate("div", "reader-drawer is-hidden");
+      drawer.setAttribute("data-reader-drawer", "true");
+      drawer.hidden = true;
+      ui.drawer = drawer;
+
+      var settings = elCreate("div", "reader-settings");
 
       var voiceLabel = elCreate("label", "reader-field");
       voiceLabel.appendChild(elCreate("span", "reader-field-label", t.voiceLabel));
       ui.voiceSelect = elCreate("select", "reader-select reader-voice-select");
+      ui.voiceSelect.id = "reader-voice-select";
+      ui.voiceSelect.name = "reader-voice";
       ui.voiceSelect.setAttribute("data-reader-voice", "true");
       ui.voiceSelect.setAttribute("aria-label", t.voiceLabel);
       ui.voiceSelect.addEventListener("change", function () {
@@ -1159,25 +1321,24 @@
       ui.previewToggleBtn.setAttribute("data-reader-preview-toggle", "true");
       ui.previewToggleBtn.addEventListener("click", function () {
         state.previewOpen = !state.previewOpen;
+        if (state.previewOpen) {
+          state.drawerOpen = true;
+        }
         updateControlsUi();
       });
       settings.appendChild(ui.previewToggleBtn);
 
-      var rowMeta = elCreate("div", "reader-meta-row");
-      ui.statusText = elCreate("span", "reader-status", isAudioAvailable() ? t.ready : (state.stubDetected ? t.stubWarning : t.unsupported));
-      ui.statusText.setAttribute("role", "status");
-      ui.statusText.setAttribute("aria-live", "polite");
       ui.clickHint = elCreate("span", "reader-click-hint is-hidden", t.clickHint);
-      rowMeta.appendChild(ui.statusText);
-      rowMeta.appendChild(ui.clickHint);
 
       ui.previewBox = elCreate("div", "reader-preview is-hidden");
       ui.previewBox.setAttribute("data-reader-preview", "true");
 
-      panel.appendChild(rowTop);
-      panel.appendChild(settings);
-      panel.appendChild(rowMeta);
-      panel.appendChild(ui.previewBox);
+      drawer.appendChild(settings);
+      drawer.appendChild(ui.clickHint);
+      drawer.appendChild(ui.previewBox);
+
+      panel.appendChild(primary);
+      panel.appendChild(drawer);
 
       state.uiBuilt = true;
       populateVoices();
@@ -1190,27 +1351,55 @@
       }
     }
 
-    toggleBtn.addEventListener("click", function () {
-      state.open = !state.open;
-      toggleBtn.setAttribute("aria-expanded", state.open ? "true" : "false");
+    function openReader(forceDrawerOpen) {
+      state.open = true;
+      state.drawerOpen = Boolean(forceDrawerOpen) || (!isCompactViewport() && !state.scrolledPastTop);
+      toggleBtn.setAttribute("aria-expanded", "true");
       var labelSpan = toggleBtn.querySelector("[data-reader-toggle-label]");
       if (labelSpan) {
-        labelSpan.textContent = state.open ? t.toggleClose : t.toggleOpen;
+        labelSpan.textContent = t.toggleClose;
       }
-      panel.classList.toggle("is-hidden", !state.open);
-      panel.hidden = !state.open;
-
-      if (state.open) {
-        buildPanelUi();
-        if (state.mode === "summary") {
-          loadSummaryData();
-        } else {
-          prepareFullPageItems();
-        }
+      panel.classList.remove("is-hidden");
+      panel.hidden = false;
+      buildPanelUi();
+      checkScrolledPastTop();
+      syncDockState();
+      if (state.mode === "summary") {
+        loadSummaryData();
       } else {
-        stopReading();
+        prepareFullPageItems();
       }
       updateMainJumpState();
+    }
+
+    function closeReader(restoreFocus) {
+      state.open = false;
+      state.drawerOpen = false;
+      toggleBtn.setAttribute("aria-expanded", "false");
+      var labelSpan = toggleBtn.querySelector("[data-reader-toggle-label]");
+      if (labelSpan) {
+        labelSpan.textContent = t.toggleOpen;
+      }
+      panel.classList.add("is-hidden");
+      panel.hidden = true;
+      stopReading();
+      syncDockState();
+      updateMainJumpState();
+      if (restoreFocus && typeof toggleBtn.focus === "function") {
+        try {
+          toggleBtn.focus({ preventScroll: true });
+        } catch (_err) {
+          /* ignore focus quirks */
+        }
+      }
+    }
+
+    toggleBtn.addEventListener("click", function () {
+      if (state.open) {
+        closeReader(false);
+      } else {
+        openReader(!isAudioAvailable() && state.previewOpen);
+      }
     });
 
     if (mainEl) {

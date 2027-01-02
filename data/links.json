@@ -13,7 +13,9 @@
     "lean-kernel-fasttrack": "https://github.com/oriented-cells/lean-kernel-fasttrack",
     "exactlink-z": "https://github.com/oriented-cells/exactlink-z",
     "slm-bitslice3d": "https://github.com/oriented-cells/slm-bitslice3d",
-    "raf-crnt-audit": "https://github.com/oriented-cells/raf-crnt-audit"
+    "raf-crnt-audit": "https://github.com/oriented-cells/raf-crnt-audit",
+    "grid-cycle-cert": "https://github.com/oriented-cells/grid-cycle-cert",
+    "thermo-balance-cert": "https://github.com/oriented-cells/thermo-balance-cert"
   },
   "channels": {
     "micro_donation": {
