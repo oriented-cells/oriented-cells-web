@@ -23,6 +23,7 @@ REQUIRED_DIAGRAM_IDS = (
     "principles-communication",
     "tools-proof-pipeline",
     "research-blindspots-to-lines",
+    "research-traffic-hysteresis-24m",
     "progress-verification-ladder",
 )
 REQUIRED_LAYOUTS = ("flow", "cycle", "layers", "compare")

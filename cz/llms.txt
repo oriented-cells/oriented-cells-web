@@ -1,11 +1,11 @@
 # OrientedCells — Český průvodce pro AI agenty
 
-> Nezávislý základní výzkum (OrientedCells Research, stav 2027-01-02, commit `0151fdb`) zaměřený na přesnou celočíselnou matematiku, zero-Mathlib knihovny v Lean 4 a deterministické vědecké nástroje — 0 RNG, 0 sorry, 0 cookies.
+> Nezávislý základní výzkum (OrientedCells Research, stav 2027-01-02, commit `bd62fe9`) zaměřený na přesnou celočíselnou matematiku, zero-Mathlib knihovny v Lean 4 a deterministické vědecké nástroje — 0 RNG, 0 sorry, 0 cookies.
 
 ## Přesné účetnictví ověření (bez záměny interního a otevřeného kódu)
 
 - **Veřejně ověřitelné otevřené věty v Lean 4 (MIT dnes):** `488` vět v `6` samostatných knihovnách bez Mathlib (`5` živě na GitHubu + 6. `GridCycleCert v0.1.0` auditovaná k vydání; `21` modulů, build `< 2 s`, `< 450 MB` RAM, `64/64` zamítnutých padělků).
-- **Interní výzkumné jádro (postupné uvolňování Zóny 3):** `3 635` dalších strojově ověřených vět (`1 705` jádro v `50` modulech + `1 508` matematika ve `32` modulech + `422` fyzika ve `23` modulech) — celkem `4 123` strojově ověřených vět napříč `126` moduly.
+- **Interní výzkumné jádro (postupné uvolňování Zóny 3):** `3 713` dalších strojově ověřených vět (`1 705` jádro v `50` modulech + `1 570` matematika ve `34` modulech + `438` fyzika ve `24` modulech) — celkem `4 201` strojově ověřených vět napříč `129` moduly.
 - **Živé MIT repozitáře na GitHubu:** `9` (`5` Lean 4 knihoven + `4` Python nástrojů bez závislostí; dále 6. Lean 4 knihovna `GridCycleCert v0.1.0` a `1` Python nástroj připravené k vydání, `4` pokročilé balíky, `5` živých ukázek se SHA-256 a `4` otevřené studie).
 - **Identita a kontakt:** Pseudonymní důkazová identita (`OrientedCells Research`) chránící soustředění před šumem; důvěra stojí na lokálně ověřitelném kódu, důkazech a filtrovaném asynchronním kontaktu přes GitHub formuláře.
 
