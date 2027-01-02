@@ -1,11 +1,11 @@
 # OrientedCells
 
-> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `3adf8da`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
+> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `31fb1b7`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
 
 ## Verified Accounting (Strict Terminology)
 
 - **Publicly verifiable open Lean 4 theorems (MIT today):** `637` theorems across `7` standalone zero-Mathlib libraries (all `7/7` live on GitHub including `ExactRankCert v0.2.0`, `GridCycleCert v0.1.0` & `ThermoBalanceCert v0.1.0`; `27` modules, `< 450 MB` RAM, `79/79` forged certificates rejected).
-- **Internal research core (gradual Zone 3 release):** `4,271` additional machine-verified Lean 4 theorems (`1,720` core in `53` modules + `1,948` math in `43` modules + `603` physics in `33` modules) — total `4,908` machine-verified theorems across `156` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Internal research core (gradual Zone 3 release):** `4,371` additional machine-verified Lean 4 theorems (`1,730` core in `55` modules + `1,994` math in `44` modules + `647` physics in `35` modules) — total `5,008` machine-verified theorems across `161` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
 - **Open-source repositories live on GitHub (MIT):** `12/12` (`7/7` Lean 4 libraries + `5/5` zero-dependency Python tools including newly released `ETG-PortAudit v1.1.0`; plus `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `5` open Zone 1–2 papers).
 - **Authorship & Identity:** Pseudonymous verification-first identity (`OrientedCells Research`) protecting quiet solo research; trust rests on locally verifiable code, proofs, and SHA-256 artifacts, with filtered asynchronous contact via GitHub Issue Forms.
 

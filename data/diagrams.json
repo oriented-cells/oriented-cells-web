@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "3adf8da",
+  "sync_commit": "31fb1b7",
   "sync_date": "2027-01-02",
   "supported_layouts": [
     "flow",
@@ -613,7 +613,7 @@
                 "detail": "197 nights, 586k tests & CMI-PB 172-subject audit"
               }
             ],
-            "footer": "0 RNG · 0-float · 637 MIT + 4,271 internal"
+            "footer": "0 RNG · 0-float · 637 MIT + 4,371 internal"
           }
         ],
         "bridge": {
@@ -680,7 +680,7 @@
                 "detail": "197 nocí, 586 tis. testů a audit CMI-PB (172 lidí)"
               }
             ],
-            "footer": "0 RNG · 0-float · 637 MIT + 4 271 interních"
+            "footer": "0 RNG · 0-float · 637 MIT + 4 371 interních"
           }
         ],
         "bridge": {
@@ -726,7 +726,7 @@
               "Standard axioms, 0 sorry",
               "Builds in < 2 s on laptop"
             ],
-            "footer": "4,908 PURE · 156 modules"
+            "footer": "5,008 PURE · 161 modules"
           },
           {
             "tone": "hyp",
@@ -778,7 +778,7 @@
               "Standardní axiomy, 0 sorry",
               "Build pod 2 s na notebooku"
             ],
-            "footer": "4 908 PURE · 156 modulů"
+            "footer": "5 008 PURE · 161 modulů"
           },
           {
             "tone": "hyp",
