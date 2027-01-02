@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "ca2863e",
+  "sync_commit": "6dac8e0",
   "sync_date": "2027-01-02",
   "editorial_policy": {
     "max_recent_milestones": 5,
@@ -12,17 +12,17 @@
     "archive_split_threshold": 15
   },
   "summary": {
-    "theorems_total": 4429,
-    "theorems_research": 3833,
+    "theorems_total": 4539,
+    "theorems_research": 3943,
     "theorems_core": 1705,
-    "theorems_math_probes": 1642,
-    "theorems_physics": 486,
+    "theorems_math_probes": 1736,
+    "theorems_physics": 502,
     "theorems_m3_libs": 596,
-    "modules_total": 139,
+    "modules_total": 142,
     "modules_core": 50,
-    "modules_math_probes": 36,
+    "modules_math_probes": 38,
     "modules_m3_libs": 26,
-    "modules_physics": 27,
+    "modules_physics": 28,
     "m3_tamper_rejected": 76,
     "python_a3_packages": 9,
     "lean_m3_packages": 7,
@@ -30,8 +30,8 @@
     "live_github_repos": 9,
     "demos_count": 5,
     "papers_count": 5,
-    "physics_probes": 30,
-    "complexity_probes": 34,
+    "physics_probes": 31,
+    "complexity_probes": 35,
     "rng_count": 0,
     "sorry_count": 0
   },
@@ -61,18 +61,18 @@
       "zone": "ZONE_2_OPEN",
       "title_en": "Standalone Zero-Mathlib Lean 4 Libraries (M3)",
       "title_cz": "Samostatné 0-Mathlib knihovny Lean 4 (M3)",
-      "stat_en": "7 MIT libraries (5 live on GitHub + GridCycleCert & ThermoBalanceCert ready for release) · 596 publicly verifiable theorems · 76/76 forged rejected · 36 math probes (1,642 internal theorems)",
-      "stat_cz": "7 MIT knihoven (5 živě na GitHubu + GridCycleCert & ThermoBalanceCert k vydání) · 596 veřejně ověřitelných vět · 76/76 padělků zamítnuto · 36 matematických sond (1 642 interních vět)",
-      "summary_en": "Self-contained zero-Mathlib MIT libraries (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 live on GitHub + 6th GridCycleCert v0.1.0 & 7th ThermoBalanceCert v0.1.0 with 108 choice-free, Quot.sound-free theorems ready for release) building in under 2 seconds with direct core imports, backed by 36 isolated mathematical probes (2,238 total math theorems, including 41 choice-free theorems proving the finite timescale band 4 <= r < 6 and 1/3 median immunity in 215 MB RAM).",
-      "summary_cz": "Samostatné zero-Mathlib MIT knihovny (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 živě na GitHubu + 6. GridCycleCert v0.1.0 a 7. ThermoBalanceCert v0.1.0 se 108 větami bez Classical.choice a Quot.sound připravené k vydání) s buildem pod 2 sekundy, opřené o 36 izolovaných matematických sond (2 238 vět v matematické větvi, vč. 41 vět bez axiomu výběru pro konečné pásmo 4 <= r < 6 a 1/3 mediánovou imunitu pod 215 MB RAM).",
+      "stat_en": "7 MIT libraries (5 live on GitHub + GridCycleCert & ThermoBalanceCert ready for release) · 596 publicly verifiable theorems · 76/76 forged rejected · 38 math probes (1,736 internal theorems)",
+      "stat_cz": "7 MIT knihoven (5 živě na GitHubu + GridCycleCert & ThermoBalanceCert k vydání) · 596 veřejně ověřitelných vět · 76/76 padělků zamítnuto · 38 matematických sond (1 736 interních vět)",
+      "summary_en": "Self-contained zero-Mathlib MIT libraries (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 with Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 live on GitHub + 6th GridCycleCert v0.1.0 & 7th ThermoBalanceCert v0.1.0 with 108 choice-free, Quot.sound-free theorems ready for release) building in under 2 seconds with direct core imports, backed by 38 isolated mathematical probes (2,332 total math theorems, including choice-free proofs of the finite timescale band 4 <= r < 6, star metric CAT(0) trees 9/4, threshold α = 1/2, emergent-pool fan-in >= 2 at N = 8, and multi-prime rank-drop budgets under 220 MB RAM).",
+      "summary_cz": "Samostatné zero-Mathlib MIT knihovny (ExactRankCert, ExactKnotZ, CubicalDEC v0.2.0 s Hodge4D, PeriodSchurZ, ToricLoopCert v0.1.0 živě na GitHubu + 6. GridCycleCert v0.1.0 a 7. ThermoBalanceCert v0.1.0 se 108 větami bez Classical.choice a Quot.sound připravené k vydání) s buildem pod 2 sekundy, opřené o 38 izolovaných matematických sond (2 332 vět v matematické větvi, vč. důkazů bez axiomu výběru pro konečné pásmo 4 <= r < 6, hvězdicové metrické CAT(0) stromy 9/4, práh α = 1/2, podmínku fan-in >= 2 při N = 8 i více-prvočíselný rozpočet poklesu hodnosti pod 220 MB RAM).",
       "link_href": "tools.html#m3-libs",
       "metrics": {
         "lean_m3_packages": 7,
         "modules_m3_libs": 26,
         "theorems_m3_libs": 596,
         "m3_tamper_rejected": 76,
-        "modules_math_probes": 36,
-        "theorems_math_probes": 1642
+        "modules_math_probes": 38,
+        "theorems_math_probes": 1736
       }
     },
     {
@@ -101,15 +101,15 @@
       "zone": "ZONE_1_BOUNDARIES",
       "title_en": "Deterministic Physics & Scale Boundaries",
       "title_cz": "Deterministická fyzika a měřítkové hranice",
-      "stat_en": "30 probes · 27 zero-Mathlib Lean 4 modules · 486 internal theorems",
-      "stat_cz": "30 sond · 27 zero-Mathlib modulů Lean 4 · 486 interních vět",
-      "summary_en": "Isolated lock-free Lean 4 proofs and deterministic scaling tests mapping conservation laws, open-sink bounds, unified discrete 3D regimes, 1-bit exact 3D Gauss & orbital Poynting surface flux balance (L = 32), 2-layer and 3-layer conserved 3D wave cascades, 3D reversible lattice transport and kinematic-vs-dynamic nucleation threshold agreement (27 isolated modules, 0 choice), and physical memory/energy hierarchy boundaries without ad-hoc continuum patches.",
-      "summary_cz": "Izolované bez-zámkové důkazy v Lean 4 a deterministické měřítkové testy mapující zákony zachování, meze otevřeného odvodu, sjednocené diskrétní 3D režimy, 1bitově přesnou 3D Gaussovu a oběžnou Poyntingovu povrchovou bilanci toku (L = 32), 2vrstvé a 3vrstvé kaskády 3D vlnového mostu, důkazy 3D reverzibilního transportu a shody kinematického a dynamického prahu nukleace (27 izolovaných modulů, 0 choice) a limity paměťově-energetické hierarchie bez umělých záplat.",
+      "stat_en": "31 probes · 28 zero-Mathlib Lean 4 modules · 502 internal theorems",
+      "stat_cz": "31 sond · 28 zero-Mathlib modulů Lean 4 · 502 interních vět",
+      "summary_en": "Isolated lock-free Lean 4 proofs and deterministic scaling tests mapping conservation laws, open-sink bounds, unified discrete 3D regimes, 1-bit exact 3D Gauss & orbital Poynting surface flux balance (L = 32), 2-layer and 3-layer conserved 3D wave cascades, 3D reversible lattice transport, kinematic-vs-dynamic nucleation threshold agreement, and photon threshold N = 8 vs. zero-waste N = 10 plus our first regenerating surface catalyst (28 zero-import modules, 502 internal theorems, 0 choice), without ad-hoc continuum patches.",
+      "summary_cz": "Izolované bez-zámkové důkazy v Lean 4 a deterministické měřítkové testy mapující zákony zachování, meze otevřeného odvodu, sjednocené diskrétní 3D režimy, 1bitově přesnou 3D Gaussovu a oběžnou Poyntingovu povrchovou bilanci toku (L = 32), 2vrstvé a 3vrstvé kaskády 3D vlnového mostu, 3D reverzibilní transport, shodu kinematického a dynamického prahu nukleace i fotonový práh N = 8 vs. bezodpadový N = 10 s prvním regenerujícím povrchovým katalyzátorem (28 modulů bez importů, 502 interních vět, 0 choice) bez umělých záplat.",
       "link_href": "research.html#boundaries",
       "metrics": {
-        "physics_probes": 30,
-        "modules_physics": 27,
-        "theorems_physics": 486
+        "physics_probes": 31,
+        "modules_physics": 28,
+        "theorems_physics": 502
       }
     },
     {
@@ -119,13 +119,13 @@
       "zone": "ZONE_1_BENCHMARKS",
       "title_en": "Complex Systems & Empirical Ground-Truth Validation",
       "title_cz": "Komplexní systémy a empirické ověření nad reálnými daty",
-      "stat_en": "34 probes · 197 sleep nights · 586,437 memory tests · BIDMC (53 ICU), 2-City Traffic (24.03M), Wind SCADA, NASA C-MAPSS, PowerGraph & Multi-Layer Scaling",
-      "stat_cz": "34 sond · 197 spánkových nocí · 586 437 testů učení · BIDMC (53 JIP), 2-městská doprava (24,03M), větrná SCADA, NASA C-MAPSS, PowerGraph a vícevrstvé škálování",
-      "summary_en": "Direct falsification and benchmarking against public human-confirmed and engineering datasets: sleep consolidation and spaced-learning horizons, metabolic & human immunology curation (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 subjects), human cardiorespiratory timescale separation 4 <= HR/RR < 6 on PhysioNet BIDMC (53 ICU patients / 3.18M samples, 216 B fusion 2.01 bpm; not medical advice), power-grid cascades (PowerGraph), industrial turbofan FDI (NASA C-MAPSS), wind-turbine SCADA (CARE Wind Farm A), two-city freeway traffic (METR-LA + PEMS-BAY, 24.03M readings), and first falsification tests of multi-layer width-by-depth scaling, self-organizing pools, refractory guards, and the Goodhart trap of single-scalar efficiency.",
-      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými a technickými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace metabolismu a lidské imunologie (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 osob), lidské klinické potvrzení pásma časových měřítek 4 <= HR/RR < 6 na PhysioNet BIDMC (53 JIP pacientů / 3,18M vzorků, 216 B fúze 2,01 bpm; není lékařská rada), kaskády elektrických sítí (PowerGraph), průmyslový FDI turbomotorů (NASA C-MAPSS), větrná SCADA (CARE Wind Farm A), dvouměstská doprava (METR-LA + PEMS-BAY, 24,03M měření) a první falzifikační testy vícevrstvého škálování, samoorganizujících se bazénů, refrakterní pojistky a Goodhartovy pasti jedné metriky.",
+      "stat_en": "35 probes · 197 sleep nights · 586,437 memory tests · BIDMC (53 ICU), 2-City Traffic (24.03M), Wind SCADA, NASA C-MAPSS, PowerGraph & Multi-Layer Scaling",
+      "stat_cz": "35 sond · 197 spánkových nocí · 586 437 testů učení · BIDMC (53 JIP), 2-městská doprava (24,03M), větrná SCADA, NASA C-MAPSS, PowerGraph a vícevrstvé škálování",
+      "summary_en": "Direct falsification and benchmarking against public human-confirmed and engineering datasets: sleep consolidation and spaced-learning horizons, metabolic & human immunology curation (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 subjects), human cardiorespiratory timescale separation 4 <= HR/RR < 6 on PhysioNet BIDMC (53 ICU patients / 3.18M samples, 216 B fusion 2.01 bpm; not medical advice), power-grid cascades (PowerGraph), industrial turbofan FDI (NASA C-MAPSS), wind-turbine SCADA (CARE Wind Farm A), two-city freeway traffic (METR-LA + PEMS-BAY, 24.03M readings), and falsification tests of multi-layer width-by-depth scaling, self-organizing pools over true 2-loop blocks (2.47× efficiency jump, N = 8 fan-in >= 2 geometric bound), refractory guards, and the Goodhart trap of single-scalar efficiency.",
+      "summary_cz": "Přímá falsifikace a měření nad veřejnými lidmi potvrzenými a technickými datasety: horizonty spánkové konsolidace a rozloženého učení, kurace metabolismu a lidské imunologie (SynLethDB 3.0, HTimmR × Marson Cell 2026, CMI-PB 172 osob), lidské klinické potvrzení pásma časových měřítek 4 <= HR/RR < 6 na PhysioNet BIDMC (53 JIP pacientů / 3,18M vzorků, 216 B fúze 2,01 bpm; není lékařská rada), kaskády elektrických sítí (PowerGraph), průmyslový FDI turbomotorů (NASA C-MAPSS), větrná SCADA (CARE Wind Farm A), dvouměstská doprava (METR-LA + PEMS-BAY, 24,03M měření) a falzifikační testy vícevrstvého škálování, samoorganizujících se bazénů nad pravými 2-smyčkovými bloky (2,47× skok účinnosti, geometrická mez N = 8 s fan-in >= 2), refrakterní pojistky a Goodhartovy pasti jedné metriky.",
       "link_href": "principles.html#human-learning-sleep",
       "metrics": {
-        "complexity_probes": 34
+        "complexity_probes": 35
       }
     },
     {
@@ -147,6 +147,19 @@
     }
   ],
   "milestones": [
+    {
+      "id": "ms-16-4539-photon-n10-e4b-star-trees",
+      "bucket": "recent",
+      "date": "2027-01-02",
+      "zone_badge": "MILESTONE · 4,539 · 502 PHYSICS · 2.47× POOL",
+      "badge_variant": "proven",
+      "title_en": "4,539 Machine-Verified Theorems (142 Modules): 502 Zero-Import Physics Theorems (Photon N = 8 vs. Zero-Waste N = 10 & Surface Catalyst), 2.47× Emergent-Pool Jump & Choice-Free CAT(0) Star-Tree Proofs",
+      "title_cz": "4 539 strojově ověřených vět (142 modulů): 502 0-importových fyzikálních vět (foton N = 8 vs. bezodpadový N = 10 & povrchový katalyzátor), 2,47× skok bazénu a bez-choice důkazy hvězdicových CAT(0) stromů",
+      "fact_en": "596 openly verifiable MIT (7 libs: 5 live + GridCycleCert & ThermoBalanceCert ready, 76/76 forged) + 3,943 internal (4,539 / 142 modules; 2,332 math branch; 502 zero-import physics) · photon threshold N = 8 vs. zero-waste N = 10 + 1st regenerating surface catalyst (31 physics probes / 28 modules / 502 internal) · self-organizing pool 2.47× efficiency jump over true 2-loop blocks (gap narrowed to 1.53× / 2.46×) + new geometric bound N = 8 (fan-in >= 2) · choice-free Lean 4 proofs of star metric CAT(0) trees (9/4), threshold α = 1/2 & multi-prime rank-drop budget (38 math probes / 1,736 internal)",
+      "fact_cz": "596 veřejně ověřitelných MIT (7 knihoven: 5 živě + GridCycleCert & ThermoBalanceCert k vydání, 76/76 padělků) + 3 943 interních (4 539 / 142 modulů; 2 332 v matematické větvi; 502 v 0-importové fyzice) · fotonový práh N = 8 vs. bezodpadový N = 10 + 1. regenerující povrchový katalyzátor (31 fyzikálních sond / 28 modulů / 502 interních) · 2,47× skok účinnosti samoorganizujícího se bazénu nad pravými 2-smyčkovými bloky (manko zúženo na 1,53× / 2,46×) + nová geometrická mez N = 8 (fan-in >= 2) · bez-choice Lean 4 důkazy hvězdicových metrických CAT(0) stromů (9/4), prahu α = 1/2 a více-prvočíselného rozpočtu poklesu hodnosti (38 matematických sond / 1 736 interních)",
+      "summary_en": "Surpassed 4,539 machine-verified PURE Lean 4 theorems across 142 modules (596 openly verifiable MIT across 7 libraries + 3,943 internal across 50 core, 38 math, and 28 zero-import physics modules; 2,332 theorems across the math branch, 0 sorry, 0 RNG): crossed 502 zero-import theorems in the physics branch by mapping the photon threshold N = 8 versus clean zero-waste N = 10 alongside our first regenerating surface catalyst (31 physics probes); jumped self-organizing pool efficiency 2.47× over true 2-loop blocks without flattening (8.41 -> 20.81, E_in -54.5%, d = 3) via sleeping idle reserve, local time constants, and event-gated pruning — narrowing the gap to a hand-built hierarchy down to 1.53× / 2.46× while exposing a new geometric bound at N = 8 where every deeper layer requires fan-in >= 2 under the refractory guard (35 complexity probes); and completed choice-free zero-Mathlib Lean 4 proofs of star metric CAT(0) trees (exact 9/4 ratio), the threshold α = 1/2, the N = 8 fan-in >= 2 law, and multi-prime rank-drop budgets.",
+      "summary_cz": "Překročili jsme 4 539 strojově ověřených PURE vět v Lean 4 napříč 142 moduly (596 veřejně ověřitelných MIT v 7 knihovnách + 3 943 interních napříč 50 moduly jádra, 38 matematiky a 28 moduly 0-importové fyziky; 2 332 vět v matematické větvi, 0 sorry, 0 RNG): ve fyzikální větvi bez externích importů jsme překonali 502 vět zmapováním fotonového prahu N = 8 oproti čistému bezodpadovému N = 10 a 1. regenerujícím povrchovým katalyzátorem (31 fyzikálních sond); u samoorganizujícího se bazénu nad pravými 2-smyčkovými bloky bez zploštění jsme trojicí uspávání nevyužité rezervy, lokálních časových konstant a událostního prořezání zvedli účinnost 2,47× (8,41 -> 20,81, E_in -54,5 %, d = 3), zúžili manko na ruční hierarchii na 1,53× / 2,46× a odhalili novou geometrickou mez při N = 8, kde pod refrakterní pojistkou vyžaduje každá hlubší vrstva fan-in >= 2 (35 sond komplexity); a dokončili bez-choice zero-Mathlib Lean 4 důkazy hvězdicových metrických CAT(0) stromů (přesný poměr 9/4), prahu α = 1/2, zákona fan-in >= 2 pro N = 8 i více-prvočíselného rozpočtu poklesu hodnosti."
+    },
     {
       "id": "ms-15-4429-nucleation-mt36-emergent-pool",
       "bucket": "recent",
@@ -188,7 +201,7 @@
     },
     {
       "id": "ms-12-4123-traffic-hysteresis-2layer-fdi",
-      "bucket": "recent",
+      "bucket": "archived",
       "date": "2027-01-02",
       "zone_badge": "FORMAL & EMPIRICAL MILESTONE · 4,123",
       "badge_variant": "proven",

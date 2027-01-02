@@ -1,11 +1,11 @@
 # OrientedCells
 
-> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `ca2863e`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
+> Independent foundational research project (OrientedCells Research, synced 2027-01-02, commit `6dac8e0`) building exact integer algorithms, zero-Mathlib Lean 4 proof libraries, and deterministic science tools — zero RNG, zero sorry, zero cookies.
 
 ## Verified Accounting (Strict Terminology)
 
 - **Publicly verifiable open Lean 4 theorems (MIT today):** `596` theorems across `7` standalone zero-Mathlib libraries (`5` live on GitHub + `GridCycleCert v0.1.0` & `ThermoBalanceCert v0.1.0` audited & ready for release; `26` modules, `< 2 s` build, `< 450 MB` RAM, `76/76` forged certificates rejected).
-- **Internal research core (gradual Zone 3 release):** `3,833` additional machine-verified Lean 4 theorems (`1,705` core in `50` modules + `1,642` math in `36` modules + `486` physics in `27` modules) — total `4,429` machine-verified theorems across `139` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
+- **Internal research core (gradual Zone 3 release):** `3,943` additional machine-verified Lean 4 theorems (`1,705` core in `50` modules + `1,736` math in `38` modules + `502` physics in `28` modules) — total `4,539` machine-verified theorems across `142` modules (`0` sorry, `0` native_decide, standard Lean 4 axioms only).
 - **Open-source repositories live on GitHub (MIT):** `9` (`5` Lean 4 libraries + `4` zero-dependency Python tools; plus `2` audited Lean 4 libraries `GridCycleCert v0.1.0` & `ThermoBalanceCert v0.1.0` and `1` Python tool ready for release, `4` dual-license/on-prem packages, `5` SHA-256 live web demos, and `5` open Zone 1–2 papers).
 - **Authorship & Identity:** Pseudonymous verification-first identity (`OrientedCells Research`) protecting quiet solo research; trust rests on locally verifiable code, proofs, and SHA-256 artifacts, with filtered asynchronous contact via GitHub Issue Forms.
 

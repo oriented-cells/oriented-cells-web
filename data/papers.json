@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project_name": "OrientedCells",
   "disclosure_zone": "ZONE_1_2_PUBLIC_ONLY",
-  "sync_commit": "ca2863e",
+  "sync_commit": "6dac8e0",
   "sync_date": "2027-01-02",
   "papers_count": 5,
   "papers": [
@@ -152,8 +152,8 @@
         {
           "filename": "thermodynamic-engineering-2027.md",
           "href": "papers/thermodynamic-engineering-2027.md",
-          "bytes": 20582,
-          "sha256": "dc047a74920a6e7cd77fec047aebb6a03b8f3c89f03f4b5e476dd9b0e7955a63",
+          "bytes": 20679,
+          "sha256": "25cac46c88e40fb9e1825a6b92812f78cfd84c9c4fce3c6b8260e1fa85cdbbf4",
           "media_type": "text/markdown"
         }
       ]

@@ -1,4 +1,4 @@
-"""Declarative B-58 web diagrams gate (standalone + monorepo portable).
+"""Declarative web diagrams gate (standalone + monorepo portable).
 
 Verifies ``data/diagrams.json`` schema, 100% EN==CZ structural parity, text-length
 overflow ceilings, terminology boundaries, CSP & zero-hex SVG invariants, absence of
@@ -34,11 +34,11 @@ ALLOWED_TONES = {"accent", "teal", "proven", "hyp", "limit", "ip", "muted", "sur
 HEX_COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 UID_RE = re.compile(r"^[a-z0-9-]+$")
 SVG_XSS_RE = re.compile(
-    r"<script\b|<foreignObject\b|<iframe\b|<embed\b|<object\b|<style\b|\bon[a-z]+\s*=|(?:java|vb)script:|data\s*:\s*(?:text/html|image/svg\+xml)",
+    r"<script\b|<foreignObject\b|<iframe\b|<embed\b|<object\b|<style\b|<use\b|<feImage\b|<set\b|<animate\b|\bon[a-z]+\s*=|\bstyle\s*=|(?:java|vb)script:|\bdata\s*:",
     re.IGNORECASE,
 )
 SVG_COMPACT_XSS_RE = re.compile(
-    r"(?:java|vb)script:|data\s*:\s*(?:text/html|image/svg\+xml)",
+    r"<use|<feImage|<set|<animate|(?:java|vb)script:|data:|style=",
     re.IGNORECASE,
 )
 SVG_CTRL_WS_RE = re.compile(r"[\x00-\x20]+")
@@ -331,7 +331,7 @@ def check_diagrams_gate(
                 ):
                     fail(
                         f"{rel_page}[{did}]: forbidden XSS pattern "
-                        f"(<script/<foreignObject/<iframe/<embed/<object/<style/on*/java|vbscript:/data:) inside diagram"
+                        f"(<script/<foreignObject/<iframe/<embed/<object/<style/<use/<feImage/<set/<animate/on*/style=/java|vbscript:/data:) inside diagram"
                     )
                 if HEX_COLOR_RE.search(fig):
                     fail(f"{rel_page}[{did}]: forbidden hardcoded hex color inside diagram SVG")

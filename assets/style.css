@@ -835,7 +835,7 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
-/* Inline SVG Diagram container (declarative B-58 diagrams: 0 inline styles, 0 hardcoded hex) */
+/* Inline SVG Diagram container (declarative diagrams: 0 inline styles, 0 hardcoded hex) */
 .diagram-frame {
   background: var(--surface);
   border: 1px solid var(--border);
